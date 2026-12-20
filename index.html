@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tuner" />
+    <meta
+      name="description"
+      content="Acoustic guitar tuner for standard tuning. Fast pitch detection for E2 A2 D3 G3 B3 E4."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>Guitar Tuner</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <p class="brand">Guitar Tuner</p>
+        <label class="a4">
+          <span>A4</span>
+          <select id="a4" aria-label="Reference pitch A4">
+            <option value="432">432</option>
+            <option value="438">438</option>
+            <option value="439">439</option>
+            <option value="440" selected>440</option>
+            <option value="441">441</option>
+            <option value="442">442</option>
+            <option value="443">443</option>
+            <option value="444">444</option>
+          </select>
+        </label>
+      </header>
+
+      <main class="stage">
+        <p id="status" class="status">Tap Start, then pluck a string</p>
+
+        <div class="note-block" id="note-block" aria-live="polite">
+          <div class="note-row">
+            <span id="note-name" class="note-name idle">—</span>
+            <span id="note-octave" class="note-octave"></span>
+          </div>
+          <p id="string-label" class="string-label">Standard tuning</p>
+        </div>
+
+        <div class="meter-wrap">
+          <canvas id="gauge" width="360" height="168" aria-hidden="true"></canvas>
+          <p id="cents" class="cents">—</p>
+          <p id="tune-hint" class="tune-hint">Play a string</p>
+        </div>
+      </main>
+
+      <section class="strings" aria-label="Guitar strings">
+        <button class="string-btn" data-index="0" type="button">
+          <span class="string-note">E2</span>
+          <span class="string-num">6</span>
+        </button>
+        <button class="string-btn" data-index="1" type="button">
+          <span class="string-note">A2</span>
+          <span class="string-num">5</span>
+        </button>
+        <button class="string-btn" data-index="2" type="button">
+          <span class="string-note">D3</span>
+          <span class="string-num">4</span>
+        </button>
+        <button class="string-btn" data-index="3" type="button">
+          <span class="string-note">G3</span>
+          <span class="string-num">3</span>
+        </button>
+        <button class="string-btn" data-index="4" type="button">
+          <span class="string-note">B3</span>
+          <span class="string-num">2</span>
+        </button>
+        <button class="string-btn" data-index="5" type="button">
+          <span class="string-note">E4</span>
+          <span class="string-num">1</span>
+        </button>
+      </section>
+
+      <div class="actions">
+        <button id="tone-btn" class="tone-btn" type="button" disabled>
+          Play tone
+        </button>
+        <button id="mic-btn" class="mic-btn" type="button">Start</button>
+      </div>
+
+      <p id="error" class="error" hidden></p>
+      <p class="hint">Tap a string to lock it. Auto-detect is on until you lock.</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

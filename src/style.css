@@ -1,0 +1,279 @@
+:root {
+  color-scheme: dark;
+  --bg: #07090c;
+  --bg-elev: #10141b;
+  --line: #243040;
+  --text: #f6f1e8;
+  --muted: #9aa6b5;
+  --gold: #e4b15a;
+  --gold-dim: #8a6a32;
+  --green: #3ee08a;
+  --green-dim: #1d6b45;
+  --flat: #7eb6ff;
+  --sharp: #ff8a6a;
+  --danger: #ff6d6d;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+#app {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(12px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.a4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.a4 select {
+  appearance: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+.status {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+  min-height: 1.3em;
+}
+
+.note-block {
+  text-align: center;
+}
+
+.note-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  line-height: 0.9;
+}
+
+.note-name {
+  font-size: clamp(92px, 28vw, 148px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.note-name.idle {
+  font-size: clamp(56px, 16vw, 80px);
+  font-weight: 500;
+  color: #5c6774;
+  letter-spacing: 0;
+}
+
+.note-octave {
+  margin-top: 14px;
+  font-size: clamp(28px, 8vw, 40px);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.note-block.in-tune .note-name,
+.note-block.in-tune .note-octave {
+  color: var(--green);
+}
+
+.string-label {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.meter-wrap {
+  text-align: center;
+}
+
+#gauge {
+  width: min(100%, 360px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.cents {
+  margin: -8px 0 0;
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.tune-hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  min-height: 1.3em;
+}
+
+.tune-hint.in-tune {
+  color: var(--green);
+  font-weight: 650;
+}
+
+.strings {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.string-btn {
+  min-height: 68px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 0;
+  touch-action: manipulation;
+}
+
+.string-btn .string-note {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.string-btn .string-num {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.string-btn.active {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.string-btn.locked {
+  background: #1a160e;
+  border-color: var(--gold);
+}
+
+.string-btn.in-tune {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.string-btn.in-tune .string-note {
+  color: var(--green);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+}
+
+.tone-btn,
+.mic-btn {
+  min-height: 58px;
+  border: 0;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.tone-btn {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+}
+
+.tone-btn:disabled {
+  opacity: 0.4;
+}
+
+.mic-btn {
+  background: var(--gold);
+  color: #1a1308;
+}
+
+.mic-btn.running {
+  background: #2a3340;
+  color: var(--text);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  color: #6f7b8a;
+  font-size: 13px;
+}
+
+@media (min-width: 720px) {
+  #app {
+    padding-top: 28px;
+  }
+}
