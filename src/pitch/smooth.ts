@@ -112,12 +112,12 @@ export class PitchSmoother {
 }
 
 export class NoiseGate {
-  private floor = 0.003;
+  private floor = 0.0016;
   private open = false;
   private readonly floorCeiling = 0.012;
 
   reset(): void {
-    this.floor = 0.003;
+    this.floor = 0.0016;
     this.open = false;
   }
 
@@ -127,8 +127,8 @@ export class NoiseGate {
    * to refresh the held reading.
    */
   isOpen(rms: number, clarity: number): boolean {
-    const openRms = Math.max(0.004, this.floor * 1.8);
-    const closeRms = Math.max(0.003, this.floor * 1.25);
+    const openRms = Math.max(0.0025, this.floor * 1.6);
+    const closeRms = Math.max(0.0018, this.floor * 1.2);
     const openClarity = 0.72;
     const closeClarity = 0.62;
 

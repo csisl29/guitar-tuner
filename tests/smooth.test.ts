@@ -161,6 +161,11 @@ describe("noise gate", () => {
     expect(gate.isOpen(0.04, 0.88)).toBe(true);
   });
 
+  it("opens on a quieter laptop-level note", () => {
+    const gate = new NoiseGate();
+    expect(gate.isOpen(0.003, 0.86)).toBe(true);
+  });
+
   it("uses hysteresis so a decaying acoustic tail can keep the gate open", () => {
     const gate = new NoiseGate();
     expect(gate.isOpen(0.05, 0.9)).toBe(true);

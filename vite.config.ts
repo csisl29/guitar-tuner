@@ -10,9 +10,9 @@ export function normalizeBasePath(value: string | undefined): string {
 
 function manifestFor(base: string): Record<string, unknown> {
   return {
-    name: "Absolutely Free Acoustic Guitar Tuner",
+    name: "Acoustic Guitar Tuner",
     short_name: "Tuner",
-    description: "Acoustic guitar tuner for standard tuning E2 A2 D3 G3 B3 E4.",
+    description: "Free acoustic guitar tuner. No ads, no app needed.",
     id: base,
     start_url: base,
     scope: base,
