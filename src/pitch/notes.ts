@@ -20,16 +20,17 @@ export interface GuitarString {
   midi: number;
   label: string;
   spoken: string;
+  casual: string;
 }
 
 /** Standard acoustic/classical guitar tuning, low to high. */
 export const STANDARD_STRINGS: readonly GuitarString[] = [
-  { number: 6, name: "E", octave: 2, midi: 40, label: "E2", spoken: "6th string" },
-  { number: 5, name: "A", octave: 2, midi: 45, label: "A2", spoken: "5th string" },
-  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th string" },
-  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string" },
-  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd string" },
-  { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st string" },
+  { number: 6, name: "E", octave: 2, midi: 40, label: "E2", spoken: "6th string", casual: "6 · Thick E" },
+  { number: 5, name: "A", octave: 2, midi: 45, label: "A2", spoken: "5th string", casual: "5 · A" },
+  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th string", casual: "4 · D" },
+  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
+  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd string", casual: "2 · B" },
+  { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st string", casual: "1 · Thin e" },
 ];
 
 export const DEFAULT_A4 = 440;
@@ -59,24 +60,24 @@ export function tuneStatus(
 export function tuneCallout(status: TuneStatus): string {
   switch (status) {
     case "flat":
-      return "Too flat";
+      return "Tighten ↑";
     case "sharp":
-      return "Too sharp";
+      return "Loosen ↓";
     case "in-tune":
-      return "In tune";
+      return "In tune ✓";
     default:
-      return "Pick a string";
+      return "Tap a string, then pluck it";
   }
 }
 
 export function tuneAction(status: TuneStatus): string {
   switch (status) {
     case "flat":
-      return "Tune up";
+      return "Tighten the peg";
     case "sharp":
-      return "Tune down";
+      return "Loosen the peg";
     case "in-tune":
-      return "Leave the peg";
+      return "This string is ready";
     default:
       return "";
   }
