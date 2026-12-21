@@ -183,15 +183,15 @@ describe("noise gate", () => {
 describe("tune callouts", () => {
   it("labels flat, sharp, and in-tune readings clearly", () => {
     expect(tuneStatus(-12)).toBe("flat");
-    expect(tuneCallout("flat")).toBe("Too flat");
-    expect(tuneAction("flat")).toBe("Tune up");
+    expect(tuneCallout("flat")).toBe("Tighten ↑");
+    expect(tuneAction("flat")).toBe("Tighten the peg");
 
     expect(tuneStatus(11)).toBe("sharp");
-    expect(tuneCallout("sharp")).toBe("Too sharp");
-    expect(tuneAction("sharp")).toBe("Tune down");
+    expect(tuneCallout("sharp")).toBe("Loosen ↓");
+    expect(tuneAction("sharp")).toBe("Loosen the peg");
 
     expect(tuneStatus(2)).toBe("in-tune");
-    expect(tuneCallout("in-tune")).toBe("In tune");
+    expect(tuneCallout("in-tune")).toBe("In tune ✓");
     expect(tuneAction("idle")).toBe("");
   });
 
