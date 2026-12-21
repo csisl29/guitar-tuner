@@ -14,10 +14,12 @@ describe("header, footer, and share tags", () => {
     expect(html).toContain(
       "Works best on phones. On Windows, turn off Mic Audio Enhancements if notes cut out.",
     );
-    expect(html).toContain("Enjoying the tuner?");
     expect(html).toContain(
-      '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>',
+      '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the cost of running this site</a>',
     );
+    expect(html).not.toContain("Select a string below, then pluck it on your guitar");
+    expect(html).not.toContain("Select a string below to begin");
+    expect(html).not.toContain("Enjoying the tuner?");
     expect(html).not.toContain("Free forever, no ads ·");
   });
 });
