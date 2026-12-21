@@ -3,6 +3,7 @@ import {
   computeRms,
   createPitchDetector,
   detectPitch,
+  normalizeForDetection,
 } from "../pitch/detect";
 import { matchGuitarString, type StringMatch } from "../pitch/match";
 import { OnsetSettler } from "../pitch/onset";
@@ -36,6 +37,7 @@ export class TunerEngine {
   private detector = createPitchDetector(ANALYSIS_BUFFER_SIZE);
   private raf = 0;
   private running = false;
+  private deviceId: string | undefined;
   private lockedIndex: number | null = null;
   private a4 = 440;
   private lastMatch: StringMatch | null = null;
@@ -64,7 +66,11 @@ export class TunerEngine {
     this.onset.reset();
   }
 
-  async start(): Promise<void> {
+  get activeDeviceId(): string | undefined {
+    return this.deviceId;
+  }
+
+  async start(deviceId?: string): Promise<void> {
     if (this.running) {
       return;
     }
@@ -80,19 +86,12 @@ export class TunerEngine {
 
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-          channelCount: 1,
-        },
-        video: false,
-      });
+      stream = await openMicrophone(deviceId);
     } catch (error) {
       throw new Error(micErrorMessage(error));
     }
 
+    this.deviceId = deviceId ?? stream.getAudioTracks()[0]?.getSettings().deviceId;
     this.mediaStream = stream;
     this.source = context.createMediaStreamSource(stream);
     this.highpass = context.createBiquadFilter();
@@ -139,12 +138,34 @@ export class TunerEngine {
     this.analyser = null;
     this.mediaStream = null;
     this.timeDomain = null;
+    this.deviceId = undefined;
     this.smoother.reset();
     this.gate.reset();
     this.onset.reset();
     this.lastMatch = null;
     this.lastFrequency = null;
     this.lastRms = 0;
+  }
+
+  async switchMicrophone(deviceId: string): Promise<void> {
+    if (!this.running || !this.audioContext) {
+      this.deviceId = deviceId;
+      return;
+    }
+
+    let stream: MediaStream;
+    try {
+      stream = await openMicrophone(deviceId);
+    } catch (error) {
+      throw new Error(micErrorMessage(error));
+    }
+
+    this.source?.disconnect();
+    this.mediaStream?.getTracks().forEach((track) => track.stop());
+    this.mediaStream = stream;
+    this.deviceId = deviceId;
+    this.source = this.audioContext.createMediaStreamSource(stream);
+    this.source.connect(this.highpass!);
   }
 
   async dispose(): Promise<void> {
@@ -207,7 +228,8 @@ export class TunerEngine {
       return;
     }
 
-    const pitch = detectPitch(this.detector, this.timeDomain, this.audioContext.sampleRate);
+    const analysisBuffer = normalizeForDetection(this.timeDomain);
+    const pitch = detectPitch(this.detector, analysisBuffer, this.audioContext.sampleRate);
     if (!pitch || !this.gate.isOpen(rms, pitch.clarity)) {
       this.emitHeld(now, rms);
       return;
@@ -231,6 +253,46 @@ export class TunerEngine {
       listening: true,
       playingTone: false,
     });
+  }
+}
+
+type TunerAudioConstraints = MediaTrackConstraints & {
+  voiceIsolation?: boolean;
+};
+
+export function micConstraints(
+  deviceId?: string,
+  includeVoiceIsolation = true,
+): MediaTrackConstraints {
+  const audio: TunerAudioConstraints = {
+    echoCancellation: false,
+    noiseSuppression: false,
+    autoGainControl: false,
+  };
+  if (includeVoiceIsolation) {
+    audio.voiceIsolation = false;
+  }
+  if (deviceId) {
+    audio.deviceId = { exact: deviceId };
+  }
+  return audio;
+}
+
+async function openMicrophone(deviceId?: string): Promise<MediaStream> {
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      audio: micConstraints(deviceId, true),
+      video: false,
+    });
+  } catch (error) {
+    const name = error instanceof DOMException ? error.name : "";
+    if (name === "OverconstrainedError" || name === "TypeError") {
+      return navigator.mediaDevices.getUserMedia({
+        audio: micConstraints(deviceId, false),
+        video: false,
+      });
+    }
+    throw error;
   }
 }
 
