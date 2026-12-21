@@ -1,11 +1,30 @@
-const CACHE = "guitar-tuner-v1";
+function cacheName() {
+  return `guitar-tuner-v2:${self.registration.scope}`;
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  const current = cacheName();
+  const scope = self.registration.scope;
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter(
+            (key) =>
+              key.startsWith("guitar-tuner-") &&
+              key.endsWith(`:${scope}`) &&
+              key !== current,
+          )
+          .map((key) => caches.delete(key)),
+      );
+      await self.clients.claim();
+    })(),
+  );
 });
 
 self.addEventListener("fetch", (event) => {
@@ -14,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.open(CACHE).then(async (cache) => {
+    caches.open(cacheName()).then(async (cache) => {
       try {
         const fresh = await fetch(event.request);
         if (fresh.ok) {
