@@ -11,11 +11,14 @@ import {
   type TuneStatus,
 } from "./pitch/notes";
 
-const micBtn = required<HTMLButtonElement>("#mic-btn");
+const startBtn = required<HTMLButtonElement>("#start-btn");
+const offBtn = required<HTMLButtonElement>("#off-btn");
 const toneBtn = required<HTMLButtonElement>("#tone-btn");
+const startStatusEl = required<HTMLElement>("#start-status");
 const statusEl = required<HTMLElement>("#status");
-const flowStepEl = required<HTMLElement>("#flow-step");
 const errorEl = required<HTMLElement>("#error");
+const stepStart = required<HTMLElement>("#step-start");
+const stepTune = required<HTMLElement>("#step-tune");
 const noteBlock = required<HTMLElement>("#note-block");
 const noteName = required<HTMLElement>("#note-name");
 const noteOctave = required<HTMLElement>("#note-octave");
@@ -29,7 +32,6 @@ const wakeLock = new ScreenWakeLock();
 let selectedIndex: number | null = null;
 let displayCents: number | null = null;
 let inTuneLatched = false;
-let displayStatus: TuneStatus = "idle";
 
 const engine = new TunerEngine({
   onReading: (reading) => {
@@ -38,8 +40,12 @@ const engine = new TunerEngine({
   onError: (message) => showError(message),
 });
 
-micBtn.addEventListener("click", () => {
-  void toggleMic();
+startBtn.addEventListener("click", () => {
+  void startTuning();
+});
+
+offBtn.addEventListener("click", () => {
+  void stopTuning();
 });
 
 toneBtn.addEventListener("click", () => {
@@ -56,7 +62,6 @@ for (const button of stringButtons) {
     engine.setLockedIndex(selectedIndex);
     displayCents = null;
     inTuneLatched = false;
-    displayStatus = "idle";
     showSelectedString();
     updateStringButtons(false);
     updateToneButton();
@@ -81,28 +86,23 @@ if ("serviceWorker" in navigator) {
 
 engine.setA4(DEFAULT_A4);
 drawGauge(gauge, null, false);
-setTuneVisuals("idle");
-updateStringButtons(false);
-updateToneButton();
+renderIdle();
 animateNeedle();
 
-async function toggleMic(): Promise<void> {
+async function startTuning(): Promise<void> {
   hideError();
   if (engine.isRunning) {
-    await stopTuning();
     return;
   }
 
-  micBtn.disabled = true;
-  micBtn.textContent = "Starting…";
+  startBtn.disabled = true;
+  startBtn.textContent = "Starting…";
   try {
     engine.setA4(DEFAULT_A4);
     engine.setLockedIndex(selectedIndex);
     await engine.start();
     await wakeLock.request();
-    micBtn.textContent = "Off";
-    micBtn.classList.add("running");
-    setStringButtonsEnabled(true);
+    setRunningUi(true);
     if (selectedIndex === null) {
       showPickString();
     } else {
@@ -111,21 +111,21 @@ async function toggleMic(): Promise<void> {
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not start the microphone.";
     showError(message);
-    micBtn.textContent = "Start";
-    micBtn.classList.remove("running");
+    setRunningUi(false);
   } finally {
-    micBtn.disabled = false;
+    startBtn.disabled = engine.isRunning;
   }
 }
 
 async function stopTuning(): Promise<void> {
+  if (!engine.isRunning) {
+    return;
+  }
   engine.stop();
   await wakeLock.release();
   selectedIndex = null;
   displayCents = null;
-  micBtn.textContent = "Start";
-  micBtn.classList.remove("running");
-  setStringButtonsEnabled(false);
+  setRunningUi(false);
   renderIdle();
 }
 
@@ -149,26 +149,36 @@ async function playCurrentTone(): Promise<void> {
   }
 }
 
+function setRunningUi(running: boolean): void {
+  startBtn.textContent = running ? "Mic on" : "Start";
+  startBtn.classList.toggle("running", running);
+  startBtn.disabled = running;
+  offBtn.disabled = !running;
+  startStatusEl.textContent = running ? "Microphone on" : "Microphone off";
+  stepStart.classList.toggle("is-running", running);
+  stepTune.classList.toggle("is-waiting", !running);
+  stepTune.classList.toggle("is-active", running);
+  setStringButtonsEnabled(running);
+}
+
 function activeStatusText(): string {
   if (!engine.isRunning) {
-    return "Tap Start to turn on the microphone";
+    return "Press Start first";
   }
   if (selectedIndex === null) {
-    return "Pick a string";
+    return "Select a string";
   }
   return `${STANDARD_STRINGS[selectedIndex]!.label} On`;
 }
 
 function showPickString(): void {
-  flowStepEl.textContent = "2 · Pick a string";
-  statusEl.textContent = "Pick a string";
+  statusEl.textContent = "Select a string";
   noteName.textContent = "—";
   noteName.classList.add("idle");
   noteOctave.textContent = "";
   stringLabel.textContent = "Standard tuning";
   displayCents = null;
   inTuneLatched = false;
-  displayStatus = "idle";
   setTuneVisuals("idle");
   updateStringButtons(false);
   updateToneButton();
@@ -180,13 +190,11 @@ function showSelectedString(): void {
     return;
   }
   const guitarString = STANDARD_STRINGS[selectedIndex]!;
-  flowStepEl.textContent = "3 · Tune, then Off";
   noteName.classList.remove("idle");
   noteName.textContent = guitarString.name;
   noteOctave.textContent = String(guitarString.octave);
   stringLabel.textContent = `${guitarString.spoken} · On`;
   statusEl.textContent = `${guitarString.label} On`;
-  displayStatus = "idle";
   setTuneVisuals("idle");
   calloutEl.textContent = "Pluck the string";
   hintEl.textContent = "";
@@ -216,7 +224,6 @@ function renderReading(reading: TunerReading): void {
     const inTune = status === "in-tune";
     inTuneLatched = inTune;
     displayCents = cents;
-    displayStatus = status;
 
     noteName.classList.remove("idle");
     noteName.textContent = guitarString.name;
@@ -224,7 +231,6 @@ function renderReading(reading: TunerReading): void {
     setTuneVisuals(status);
     stringLabel.textContent = `${guitarString.spoken} · On`;
     statusEl.textContent = `${guitarString.label} On`;
-    flowStepEl.textContent = "3 · Tune, then Off";
     updateStringButtons(inTune);
     updateToneButton();
     maybeVibrate(inTune);
@@ -233,30 +239,27 @@ function renderReading(reading: TunerReading): void {
 
   if (reading.cents !== null && displayCents !== null) {
     displayCents = reading.cents;
-    displayStatus = tuneStatus(reading.cents);
-    inTuneLatched = displayStatus === "in-tune";
-    setTuneVisuals(displayStatus);
+    const status = tuneStatus(reading.cents);
+    inTuneLatched = status === "in-tune";
+    setTuneVisuals(status);
     return;
   }
 
   inTuneLatched = false;
   displayCents = null;
-  displayStatus = "idle";
   showSelectedString();
 }
 
 function renderIdle(): void {
   inTuneLatched = false;
   displayCents = null;
-  displayStatus = "idle";
-  flowStepEl.textContent = "1 · Start";
-  statusEl.textContent = "Tap Start to turn on the microphone";
+  statusEl.textContent = "Press Start first";
   noteName.textContent = "—";
   noteName.classList.add("idle");
   noteOctave.textContent = "";
   stringLabel.textContent = "Standard tuning";
   setTuneVisuals("idle");
-  calloutEl.textContent = "Tap Start";
+  calloutEl.textContent = "Press Start first";
   hintEl.textContent = "";
   updateStringButtons(false);
   updateToneButton();
@@ -277,9 +280,9 @@ function setTuneVisuals(status: TuneStatus): void {
   if (status === "idle") {
     calloutEl.textContent = engine.isRunning
       ? selectedIndex === null
-        ? "Pick a string"
+        ? "Select a string"
         : "Pluck the string"
-      : "Tap Start";
+      : "Press Start first";
     hintEl.textContent = "";
     return;
   }
