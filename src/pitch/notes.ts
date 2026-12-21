@@ -36,9 +36,6 @@ export const STANDARD_STRINGS: readonly GuitarString[] = [
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;
 export const IN_TUNE_EXIT_CENTS = 10;
-export const SELECT_STRING_PROMPT =
-  "Select a string below, then pluck it on your guitar";
-
 export type TuneStatus = "idle" | "flat" | "sharp" | "in-tune";
 
 export function tuneStatus(
@@ -68,7 +65,7 @@ export function tuneCallout(status: TuneStatus): string {
     case "in-tune":
       return "In tune ✓";
     default:
-      return SELECT_STRING_PROMPT;
+      return "";
   }
 }
 

@@ -6,9 +6,7 @@ import { renderHeadstock, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
 import {
   DEFAULT_A4,
-  SELECT_STRING_PROMPT,
   STANDARD_STRINGS,
-  tuneAction,
   tuneCallout,
   tuneStatus,
   type TuneStatus,
@@ -17,13 +15,12 @@ import {
 const stopBtn = required<HTMLButtonElement>("#stop-btn");
 const micPicker = required<HTMLLabelElement>("#mic-picker");
 const micSelect = required<HTMLSelectElement>("#mic-select");
-const promptEl = required<HTMLElement>("#prompt");
 const errorEl = required<HTMLElement>("#error");
 const noteBlock = required<HTMLElement>("#note-block");
 const noteName = required<HTMLElement>("#note-name");
 const stringLabel = required<HTMLElement>("#string-label");
 const calloutEl = required<HTMLElement>("#tune-callout");
-const hintEl = required<HTMLElement>("#tune-hint");
+const meterPrompt = required<HTMLElement>("#meter-prompt");
 const gauge = required<HTMLCanvasElement>("#gauge");
 const headstock = required<HTMLElement>("#headstock");
 const stringButtons = [...document.querySelectorAll<HTMLButtonElement>(".string-btn")];
@@ -217,9 +214,6 @@ function hideMicPicker(): void {
 
 function setListeningUi(listening: boolean): void {
   stopBtn.hidden = !listening;
-  promptEl.textContent = listening
-    ? "Pluck the selected string"
-    : SELECT_STRING_PROMPT;
 }
 
 function showSelectedString(): void {
@@ -232,8 +226,7 @@ function showSelectedString(): void {
   noteName.textContent = guitarString.name;
   stringLabel.textContent = guitarString.casual;
   setTuneVisuals("idle");
-  calloutEl.textContent = "Pluck the string";
-  hintEl.textContent = "";
+  meterPrompt.hidden = true;
   updateStringButtons(false);
 }
 
@@ -303,10 +296,9 @@ function renderIdle(): void {
   needleCents = null;
   noteName.textContent = "—";
   noteName.classList.add("idle");
-  stringLabel.textContent = "Select a string below to begin";
+  stringLabel.textContent = "";
+  meterPrompt.hidden = false;
   setTuneVisuals("idle");
-  calloutEl.textContent = SELECT_STRING_PROMPT;
-  hintEl.textContent = "";
   updateStringButtons(false);
   drawGauge(gauge, null, false);
 }
@@ -319,18 +311,11 @@ function setTuneVisuals(status: TuneStatus): void {
   calloutEl.classList.toggle("in-tune", status === "in-tune");
   calloutEl.classList.toggle("flat", status === "flat");
   calloutEl.classList.toggle("sharp", status === "sharp");
-  hintEl.classList.toggle("in-tune", status === "in-tune");
-  hintEl.classList.toggle("flat", status === "flat");
-  hintEl.classList.toggle("sharp", status === "sharp");
   if (status === "idle") {
-    calloutEl.textContent = selectedIndex === null
-      ? SELECT_STRING_PROMPT
-      : "Pluck the string";
-    hintEl.textContent = "";
+    calloutEl.textContent = "";
     return;
   }
   calloutEl.textContent = tuneCallout(status);
-  hintEl.textContent = tuneAction(status);
 }
 
 function updateStringButtons(inTune: boolean): void {
