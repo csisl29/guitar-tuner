@@ -32,6 +32,7 @@ let selectedIndex: number | null = null;
 let displayCents: number | null = null;
 let needleCents: number | null = null;
 let inTuneLatched = false;
+let lastTuneStatus: TuneStatus = "idle";
 
 const engine = new TunerEngine({
   onReading: (reading) => {
@@ -59,6 +60,7 @@ for (const button of stringButtons) {
     displayCents = null;
     needleCents = null;
     inTuneLatched = false;
+    lastTuneStatus = "idle";
     showSelectedString();
     updateStringButtons(false);
   });
@@ -122,6 +124,7 @@ async function stopTuning(): Promise<void> {
   selectedIndex = null;
   displayCents = null;
   needleCents = null;
+  lastTuneStatus = "idle";
   setRunningUi(false);
   renderIdle();
 }
@@ -147,6 +150,7 @@ function showPickString(): void {
   displayCents = null;
   needleCents = null;
   inTuneLatched = false;
+  lastTuneStatus = "idle";
   setTuneVisuals("idle");
   updateStringButtons(false);
 }
@@ -181,7 +185,8 @@ function renderReading(reading: TunerReading): void {
   if (reading.match && reading.cents !== null) {
     const guitarString = STANDARD_STRINGS[selectedIndex]!;
     const cents = reading.cents;
-    const status = tuneStatus(cents);
+    const status = tuneStatus(cents, lastTuneStatus);
+    lastTuneStatus = status;
     const inTune = status === "in-tune";
     inTuneLatched = inTune;
     displayCents = cents;
@@ -199,19 +204,22 @@ function renderReading(reading: TunerReading): void {
 
   if (reading.cents !== null && displayCents !== null) {
     displayCents = reading.cents;
-    const status = tuneStatus(reading.cents);
+    const status = tuneStatus(reading.cents, lastTuneStatus);
+    lastTuneStatus = status;
     inTuneLatched = status === "in-tune";
     setTuneVisuals(status);
     return;
   }
 
   inTuneLatched = false;
+  lastTuneStatus = "idle";
   displayCents = null;
   showSelectedString();
 }
 
 function renderIdle(): void {
   inTuneLatched = false;
+  lastTuneStatus = "idle";
   displayCents = null;
   needleCents = null;
   statusEl.textContent = "Press Start first";

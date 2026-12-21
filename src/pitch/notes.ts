@@ -33,15 +33,24 @@ export const STANDARD_STRINGS: readonly GuitarString[] = [
 ];
 
 export const DEFAULT_A4 = 440;
-export const IN_TUNE_CENTS = 4;
+export const IN_TUNE_CENTS = 8;
+export const IN_TUNE_EXIT_CENTS = 10;
 
 export type TuneStatus = "idle" | "flat" | "sharp" | "in-tune";
 
-export function tuneStatus(cents: number | null): TuneStatus {
+export function tuneStatus(
+  cents: number | null,
+  previous: TuneStatus = "idle",
+): TuneStatus {
   if (cents === null || !Number.isFinite(cents)) {
     return "idle";
   }
-  if (Math.abs(cents) <= IN_TUNE_CENTS) {
+  const abs = Math.abs(cents);
+  if (previous === "in-tune") {
+    if (abs <= IN_TUNE_EXIT_CENTS) {
+      return "in-tune";
+    }
+  } else if (abs <= IN_TUNE_CENTS) {
     return "in-tune";
   }
   return cents < 0 ? "flat" : "sharp";

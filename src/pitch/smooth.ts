@@ -1,5 +1,9 @@
 export const HOLD_MS = 2000;
-export const MEDIAN_WINDOW = 3;
+export const MEDIAN_WINDOW = 7;
+export const CENTS_SMOOTH_ALPHA = 0.48;
+export const OUTLIER_JUMP_CENTS = 25;
+export const OUTLIER_AGREE_CENTS = 20;
+export const OUTLIER_CONFIRM_FRAMES = 4;
 
 export class PitchSmoother {
   private readonly frequencies: number[] = [];
@@ -7,6 +11,7 @@ export class PitchSmoother {
   private smoothedCents: number | null = null;
   private lastHeardAt = 0;
   private lastMatchIndex: number | null = null;
+  private readonly outlierCandidates: number[] = [];
 
   constructor(windowSize = MEDIAN_WINDOW) {
     this.windowSize = windowSize;
@@ -17,11 +22,13 @@ export class PitchSmoother {
     this.smoothedCents = null;
     this.lastHeardAt = 0;
     this.lastMatchIndex = null;
+    this.outlierCandidates.length = 0;
   }
 
   /** Drop the median history so a new pluck is not averaged with the last decay. */
   noteOnset(): void {
     this.frequencies.length = 0;
+    this.outlierCandidates.length = 0;
   }
 
   pushFrequency(frequency: number): number {
@@ -33,21 +40,27 @@ export class PitchSmoother {
   }
 
   /**
-   * Follow the latest cents reading quickly enough to turn a peg against,
-   * while still damping tiny frame-to-frame jitter.
+   * Follow the latest cents reading with steady damping. Large jumps are
+   * treated as candidates until several consecutive frames agree, so a
+   * single glitch cannot flip the readout to the opposite side.
    */
   smoothCents(cents: number, matchIndex: number, now: number): number {
     if (this.lastMatchIndex !== matchIndex || this.smoothedCents === null) {
       this.smoothedCents = cents;
       this.lastMatchIndex = matchIndex;
       this.lastHeardAt = now;
+      this.outlierCandidates.length = 0;
       return cents;
     }
 
-    const delta = cents - this.smoothedCents;
-    const alpha = Math.abs(delta) > 12 ? 0.78 : 0.48;
-    this.smoothedCents += delta * alpha;
     this.lastHeardAt = now;
+    if (Math.abs(cents - this.smoothedCents) > OUTLIER_JUMP_CENTS) {
+      return this.considerOutlier(cents);
+    }
+
+    this.outlierCandidates.length = 0;
+    const delta = cents - this.smoothedCents;
+    this.smoothedCents += delta * CENTS_SMOOTH_ALPHA;
     return this.smoothedCents;
   }
 
@@ -68,6 +81,33 @@ export class PitchSmoother {
 
   get activeIndex(): number | null {
     return this.lastMatchIndex;
+  }
+
+  private considerOutlier(cents: number): number {
+    if (
+      this.outlierCandidates.length > 0 &&
+      Math.abs(cents - median(this.outlierCandidates)) > OUTLIER_AGREE_CENTS
+    ) {
+      this.outlierCandidates.length = 0;
+    }
+
+    this.outlierCandidates.push(cents);
+    if (this.outlierCandidates.length < OUTLIER_CONFIRM_FRAMES) {
+      return this.smoothedCents!;
+    }
+
+    const spread =
+      Math.max(...this.outlierCandidates) - Math.min(...this.outlierCandidates);
+    if (spread > OUTLIER_AGREE_CENTS) {
+      const latest = this.outlierCandidates[this.outlierCandidates.length - 1]!;
+      this.outlierCandidates.length = 0;
+      this.outlierCandidates.push(latest);
+      return this.smoothedCents!;
+    }
+
+    this.smoothedCents = median(this.outlierCandidates);
+    this.outlierCandidates.length = 0;
+    return this.smoothedCents;
   }
 }
 

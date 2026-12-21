@@ -1,3 +1,5 @@
+import { IN_TUNE_CENTS } from "../pitch/notes";
+
 export function drawGauge(
   canvas: HTMLCanvasElement,
   cents: number | null,
@@ -32,7 +34,7 @@ export function drawGauge(
   ctx.arc(cx, cy, radius, start, end);
   ctx.stroke();
 
-  const inTuneSpan = (4 / 50) * Math.PI;
+  const inTuneSpan = (IN_TUNE_CENTS / 50) * Math.PI;
   ctx.strokeStyle = inTune ? "#3ee08a" : "#1d6b45";
   ctx.lineWidth = 10;
   ctx.beginPath();
