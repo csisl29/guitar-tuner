@@ -197,6 +197,10 @@ select {
   min-height: 1.3em;
 }
 
+.tune-hint:empty {
+  min-height: 0;
+}
+
 .tune-hint.flat {
   color: var(--flat);
   font-weight: 650;

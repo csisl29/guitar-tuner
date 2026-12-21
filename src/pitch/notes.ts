@@ -69,7 +69,7 @@ export function tuneAction(status: TuneStatus): string {
     case "in-tune":
       return "Leave the peg";
     default:
-      return "Pluck a string";
+      return "";
   }
 }
 

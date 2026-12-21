@@ -76,5 +76,6 @@ describe("tune callouts", () => {
 
     expect(tuneStatus(2)).toBe("in-tune");
     expect(tuneCallout("in-tune")).toBe("In tune");
+    expect(tuneAction("idle")).toBe("");
   });
 });

@@ -90,6 +90,7 @@ if ("serviceWorker" in navigator) {
 }
 
 drawGauge(gauge, null, false);
+setTuneVisuals("idle");
 updateToneButton();
 animateNeedle();
 
