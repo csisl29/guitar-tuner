@@ -5,6 +5,7 @@ import {
   detectPitch,
 } from "../pitch/detect";
 import { matchGuitarString, type StringMatch } from "../pitch/match";
+import { OnsetSettler } from "../pitch/onset";
 import { NoiseGate, PitchSmoother } from "../pitch/smooth";
 
 export interface TunerReading {
@@ -21,8 +22,6 @@ export interface EngineCallbacks {
   onError: (message: string) => void;
 }
 
-const ONSET_RMS_RATIO = 1.45;
-const ONSET_RMS_MIN = 0.006;
 const HIGHPASS_HZ = 55;
 const LOWPASS_HZ = 1200;
 
@@ -44,6 +43,7 @@ export class TunerEngine {
   private lastRms = 0;
   private readonly smoother = new PitchSmoother();
   private readonly gate = new NoiseGate();
+  private readonly onset = new OnsetSettler();
   private readonly callbacks: EngineCallbacks;
 
   constructor(callbacks: EngineCallbacks) {
@@ -61,6 +61,7 @@ export class TunerEngine {
   setLockedIndex(index: number | null): void {
     this.lockedIndex = index;
     this.smoother.reset();
+    this.onset.reset();
   }
 
   async start(): Promise<void> {
@@ -113,6 +114,7 @@ export class TunerEngine {
 
     this.smoother.reset();
     this.gate.reset();
+    this.onset.reset();
     this.lastMatch = null;
     this.lastFrequency = null;
     this.lastRms = 0;
@@ -139,6 +141,7 @@ export class TunerEngine {
     this.timeDomain = null;
     this.smoother.reset();
     this.gate.reset();
+    this.onset.reset();
     this.lastMatch = null;
     this.lastFrequency = null;
     this.lastRms = 0;
@@ -194,13 +197,18 @@ export class TunerEngine {
 
     this.analyser.getFloatTimeDomainData(this.timeDomain);
     const rms = computeRms(this.timeDomain);
-    if (rms >= ONSET_RMS_MIN && rms > this.lastRms * ONSET_RMS_RATIO) {
+    if (this.onset.observe(rms, this.lastRms, now)) {
       this.smoother.noteOnset();
     }
     this.lastRms = rms;
 
+    if (this.onset.isSettling(now) || this.lockedIndex === null) {
+      this.emitHeld(now, rms);
+      return;
+    }
+
     const pitch = detectPitch(this.detector, this.timeDomain, this.audioContext.sampleRate);
-    if (!pitch || !this.gate.isOpen(rms, pitch.clarity) || this.lockedIndex === null) {
+    if (!pitch || !this.gate.isOpen(rms, pitch.clarity)) {
       this.emitHeld(now, rms);
       return;
     }
