@@ -86,10 +86,10 @@ export class NoiseGate {
    * to refresh the held reading.
    */
   isOpen(rms: number, clarity: number): boolean {
-    const openRms = Math.max(0.008, this.floor * 2.6);
-    const closeRms = Math.max(0.0045, this.floor * 1.5);
-    const openClarity = 0.62;
-    const closeClarity = 0.5;
+    const openRms = Math.max(0.004, this.floor * 1.8);
+    const closeRms = Math.max(0.003, this.floor * 1.25);
+    const openClarity = 0.72;
+    const closeClarity = 0.62;
 
     if (this.open) {
       if (rms < closeRms || clarity < closeClarity) {

@@ -16,7 +16,7 @@ export function guitarWave(
   frequency: number,
   sampleRate: number,
   length: number,
-  options: { missingFundamental?: boolean; amplitude?: number } = {},
+  options: { missingFundamental?: boolean; amplitude?: number; decay?: boolean } = {},
 ): Float32Array {
   const amplitude = options.amplitude ?? 0.4;
   const harmonics = options.missingFundamental
@@ -36,7 +36,8 @@ export function guitarWave(
   for (const harmonic of harmonics) {
     const step = (2 * Math.PI * frequency * harmonic.n) / sampleRate;
     for (let i = 0; i < length; i++) {
-      buffer[i] = buffer[i]! + amplitude * harmonic.gain * Math.sin(step * i);
+      const envelope = options.decay ? Math.exp((-2.6 * i) / length) : 1;
+      buffer[i] = buffer[i]! + amplitude * envelope * harmonic.gain * Math.sin(step * i);
     }
   }
   return buffer;
@@ -52,4 +53,15 @@ export function addNoise(buffer: Float32Array, amount: number): Float32Array {
 
 export function centsError(detected: number, expected: number): number {
   return 1200 * Math.log2(detected / expected);
+}
+
+export function concatBuffers(parts: Float32Array[]): Float32Array {
+  const length = parts.reduce((sum, part) => sum + part.length, 0);
+  const out = new Float32Array(length);
+  let offset = 0;
+  for (const part of parts) {
+    out.set(part, offset);
+    offset += part.length;
+  }
+  return out;
 }

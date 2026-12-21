@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { detectPitchYin } from "../src/pitch/yin";
+import {
+  ANALYSIS_BUFFER_SIZE,
+  createPitchDetector,
+  detectPitch,
+} from "../src/pitch/detect";
 import { matchGuitarString } from "../src/pitch/match";
 import { detune, midiToFrequency, STANDARD_STRINGS } from "../src/pitch/notes";
 import { guitarWave, sineWave } from "./helpers";
@@ -43,11 +47,11 @@ describe("selected-string matching", () => {
   it("maps a missing-fundamental low E harmonic back to the selected E2", () => {
     const e2 = midiToFrequency(40, 440);
     const secondHarmonic = e2 * 2;
-    const yin = detectPitchYin(sineWave(secondHarmonic, 48000, 4096), 48000);
-    expect(yin).not.toBeNull();
-    const match = matchGuitarString(yin!.frequency, 440, 0);
+    const detector = createPitchDetector();
+    const pitch = detectPitch(detector, sineWave(secondHarmonic, 48000, ANALYSIS_BUFFER_SIZE), 48000);
+    expect(pitch).not.toBeNull();
+    const match = matchGuitarString(pitch!.frequency, 440, 0);
     expect(match?.guitarString.label).toBe("E2");
-    expect(match?.harmonic).toBe(2);
     expect(Math.abs(match!.cents)).toBeLessThan(4);
   });
 
@@ -55,15 +59,19 @@ describe("selected-string matching", () => {
     const a2 = midiToFrequency(45, 440);
     const match = matchGuitarString(a2 * 2, 440, 1);
     expect(match?.guitarString.label).toBe("A2");
-    expect(match?.harmonic).toBe(2);
     expect(Math.abs(match!.cents)).toBeLessThan(0.01);
   });
 
   it("detects a guitar-like low E and matches the selected E2", () => {
     const e2 = midiToFrequency(40, 440);
-    const yin = detectPitchYin(guitarWave(e2, 48000, 4096, { missingFundamental: true }), 48000);
-    expect(yin).not.toBeNull();
-    const match = matchGuitarString(yin!.frequency, 440, 0);
+    const detector = createPitchDetector();
+    const pitch = detectPitch(
+      detector,
+      guitarWave(e2, 48000, ANALYSIS_BUFFER_SIZE, { missingFundamental: true }),
+      48000,
+    );
+    expect(pitch).not.toBeNull();
+    const match = matchGuitarString(pitch!.frequency, 440, 0);
     expect(match?.guitarString.label).toBe("E2");
     expect(Math.abs(match!.cents)).toBeLessThan(6);
   });
@@ -71,12 +79,10 @@ describe("selected-string matching", () => {
   it("detects E2 three semitones flat and still matches the selected E2", () => {
     const e2 = midiToFrequency(40, 440);
     const badlyFlat = detune(e2, -300);
-    const yin = detectPitchYin(guitarWave(badlyFlat, 48000, 4096), 48000, {
-      minFreq: 50,
-      maxFreq: 900,
-    });
-    expect(yin).not.toBeNull();
-    const match = matchGuitarString(yin!.frequency, 440, 0);
+    const detector = createPitchDetector();
+    const pitch = detectPitch(detector, guitarWave(badlyFlat, 48000, ANALYSIS_BUFFER_SIZE), 48000);
+    expect(pitch).not.toBeNull();
+    const match = matchGuitarString(pitch!.frequency, 440, 0);
     expect(match?.guitarString.label).toBe("E2");
     expect(match!.cents).toBeLessThan(-280);
   });

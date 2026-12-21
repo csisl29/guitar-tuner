@@ -284,8 +284,7 @@ button {
 }
 
 .start-btn,
-.off-btn,
-.tone-btn {
+.off-btn {
   width: 100%;
   min-height: 52px;
   border: 0;
@@ -311,17 +310,8 @@ button {
 }
 
 .off-btn:disabled,
-.tone-btn:disabled,
 .start-btn:disabled {
   opacity: 0.4;
-}
-
-.tone-btn {
-  margin-top: 10px;
-  background: #0c1016;
-  border: 1px solid var(--line);
-  min-height: 46px;
-  font-size: 16px;
 }
 
 .error {
