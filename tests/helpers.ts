@@ -16,7 +16,12 @@ export function guitarWave(
   frequency: number,
   sampleRate: number,
   length: number,
-  options: { missingFundamental?: boolean; amplitude?: number; decay?: boolean } = {},
+  options: {
+    missingFundamental?: boolean;
+    strongSecondHarmonic?: boolean;
+    amplitude?: number;
+    decay?: boolean;
+  } = {},
 ): Float32Array {
   const amplitude = options.amplitude ?? 0.4;
   const harmonics = options.missingFundamental
@@ -25,12 +30,19 @@ export function guitarWave(
         { n: 3, gain: 0.35 },
         { n: 4, gain: 0.18 },
       ]
-    : [
-        { n: 1, gain: 1 },
-        { n: 2, gain: 0.55 },
-        { n: 3, gain: 0.28 },
-        { n: 4, gain: 0.12 },
-      ];
+    : options.strongSecondHarmonic
+      ? [
+          { n: 1, gain: 0.45 },
+          { n: 2, gain: 1 },
+          { n: 3, gain: 0.4 },
+          { n: 4, gain: 0.18 },
+        ]
+      : [
+          { n: 1, gain: 1 },
+          { n: 2, gain: 0.55 },
+          { n: 3, gain: 0.28 },
+          { n: 4, gain: 0.12 },
+        ];
 
   const buffer = new Float32Array(length);
   for (const harmonic of harmonics) {

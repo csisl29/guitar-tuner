@@ -74,6 +74,7 @@ export class PitchSmoother {
 export class NoiseGate {
   private floor = 0.003;
   private open = false;
+  private readonly floorCeiling = 0.012;
 
   reset(): void {
     this.floor = 0.003;
@@ -94,19 +95,27 @@ export class NoiseGate {
     if (this.open) {
       if (rms < closeRms || clarity < closeClarity) {
         this.open = false;
-        this.floor = this.floor * 0.96 + rms * 0.04;
+        this.updateFloorFromAmbient(rms, openRms);
         return false;
       }
       return true;
     }
 
     if (rms < openRms || clarity < openClarity) {
-      this.floor = this.floor * 0.95 + rms * 0.05;
+      this.updateFloorFromAmbient(rms, openRms);
       return false;
     }
 
     this.open = true;
     return true;
+  }
+
+  /** Learn the noise floor only from quiet ambient audio, never from a loud attack. */
+  private updateFloorFromAmbient(rms: number, openRms: number): void {
+    if (rms >= openRms) {
+      return;
+    }
+    this.floor = Math.min(this.floorCeiling, this.floor * 0.95 + rms * 0.05);
   }
 }
 

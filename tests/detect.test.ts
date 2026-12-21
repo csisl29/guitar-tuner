@@ -33,7 +33,7 @@ describe("pitchy MPM detection", () => {
     const detector = createPitchDetector();
     const result = detectPitch(detector, guitarWave(65, 48000, ANALYSIS_BUFFER_SIZE), 48000);
     expect(result).not.toBeNull();
-    expect(Math.abs(centsError(result!.frequency, 65))).toBeLessThan(6);
+    expect(Math.abs(centsError(result!.frequency, 65))).toBeLessThan(3);
   });
 
   it("detects a quiet phone-mic level acoustic note", () => {
@@ -83,6 +83,23 @@ describe("pitchy MPM detection", () => {
     expect(result).not.toBeNull();
     expect(Math.abs(centsError(result!.frequency, e4))).toBeLessThan(4);
   });
+});
+
+describe("harmonic-rich guitar with a louder 2nd harmonic", () => {
+  for (const guitarString of STANDARD_STRINGS) {
+    const frequency = midiToFrequency(guitarString.midi, 440);
+
+    it(`locks ${guitarString.label} to the true pitch at 48 kHz`, () => {
+      const detector = createPitchDetector();
+      const result = detectPitch(
+        detector,
+        guitarWave(frequency, 48000, ANALYSIS_BUFFER_SIZE, { strongSecondHarmonic: true }),
+        48000,
+      );
+      expect(result).not.toBeNull();
+      expect(Math.abs(centsError(result!.frequency, frequency))).toBeLessThan(3);
+    });
+  }
 });
 
 describe("selected-string folding", () => {

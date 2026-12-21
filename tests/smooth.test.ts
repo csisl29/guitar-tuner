@@ -62,6 +62,12 @@ describe("noise gate", () => {
     expect(gate.isOpen(0.05, 0.9)).toBe(true);
     expect(gate.isOpen(0.002, 0.4)).toBe(false);
   });
+
+  it("does not ratchet the noise floor up on a loud low-clarity attack", () => {
+    const gate = new NoiseGate();
+    expect(gate.isOpen(0.25, 0.3)).toBe(false);
+    expect(gate.isOpen(0.01, 0.85)).toBe(true);
+  });
 });
 
 describe("tune callouts", () => {
