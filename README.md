@@ -28,6 +28,6 @@ Microphone access requires HTTPS or localhost.
 
 ## GitHub Pages
 
-The production site is [https://csisl29.github.io/guitar-tuner/](https://csisl29.github.io/guitar-tuner/). Vite `base` is `/guitar-tuner/` so assets, the PWA manifest, and the service worker stay under that path.
+The production site is [https://csisl29.github.io/guitar-tuner/](https://csisl29.github.io/guitar-tuner/). The `dev` branch preview is [https://csisl29.github.io/guitar-tuner/dev/](https://csisl29.github.io/guitar-tuner/dev/). Vite `base` reads `VITE_BASE_PATH` (default `/guitar-tuner/`) so assets, the PWA manifest, and the service worker stay under the matching path. Each scope uses its own service-worker cache.
 
-Pushes to `main` run `.github/workflows/deploy-pages.yml`, which tests, builds, and deploys `dist/`. In the repository settings, set **Pages** to **GitHub Actions**. GitHub Pages for a private repository requires GitHub Pro, Team, or Enterprise; a public repository can use Pages on GitHub Free.
+Pushes to `main` or `dev` run `.github/workflows/deploy-pages.yml`, which builds `main` at `/guitar-tuner/` and `dev` at `/guitar-tuner/dev/`, then deploys the combined site. In the repository settings, set **Pages** to **GitHub Actions**. GitHub Pages for a private repository requires GitHub Pro, Team, or Enterprise; a public repository can use Pages on GitHub Free.
