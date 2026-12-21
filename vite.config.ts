@@ -63,6 +63,25 @@ function pwaManifestPlugin(base: string): Plugin {
   };
 }
 
+export function shouldNoIndexPreview(base: string): boolean {
+  return normalizeBasePath(base) === "/dev/";
+}
+
+function previewRobotsPlugin(base: string): Plugin {
+  return {
+    name: "preview-robots-noindex",
+    transformIndexHtml(html) {
+      if (!shouldNoIndexPreview(base)) {
+        return html;
+      }
+      return html.replace(
+        "</head>",
+        '    <meta name="robots" content="noindex, nofollow" />\n  </head>',
+      );
+    },
+  };
+}
+
 function readBasePathEnv(): string | undefined {
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } })
     .process;
@@ -73,7 +92,7 @@ const base = normalizeBasePath(readBasePathEnv());
 
 export default defineConfig({
   base,
-  plugins: [pwaManifestPlugin(base)],
+  plugins: [pwaManifestPlugin(base), previewRobotsPlugin(base)],
   build: {
     target: "es2022",
     sourcemap: false,
