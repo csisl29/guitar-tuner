@@ -1,14 +1,14 @@
-# Guitar Tuner
+# Acoustic Guitar Tuner
 
 A mobile-first acoustic guitar tuner for standard tuning: **E2 A2 D3 G3 B3 E4**.
 
-Open it in Chrome on an Android phone, tap a string, then pluck it. The tuner compares the pitch only against the selected string and shows **Tighten ↑**, **Loosen ↓**, or **In tune ✓**.
+Open it in Chrome on an Android phone, select a string below, then pluck it on your guitar. The tuner compares the pitch only against the selected string and shows **Tighten ↑**, **Loosen ↓**, or **In tune ✓**.
 
 ## Features
 
 - Microphone pitch detection with the Web Audio API
 - McLeod Pitch Method detection via `pitchy`, including low E down to about 65 Hz
-- One-tap flow: tap a string to start listening, then Stop or wait for 60 seconds of silence
+- One-tap flow: select a string to start listening, then Stop or wait for 60 seconds of silence
 - Wide selected-string matching, even when a string is badly flat or sharp
 - Fast pluck lock and a short hold after the note decays
 - Screen wake lock while tuning

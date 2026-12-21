@@ -10,7 +10,7 @@ export function normalizeBasePath(value: string | undefined): string {
 
 function manifestFor(base: string): Record<string, unknown> {
   return {
-    name: "Guitar Tuner",
+    name: "Acoustic Guitar Tuner",
     short_name: "Tuner",
     description: "Acoustic guitar tuner for standard tuning E2 A2 D3 G3 B3 E4.",
     id: base,

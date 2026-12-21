@@ -21,6 +21,9 @@ describe("beginner labels and callouts", () => {
     expect(tuneAction("sharp")).toBe("Loosen the peg");
     expect(tuneCallout("in-tune")).toBe("In tune ✓");
     expect(tuneAction("in-tune")).toBe("This string is ready");
+    expect(tuneCallout("idle")).toBe(
+      "Select a string below, then pluck it on your guitar",
+    );
   });
 });
 

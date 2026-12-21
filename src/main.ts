@@ -6,6 +6,7 @@ import { renderHeadstock, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
 import {
   DEFAULT_A4,
+  SELECT_STRING_PROMPT,
   STANDARD_STRINGS,
   tuneAction,
   tuneCallout,
@@ -157,7 +158,7 @@ function setListeningUi(listening: boolean): void {
   stopBtn.hidden = !listening;
   promptEl.textContent = listening
     ? "Pluck the selected string"
-    : "Tap a string, then pluck it";
+    : SELECT_STRING_PROMPT;
 }
 
 function showSelectedString(): void {
@@ -241,9 +242,9 @@ function renderIdle(): void {
   needleCents = null;
   noteName.textContent = "—";
   noteName.classList.add("idle");
-  stringLabel.textContent = "Tap a string to begin";
+  stringLabel.textContent = "Select a string below to begin";
   setTuneVisuals("idle");
-  calloutEl.textContent = "Tap a string, then pluck it";
+  calloutEl.textContent = SELECT_STRING_PROMPT;
   hintEl.textContent = "";
   updateStringButtons(false);
   drawGauge(gauge, null, false);
@@ -262,7 +263,7 @@ function setTuneVisuals(status: TuneStatus): void {
   hintEl.classList.toggle("sharp", status === "sharp");
   if (status === "idle") {
     calloutEl.textContent = selectedIndex === null
-      ? "Tap a string, then pluck it"
+      ? SELECT_STRING_PROMPT
       : "Pluck the string";
     hintEl.textContent = "";
     return;
