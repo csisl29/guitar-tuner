@@ -281,6 +281,18 @@ button {
   text-align: center;
 }
 
+.meter-prompt {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.meter-prompt[hidden] {
+  display: none;
+}
+
 #gauge {
   width: min(100%, 280px);
   height: auto;
@@ -422,6 +434,14 @@ button {
 }
 
 .footer .device-note {
+  max-width: 22rem;
+  margin-inline: auto;
+  font-size: 11px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.footer .donate-note {
   max-width: 22rem;
   margin-inline: auto;
   font-size: 11px;
