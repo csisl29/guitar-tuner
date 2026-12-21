@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import html from "../index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
-import { shouldNoIndexPreview } from "../vite.config";
+import {
+  CLOUDFLARE_ANALYTICS_SNIPPET,
+  shouldIncludeCloudflareAnalytics,
+  shouldNoIndexPreview,
+} from "../vite.config";
 
 const DESCRIPTION =
   "Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar.";
@@ -48,5 +52,18 @@ describe("SEO files and share metadata", () => {
     expect(shouldNoIndexPreview("/")).toBe(false);
     expect(shouldNoIndexPreview("/dev/")).toBe(true);
     expect(shouldNoIndexPreview("/dev")).toBe(true);
+  });
+
+  it("includes Cloudflare analytics only on production builds", () => {
+    expect(html).not.toContain("cloudflareinsights.com");
+    expect(shouldIncludeCloudflareAnalytics("/")).toBe(true);
+    expect(shouldIncludeCloudflareAnalytics("/dev/")).toBe(false);
+    expect(shouldIncludeCloudflareAnalytics("/dev")).toBe(false);
+    expect(CLOUDFLARE_ANALYTICS_SNIPPET).toContain(
+      "https://static.cloudflareinsights.com/beacon.min.js",
+    );
+    expect(CLOUDFLARE_ANALYTICS_SNIPPET).toContain(
+      `data-cf-beacon='{"token": "923002126d7647e483cd06826956fdb7"}'`,
+    );
   });
 });

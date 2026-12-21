@@ -67,6 +67,13 @@ export function shouldNoIndexPreview(base: string): boolean {
   return normalizeBasePath(base) === "/dev/";
 }
 
+export const CLOUDFLARE_ANALYTICS_SNIPPET =
+  `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "923002126d7647e483cd06826956fdb7"}'></script><!-- End Cloudflare Web Analytics -->`;
+
+export function shouldIncludeCloudflareAnalytics(base: string): boolean {
+  return normalizeBasePath(base) === "/";
+}
+
 function previewRobotsPlugin(base: string): Plugin {
   return {
     name: "preview-robots-noindex",
@@ -82,6 +89,18 @@ function previewRobotsPlugin(base: string): Plugin {
   };
 }
 
+function cloudflareAnalyticsPlugin(base: string): Plugin {
+  return {
+    name: "cloudflare-web-analytics",
+    transformIndexHtml(html) {
+      if (!shouldIncludeCloudflareAnalytics(base)) {
+        return html;
+      }
+      return html.replace("</body>", `    ${CLOUDFLARE_ANALYTICS_SNIPPET}\n  </body>`);
+    },
+  };
+}
+
 function readBasePathEnv(): string | undefined {
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } })
     .process;
@@ -92,7 +111,7 @@ const base = normalizeBasePath(readBasePathEnv());
 
 export default defineConfig({
   base,
-  plugins: [pwaManifestPlugin(base), previewRobotsPlugin(base)],
+  plugins: [pwaManifestPlugin(base), previewRobotsPlugin(base), cloudflareAnalyticsPlugin(base)],
   build: {
     target: "es2022",
     sourcemap: false,
