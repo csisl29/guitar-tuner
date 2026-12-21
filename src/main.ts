@@ -2,6 +2,7 @@ import "./style.css";
 import { TunerEngine, type TunerReading } from "./audio/engine";
 import { ScreenWakeLock } from "./audio/wakelock";
 import { drawGauge } from "./ui/gauge";
+import { renderHeadstock, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
 import {
   DEFAULT_A4,
@@ -21,6 +22,7 @@ const stringLabel = required<HTMLElement>("#string-label");
 const calloutEl = required<HTMLElement>("#tune-callout");
 const hintEl = required<HTMLElement>("#tune-hint");
 const gauge = required<HTMLCanvasElement>("#gauge");
+const headstock = required<HTMLElement>("#headstock");
 const stringButtons = [...document.querySelectorAll<HTMLButtonElement>(".string-btn")];
 
 const wakeLock = new ScreenWakeLock();
@@ -50,6 +52,26 @@ for (const button of stringButtons) {
     void selectString(index);
   });
 }
+
+renderHeadstock(headstock);
+headstock.addEventListener("click", (event) => {
+  const target = (event.target as Element | null)?.closest<SVGGElement>(".hs-string");
+  if (!target) {
+    return;
+  }
+  void selectString(Number(target.dataset.index));
+});
+headstock.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") {
+    return;
+  }
+  const target = (event.target as Element | null)?.closest<SVGGElement>(".hs-string");
+  if (!target) {
+    return;
+  }
+  event.preventDefault();
+  void selectString(Number(target.dataset.index));
+});
 
 document.addEventListener("visibilitychange", () => {
   void wakeLock.reacquireIfNeeded();
@@ -264,6 +286,7 @@ function updateStringButtons(inTune: boolean): void {
       `${STANDARD_STRINGS[index]!.casual}${done ? ", tuned" : ""}${on ? ", selected" : ""}`,
     );
   }
+  updateHeadstock(headstock, selectedIndex, tunedStrings, inTune);
 }
 
 function animateNeedle(): void {
