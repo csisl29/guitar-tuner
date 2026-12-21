@@ -35,6 +35,44 @@ export const STANDARD_STRINGS: readonly GuitarString[] = [
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 4;
 
+export type TuneStatus = "idle" | "flat" | "sharp" | "in-tune";
+
+export function tuneStatus(cents: number | null): TuneStatus {
+  if (cents === null || !Number.isFinite(cents)) {
+    return "idle";
+  }
+  if (Math.abs(cents) <= IN_TUNE_CENTS) {
+    return "in-tune";
+  }
+  return cents < 0 ? "flat" : "sharp";
+}
+
+export function tuneCallout(status: TuneStatus): string {
+  switch (status) {
+    case "flat":
+      return "Too flat";
+    case "sharp":
+      return "Too sharp";
+    case "in-tune":
+      return "In tune";
+    default:
+      return "Play a string";
+  }
+}
+
+export function tuneAction(status: TuneStatus): string {
+  switch (status) {
+    case "flat":
+      return "Tune up";
+    case "sharp":
+      return "Tune down";
+    case "in-tune":
+      return "Leave the peg";
+    default:
+      return "";
+  }
+}
+
 export function midiToFrequency(midi: number, a4: number = DEFAULT_A4): number {
   return a4 * 2 ** ((midi - 69) / 12);
 }

@@ -17,7 +17,9 @@ export interface EngineCallbacks {
   onError: (message: string) => void;
 }
 
-const ANALYSIS_INTERVAL_MS = 32;
+const ANALYSIS_INTERVAL_MS = 20;
+const ONSET_RMS_RATIO = 2.1;
+const ONSET_RMS_MIN = 0.018;
 
 export class TunerEngine {
   private audioContext: AudioContext | null = null;
@@ -267,11 +269,14 @@ export class TunerEngine {
 
     this.analyser.getFloatTimeDomainData(this.timeDomain);
     const rms = computeRms(this.timeDomain);
+    if (rms >= ONSET_RMS_MIN && rms > this.lastRms * ONSET_RMS_RATIO) {
+      this.smoother.noteOnset();
+    }
     this.lastRms = rms;
     const yin = detectPitchYin(this.timeDomain, this.audioContext.sampleRate, {
       minFreq: 70,
       maxFreq: 800,
-      threshold: 0.12,
+      threshold: 0.15,
     });
 
     if (!yin || !this.gate.isOpen(rms, yin.clarity)) {

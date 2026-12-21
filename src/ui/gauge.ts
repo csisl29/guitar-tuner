@@ -51,14 +51,16 @@ export function drawGauge(
   const nx = cx + Math.cos(angle) * needleLength;
   const ny = cy + Math.sin(angle) * needleLength;
 
-  ctx.strokeStyle = cents === null ? "#5c6774" : inTune ? "#3ee08a" : "#f6f1e8";
+  const needleColor =
+    cents === null ? "#5c6774" : inTune ? "#3ee08a" : cents < 0 ? "#7eb6ff" : "#ff8a6a";
+  ctx.strokeStyle = needleColor;
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(cx, cy);
   ctx.lineTo(nx, ny);
   ctx.stroke();
 
-  ctx.fillStyle = cents === null ? "#5c6774" : inTune ? "#3ee08a" : "#e4b15a";
+  ctx.fillStyle = needleColor;
   ctx.beginPath();
   ctx.arc(cx, cy, 6, 0, Math.PI * 2);
   ctx.fill();

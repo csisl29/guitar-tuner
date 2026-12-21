@@ -1,3 +1,6 @@
+export const HOLD_MS = 2000;
+export const MEDIAN_WINDOW = 3;
+
 export class PitchSmoother {
   private readonly frequencies: number[] = [];
   private readonly windowSize: number;
@@ -5,7 +8,7 @@ export class PitchSmoother {
   private lastHeardAt = 0;
   private lastMatchIndex: number | null = null;
 
-  constructor(windowSize = 5) {
+  constructor(windowSize = MEDIAN_WINDOW) {
     this.windowSize = windowSize;
   }
 
@@ -14,6 +17,11 @@ export class PitchSmoother {
     this.smoothedCents = null;
     this.lastHeardAt = 0;
     this.lastMatchIndex = null;
+  }
+
+  /** Drop the median history so a new pluck is not averaged with the last decay. */
+  noteOnset(): void {
+    this.frequencies.length = 0;
   }
 
   pushFrequency(frequency: number): number {
@@ -25,8 +33,8 @@ export class PitchSmoother {
   }
 
   /**
-   * Ease the needle toward the latest cents reading.
-   * Larger jumps follow faster so a new pluck still feels immediate.
+   * Follow the latest cents reading quickly enough to turn a peg against,
+   * while still damping tiny frame-to-frame jitter.
    */
   smoothCents(cents: number, matchIndex: number, now: number): number {
     if (this.lastMatchIndex !== matchIndex || this.smoothedCents === null) {
@@ -37,22 +45,23 @@ export class PitchSmoother {
     }
 
     const delta = cents - this.smoothedCents;
-    const alpha = Math.abs(delta) > 18 ? 0.38 : 0.16;
+    const alpha = Math.abs(delta) > 12 ? 0.78 : 0.48;
     this.smoothedCents += delta * alpha;
     this.lastHeardAt = now;
     return this.smoothedCents;
   }
 
-  holdCents(now: number, holdMs = 420): number | null {
+  /**
+   * Keep the last confident reading on screen after the pluck decays.
+   * After the hold window, drop straight to idle instead of sliding toward 0¢.
+   */
+  holdCents(now: number, holdMs = HOLD_MS): number | null {
     if (this.smoothedCents === null) {
       return null;
     }
     if (now - this.lastHeardAt > holdMs) {
-      this.smoothedCents *= 0.82;
-      if (Math.abs(this.smoothedCents) < 0.4) {
-        this.reset();
-        return null;
-      }
+      this.reset();
+      return null;
     }
     return this.smoothedCents;
   }
@@ -63,29 +72,40 @@ export class PitchSmoother {
 }
 
 export class NoiseGate {
-  private floor = 0.004;
+  private floor = 0.003;
+  private open = false;
 
   reset(): void {
-    this.floor = 0.004;
+    this.floor = 0.003;
+    this.open = false;
   }
 
   /**
-   * Adaptive RMS gate. Quiet-room hiss stays closed; a plucked string opens it.
+   * Adaptive RMS gate with hysteresis. A plucked string opens it quickly;
+   * the decaying tail of an acoustic/classical note can stay open long enough
+   * to refresh the held reading.
    */
   isOpen(rms: number, clarity: number): boolean {
-    const openThreshold = Math.max(0.012, this.floor * 3.4);
-    const closeThreshold = Math.max(0.008, this.floor * 2.2);
+    const openRms = Math.max(0.008, this.floor * 2.6);
+    const closeRms = Math.max(0.0045, this.floor * 1.5);
+    const openClarity = 0.62;
+    const closeClarity = 0.5;
 
-    if (rms < closeThreshold || clarity < 0.72) {
+    if (this.open) {
+      if (rms < closeRms || clarity < closeClarity) {
+        this.open = false;
+        this.floor = this.floor * 0.96 + rms * 0.04;
+        return false;
+      }
+      return true;
+    }
+
+    if (rms < openRms || clarity < openClarity) {
       this.floor = this.floor * 0.95 + rms * 0.05;
       return false;
     }
 
-    if (rms < openThreshold && clarity < 0.86) {
-      this.floor = this.floor * 0.97 + rms * 0.03;
-      return false;
-    }
-
+    this.open = true;
     return true;
   }
 }

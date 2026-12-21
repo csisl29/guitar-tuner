@@ -4,9 +4,12 @@ import { ScreenWakeLock } from "./audio/wakelock";
 import { drawGauge } from "./ui/gauge";
 import {
   DEFAULT_A4,
-  IN_TUNE_CENTS,
   STANDARD_STRINGS,
   formatCents,
+  tuneAction,
+  tuneCallout,
+  tuneStatus,
+  type TuneStatus,
 } from "./pitch/notes";
 
 const micBtn = required<HTMLButtonElement>("#mic-btn");
@@ -19,6 +22,7 @@ const noteName = required<HTMLElement>("#note-name");
 const noteOctave = required<HTMLElement>("#note-octave");
 const stringLabel = required<HTMLElement>("#string-label");
 const centsEl = required<HTMLElement>("#cents");
+const calloutEl = required<HTMLElement>("#tune-callout");
 const hintEl = required<HTMLElement>("#tune-hint");
 const gauge = required<HTMLCanvasElement>("#gauge");
 const stringButtons = [...document.querySelectorAll<HTMLButtonElement>(".string-btn")];
@@ -29,6 +33,7 @@ let a4 = DEFAULT_A4;
 let latest: TunerReading | null = null;
 let displayCents: number | null = null;
 let inTuneLatched = false;
+let displayStatus: TuneStatus = "idle";
 
 const engine = new TunerEngine({
   onReading: (reading) => {
@@ -85,6 +90,7 @@ if ("serviceWorker" in navigator) {
 }
 
 drawGauge(gauge, null, false);
+setTuneVisuals("idle");
 updateToneButton();
 animateNeedle();
 
@@ -182,21 +188,21 @@ function renderReading(reading: TunerReading): void {
   if (reading.match && reading.cents !== null) {
     const guitarString = reading.match.guitarString;
     const cents = reading.cents;
-    const inTune = Math.abs(cents) <= IN_TUNE_CENTS;
+    const status = tuneStatus(cents);
+    const inTune = status === "in-tune";
     inTuneLatched = inTune;
     displayCents = cents;
+    displayStatus = status;
 
     noteName.classList.remove("idle");
     noteName.textContent = guitarString.name;
     noteOctave.textContent = String(guitarString.octave);
-    noteBlock.classList.toggle("in-tune", inTune);
+    setTuneVisuals(status);
     stringLabel.textContent =
       lockedIndex === null
         ? `${guitarString.spoken} · auto`
         : `${guitarString.spoken} · locked`;
     centsEl.textContent = `${formatCents(cents)}¢`;
-    hintEl.textContent = inTune ? "In tune" : cents < 0 ? "Tune up" : "Tune down";
-    hintEl.classList.toggle("in-tune", inTune);
     statusEl.textContent =
       lockedIndex === null ? "Listening · auto" : `Listening · locked ${guitarString.label}`;
     updateStringButtons(reading.match.index, inTune);
@@ -207,12 +213,16 @@ function renderReading(reading: TunerReading): void {
 
   if (reading.cents !== null && displayCents !== null) {
     displayCents = reading.cents;
+    displayStatus = tuneStatus(reading.cents);
+    inTuneLatched = displayStatus === "in-tune";
+    centsEl.textContent = `${formatCents(reading.cents)}¢`;
+    setTuneVisuals(displayStatus);
     return;
   }
 
   inTuneLatched = false;
   displayCents = null;
-  noteBlock.classList.remove("in-tune");
+  displayStatus = "idle";
   if (lockedIndex !== null) {
     const guitarString = STANDARD_STRINGS[lockedIndex]!;
     noteName.textContent = guitarString.name;
@@ -225,18 +235,16 @@ function renderReading(reading: TunerReading): void {
     stringLabel.textContent = "Standard tuning";
   }
   centsEl.textContent = "—";
-  hintEl.textContent = "Play a string";
-  hintEl.classList.remove("in-tune");
+  setTuneVisuals("idle");
   updateStringButtons(lockedIndex, false);
   updateToneButton();
 }
 
 function renderIdle(): void {
   inTuneLatched = false;
-  noteBlock.classList.remove("in-tune");
+  displayStatus = "idle";
   centsEl.textContent = "—";
-  hintEl.textContent = "Play a string";
-  hintEl.classList.remove("in-tune");
+  setTuneVisuals("idle");
   if (lockedIndex === null) {
     noteName.textContent = "—";
     noteName.classList.add("idle");
@@ -248,6 +256,24 @@ function renderIdle(): void {
   updateStringButtons(lockedIndex, false);
   updateToneButton();
   drawGauge(gauge, null, false);
+}
+
+function setTuneVisuals(status: TuneStatus): void {
+  noteBlock.classList.toggle("in-tune", status === "in-tune");
+  noteBlock.classList.toggle("flat", status === "flat");
+  noteBlock.classList.toggle("sharp", status === "sharp");
+  centsEl.classList.toggle("in-tune", status === "in-tune");
+  centsEl.classList.toggle("flat", status === "flat");
+  centsEl.classList.toggle("sharp", status === "sharp");
+  calloutEl.classList.toggle("idle", status === "idle");
+  calloutEl.classList.toggle("in-tune", status === "in-tune");
+  calloutEl.classList.toggle("flat", status === "flat");
+  calloutEl.classList.toggle("sharp", status === "sharp");
+  hintEl.classList.toggle("in-tune", status === "in-tune");
+  hintEl.classList.toggle("flat", status === "flat");
+  hintEl.classList.toggle("sharp", status === "sharp");
+  calloutEl.textContent = tuneCallout(status);
+  hintEl.textContent = tuneAction(status);
 }
 
 function updateStringButtons(activeIndex: number | null, inTune: boolean): void {

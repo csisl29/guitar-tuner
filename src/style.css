@@ -161,6 +161,35 @@ select {
   font-weight: 650;
 }
 
+.tune-callout {
+  margin: 10px 0 0;
+  min-height: 1.15em;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tune-callout.idle {
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tune-callout.flat {
+  color: var(--flat);
+}
+
+.tune-callout.sharp {
+  color: var(--sharp);
+}
+
+.tune-callout.in-tune {
+  color: var(--green);
+}
+
 .tune-hint {
   margin: 4px 0 0;
   color: var(--muted);
@@ -168,9 +197,45 @@ select {
   min-height: 1.3em;
 }
 
+.tune-hint:empty {
+  min-height: 0;
+}
+
+.tune-hint.flat {
+  color: var(--flat);
+  font-weight: 650;
+}
+
+.tune-hint.sharp {
+  color: var(--sharp);
+  font-weight: 650;
+}
+
 .tune-hint.in-tune {
   color: var(--green);
   font-weight: 650;
+}
+
+.cents.flat {
+  color: var(--flat);
+}
+
+.cents.sharp {
+  color: var(--sharp);
+}
+
+.cents.in-tune {
+  color: var(--green);
+}
+
+.note-block.flat .note-name,
+.note-block.flat .note-octave {
+  color: var(--flat);
+}
+
+.note-block.sharp .note-name,
+.note-block.sharp .note-octave {
+  color: var(--sharp);
 }
 
 .strings {
