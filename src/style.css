@@ -418,6 +418,14 @@ button {
   opacity: 0.72;
 }
 
+.footer .device-note {
+  max-width: 22rem;
+  margin-inline: auto;
+  font-size: 11px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
 .footer a {
   color: inherit;
   text-decoration: none;

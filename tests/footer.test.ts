@@ -11,7 +11,9 @@ describe("header, footer, and share tags", () => {
   });
 
   it("keeps the phone note and a quiet coffee link without repeating the tagline", () => {
-    expect(html).toContain("Works best on phones rather than laptops.");
+    expect(html).toContain(
+      "Works best on phones. On Windows, turn off Mic Audio Enhancements if notes cut out.",
+    );
     expect(html).toContain("Enjoying the tuner?");
     expect(html).toContain(
       '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>',
