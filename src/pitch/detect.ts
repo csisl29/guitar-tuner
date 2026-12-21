@@ -1,8 +1,10 @@
 import { PitchDetector } from "pitchy";
 
-export const ANALYSIS_BUFFER_SIZE = 2048;
+export const ANALYSIS_BUFFER_SIZE = 4096;
 export const MIN_CLARITY = 0.72;
 export const MIN_VOLUME_DB = -48;
+/** MPM relative peak threshold k. Keep high so harmonic-rich guitar locks to the fundamental. */
+export const MPM_PEAK_THRESHOLD = 0.92;
 
 export interface PitchReading {
   frequency: number;
@@ -13,7 +15,7 @@ export function createPitchDetector(
   bufferSize = ANALYSIS_BUFFER_SIZE,
 ): PitchDetector<Float32Array> {
   const detector = PitchDetector.forFloat32Array(bufferSize);
-  detector.clarityThreshold = 0.8;
+  detector.clarityThreshold = MPM_PEAK_THRESHOLD;
   detector.minVolumeDecibels = MIN_VOLUME_DB;
   return detector;
 }

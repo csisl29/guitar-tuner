@@ -76,6 +76,16 @@ describe("selected-string matching", () => {
     expect(Math.abs(match!.cents)).toBeLessThan(6);
   });
 
+  it("reports a very sharp E2 as sharp instead of folding it flat", () => {
+    const e2 = midiToFrequency(40, 440);
+    for (const cents of [575, 750]) {
+      const match = matchGuitarString(detune(e2, cents), 440, 0);
+      expect(match?.guitarString.label).toBe("E2");
+      expect(match!.cents).toBeCloseTo(cents, 5);
+      expect(match!.cents).toBeGreaterThan(0);
+    }
+  });
+
   it("detects E2 three semitones flat and still matches the selected E2", () => {
     const e2 = midiToFrequency(40, 440);
     const badlyFlat = detune(e2, -300);

@@ -13,15 +13,15 @@ export interface StringMatch {
   harmonic: number;
 }
 
-const SELECTED_HARMONICS = [1, 2, 3, 4] as const;
-/** Wide enough for a badly out-of-tune open string, without treating noise as a match. */
-export const SELECTED_WINDOW_CENTS = 600;
+/** Wide enough for a badly out-of-tune open string, including +750 cents sharp. */
+export const SELECTED_WINDOW_CENTS = 900;
+const LOW_STRING_FOLD_INDEXES = new Set([0, 1, 2]); // E2, A2, D3
+const OCTAVE_FOLD_BAND_CENTS = 200;
 
 /**
  * Compare a detected pitch only against the string the user selected.
- * Phone mics often miss the low-E fundamental, so harmonics of that same
- * string still count. A badly flat or sharp pluck stays on the chosen string
- * instead of jumping to a neighbor.
+ * Low strings may fold a true 2nd-harmonic reading back to the fundamental.
+ * A pitch that is merely very sharp of 1x stays sharp and is never folded.
  */
 export function matchGuitarString(
   frequency: number,
@@ -37,56 +37,40 @@ export function matchGuitarString(
     return null;
   }
 
-  const folded = foldOctaveJump(frequency, a4, guitarString);
-  const match = bestHarmonicMatch(folded, a4, selectedIndex, guitarString);
-  if (Math.abs(match.cents) > SELECTED_WINDOW_CENTS) {
+  const folded = foldOctaveJump(frequency, a4, selectedIndex, guitarString);
+  const fundamental = stringFrequency(guitarString, a4);
+  const cents = centsOff(folded, fundamental);
+  if (Math.abs(cents) > SELECTED_WINDOW_CENTS) {
     return null;
   }
-  return match;
+
+  return {
+    index: selectedIndex,
+    guitarString,
+    targetFrequency: fundamental,
+    cents,
+    harmonic: folded === frequency ? 1 : 2,
+  };
 }
 
 /**
- * Phone mics often report the 2nd harmonic of a low string. If the heard pitch
- * sits near twice the selected string, fold it back to the fundamental band
- * before measuring cents.
+ * Fold only when the heard pitch sits in a tight band around 2x the selected
+ * low string. A +500 to +900 cent sharp fundamental is nowhere near 2x.
  */
 function foldOctaveJump(
   frequency: number,
   a4: number,
+  selectedIndex: number,
   guitarString: GuitarString,
 ): number {
+  if (!LOW_STRING_FOLD_INDEXES.has(selectedIndex)) {
+    return frequency;
+  }
+
   const fundamental = stringFrequency(guitarString, a4);
-  const harmonicCents = Math.abs(centsOff(frequency, fundamental * 2));
-  const fundamentalCents = Math.abs(centsOff(frequency, fundamental));
-  if (harmonicCents + 80 < fundamentalCents && harmonicCents <= SELECTED_WINDOW_CENTS) {
+  const harmonicCents = centsOff(frequency, fundamental * 2);
+  if (Math.abs(harmonicCents) <= OCTAVE_FOLD_BAND_CENTS) {
     return frequency / 2;
   }
   return frequency;
-}
-
-function bestHarmonicMatch(
-  frequency: number,
-  a4: number,
-  index: number,
-  guitarString: GuitarString,
-): StringMatch {
-  const fundamental = stringFrequency(guitarString, a4);
-  let harmonic: number = SELECTED_HARMONICS[0];
-  let cents = centsOff(frequency, fundamental);
-
-  for (const n of SELECTED_HARMONICS) {
-    const candidate = centsOff(frequency, fundamental * n);
-    if (Math.abs(candidate) < Math.abs(cents)) {
-      harmonic = n;
-      cents = candidate;
-    }
-  }
-
-  return {
-    index,
-    guitarString,
-    targetFrequency: fundamental,
-    cents,
-    harmonic,
-  };
 }
