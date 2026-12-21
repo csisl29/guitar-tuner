@@ -1,17 +1,21 @@
 import { describe, expect, it } from "vitest";
 import html from "../index.html?raw";
 
-describe("tip jar footer", () => {
-  it("shows a quiet free-forever line with a Ko-fi link", () => {
-    expect(html).toContain("Free forever, no ads ·");
+describe("header, footer, and share tags", () => {
+  it("keeps the heading short and puts the value props in a tagline", () => {
+    expect(html).toContain("<title>Acoustic Guitar Tuner — Free Forever, No Ads, No App Needed</title>");
+    expect(html).toContain(">Acoustic Guitar Tuner</h1>");
+    expect(html).toContain("Free forever · No ads · No app needed");
+    expect(html).toContain('property="og:url" content="https://adfreetuner.com/"');
+    expect(html).toContain('property="og:type" content="website"');
+  });
+
+  it("keeps the phone note and a quiet coffee link without repeating the tagline", () => {
+    expect(html).toContain("Works best on phones rather than laptops.");
+    expect(html).toContain("Enjoying the tuner?");
     expect(html).toContain(
       '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>',
     );
-  });
-
-  it("uses the long title and a short phone note", () => {
-    expect(html).toContain("<title>Absolutely Free Acoustic Guitar Tuner</title>");
-    expect(html).toContain(">Absolutely Free Acoustic Guitar Tuner</h1>");
-    expect(html).toContain("Works best on phones rather than laptops.");
+    expect(html).not.toContain("Free forever, no ads ·");
   });
 });

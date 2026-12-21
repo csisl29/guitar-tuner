@@ -15,6 +15,8 @@ import {
 } from "./pitch/notes";
 
 const stopBtn = required<HTMLButtonElement>("#stop-btn");
+const micPicker = required<HTMLLabelElement>("#mic-picker");
+const micSelect = required<HTMLSelectElement>("#mic-select");
 const promptEl = required<HTMLElement>("#prompt");
 const errorEl = required<HTMLElement>("#error");
 const noteBlock = required<HTMLElement>("#note-block");
@@ -45,6 +47,16 @@ const engine = new TunerEngine({
 
 stopBtn.addEventListener("click", () => {
   void stopTuning();
+});
+
+micSelect.addEventListener("change", () => {
+  void switchMic(micSelect.value);
+});
+
+navigator.mediaDevices?.addEventListener?.("devicechange", () => {
+  if (engine.isRunning) {
+    void refreshMicPicker();
+  }
 });
 
 for (const button of stringButtons) {
@@ -127,6 +139,7 @@ async function startTuning(): Promise<void> {
     await wakeLock.request();
     session.start(performance.now());
     setListeningUi(true);
+    await refreshMicPicker();
     if (selectedIndex !== null) {
       showSelectedString();
     }
@@ -134,6 +147,7 @@ async function startTuning(): Promise<void> {
     const message = error instanceof Error ? error.message : "Could not start the microphone.";
     showError(message);
     setListeningUi(false);
+    hideMicPicker();
   } finally {
     starting = false;
   }
@@ -151,7 +165,54 @@ async function stopTuning(): Promise<void> {
   needleCents = null;
   lastTuneStatus = "idle";
   setListeningUi(false);
+  hideMicPicker();
   renderIdle();
+}
+
+async function refreshMicPicker(): Promise<void> {
+  if (!engine.isRunning || !navigator.mediaDevices?.enumerateDevices) {
+    hideMicPicker();
+    return;
+  }
+
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+    (device) => device.kind === "audioinput" && device.deviceId,
+  );
+  if (devices.length < 2) {
+    hideMicPicker();
+    return;
+  }
+
+  const current = engine.activeDeviceId ?? devices[0]!.deviceId;
+  micSelect.replaceChildren(
+    ...devices.map((device, index) => {
+      const option = document.createElement("option");
+      option.value = device.deviceId;
+      option.textContent = device.label.trim() || `Microphone ${index + 1}`;
+      option.selected = device.deviceId === current;
+      return option;
+    }),
+  );
+  micPicker.hidden = false;
+}
+
+async function switchMic(deviceId: string): Promise<void> {
+  if (!deviceId || deviceId === engine.activeDeviceId) {
+    return;
+  }
+  try {
+    await engine.switchMicrophone(deviceId);
+    hideError();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not switch microphones.";
+    showError(message);
+    await refreshMicPicker();
+  }
+}
+
+function hideMicPicker(): void {
+  micPicker.hidden = true;
+  micSelect.replaceChildren();
 }
 
 function setListeningUi(listening: boolean): void {

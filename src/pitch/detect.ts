@@ -2,7 +2,10 @@ import { PitchDetector } from "pitchy";
 
 export const ANALYSIS_BUFFER_SIZE = 4096;
 export const MIN_CLARITY = 0.72;
-export const MIN_VOLUME_DB = -48;
+export const MIN_VOLUME_DB = -58;
+/** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
+export const NORMALIZE_MIN_RMS = 0.0012;
+export const NORMALIZE_TARGET_RMS = 0.08;
 /** MPM relative peak threshold k. Keep high so harmonic-rich guitar locks to the fundamental. */
 export const MPM_PEAK_THRESHOLD = 0.92;
 
@@ -44,4 +47,33 @@ export function computeRms(buffer: Float32Array): number {
     sum += sample * sample;
   }
   return Math.sqrt(sum / buffer.length);
+}
+
+/**
+ * Copy and gently boost a quiet frame for pitch detection.
+ * Loud phone frames are left unchanged so existing tuning behavior stays intact.
+ */
+export function normalizeForDetection(buffer: Float32Array): Float32Array {
+  const copy = new Float32Array(buffer.length);
+  const rms = computeRms(buffer);
+  let peak = 0;
+  for (let i = 0; i < buffer.length; i++) {
+    peak = Math.max(peak, Math.abs(buffer[i]!));
+  }
+
+  if (rms < NORMALIZE_MIN_RMS || peak <= 0) {
+    copy.set(buffer);
+    return copy;
+  }
+
+  const gain = Math.min(NORMALIZE_TARGET_RMS / rms, 0.95 / peak);
+  if (gain <= 1) {
+    copy.set(buffer);
+    return copy;
+  }
+
+  for (let i = 0; i < buffer.length; i++) {
+    copy[i] = buffer[i]! * gain;
+  }
+  return copy;
 }
