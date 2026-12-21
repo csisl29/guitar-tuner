@@ -28,31 +28,38 @@
         <p id="prompt" class="prompt">Tap a string, then pluck it</p>
       </header>
 
-      <div class="strings" aria-label="Guitar strings">
-        <button class="string-btn" data-index="0" type="button">
-          <span class="string-casual">6 · Thick E</span>
-          <span class="string-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="string-btn" data-index="1" type="button">
-          <span class="string-casual">5 · A</span>
-          <span class="string-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="string-btn" data-index="2" type="button">
-          <span class="string-casual">4 · D</span>
-          <span class="string-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="string-btn" data-index="3" type="button">
-          <span class="string-casual">3 · G</span>
-          <span class="string-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="string-btn" data-index="4" type="button">
-          <span class="string-casual">2 · B</span>
-          <span class="string-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="string-btn" data-index="5" type="button">
-          <span class="string-casual">1 · Thin e</span>
-          <span class="string-check" aria-hidden="true">✓</span>
-        </button>
+      <div class="picker" aria-label="Guitar strings">
+        <div class="peg-col peg-col-left">
+          <button class="string-btn" data-index="2" type="button">
+            <span class="string-casual">4 · D</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="1" type="button">
+            <span class="string-casual">5 · A</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="0" type="button">
+            <span class="string-casual">6 · Thick E</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <div id="headstock" class="headstock"></div>
+
+        <div class="peg-col peg-col-right">
+          <button class="string-btn" data-index="3" type="button">
+            <span class="string-casual">3 · G</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="4" type="button">
+            <span class="string-casual">2 · B</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="5" type="button">
+            <span class="string-casual">1 · Thin e</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
       </div>
 
       <div class="note-block" id="note-block" aria-live="polite">
@@ -63,7 +70,7 @@
       </div>
 
       <div class="meter-wrap">
-        <canvas id="gauge" width="360" height="132" aria-hidden="true"></canvas>
+        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
         <p id="tune-callout" class="tune-callout idle" aria-live="assertive">Tap a string, then pluck it</p>
         <p id="tune-hint" class="tune-hint"></p>
       </div>
