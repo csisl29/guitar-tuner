@@ -34,7 +34,6 @@
       <header class="top">
         <h1 class="brand">Acoustic Guitar Tuner</h1>
         <p class="tagline">Free forever · No ads · No app needed</p>
-        <p id="prompt" class="prompt">Select a string below, then pluck it on your guitar</p>
       </header>
 
       <div class="picker" aria-label="Guitar strings">
@@ -75,13 +74,12 @@
         <div class="note-row">
           <span id="note-name" class="note-name idle">—</span>
         </div>
-        <p id="string-label" class="string-label">Select a string below to begin</p>
+        <p id="string-label" class="string-label"></p>
       </div>
 
       <div class="meter-wrap">
         <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
-        <p id="tune-callout" class="tune-callout idle" aria-live="assertive">Select a string below, then pluck it on your guitar</p>
-        <p id="tune-hint" class="tune-hint"></p>
+        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
       </div>
 
       <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
@@ -94,8 +92,7 @@
       <footer class="footer">
         <p class="device-note">Works best on phones. On Windows, turn off Mic Audio Enhancements if notes cut out.</p>
         <p>
-          Enjoying the tuner?
-          <a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+          <a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the cost of running this site</a>
         </p>
       </footer>
     </div>
