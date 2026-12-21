@@ -417,7 +417,7 @@ button {
 }
 
 .footer {
-  margin-top: auto;
+  margin-top: 14px;
   padding: 12px 12px 6px;
   border-top: 1px solid var(--line);
   background: #0c1016;
