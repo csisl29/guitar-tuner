@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from "vitest/config";
 
-const DEFAULT_BASE_PATH = "/guitar-tuner/";
+const DEFAULT_BASE_PATH = "/";
 
 export function normalizeBasePath(value: string | undefined): string {
   const raw = (value ?? "").trim() || DEFAULT_BASE_PATH;
