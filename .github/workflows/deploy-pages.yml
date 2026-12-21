@@ -42,7 +42,7 @@ jobs:
       - name: Install, test, and build main
         working-directory: main-src
         env:
-          VITE_BASE_PATH: /guitar-tuner/
+          VITE_BASE_PATH: /
         run: |
           npm ci
           npm test
@@ -52,7 +52,7 @@ jobs:
         if: steps.checkout-dev.outcome == 'success'
         working-directory: dev-src
         env:
-          VITE_BASE_PATH: /guitar-tuner/dev/
+          VITE_BASE_PATH: /dev/
         run: |
           npm ci
           npm test
@@ -68,6 +68,7 @@ jobs:
           else
             echo "dev branch build not available; deploying main only"
           fi
+          printf '%s\n' 'adfreetuner.com' > pages-dist/CNAME
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
