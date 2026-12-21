@@ -20,6 +20,7 @@ const noteBlock = required<HTMLElement>("#note-block");
 const noteName = required<HTMLElement>("#note-name");
 const stringLabel = required<HTMLElement>("#string-label");
 const calloutEl = required<HTMLElement>("#tune-callout");
+const meterPrompt = required<HTMLElement>("#meter-prompt");
 const gauge = required<HTMLCanvasElement>("#gauge");
 const headstock = required<HTMLElement>("#headstock");
 const stringButtons = [...document.querySelectorAll<HTMLButtonElement>(".string-btn")];
@@ -225,6 +226,7 @@ function showSelectedString(): void {
   noteName.textContent = guitarString.name;
   stringLabel.textContent = guitarString.casual;
   setTuneVisuals("idle");
+  meterPrompt.hidden = true;
   updateStringButtons(false);
 }
 
@@ -295,6 +297,7 @@ function renderIdle(): void {
   noteName.textContent = "—";
   noteName.classList.add("idle");
   stringLabel.textContent = "";
+  meterPrompt.hidden = false;
   setTuneVisuals("idle");
   updateStringButtons(false);
   drawGauge(gauge, null, false);
