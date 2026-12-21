@@ -274,12 +274,12 @@ export class TunerEngine {
     }
     this.lastRms = rms;
     const yin = detectPitchYin(this.timeDomain, this.audioContext.sampleRate, {
-      minFreq: 70,
-      maxFreq: 800,
+      minFreq: 50,
+      maxFreq: 900,
       threshold: 0.15,
     });
 
-    if (!yin || !this.gate.isOpen(rms, yin.clarity)) {
+    if (!yin || !this.gate.isOpen(rms, yin.clarity) || this.lockedIndex === null) {
       this.emitHeld(now, rms);
       return;
     }
