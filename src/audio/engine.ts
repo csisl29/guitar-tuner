@@ -1,7 +1,11 @@
-import { detectPitchYin, computeRms } from "../pitch/yin";
+import {
+  ANALYSIS_BUFFER_SIZE,
+  computeRms,
+  createPitchDetector,
+  detectPitch,
+} from "../pitch/detect";
 import { matchGuitarString, type StringMatch } from "../pitch/match";
 import { NoiseGate, PitchSmoother } from "../pitch/smooth";
-import { stringFrequency, type GuitarString } from "../pitch/notes";
 
 export interface TunerReading {
   match: StringMatch | null;
@@ -17,27 +21,27 @@ export interface EngineCallbacks {
   onError: (message: string) => void;
 }
 
-const ANALYSIS_INTERVAL_MS = 20;
-const ONSET_RMS_RATIO = 2.1;
-const ONSET_RMS_MIN = 0.018;
+const ONSET_RMS_RATIO = 1.45;
+const ONSET_RMS_MIN = 0.006;
+const HIGHPASS_HZ = 55;
+const LOWPASS_HZ = 1200;
 
 export class TunerEngine {
   private audioContext: AudioContext | null = null;
   private mediaStream: MediaStream | null = null;
   private source: MediaStreamAudioSourceNode | null = null;
+  private highpass: BiquadFilterNode | null = null;
+  private lowpass: BiquadFilterNode | null = null;
   private analyser: AnalyserNode | null = null;
   private timeDomain: Float32Array<ArrayBuffer> | null = null;
+  private detector = createPitchDetector(ANALYSIS_BUFFER_SIZE);
   private raf = 0;
-  private lastAnalysis = 0;
   private running = false;
-  private playingTone = false;
   private lockedIndex: number | null = null;
   private a4 = 440;
   private lastMatch: StringMatch | null = null;
   private lastFrequency: number | null = null;
   private lastRms = 0;
-  private toneNodes: AudioNode[] = [];
-  private toneTimeout = 0;
   private readonly smoother = new PitchSmoother();
   private readonly gate = new NoiseGate();
   private readonly callbacks: EngineCallbacks;
@@ -90,11 +94,22 @@ export class TunerEngine {
 
     this.mediaStream = stream;
     this.source = context.createMediaStreamSource(stream);
+    this.highpass = context.createBiquadFilter();
+    this.highpass.type = "highpass";
+    this.highpass.frequency.value = HIGHPASS_HZ;
+    this.highpass.Q.value = 0.707;
+    this.lowpass = context.createBiquadFilter();
+    this.lowpass.type = "lowpass";
+    this.lowpass.frequency.value = LOWPASS_HZ;
+    this.lowpass.Q.value = 0.707;
     this.analyser = context.createAnalyser();
-    this.analyser.fftSize = 4096;
+    this.analyser.fftSize = ANALYSIS_BUFFER_SIZE;
     this.analyser.smoothingTimeConstant = 0;
-    this.source.connect(this.analyser);
+    this.source.connect(this.highpass);
+    this.highpass.connect(this.lowpass);
+    this.lowpass.connect(this.analyser);
     this.timeDomain = new Float32Array(this.analyser.fftSize);
+    this.detector = createPitchDetector(this.analyser.fftSize);
 
     this.smoother.reset();
     this.gate.reset();
@@ -102,7 +117,6 @@ export class TunerEngine {
     this.lastFrequency = null;
     this.lastRms = 0;
     this.running = true;
-    this.lastAnalysis = 0;
     this.loop(performance.now());
   }
 
@@ -112,11 +126,14 @@ export class TunerEngine {
       cancelAnimationFrame(this.raf);
       this.raf = 0;
     }
-    this.stopTone();
     this.source?.disconnect();
+    this.highpass?.disconnect();
+    this.lowpass?.disconnect();
     this.analyser?.disconnect();
     this.mediaStream?.getTracks().forEach((track) => track.stop());
     this.source = null;
+    this.highpass = null;
+    this.lowpass = null;
     this.analyser = null;
     this.mediaStream = null;
     this.timeDomain = null;
@@ -125,70 +142,6 @@ export class TunerEngine {
     this.lastMatch = null;
     this.lastFrequency = null;
     this.lastRms = 0;
-  }
-
-  async playReferenceTone(guitarString: GuitarString): Promise<void> {
-    const context = await this.ensureContext();
-    if (context.state === "suspended") {
-      await context.resume();
-    }
-
-    this.stopTone();
-    this.playingTone = true;
-
-    const now = context.currentTime;
-    const frequency = stringFrequency(guitarString, this.a4);
-    const master = context.createGain();
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
-    master.connect(context.destination);
-
-    const harmonics = [
-      { ratio: 1, gain: 1 },
-      { ratio: 2, gain: 0.38 },
-      { ratio: 3, gain: 0.16 },
-      { ratio: 4, gain: 0.08 },
-    ];
-
-    const nodes: AudioNode[] = [master];
-    for (const harmonic of harmonics) {
-      const osc = context.createOscillator();
-      const gain = context.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(frequency * harmonic.ratio, now);
-      gain.gain.setValueAtTime(harmonic.gain, now);
-      osc.connect(gain);
-      gain.connect(master);
-      osc.start(now);
-      osc.stop(now + 1.75);
-      nodes.push(osc, gain);
-    }
-
-    this.toneNodes = nodes;
-    this.toneTimeout = window.setTimeout(() => {
-      this.playingTone = false;
-      this.toneNodes = [];
-    }, 1800);
-  }
-
-  stopTone(): void {
-    if (this.toneTimeout) {
-      window.clearTimeout(this.toneTimeout);
-      this.toneTimeout = 0;
-    }
-    for (const node of this.toneNodes) {
-      try {
-        if ("stop" in node && typeof node.stop === "function") {
-          (node as OscillatorNode).stop();
-        }
-        node.disconnect();
-      } catch {
-        // Oscillator may already have stopped.
-      }
-    }
-    this.toneNodes = [];
-    this.playingTone = false;
   }
 
   async dispose(): Promise<void> {
@@ -215,20 +168,6 @@ export class TunerEngine {
       return;
     }
     this.raf = requestAnimationFrame(this.loop);
-
-    if (now - this.lastAnalysis < ANALYSIS_INTERVAL_MS) {
-      const held = this.smoother.holdCents(now);
-      this.callbacks.onReading({
-        match: held === null ? null : this.lastMatch,
-        cents: held,
-        frequency: held === null ? null : this.lastFrequency,
-        rms: this.lastRms,
-        listening: true,
-        playingTone: this.playingTone,
-      });
-      return;
-    }
-    this.lastAnalysis = now;
     this.analyze(now);
   };
 
@@ -253,38 +192,20 @@ export class TunerEngine {
       return;
     }
 
-    if (this.playingTone) {
-      this.lastMatch = null;
-      this.lastFrequency = null;
-      this.callbacks.onReading({
-        match: null,
-        cents: null,
-        frequency: null,
-        rms: 0,
-        listening: true,
-        playingTone: true,
-      });
-      return;
-    }
-
     this.analyser.getFloatTimeDomainData(this.timeDomain);
     const rms = computeRms(this.timeDomain);
     if (rms >= ONSET_RMS_MIN && rms > this.lastRms * ONSET_RMS_RATIO) {
       this.smoother.noteOnset();
     }
     this.lastRms = rms;
-    const yin = detectPitchYin(this.timeDomain, this.audioContext.sampleRate, {
-      minFreq: 50,
-      maxFreq: 900,
-      threshold: 0.15,
-    });
 
-    if (!yin || !this.gate.isOpen(rms, yin.clarity) || this.lockedIndex === null) {
+    const pitch = detectPitch(this.detector, this.timeDomain, this.audioContext.sampleRate);
+    if (!pitch || !this.gate.isOpen(rms, pitch.clarity) || this.lockedIndex === null) {
       this.emitHeld(now, rms);
       return;
     }
 
-    const stableFrequency = this.smoother.pushFrequency(yin.frequency);
+    const stableFrequency = this.smoother.pushFrequency(pitch.frequency);
     const match = matchGuitarString(stableFrequency, this.a4, this.lockedIndex);
     if (!match) {
       this.emitHeld(now, rms);

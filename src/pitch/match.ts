@@ -37,11 +37,31 @@ export function matchGuitarString(
     return null;
   }
 
-  const match = bestHarmonicMatch(frequency, a4, selectedIndex, guitarString);
+  const folded = foldOctaveJump(frequency, a4, guitarString);
+  const match = bestHarmonicMatch(folded, a4, selectedIndex, guitarString);
   if (Math.abs(match.cents) > SELECTED_WINDOW_CENTS) {
     return null;
   }
   return match;
+}
+
+/**
+ * Phone mics often report the 2nd harmonic of a low string. If the heard pitch
+ * sits near twice the selected string, fold it back to the fundamental band
+ * before measuring cents.
+ */
+function foldOctaveJump(
+  frequency: number,
+  a4: number,
+  guitarString: GuitarString,
+): number {
+  const fundamental = stringFrequency(guitarString, a4);
+  const harmonicCents = Math.abs(centsOff(frequency, fundamental * 2));
+  const fundamentalCents = Math.abs(centsOff(frequency, fundamental));
+  if (harmonicCents + 80 < fundamentalCents && harmonicCents <= SELECTED_WINDOW_CENTS) {
+    return frequency / 2;
+  }
+  return frequency;
 }
 
 function bestHarmonicMatch(

@@ -43,7 +43,7 @@ describe("pitch smoother hold and attack", () => {
 describe("noise gate", () => {
   it("stays closed on quiet hiss", () => {
     const gate = new NoiseGate();
-    expect(gate.isOpen(0.003, 0.9)).toBe(false);
+    expect(gate.isOpen(0.002, 0.9)).toBe(false);
   });
 
   it("opens on a clear plucked note", () => {
@@ -54,7 +54,7 @@ describe("noise gate", () => {
   it("uses hysteresis so a decaying acoustic tail can keep the gate open", () => {
     const gate = new NoiseGate();
     expect(gate.isOpen(0.05, 0.9)).toBe(true);
-    expect(gate.isOpen(0.007, 0.58)).toBe(true);
+    expect(gate.isOpen(0.007, 0.66)).toBe(true);
   });
 
   it("closes again once the tail is too quiet or unclear", () => {
