@@ -26,3 +26,9 @@ npm run preview
 ```
 
 Microphone access requires HTTPS or localhost.
+
+## GitHub Pages
+
+The production site is [https://csisl29.github.io/guitar-tuner/](https://csisl29.github.io/guitar-tuner/). Vite `base` is `/guitar-tuner/` so assets, the PWA manifest, and the service worker stay under that path.
+
+Pushes to `main` run `.github/workflows/deploy-pages.yml`, which tests, builds, and deploys `dist/`. In the repository settings, set **Pages** to **GitHub Actions**. GitHub Pages for a private repository requires GitHub Pro, Team, or Enterprise; a public repository can use Pages on GitHub Free.
