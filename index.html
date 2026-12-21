@@ -25,11 +25,50 @@
     <div id="app">
       <header class="top">
         <p class="brand">Guitar Tuner</p>
-        <p class="flow-step" id="flow-step">1 · Start</p>
       </header>
 
-      <main class="stage">
-        <p id="status" class="status">Tap Start to turn on the microphone</p>
+      <section class="step step-start" id="step-start" aria-labelledby="step-start-title">
+        <h2 id="step-start-title" class="step-title">1. Press Start</h2>
+        <button id="start-btn" class="start-btn" type="button">Start</button>
+        <p id="start-status" class="step-status">Microphone off</p>
+      </section>
+
+      <section class="step step-tune is-waiting" id="step-tune" aria-labelledby="step-tune-title">
+        <h2 id="step-tune-title" class="step-title">2. Select string to tune</h2>
+        <p id="status" class="status">Press Start first</p>
+
+        <div class="strings" aria-label="Guitar strings">
+          <button class="string-btn" data-index="0" type="button" disabled>
+            <span class="string-note">E2</span>
+            <span class="string-num">6th</span>
+            <span class="string-on">On</span>
+          </button>
+          <button class="string-btn" data-index="1" type="button" disabled>
+            <span class="string-note">A2</span>
+            <span class="string-num">5th</span>
+            <span class="string-on">On</span>
+          </button>
+          <button class="string-btn" data-index="2" type="button" disabled>
+            <span class="string-note">D3</span>
+            <span class="string-num">4th</span>
+            <span class="string-on">On</span>
+          </button>
+          <button class="string-btn" data-index="3" type="button" disabled>
+            <span class="string-note">G3</span>
+            <span class="string-num">3rd</span>
+            <span class="string-on">On</span>
+          </button>
+          <button class="string-btn" data-index="4" type="button" disabled>
+            <span class="string-note">B3</span>
+            <span class="string-num">2nd</span>
+            <span class="string-on">On</span>
+          </button>
+          <button class="string-btn" data-index="5" type="button" disabled>
+            <span class="string-note">E4</span>
+            <span class="string-num">1st</span>
+            <span class="string-on">On</span>
+          </button>
+        </div>
 
         <div class="note-block" id="note-block" aria-live="polite">
           <div class="note-row">
@@ -40,54 +79,22 @@
         </div>
 
         <div class="meter-wrap">
-          <canvas id="gauge" width="360" height="168" aria-hidden="true"></canvas>
-          <p id="tune-callout" class="tune-callout idle" aria-live="assertive">Tap Start</p>
+          <canvas id="gauge" width="360" height="132" aria-hidden="true"></canvas>
+          <p id="tune-callout" class="tune-callout idle" aria-live="assertive">Press Start first</p>
           <p id="tune-hint" class="tune-hint"></p>
         </div>
-      </main>
 
-      <section class="strings" aria-label="Guitar strings">
-        <button class="string-btn" data-index="0" type="button" disabled>
-          <span class="string-note">E2</span>
-          <span class="string-num">6th</span>
-          <span class="string-on">On</span>
-        </button>
-        <button class="string-btn" data-index="1" type="button" disabled>
-          <span class="string-note">A2</span>
-          <span class="string-num">5th</span>
-          <span class="string-on">On</span>
-        </button>
-        <button class="string-btn" data-index="2" type="button" disabled>
-          <span class="string-note">D3</span>
-          <span class="string-num">4th</span>
-          <span class="string-on">On</span>
-        </button>
-        <button class="string-btn" data-index="3" type="button" disabled>
-          <span class="string-note">G3</span>
-          <span class="string-num">3rd</span>
-          <span class="string-on">On</span>
-        </button>
-        <button class="string-btn" data-index="4" type="button" disabled>
-          <span class="string-note">B3</span>
-          <span class="string-num">2nd</span>
-          <span class="string-on">On</span>
-        </button>
-        <button class="string-btn" data-index="5" type="button" disabled>
-          <span class="string-note">E4</span>
-          <span class="string-num">1st</span>
-          <span class="string-on">On</span>
-        </button>
-      </section>
-
-      <div class="actions">
         <button id="tone-btn" class="tone-btn" type="button" disabled>
           Play tone
         </button>
-        <button id="mic-btn" class="mic-btn" type="button">Start</button>
-      </div>
+      </section>
+
+      <section class="step step-off" id="step-off" aria-labelledby="step-off-title">
+        <h2 id="step-off-title" class="step-title">3. Select Off when done</h2>
+        <button id="off-btn" class="off-btn" type="button" disabled>Off</button>
+      </section>
 
       <p id="error" class="error" hidden></p>
-      <p class="hint">Start, pick a string, then tap Off when you are done.</p>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
