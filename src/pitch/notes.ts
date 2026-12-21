@@ -56,7 +56,7 @@ export function tuneCallout(status: TuneStatus): string {
     case "in-tune":
       return "In tune";
     default:
-      return "Play a string";
+      return "Pick a string";
   }
 }
 
