@@ -59,8 +59,9 @@ button {
 .brand {
   margin: 0;
   font-size: 15px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -372,6 +373,9 @@ button {
   margin-top: auto;
   padding-top: 2px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .footer p {
