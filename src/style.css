@@ -418,46 +418,64 @@ button {
 
 .footer {
   margin-top: auto;
-  padding-top: 2px;
-  text-align: center;
+  padding: 12px 12px 6px;
+  border-top: 1px solid var(--line);
+  background: #0c1016;
+  border-radius: 12px;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
 }
 
-.footer p {
+.footnote-list {
   margin: 0;
+  padding: 0 0 0 1.15em;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.3;
-  opacity: 0.72;
+  font-size: 13.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.footer .device-note {
-  max-width: 22rem;
-  margin-inline: auto;
-  font-size: 11px;
-  line-height: 1.25;
-  text-wrap: balance;
+.footnote-list li::marker {
+  color: #6f7c8c;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .footer .donate-note {
-  max-width: 22rem;
-  margin-inline: auto;
-  font-size: 11px;
-  line-height: 1.25;
-  text-wrap: balance;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
 }
 
-.footer a {
+.footer .footnote-list a {
   color: inherit;
-  text-decoration: none;
-}
-
-.footer a:hover,
-.footer a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 2px;
+  text-decoration-color: rgba(154, 166, 181, 0.75);
+}
+
+.footer .footnote-list a:hover,
+.footer .footnote-list a:focus-visible {
+  color: var(--text);
+}
+
+.footer .donate-link {
+  color: var(--gold);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer .donate-link:hover,
+.footer .donate-link:focus-visible {
+  color: #f0c57a;
 }
 
 @media (min-width: 720px) {
