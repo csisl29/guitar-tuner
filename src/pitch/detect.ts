@@ -11,6 +11,15 @@ export const DEFAULT_MAX_FREQUENCY = Number.POSITIVE_INFINITY;
 /** Bass E1 can sit near 32 Hz when flat; G2's folded 2nd harmonic stays under this ceiling. */
 export const BASS_MIN_FREQUENCY = 30;
 export const BASS_MAX_FREQUENCY = 280;
+/** Violin E5 is 659 Hz; sharp detuning still stays under this ceiling. */
+export const VIOLIN_MIN_FREQUENCY = 140;
+export const VIOLIN_MAX_FREQUENCY = 1200;
+export const VIOLA_MIN_FREQUENCY = 90;
+export const VIOLA_MAX_FREQUENCY = 900;
+/** Cello C2 can sit near 45 Hz when flat. */
+export const CELLO_MIN_FREQUENCY = 42;
+export const CELLO_MAX_FREQUENCY = 500;
+export const CELLO_BUFFER_SIZE = 8192;
 /** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
 export const NORMALIZE_MIN_RMS = 0.0012;
 export const NORMALIZE_TARGET_RMS = 0.08;

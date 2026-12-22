@@ -1,16 +1,35 @@
 import "./style.css";
 import { registerAppWorker } from "./pwa";
 
-const guitarToggle = document.querySelector<HTMLButtonElement>("#guitar-toggle");
-const guitarPanel = document.querySelector<HTMLElement>("#guitar-panel");
+const groups = [
+  {
+    toggle: document.querySelector<HTMLButtonElement>("#guitar-toggle"),
+    panel: document.querySelector<HTMLElement>("#guitar-panel"),
+  },
+  {
+    toggle: document.querySelector<HTMLButtonElement>("#bowed-toggle"),
+    panel: document.querySelector<HTMLElement>("#bowed-panel"),
+  },
+];
 
-guitarToggle?.addEventListener("click", () => {
-  if (!guitarPanel) {
-    return;
-  }
-  const expanded = guitarToggle.getAttribute("aria-expanded") === "true";
-  guitarToggle.setAttribute("aria-expanded", expanded ? "false" : "true");
-  guitarPanel.hidden = expanded;
-});
+function setExpanded(toggle: HTMLButtonElement, panel: HTMLElement, expanded: boolean): void {
+  toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+  panel.hidden = !expanded;
+}
+
+for (const group of groups) {
+  group.toggle?.addEventListener("click", () => {
+    if (!group.toggle || !group.panel) {
+      return;
+    }
+    const open = group.toggle.getAttribute("aria-expanded") !== "true";
+    for (const other of groups) {
+      if (!other.toggle || !other.panel) {
+        continue;
+      }
+      setExpanded(other.toggle, other.panel, other === group ? open : false);
+    }
+  });
+}
 
 registerAppWorker();
