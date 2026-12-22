@@ -9,6 +9,10 @@ import violin from "../violin/index.html?raw";
 import viola from "../viola/index.html?raw";
 import cello from "../cello/index.html?raw";
 import doublebass from "../doublebass/index.html?raw";
+import mandolin from "../mandolin/index.html?raw";
+import banjo from "../banjo/index.html?raw";
+import tenorbanjo from "../tenorbanjo/index.html?raw";
+import bouzouki from "../bouzouki/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import {
@@ -20,7 +24,7 @@ import {
 const GUITAR_DESCRIPTION =
   "Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar.";
 const HOME_DESCRIPTION =
-  "Free guitar, ukulele, and bowed string tuners. No ads, no app needed. Choose an instrument, then play a string.";
+  "Free guitar, ukulele, bowed, and folk string tuners. No ads, no app needed. Choose an instrument, then play a string.";
 const ELECTRIC_DESCRIPTION =
   "Free electric guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your electric guitar.";
 const CLASSICAL_DESCRIPTION =
@@ -37,6 +41,14 @@ const CELLO_DESCRIPTION =
   "Free cello tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your cello.";
 const DOUBLE_BASS_DESCRIPTION =
   "Free double bass tuner for standard EADG tuning. No ads, no app needed. Select a string, then bow or pluck it on your double bass.";
+const MANDOLIN_DESCRIPTION =
+  "Free mandolin tuner for standard GDAE tuning. No ads, no app needed. Select a string, then pluck it on your mandolin.";
+const BANJO_DESCRIPTION =
+  "Free 5-string banjo tuner for open G tuning. No ads, no app needed. Select a string, then pluck it on your banjo.";
+const TENOR_BANJO_DESCRIPTION =
+  "Free tenor banjo tuner for standard CGDA tuning. No ads, no app needed. Select a string, then pluck it on your tenor banjo.";
+const BOUZOUKI_DESCRIPTION =
+  "Free Irish bouzouki tuner for standard GDAD tuning. No ads, no app needed. Select a string, then pluck it on your bouzouki.";
 
 describe("SEO files and share metadata", () => {
   it("publishes robots.txt and a production sitemap for every page", () => {
@@ -55,6 +67,10 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/viola/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/cello/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/doublebass/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/mandolin/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/banjo/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/tenorbanjo/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/bouzouki/</loc>");
     expect(sitemap).not.toContain("/dev/");
   });
 
@@ -89,8 +105,20 @@ describe("SEO files and share metadata", () => {
     expect(doublebass).toContain('"name": "Double Bass Tuner"');
     expect(doublebass).toContain('"url": "https://adfreetuner.com/doublebass/"');
     expect(doublebass).toContain(`"description": "${DOUBLE_BASS_DESCRIPTION}"`);
+    expect(mandolin).toContain('"name": "Mandolin Tuner"');
+    expect(mandolin).toContain('"url": "https://adfreetuner.com/mandolin/"');
+    expect(mandolin).toContain(`"description": "${MANDOLIN_DESCRIPTION}"`);
+    expect(banjo).toContain('"name": "5-String Banjo Tuner"');
+    expect(banjo).toContain('"url": "https://adfreetuner.com/banjo/"');
+    expect(banjo).toContain(`"description": "${BANJO_DESCRIPTION}"`);
+    expect(tenorbanjo).toContain('"name": "Tenor Banjo Tuner"');
+    expect(tenorbanjo).toContain('"url": "https://adfreetuner.com/tenorbanjo/"');
+    expect(tenorbanjo).toContain(`"description": "${TENOR_BANJO_DESCRIPTION}"`);
+    expect(bouzouki).toContain('"name": "Irish Bouzouki Tuner"');
+    expect(bouzouki).toContain('"url": "https://adfreetuner.com/bouzouki/"');
+    expect(bouzouki).toContain(`"description": "${BOUZOUKI_DESCRIPTION}"`);
 
-    for (const html of [home, guitar, electric, classical, bass, ukulele, violin, viola, cello, doublebass]) {
+    for (const html of [home, guitar, electric, classical, bass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki]) {
       expect(html).toContain('<script type="application/ld+json">');
       expect(html).toContain('"@type": "WebApplication"');
       expect(html).toContain('"applicationCategory": "MusicApplication"');

@@ -61,8 +61,49 @@ button {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   color: var(--text);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 22px;
+  color: var(--gold);
+  flex: 0 0 18px;
+}
+
+.brand-mark svg {
+  width: 18px;
+  height: 22px;
+}
+
+.brand-adfree {
+  color: #f7f2ea;
+}
+
+.brand-tuner {
+  color: var(--gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand-tuner {
+    background: linear-gradient(180deg, #f3d08a 0%, #e4b15a 52%, #c99645 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .tagline {
@@ -91,15 +132,31 @@ button {
 }
 
 .home-prompt {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   text-align: left;
 }
 
 .instrument-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.home .instrument-card {
+  min-height: 68px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.home .instrument-subcard {
+  min-height: 48px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.home .instrument-submenu {
+  gap: 6px;
 }
 
 .instrument-group {
@@ -256,6 +313,23 @@ button {
 .picker-paired .string-btn:last-child {
   top: calc(54.1% - 26px);
 }
+
+.picker-banjo .peg-col {
+  position: relative;
+  padding: 0;
+}
+
+.picker-banjo .string-btn {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.picker-banjo .peg-col-left .string-btn:nth-child(1) { top: calc(16.3% - 22px); }
+.picker-banjo .peg-col-left .string-btn:nth-child(2) { top: calc(41.3% - 22px); }
+.picker-banjo .peg-col-left .string-btn:nth-child(3) { top: calc(73.8% - 22px); }
+.picker-banjo .peg-col-right .string-btn:nth-child(1) { top: calc(16.3% - 22px); }
+.picker-banjo .peg-col-right .string-btn:nth-child(2) { top: calc(41.3% - 22px); }
 
 .headstock-scroll {
   fill: none;
@@ -740,16 +814,24 @@ body[data-instrument="electric-guitar"] .headstock-svg {
     font-size: 22px;
   }
 
+  .brand-lockup {
+    font-size: 24px;
+  }
+
   .home .instrument-card {
-    min-height: 74px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    min-height: 62px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .home .instrument-subcard {
-    min-height: 48px;
-    padding-top: 8px;
-    padding-bottom: 8px;
+    min-height: 42px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .home .footer {
+    padding-top: 10px;
   }
 
   .home .instrument-grid,

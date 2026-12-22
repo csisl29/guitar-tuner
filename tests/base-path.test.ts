@@ -32,6 +32,10 @@ describe("Vite base path", () => {
       viola: "viola/index.html",
       cello: "cello/index.html",
       doublebass: "doublebass/index.html",
+      mandolin: "mandolin/index.html",
+      banjo: "banjo/index.html",
+      tenorbanjo: "tenorbanjo/index.html",
+      bouzouki: "bouzouki/index.html",
     });
   });
 });
