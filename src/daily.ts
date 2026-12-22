@@ -237,6 +237,7 @@ async function startCapture(): Promise<void> {
     captureBtn.hidden = false;
     playBtn.hidden = false;
     stopBtn.hidden = true;
+    promptEl.textContent = "Play the melody as often as you like, then tap Play Back.";
     const message = error instanceof Error ? error.message : "Could not start the microphone.";
     showError(message);
   }
