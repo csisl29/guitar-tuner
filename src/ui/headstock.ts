@@ -1,8 +1,11 @@
 import type { InstrumentId } from "../instruments";
 import {
   BASS_STRINGS,
+  CELLO_STRINGS,
   STANDARD_STRINGS,
   UKULELE_STRINGS,
+  VIOLA_STRINGS,
+  VIOLIN_STRINGS,
   type TunerString,
 } from "../pitch/notes";
 
@@ -54,6 +57,21 @@ export const BASS_HEADSTOCK_STRINGS: readonly InlineHeadstockString[] = [
   { index: 3, thickness: 2.1 },
 ];
 
+/** Player-facing 2+2 bowed pegbox layout. Index matches the instrument strings. */
+export const BOWED_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 2.4 },
+  { index: 1, side: "left", slot: "top", thickness: 2.0 },
+  { index: 2, side: "right", slot: "top", thickness: 1.6 },
+  { index: 3, side: "right", slot: "bottom", thickness: 1.3 },
+];
+
+export const DOUBLE_BASS_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 3.6 },
+  { index: 1, side: "left", slot: "top", thickness: 3.1 },
+  { index: 2, side: "right", slot: "top", thickness: 2.6 },
+  { index: 3, side: "right", slot: "bottom", thickness: 2.2 },
+];
+
 export function renderHeadstock(container: HTMLElement, instrument: InstrumentId = "acoustic-guitar"): void {
   if (instrument === "ukulele") {
     container.innerHTML = ukuleleMarkup();
@@ -69,6 +87,27 @@ export function renderHeadstock(container: HTMLElement, instrument: InstrumentId
   }
   if (instrument === "bass-guitar") {
     container.innerHTML = bassMarkup();
+    return;
+  }
+  if (instrument === "violin") {
+    container.innerHTML = bowedMarkup(VIOLIN_STRINGS, BOWED_HEADSTOCK_STRINGS, "Violin pegbox facing the player");
+    return;
+  }
+  if (instrument === "viola") {
+    container.innerHTML = bowedMarkup(VIOLA_STRINGS, BOWED_HEADSTOCK_STRINGS, "Viola pegbox facing the player");
+    return;
+  }
+  if (instrument === "cello") {
+    container.innerHTML = bowedMarkup(CELLO_STRINGS, BOWED_HEADSTOCK_STRINGS, "Cello pegbox facing the player");
+    return;
+  }
+  if (instrument === "double-bass") {
+    container.innerHTML = bowedMarkup(
+      BASS_STRINGS,
+      DOUBLE_BASS_HEADSTOCK_STRINGS,
+      "Double bass pegbox facing the player",
+      true,
+    );
     return;
   }
   container.innerHTML = guitarMarkup();
@@ -139,6 +178,31 @@ function classicalMarkup(): string {
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 3, "M180 68 H150 L116 198 V292", 180, 68, 150)}
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 4, "M180 122 H150 L128 198 V292", 180, 122, 150)}
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 5, "M180 176 H150 L140 198 V292", 180, 176, 150)}
+    </svg>
+  `;
+}
+
+function bowedMarkup(
+  strings: readonly TunerString[],
+  layout: readonly HeadstockString[],
+  label: string,
+  geared = false,
+): string {
+  const pegRadius = geared ? 13 : 12;
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 292" role="img" aria-label="${label}">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M96 38c-2-16 8-30 24-30 14 0 24 12 22 24-1 8-8 14-16 12-6-1-8-8-4-12 3-3 8-2 8 2"/>
+      <path class="headstock-scroll" d="M118 18c8 1 12 8 8 14-3 4-9 4-11 0"/>
+      <path class="headstock-wood" d="M74 42c0-8 8-12 18-12h36c10 0 18 4 18 12v144c0 8-6 14-14 14H88c-8 0-14-6-14-14V42z"/>
+      <rect class="headstock-board" x="78" y="198" width="64" height="94" rx="4"/>
+      <rect class="headstock-nut" x="76" y="194" width="68" height="8" rx="2"/>
+      <line class="headstock-fret" x1="80" y1="228" x2="140" y2="228"/>
+      <line class="headstock-fret" x1="80" y1="258" x2="140" y2="258"/>
+      ${pairedString(strings, layout, 0, "M48 158 H78 L86 198 V292", 48, 158, 78, pegRadius)}
+      ${pairedString(strings, layout, 1, "M48 62 H78 L98 198 V292", 48, 62, 78, pegRadius)}
+      ${pairedString(strings, layout, 2, "M172 62 H142 L122 198 V292", 172, 62, 142, pegRadius)}
+      ${pairedString(strings, layout, 3, "M172 158 H142 L134 198 V292", 172, 158, 142, pegRadius)}
     </svg>
   `;
 }
@@ -219,8 +283,19 @@ function pairedString(
   pegX: number,
   pegY: number,
   postX: number,
+  pegRadius = 12,
 ): string {
-  return stringGroup(strings, index, path, pegX, pegY, postX, layout[index]!.thickness);
+  return stringGroup(
+    strings,
+    index,
+    path,
+    pegX,
+    pegY,
+    postX,
+    layout[index]!.thickness,
+    pegRadius,
+    pegRadius > 12,
+  );
 }
 
 function inlineString(
@@ -243,11 +318,17 @@ function stringGroup(
   pegY: number,
   postX: number,
   thickness: number,
+  pegRadius = 12,
+  geared = false,
 ): string {
+  const gear = geared
+    ? `<circle class="hs-gear" cx="${pegX}" cy="${pegY}" r="${pegRadius + 3.5}"/>`
+    : "";
   return `
     <g class="hs-string" data-index="${index}" role="button" tabindex="0" aria-label="${strings[index]!.casual}">
       <path class="hs-line" d="${path}" stroke-width="${thickness}"/>
-      <circle class="hs-peg" cx="${pegX}" cy="${pegY}" r="12"/>
+      ${gear}
+      <circle class="hs-peg" cx="${pegX}" cy="${pegY}" r="${pegRadius}"/>
       <circle class="hs-post" cx="${postX}" cy="${pegY}" r="4.5"/>
       <text class="hs-check" x="${pegX}" y="${pegY + 4}" text-anchor="middle">✓</text>
     </g>

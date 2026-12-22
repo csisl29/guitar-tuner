@@ -5,9 +5,13 @@ import electric from "../electricguitar/index.html?raw";
 import classical from "../classicalguitar/index.html?raw";
 import bass from "../bassguitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
+import violin from "../violin/index.html?raw";
+import viola from "../viola/index.html?raw";
+import cello from "../cello/index.html?raw";
+import doublebass from "../doublebass/index.html?raw";
 
 describe("header, footer, and share tags", () => {
-  it("uses a landing page with Guitar and Ukulele options", () => {
+  it("uses a landing page with Guitar, Ukulele, and Bowed Strings options", () => {
     expect(home).toContain("<title>Ad-Free Tuner — Free Forever, No Ads, No App Needed</title>");
     expect(home).toContain(">Ad-Free Tuner</h1>");
     expect(home).toContain("Free forever · No ads · No sign-ups · No app needed");
@@ -31,6 +35,19 @@ describe("header, footer, and share tags", () => {
     expect(home).toContain('href="./ukulele/"');
     expect(home).toContain("Ukulele");
     expect(home).toContain("Standard · G C E A");
+    expect(home).toContain('id="bowed-toggle"');
+    expect(home).toContain('aria-controls="bowed-panel"');
+    expect(home).toContain(">Bowed Strings</span>");
+    expect(home).toContain('href="./violin/"');
+    expect(home).toContain("Violin");
+    expect(home).toContain("G · D · A · E");
+    expect(home).toContain('href="./viola/"');
+    expect(home).toContain("Viola");
+    expect(home).toContain('href="./cello/"');
+    expect(home).toContain("Cello");
+    expect(home).toContain("C · G · D · A · low");
+    expect(home).toContain('href="./doublebass/"');
+    expect(home).toContain("Double Bass");
     expect(home).toContain('property="og:url" content="https://adfreetuner.com/"');
   });
 
@@ -45,7 +62,7 @@ describe("header, footer, and share tags", () => {
   });
 
   it("lists readable footnotes and a distinct donation link on every page", () => {
-    for (const html of [home, guitar, electric, classical, bass, ukulele]) {
+    for (const html of [home, guitar, electric, classical, bass, ukulele, violin, viola, cello, doublebass]) {
       expect(html).toContain("Works best on phones. On Windows, turn off");
       expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
       expect(html).toContain("Want it like an app? Add this site to your home screen");
@@ -73,5 +90,13 @@ describe("header, footer, and share tags", () => {
     expect(bass).toContain("Select a string above, then pluck it on your bass");
     expect(bass).toContain("4 · E");
     expect(bass).toContain("1 · G");
+    expect(violin).toContain('data-instrument="violin"');
+    expect(violin).toContain("Select a string above, then bow or pluck it on your violin");
+    expect(viola).toContain('data-instrument="viola"');
+    expect(viola).toContain("Select a string above, then bow or pluck it on your viola");
+    expect(cello).toContain('data-instrument="cello"');
+    expect(cello).toContain("Select a string above, then bow or pluck it on your cello");
+    expect(doublebass).toContain('data-instrument="double-bass"');
+    expect(doublebass).toContain("Select a string above, then bow or pluck it on your double bass");
   });
 });

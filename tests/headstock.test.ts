@@ -1,11 +1,20 @@
 import { describe, expect, it } from "vitest";
 import {
   BASS_HEADSTOCK_STRINGS,
+  BOWED_HEADSTOCK_STRINGS,
+  DOUBLE_BASS_HEADSTOCK_STRINGS,
   ELECTRIC_HEADSTOCK_STRINGS,
   HEADSTOCK_STRINGS,
   UKULELE_HEADSTOCK_STRINGS,
 } from "../src/ui/headstock";
-import { BASS_STRINGS, STANDARD_STRINGS, UKULELE_STRINGS } from "../src/pitch/notes";
+import {
+  BASS_STRINGS,
+  CELLO_STRINGS,
+  STANDARD_STRINGS,
+  UKULELE_STRINGS,
+  VIOLA_STRINGS,
+  VIOLIN_STRINGS,
+} from "../src/pitch/notes";
 
 describe("headstock layout", () => {
   it("places the six strings in player-facing 3+3 order", () => {
@@ -49,6 +58,22 @@ describe("headstock layout", () => {
     expect(BASS_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3]);
     expect(BASS_HEADSTOCK_STRINGS[0]!.thickness).toBeGreaterThan(BASS_HEADSTOCK_STRINGS[3]!.thickness);
     expect(BASS_STRINGS.map((string) => string.casual)).toEqual(["4 · E", "3 · A", "2 · D", "1 · G"]);
+  });
+
+  it("places bowed strings in player-facing 2+2 order", () => {
+    expect(BOWED_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3]);
+    expect(BOWED_HEADSTOCK_STRINGS.filter((string) => string.side === "left").map((string) => string.slot)).toEqual([
+      "bottom",
+      "top",
+    ]);
+    expect(BOWED_HEADSTOCK_STRINGS.filter((string) => string.side === "right").map((string) => string.slot)).toEqual([
+      "top",
+      "bottom",
+    ]);
+    expect(DOUBLE_BASS_HEADSTOCK_STRINGS[0]!.thickness).toBeGreaterThan(BOWED_HEADSTOCK_STRINGS[0]!.thickness);
+    expect(VIOLIN_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · D", "2 · A", "1 · E"]);
+    expect(VIOLA_STRINGS.map((string) => string.casual)).toEqual(["4 · C", "3 · G", "2 · D", "1 · A"]);
+    expect(CELLO_STRINGS.map((string) => string.casual)).toEqual(["4 · C", "3 · G", "2 · D", "1 · A"]);
   });
 });
 

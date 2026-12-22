@@ -234,23 +234,41 @@ button {
   align-items: stretch;
 }
 
-.picker-ukulele .peg-col {
+.picker-ukulele .peg-col,
+.picker-paired .peg-col {
   position: relative;
   padding: 0;
 }
 
-.picker-ukulele .string-btn {
+.picker-ukulele .string-btn,
+.picker-paired .string-btn {
   position: absolute;
   left: 0;
   right: 0;
 }
 
-.picker-ukulele .string-btn:first-child {
+.picker-ukulele .string-btn:first-child,
+.picker-paired .string-btn:first-child {
   top: calc(21.2% - 26px);
 }
 
-.picker-ukulele .string-btn:last-child {
+.picker-ukulele .string-btn:last-child,
+.picker-paired .string-btn:last-child {
   top: calc(54.1% - 26px);
+}
+
+.headstock-scroll {
+  fill: none;
+  stroke: #c4a574;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hs-gear {
+  fill: none;
+  stroke: #8a6a32;
+  stroke-width: 1.6;
+  stroke-dasharray: 2.2 1.6;
 }
 
 body[data-instrument="electric-guitar"] #app,
@@ -720,5 +738,23 @@ body[data-instrument="electric-guitar"] .headstock-svg {
 
   .brand {
     font-size: 22px;
+  }
+
+  .home .instrument-card {
+    min-height: 74px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .home .instrument-subcard {
+    min-height: 48px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .home .instrument-grid,
+  .home .instrument-group,
+  .home .instrument-submenu {
+    gap: 8px;
   }
 }

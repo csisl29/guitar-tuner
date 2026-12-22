@@ -5,6 +5,10 @@ import electric from "../electricguitar/index.html?raw";
 import classical from "../classicalguitar/index.html?raw";
 import bass from "../bassguitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
+import violin from "../violin/index.html?raw";
+import viola from "../viola/index.html?raw";
+import cello from "../cello/index.html?raw";
+import doublebass from "../doublebass/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import {
@@ -16,7 +20,7 @@ import {
 const GUITAR_DESCRIPTION =
   "Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar.";
 const HOME_DESCRIPTION =
-  "Free guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string.";
+  "Free guitar, ukulele, and bowed string tuners. No ads, no app needed. Choose an instrument, then play a string.";
 const ELECTRIC_DESCRIPTION =
   "Free electric guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your electric guitar.";
 const CLASSICAL_DESCRIPTION =
@@ -25,6 +29,14 @@ const BASS_DESCRIPTION =
   "Free bass guitar tuner for standard 4-string tuning. No ads, no app needed. Select a string, then pluck it on your bass.";
 const UKULELE_DESCRIPTION =
   "Free ukulele tuner for standard GCEA tuning. No ads, no app needed. Select a string, then pluck it on your ukulele.";
+const VIOLIN_DESCRIPTION =
+  "Free violin tuner for standard GDAE tuning. No ads, no app needed. Select a string, then bow or pluck it on your violin.";
+const VIOLA_DESCRIPTION =
+  "Free viola tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your viola.";
+const CELLO_DESCRIPTION =
+  "Free cello tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your cello.";
+const DOUBLE_BASS_DESCRIPTION =
+  "Free double bass tuner for standard EADG tuning. No ads, no app needed. Select a string, then bow or pluck it on your double bass.";
 
 describe("SEO files and share metadata", () => {
   it("publishes robots.txt and a production sitemap for every page", () => {
@@ -39,6 +51,10 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/classicalguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/bassguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/ukulele/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/violin/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/viola/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/cello/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/doublebass/</loc>");
     expect(sitemap).not.toContain("/dev/");
   });
 
@@ -61,8 +77,20 @@ describe("SEO files and share metadata", () => {
     expect(bass).toContain('"name": "Bass Guitar Tuner"');
     expect(bass).toContain('"url": "https://adfreetuner.com/bassguitar/"');
     expect(bass).toContain(`"description": "${BASS_DESCRIPTION}"`);
+    expect(violin).toContain('"name": "Violin Tuner"');
+    expect(violin).toContain('"url": "https://adfreetuner.com/violin/"');
+    expect(violin).toContain(`"description": "${VIOLIN_DESCRIPTION}"`);
+    expect(viola).toContain('"name": "Viola Tuner"');
+    expect(viola).toContain('"url": "https://adfreetuner.com/viola/"');
+    expect(viola).toContain(`"description": "${VIOLA_DESCRIPTION}"`);
+    expect(cello).toContain('"name": "Cello Tuner"');
+    expect(cello).toContain('"url": "https://adfreetuner.com/cello/"');
+    expect(cello).toContain(`"description": "${CELLO_DESCRIPTION}"`);
+    expect(doublebass).toContain('"name": "Double Bass Tuner"');
+    expect(doublebass).toContain('"url": "https://adfreetuner.com/doublebass/"');
+    expect(doublebass).toContain(`"description": "${DOUBLE_BASS_DESCRIPTION}"`);
 
-    for (const html of [home, guitar, electric, classical, bass, ukulele]) {
+    for (const html of [home, guitar, electric, classical, bass, ukulele, violin, viola, cello, doublebass]) {
       expect(html).toContain('<script type="application/ld+json">');
       expect(html).toContain('"@type": "WebApplication"');
       expect(html).toContain('"applicationCategory": "MusicApplication"');

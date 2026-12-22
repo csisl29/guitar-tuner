@@ -69,7 +69,41 @@ export const BASS_STRINGS: readonly BassString[] = [
   { number: 1, name: "G", octave: 2, midi: 43, label: "G2", spoken: "1st string", casual: "1 · G" },
 ];
 
-export type TunerString = GuitarString | UkuleleString | BassString;
+export interface BowedString {
+  number: 1 | 2 | 3 | 4;
+  name: string;
+  octave: number;
+  midi: number;
+  label: string;
+  spoken: string;
+  casual: string;
+}
+
+/** Violin, low to high: G3 D4 A4 E5. */
+export const VIOLIN_STRINGS: readonly BowedString[] = [
+  { number: 4, name: "G", octave: 3, midi: 55, label: "G3", spoken: "4th string", casual: "4 · G" },
+  { number: 3, name: "D", octave: 4, midi: 62, label: "D4", spoken: "3rd string", casual: "3 · D" },
+  { number: 2, name: "A", octave: 4, midi: 69, label: "A4", spoken: "2nd string", casual: "2 · A" },
+  { number: 1, name: "E", octave: 5, midi: 76, label: "E5", spoken: "1st string", casual: "1 · E" },
+];
+
+/** Viola, low to high: C3 G3 D4 A4. */
+export const VIOLA_STRINGS: readonly BowedString[] = [
+  { number: 4, name: "C", octave: 3, midi: 48, label: "C3", spoken: "4th string", casual: "4 · C" },
+  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
+  { number: 2, name: "D", octave: 4, midi: 62, label: "D4", spoken: "2nd string", casual: "2 · D" },
+  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
+];
+
+/** Cello, low to high: C2 G2 D3 A3. */
+export const CELLO_STRINGS: readonly BowedString[] = [
+  { number: 4, name: "C", octave: 2, midi: 36, label: "C2", spoken: "4th string", casual: "4 · C" },
+  { number: 3, name: "G", octave: 2, midi: 43, label: "G2", spoken: "3rd string", casual: "3 · G" },
+  { number: 2, name: "D", octave: 3, midi: 50, label: "D3", spoken: "2nd string", casual: "2 · D" },
+  { number: 1, name: "A", octave: 3, midi: 57, label: "A3", spoken: "1st string", casual: "1 · A" },
+];
+
+export type TunerString = GuitarString | UkuleleString | BassString | BowedString;
 
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;
