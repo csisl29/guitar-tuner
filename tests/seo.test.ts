@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
 import guitar from "../acousticguitar/index.html?raw";
+import electric from "../electricguitar/index.html?raw";
+import classical from "../classicalguitar/index.html?raw";
+import bass from "../bassguitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
@@ -13,12 +16,18 @@ import {
 const GUITAR_DESCRIPTION =
   "Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar.";
 const HOME_DESCRIPTION =
-  "Free acoustic guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string.";
+  "Free guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string.";
+const ELECTRIC_DESCRIPTION =
+  "Free electric guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your electric guitar.";
+const CLASSICAL_DESCRIPTION =
+  "Free classical guitar tuner for standard nylon tuning. No ads, no app needed. Select a string, then pluck it on your classical guitar.";
+const BASS_DESCRIPTION =
+  "Free bass guitar tuner for standard 4-string tuning. No ads, no app needed. Select a string, then pluck it on your bass.";
 const UKULELE_DESCRIPTION =
   "Free ukulele tuner for standard GCEA tuning. No ads, no app needed. Select a string, then pluck it on your ukulele.";
 
 describe("SEO files and share metadata", () => {
-  it("publishes robots.txt and a production sitemap for all three pages", () => {
+  it("publishes robots.txt and a production sitemap for every page", () => {
     expect(robots).toContain("User-agent: *");
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Disallow: /dev/");
@@ -26,6 +35,9 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(sitemap).toContain("<loc>https://adfreetuner.com/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/acousticguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/electricguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/classicalguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/bassguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/ukulele/</loc>");
     expect(sitemap).not.toContain("/dev/");
   });
@@ -40,8 +52,17 @@ describe("SEO files and share metadata", () => {
     expect(ukulele).toContain('"name": "Ukulele Tuner"');
     expect(ukulele).toContain('"url": "https://adfreetuner.com/ukulele/"');
     expect(ukulele).toContain(`"description": "${UKULELE_DESCRIPTION}"`);
+    expect(electric).toContain('"name": "Electric Guitar Tuner"');
+    expect(electric).toContain('"url": "https://adfreetuner.com/electricguitar/"');
+    expect(electric).toContain(`"description": "${ELECTRIC_DESCRIPTION}"`);
+    expect(classical).toContain('"name": "Classical Guitar Tuner"');
+    expect(classical).toContain('"url": "https://adfreetuner.com/classicalguitar/"');
+    expect(classical).toContain(`"description": "${CLASSICAL_DESCRIPTION}"`);
+    expect(bass).toContain('"name": "Bass Guitar Tuner"');
+    expect(bass).toContain('"url": "https://adfreetuner.com/bassguitar/"');
+    expect(bass).toContain(`"description": "${BASS_DESCRIPTION}"`);
 
-    for (const html of [home, guitar, ukulele]) {
+    for (const html of [home, guitar, electric, classical, bass, ukulele]) {
       expect(html).toContain('<script type="application/ld+json">');
       expect(html).toContain('"@type": "WebApplication"');
       expect(html).toContain('"applicationCategory": "MusicApplication"');

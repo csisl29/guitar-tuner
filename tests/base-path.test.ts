@@ -24,6 +24,9 @@ describe("Vite base path", () => {
     expect(config.build?.rollupOptions?.input).toEqual({
       main: "index.html",
       acousticguitar: "acousticguitar/index.html",
+      electricguitar: "electricguitar/index.html",
+      classicalguitar: "classicalguitar/index.html",
+      bassguitar: "bassguitar/index.html",
       ukulele: "ukulele/index.html",
     });
   });
