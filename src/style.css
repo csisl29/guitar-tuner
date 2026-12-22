@@ -326,7 +326,7 @@ button {
 }
 
 .home .footer {
-  margin-top: auto;
+  margin-top: 8px;
   padding-top: 8px;
   padding-bottom: 4px;
   gap: 8px;
@@ -812,14 +812,16 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
 }
 
 .start-btn {
-  background: linear-gradient(180deg, #f3d08a 0%, #e4b15a 52%, #c99645 100%);
-  color: #1a140c;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0c1016;
+  color: var(--text);
 }
 
 .start-btn.listening {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
   background: #1a160e;
-  color: var(--gold);
-  border: 1px solid var(--gold);
 }
 
 .note-hz {
@@ -957,9 +959,9 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
   }
 
   .home .instrument-card {
-    min-height: 54px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    min-height: 52px;
+    padding-top: 5px;
+    padding-bottom: 5px;
   }
 
   .home .instrument-subcard {
@@ -969,6 +971,7 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
   }
 
   .home .footer {
+    margin-top: 8px;
     padding-top: 6px;
     padding-bottom: 2px;
     gap: 6px;

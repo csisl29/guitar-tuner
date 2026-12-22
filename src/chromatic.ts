@@ -160,8 +160,9 @@ function hideMicPicker(): void {
 }
 
 function setListeningUi(listening: boolean): void {
-  startBtn.hidden = listening;
+  startBtn.hidden = false;
   startBtn.classList.toggle("listening", listening);
+  startBtn.setAttribute("aria-pressed", listening ? "true" : "false");
   startBtn.textContent = listening ? "Listening" : "Start";
   stopBtn.hidden = !listening;
   meterPrompt.hidden = listening;
