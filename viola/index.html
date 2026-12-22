@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tuner" />
+    <meta
+      name="description"
+      content="Free viola tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your viola."
+    />
+    <meta property="og:title" content="Viola Tuner — Free Forever, No Ads, No App Needed" />
+    <meta
+      property="og:description"
+      content="Free viola tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your viola."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adfreetuner.com/viola/" />
+    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Viola Tuner — Free forever, no ads, no app needed" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Viola Tuner — Free Forever, No Ads, No App Needed" />
+    <meta
+      name="twitter:description"
+      content="Free viola tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your viola."
+    />
+    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Viola Tuner",
+        "url": "https://adfreetuner.com/viola/",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free viola tuner for standard CGDA tuning. No ads, no app needed. Select a string, then bow or pluck it on your viola."
+      }
+    </script>
+    <link rel="canonical" href="https://adfreetuner.com/viola/" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <title>Viola Tuner — Free Forever, No Ads, No App Needed</title>
+  </head>
+  <body data-instrument="viola">
+    <div id="app">
+      <header class="top">
+        <a class="back-link" href="../">← All instruments</a>
+        <h1 class="brand">Viola Tuner</h1>
+        <p class="tagline">Free forever · No ads · No sign-ups · No app needed</p>
+      </header>
+
+      <div class="picker picker-paired" aria-label="Viola strings">
+        <div class="peg-col peg-col-left">
+          <button class="string-btn" data-index="1" type="button">
+            <span class="string-casual">3 · G</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="0" type="button">
+            <span class="string-casual">4 · C</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <div id="headstock" class="headstock"></div>
+
+        <div class="peg-col peg-col-right">
+          <button class="string-btn" data-index="2" type="button">
+            <span class="string-casual">2 · D</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="3" type="button">
+            <span class="string-casual">1 · A</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="note-block" id="note-block" aria-live="polite">
+        <div class="note-row">
+          <span id="note-name" class="note-name idle">—</span>
+        </div>
+        <p id="string-label" class="string-label"></p>
+      </div>
+
+      <div class="meter-wrap">
+        <p id="meter-prompt" class="meter-prompt">Select a string above, then bow or pluck it on your viola</p>
+        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
+        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
+      </div>
+
+      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
+      <label id="mic-picker" class="mic-picker" hidden>
+        <span>Mic</span>
+        <select id="mic-select" aria-label="Microphone"></select>
+      </label>
+      <p id="error" class="error" hidden></p>
+
+      <footer class="footer">
+        <ul class="footnote-list">
+          <li>Works best on phones. On Windows, turn off <span class="nowrap">Mic Audio Enhancements</span> if notes cut out.</li>
+          <li>
+            Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span>
+          </li>
+        </ul>
+        <p class="donate-note">
+          Enjoy using the tuner?
+          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

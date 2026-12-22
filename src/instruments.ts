@@ -1,7 +1,10 @@
 import {
   BASS_STRINGS,
+  CELLO_STRINGS,
   STANDARD_STRINGS,
   UKULELE_STRINGS,
+  VIOLA_STRINGS,
+  VIOLIN_STRINGS,
   type TunerString,
 } from "./pitch/notes";
 import {
@@ -9,8 +12,15 @@ import {
   BASS_BUFFER_SIZE,
   BASS_MAX_FREQUENCY,
   BASS_MIN_FREQUENCY,
+  CELLO_BUFFER_SIZE,
+  CELLO_MAX_FREQUENCY,
+  CELLO_MIN_FREQUENCY,
   DEFAULT_MAX_FREQUENCY,
   DEFAULT_MIN_FREQUENCY,
+  VIOLA_MAX_FREQUENCY,
+  VIOLA_MIN_FREQUENCY,
+  VIOLIN_MAX_FREQUENCY,
+  VIOLIN_MIN_FREQUENCY,
 } from "./pitch/detect";
 
 export type InstrumentId =
@@ -18,7 +28,11 @@ export type InstrumentId =
   | "electric-guitar"
   | "classical-guitar"
   | "bass-guitar"
-  | "ukulele";
+  | "ukulele"
+  | "violin"
+  | "viola"
+  | "cello"
+  | "double-bass";
 
 export interface InstrumentConfig {
   id: InstrumentId;
@@ -36,12 +50,23 @@ export interface InstrumentConfig {
 export const GUITAR_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2]);
 export const UKULELE_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const BASS_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2, 3]);
+export const VIOLIN_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const VIOLA_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const CELLO_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1]);
 
 const GUITAR_DETECTION = {
   minFrequency: DEFAULT_MIN_FREQUENCY,
   maxFrequency: DEFAULT_MAX_FREQUENCY,
   bufferSize: ANALYSIS_BUFFER_SIZE,
   highpassHz: 55,
+  lowpassHz: 1200,
+} as const;
+
+const BASS_DETECTION = {
+  minFrequency: BASS_MIN_FREQUENCY,
+  maxFrequency: BASS_MAX_FREQUENCY,
+  bufferSize: BASS_BUFFER_SIZE,
+  highpassHz: 22,
   lowpassHz: 1200,
 } as const;
 
@@ -76,11 +101,7 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     foldIndexes: BASS_FOLD_INDEXES,
     idlePrompt: "Select a string above, then pluck it on your bass",
     pickerLabel: "Bass strings",
-    minFrequency: BASS_MIN_FREQUENCY,
-    maxFrequency: BASS_MAX_FREQUENCY,
-    bufferSize: BASS_BUFFER_SIZE,
-    highpassHz: 22,
-    lowpassHz: 1200,
+    ...BASS_DETECTION,
   },
   ukulele: {
     id: "ukulele",
@@ -89,6 +110,50 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     idlePrompt: "Select a string above, then pluck it on your ukulele",
     pickerLabel: "Ukulele strings",
     ...GUITAR_DETECTION,
+  },
+  violin: {
+    id: "violin",
+    strings: VIOLIN_STRINGS,
+    foldIndexes: VIOLIN_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then bow or pluck it on your violin",
+    pickerLabel: "Violin strings",
+    minFrequency: VIOLIN_MIN_FREQUENCY,
+    maxFrequency: VIOLIN_MAX_FREQUENCY,
+    bufferSize: ANALYSIS_BUFFER_SIZE,
+    highpassHz: 55,
+    lowpassHz: 1200,
+  },
+  viola: {
+    id: "viola",
+    strings: VIOLA_STRINGS,
+    foldIndexes: VIOLA_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then bow or pluck it on your viola",
+    pickerLabel: "Viola strings",
+    minFrequency: VIOLA_MIN_FREQUENCY,
+    maxFrequency: VIOLA_MAX_FREQUENCY,
+    bufferSize: ANALYSIS_BUFFER_SIZE,
+    highpassHz: 55,
+    lowpassHz: 1200,
+  },
+  cello: {
+    id: "cello",
+    strings: CELLO_STRINGS,
+    foldIndexes: CELLO_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then bow or pluck it on your cello",
+    pickerLabel: "Cello strings",
+    minFrequency: CELLO_MIN_FREQUENCY,
+    maxFrequency: CELLO_MAX_FREQUENCY,
+    bufferSize: CELLO_BUFFER_SIZE,
+    highpassHz: 32,
+    lowpassHz: 1200,
+  },
+  "double-bass": {
+    id: "double-bass",
+    strings: BASS_STRINGS,
+    foldIndexes: BASS_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then bow or pluck it on your double bass",
+    pickerLabel: "Double bass strings",
+    ...BASS_DETECTION,
   },
 };
 
