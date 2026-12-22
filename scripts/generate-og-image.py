@@ -43,7 +43,7 @@ def main() -> None:
 
     draw.text(
         (92, 196),
-        "Free forever  ·  No ads  ·  No sign-ups  ·  No app needed",
+        "Free forever  ·  No ads  ·  No sign-ups  ·  No app  ·  Just tune",
         font=font("Inter-Medium.ttf", 28),
         fill=MUTED,
     )

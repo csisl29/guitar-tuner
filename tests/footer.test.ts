@@ -25,10 +25,10 @@ describe("header, footer, and share tags", () => {
     expect(home).toContain("Ad-Free");
     expect(home).toContain(">Tuner</span>");
     expect(home).toContain('class="brand brand-lockup"');
-    expect(home).toContain("Free forever · No ads · No sign-ups · No app needed");
+    expect(home).toContain("Free forever · No ads · No sign-ups · No app · Just tune");
     expect(home).toContain("Select an instrument");
-    expect(guitar).toContain("Free forever · No ads · No sign-ups · No app needed");
-    expect(ukulele).toContain("Free forever · No ads · No sign-ups · No app needed");
+    expect(guitar).toContain("Free forever · No ads · No sign-ups · No app · Just tune");
+    expect(ukulele).toContain("Free forever · No ads · No sign-ups · No app · Just tune");
     expect(home).toContain('id="guitar-toggle"');
     expect(home).toContain('aria-expanded="false"');
     expect(home).toContain('aria-controls="guitar-panel"');
