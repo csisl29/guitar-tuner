@@ -2,6 +2,11 @@ import { defineConfig, type Plugin } from "vitest/config";
 
 const DEFAULT_BASE_PATH = "/";
 
+export const MANIFEST_NAME = "Ad-Free Tuner";
+export const MANIFEST_SHORT_NAME = "Tuner";
+export const MANIFEST_DESCRIPTION =
+  "Free guitar, bass, ukulele, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed.";
+
 export function normalizeBasePath(value: string | undefined): string {
   const raw = (value ?? "").trim() || DEFAULT_BASE_PATH;
   const withLeading = raw.startsWith("/") ? raw : `/${raw}`;
@@ -10,9 +15,9 @@ export function normalizeBasePath(value: string | undefined): string {
 
 function manifestFor(base: string): Record<string, unknown> {
   return {
-    name: "Ad-Free Tuner",
-    short_name: "Tuner",
-    description: "Free guitar, ukulele, bowed, and folk string tuners. No ads, no app needed.",
+    name: MANIFEST_NAME,
+    short_name: MANIFEST_SHORT_NAME,
+    description: MANIFEST_DESCRIPTION,
     id: base,
     start_url: base,
     scope: base,
