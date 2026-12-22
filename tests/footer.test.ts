@@ -7,7 +7,9 @@ describe("header, footer, and share tags", () => {
   it("uses a landing page with two instrument cards", () => {
     expect(home).toContain("<title>Ad-Free Tuner — Free Forever, No Ads, No App Needed</title>");
     expect(home).toContain(">Ad-Free Tuner</h1>");
-    expect(home).toContain("Free forever · No ads · No app needed");
+    expect(home).toContain("Free forever · No ads · No sign-ups · No app needed");
+    expect(guitar).toContain("Free forever · No ads · No sign-ups · No app needed");
+    expect(ukulele).toContain("Free forever · No ads · No sign-ups · No app needed");
     expect(home).toContain('href="./acousticguitar/"');
     expect(home).toContain("Acoustic Guitar");
     expect(home).toContain("Standard · E A D G B E");
