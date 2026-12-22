@@ -13,6 +13,11 @@ import mandolin from "../mandolin/index.html?raw";
 import banjo from "../banjo/index.html?raw";
 import tenorbanjo from "../tenorbanjo/index.html?raw";
 import bouzouki from "../bouzouki/index.html?raw";
+import twelve from "../12stringguitar/index.html?raw";
+import seven from "../7stringguitar/index.html?raw";
+import baritone from "../baritoneguitar/index.html?raw";
+import fivebass from "../5stringbass/index.html?raw";
+import chromatic from "../chromatic/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import {
@@ -49,6 +54,16 @@ const TENOR_BANJO_DESCRIPTION =
   "Free tenor banjo tuner for standard CGDA tuning. No ads, no app needed. Select a string, then pluck it on your tenor banjo.";
 const BOUZOUKI_DESCRIPTION =
   "Free Irish bouzouki tuner for standard GDAD tuning. No ads, no app needed. Select a string, then pluck it on your bouzouki.";
+const TWELVE_DESCRIPTION =
+  "Free 12-string guitar tuner for standard EADGBE courses. No ads, no app needed. Select a course, then pluck it on your 12-string guitar.";
+const SEVEN_DESCRIPTION =
+  "Free 7-string guitar tuner for standard BEADGBE tuning. No ads, no app needed. Select a string, then pluck it on your 7-string guitar.";
+const BARITONE_DESCRIPTION =
+  "Free baritone guitar tuner for standard BEADF#B tuning. No ads, no app needed. Select a string, then pluck it on your baritone guitar.";
+const FIVE_BASS_DESCRIPTION =
+  "Free 5-string bass tuner for standard BEADG tuning. No ads, no app needed. Select a string, then pluck it on your 5-string bass.";
+const CHROMATIC_DESCRIPTION =
+  "Free chromatic tuner for any instrument, winds, brass, and voice. No ads, no app needed. Tap Start, then play or sing any note.";
 
 describe("SEO files and share metadata", () => {
   it("publishes robots.txt and a production sitemap for every page", () => {
@@ -62,6 +77,10 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/electricguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/classicalguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/bassguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/12stringguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/7stringguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/baritoneguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/5stringbass/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/ukulele/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/violin/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/viola/</loc>");
@@ -71,6 +90,7 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/banjo/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/tenorbanjo/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/bouzouki/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/chromatic/</loc>");
     expect(sitemap).not.toContain("/dev/");
   });
 
@@ -117,8 +137,23 @@ describe("SEO files and share metadata", () => {
     expect(bouzouki).toContain('"name": "Irish Bouzouki Tuner"');
     expect(bouzouki).toContain('"url": "https://adfreetuner.com/bouzouki/"');
     expect(bouzouki).toContain(`"description": "${BOUZOUKI_DESCRIPTION}"`);
+    expect(twelve).toContain('"name": "12-String Guitar Tuner"');
+    expect(twelve).toContain('"url": "https://adfreetuner.com/12stringguitar/"');
+    expect(twelve).toContain(`"description": "${TWELVE_DESCRIPTION}"`);
+    expect(seven).toContain('"name": "7-String Guitar Tuner"');
+    expect(seven).toContain('"url": "https://adfreetuner.com/7stringguitar/"');
+    expect(seven).toContain(`"description": "${SEVEN_DESCRIPTION}"`);
+    expect(baritone).toContain('"name": "Baritone Guitar Tuner"');
+    expect(baritone).toContain('"url": "https://adfreetuner.com/baritoneguitar/"');
+    expect(baritone).toContain(`"description": "${BARITONE_DESCRIPTION}"`);
+    expect(fivebass).toContain('"name": "5-String Bass Tuner"');
+    expect(fivebass).toContain('"url": "https://adfreetuner.com/5stringbass/"');
+    expect(fivebass).toContain(`"description": "${FIVE_BASS_DESCRIPTION}"`);
+    expect(chromatic).toContain('"name": "Chromatic Tuner"');
+    expect(chromatic).toContain('"url": "https://adfreetuner.com/chromatic/"');
+    expect(chromatic).toContain(`"description": "${CHROMATIC_DESCRIPTION}"`);
 
-    for (const html of [home, guitar, electric, classical, bass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki]) {
+    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
       expect(html).toContain('<script type="application/ld+json">');
       expect(html).toContain('"@type": "WebApplication"');
       expect(html).toContain('"applicationCategory": "MusicApplication"');

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tuner" />
+    <meta name="description" content="Free chromatic tuner for any instrument, winds, brass, and voice. No ads, no app needed. Tap Start, then play or sing any note." />
+    <meta property="og:title" content="Chromatic Tuner — Free Forever, No Ads, No App Needed" />
+    <meta property="og:description" content="Free chromatic tuner for any instrument, winds, brass, and voice. No ads, no app needed. Tap Start, then play or sing any note." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adfreetuner.com/chromatic/" />
+    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chromatic Tuner — Free forever, no ads, no app needed" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chromatic Tuner — Free Forever, No Ads, No App Needed" />
+    <meta name="twitter:description" content="Free chromatic tuner for any instrument, winds, brass, and voice. No ads, no app needed. Tap Start, then play or sing any note." />
+    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chromatic Tuner",
+        "url": "https://adfreetuner.com/chromatic/",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free chromatic tuner for any instrument, winds, brass, and voice. No ads, no app needed. Tap Start, then play or sing any note."
+      }
+    </script>
+    <link rel="canonical" href="https://adfreetuner.com/chromatic/" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <title>Chromatic Tuner — Free Forever, No Ads, No App Needed</title>
+  </head>
+  <body data-instrument="chromatic">
+    <div id="app">
+      <header class="top">
+        <a class="back-link" href="../">← All instruments</a>
+        <h1 class="brand">Chromatic <span class="brand-tuner">Tuner</span></h1>
+        <p class="tagline">Free forever · No ads · No sign-ups · No app needed</p>
+      </header>
+
+      <button id="start-btn" class="start-btn" type="button">Start</button>
+
+      <div class="note-block" id="note-block" aria-live="polite">
+        <div class="note-row">
+          <span id="note-name" class="note-name idle">—</span>
+          <span id="note-check" class="note-check" aria-hidden="true">✓</span>
+        </div>
+        <p id="note-hz" class="note-hz"></p>
+      </div>
+
+      <div class="meter-wrap">
+        <p id="meter-prompt" class="meter-prompt">Tap Start, then play or sing any note</p>
+        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
+        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
+      </div>
+
+      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
+      <label id="mic-picker" class="mic-picker" hidden>
+        <span>Mic</span>
+        <select id="mic-select" aria-label="Microphone"></select>
+      </label>
+      <p id="error" class="error" hidden></p>
+
+      <footer class="footer">
+        <ul class="footnote-list">
+          <li>Works best on phones. On Windows, turn off <span class="nowrap">Mic Audio Enhancements</span> if notes cut out.</li>
+          <li>
+            Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span>
+          </li>
+        </ul>
+        <p class="donate-note">
+          Enjoy using the tuner?
+          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/chromatic.ts"></script>
+  </body>
+</html>

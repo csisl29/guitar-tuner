@@ -20,6 +20,18 @@ export const VIOLA_MAX_FREQUENCY = 900;
 export const CELLO_MIN_FREQUENCY = 42;
 export const CELLO_MAX_FREQUENCY = 500;
 export const CELLO_BUFFER_SIZE = 8192;
+/** 7-string and baritone B1 is 61.74 Hz; a flat note can sit near 42 Hz. */
+export const LOW_B_MIN_FREQUENCY = 42;
+export const LOW_B_BUFFER_SIZE = 8192;
+/** 5-string bass B0 is 30.87 Hz; a flat note can sit near 24 Hz. */
+export const FIVE_STRING_BASS_MIN_FREQUENCY = 24;
+export const FIVE_STRING_BASS_BUFFER_SIZE = 8192;
+/** Chromatic covers C1 (~32.7 Hz) through B6 (~1975.5 Hz). */
+export const CHROMATIC_MIN_FREQUENCY = 32;
+export const CHROMATIC_MAX_FREQUENCY = 2000;
+export const CHROMATIC_BUFFER_SIZE = 8192;
+export const CHROMATIC_HIGHPASS_HZ = 22;
+export const CHROMATIC_LOWPASS_HZ = 2500;
 /** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
 export const NORMALIZE_MIN_RMS = 0.0012;
 export const NORMALIZE_TARGET_RMS = 0.08;
