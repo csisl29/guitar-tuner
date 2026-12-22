@@ -5,7 +5,9 @@ import {
   detectPitch,
   normalizeForDetection,
 } from "../pitch/detect";
-import { matchGuitarString, type StringMatch } from "../pitch/match";
+import { GUITAR_FOLD_INDEXES } from "../instruments";
+import { matchSelectedString, type StringMatch } from "../pitch/match";
+import { STANDARD_STRINGS, type TunerString } from "../pitch/notes";
 import { OnsetSettler } from "../pitch/onset";
 import { NoiseGate, PitchSmoother } from "../pitch/smooth";
 
@@ -39,6 +41,8 @@ export class TunerEngine {
   private running = false;
   private deviceId: string | undefined;
   private lockedIndex: number | null = null;
+  private strings: readonly TunerString[] = STANDARD_STRINGS;
+  private foldIndexes: ReadonlySet<number> = GUITAR_FOLD_INDEXES;
   private a4 = 440;
   private lastMatch: StringMatch | null = null;
   private lastFrequency: number | null = null;
@@ -62,6 +66,13 @@ export class TunerEngine {
 
   setLockedIndex(index: number | null): void {
     this.lockedIndex = index;
+    this.smoother.reset();
+    this.onset.reset();
+  }
+
+  setInstrument(strings: readonly TunerString[], foldIndexes: ReadonlySet<number>): void {
+    this.strings = strings;
+    this.foldIndexes = foldIndexes;
     this.smoother.reset();
     this.onset.reset();
   }
@@ -236,7 +247,13 @@ export class TunerEngine {
     }
 
     const stableFrequency = this.smoother.pushFrequency(pitch.frequency);
-    const match = matchGuitarString(stableFrequency, this.a4, this.lockedIndex);
+    const match = matchSelectedString(
+      stableFrequency,
+      this.a4,
+      this.lockedIndex,
+      this.strings,
+      this.foldIndexes,
+    );
     if (!match) {
       this.emitHeld(now, rms);
       return;
