@@ -10,9 +10,9 @@ export function normalizeBasePath(value: string | undefined): string {
 
 function manifestFor(base: string): Record<string, unknown> {
   return {
-    name: "Acoustic Guitar Tuner",
+    name: "Ad-Free Tuner",
     short_name: "Tuner",
-    description: "Free acoustic guitar tuner. No ads, no app needed.",
+    description: "Free acoustic guitar and ukulele tuners. No ads, no app needed.",
     id: base,
     start_url: base,
     scope: base,
@@ -115,6 +115,13 @@ export default defineConfig({
   build: {
     target: "es2022",
     sourcemap: false,
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        acousticguitar: "acousticguitar/index.html",
+        ukulele: "ukulele/index.html",
+      },
+    },
   },
   test: {
     environment: "node",

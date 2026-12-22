@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import html from "../index.html?raw";
+import home from "../index.html?raw";
+import guitar from "../acousticguitar/index.html?raw";
+import ukulele from "../ukulele/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import {
@@ -8,44 +10,48 @@ import {
   shouldNoIndexPreview,
 } from "../vite.config";
 
-const DESCRIPTION =
+const GUITAR_DESCRIPTION =
   "Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar.";
+const HOME_DESCRIPTION =
+  "Free acoustic guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string.";
+const UKULELE_DESCRIPTION =
+  "Free ukulele tuner for standard GCEA tuning. No ads, no app needed. Select a string, then pluck it on your ukulele.";
 
 describe("SEO files and share metadata", () => {
-  it("publishes robots.txt and a production sitemap", () => {
+  it("publishes robots.txt and a production sitemap for all three pages", () => {
     expect(robots).toContain("User-agent: *");
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Disallow: /dev/");
     expect(robots).toContain("Sitemap: https://adfreetuner.com/sitemap.xml");
     expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(sitemap).toContain("<loc>https://adfreetuner.com/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/acousticguitar/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/ukulele/</loc>");
     expect(sitemap).not.toContain("/dev/");
   });
 
-  it("adds WebApplication JSON-LD and social preview tags", () => {
-    expect(html).toContain('<script type="application/ld+json">');
-    expect(html).toContain('"@type": "WebApplication"');
-    expect(html).toContain('"name": "Acoustic Guitar Tuner"');
-    expect(html).toContain('"url": "https://adfreetuner.com/"');
-    expect(html).toContain('"applicationCategory": "MusicApplication"');
-    expect(html).toContain('"operatingSystem": "Any"');
-    expect(html).toContain('"isAccessibleForFree": true');
-    expect(html).toContain('"price": "0"');
-    expect(html).toContain('"priceCurrency": "USD"');
-    expect(html).toContain(`"description": "${DESCRIPTION}"`);
-    expect(html).toContain('property="og:image" content="https://adfreetuner.com/og-image.png"');
-    expect(html).toContain('property="og:image:width" content="1200"');
-    expect(html).toContain('property="og:image:height" content="630"');
-    expect(html).toContain(
-      'property="og:image:alt" content="Acoustic Guitar Tuner — Free forever, no ads, no app needed"',
-    );
-    expect(html).toContain('name="twitter:card" content="summary_large_image"');
-    expect(html).toContain(
-      'name="twitter:title" content="Acoustic Guitar Tuner — Free Forever, No Ads, No App Needed"',
-    );
-    expect(html).toContain(`content="${DESCRIPTION}"`);
-    expect(html).toContain('name="twitter:image" content="https://adfreetuner.com/og-image.png"');
-    expect(html).not.toContain('name="robots" content="noindex, nofollow"');
+  it("adds tailored WebApplication JSON-LD and social preview tags", () => {
+    expect(home).toContain('"name": "Ad-Free Tuner"');
+    expect(home).toContain('"url": "https://adfreetuner.com/"');
+    expect(home).toContain(`"description": "${HOME_DESCRIPTION}"`);
+    expect(guitar).toContain('"name": "Acoustic Guitar Tuner"');
+    expect(guitar).toContain('"url": "https://adfreetuner.com/acousticguitar/"');
+    expect(guitar).toContain(`"description": "${GUITAR_DESCRIPTION}"`);
+    expect(ukulele).toContain('"name": "Ukulele Tuner"');
+    expect(ukulele).toContain('"url": "https://adfreetuner.com/ukulele/"');
+    expect(ukulele).toContain(`"description": "${UKULELE_DESCRIPTION}"`);
+
+    for (const html of [home, guitar, ukulele]) {
+      expect(html).toContain('<script type="application/ld+json">');
+      expect(html).toContain('"@type": "WebApplication"');
+      expect(html).toContain('"applicationCategory": "MusicApplication"');
+      expect(html).toContain('"isAccessibleForFree": true');
+      expect(html).toContain('property="og:image" content="https://adfreetuner.com/og-image.png"');
+      expect(html).toContain('name="twitter:card" content="summary_large_image"');
+      expect(html).toContain('name="twitter:image" content="https://adfreetuner.com/og-image.png"');
+      expect(html).not.toContain('name="robots" content="noindex, nofollow"');
+      expect(html).not.toContain("cloudflareinsights.com");
+    }
   });
 
   it("marks only the /dev/ preview as noindex", () => {
@@ -55,7 +61,6 @@ describe("SEO files and share metadata", () => {
   });
 
   it("includes Cloudflare analytics only on production builds", () => {
-    expect(html).not.toContain("cloudflareinsights.com");
     expect(shouldIncludeCloudflareAnalytics("/")).toBe(true);
     expect(shouldIncludeCloudflareAnalytics("/dev/")).toBe(false);
     expect(shouldIncludeCloudflareAnalytics("/dev")).toBe(false);

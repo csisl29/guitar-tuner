@@ -18,4 +18,13 @@ describe("Vite base path", () => {
     expect(normalizeBasePath("/dev/")).toBe("/dev/");
     expect(normalizeBasePath("/dev")).toBe("/dev/");
   });
+
+  it("builds the three instrument pages", async () => {
+    const config = (await import("../vite.config")).default;
+    expect(config.build?.rollupOptions?.input).toEqual({
+      main: "index.html",
+      acousticguitar: "acousticguitar/index.html",
+      ukulele: "ukulele/index.html",
+    });
+  });
 });

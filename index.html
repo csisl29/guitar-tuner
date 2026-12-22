@@ -14,31 +14,31 @@
     <meta name="apple-mobile-web-app-title" content="Tuner" />
     <meta
       name="description"
-      content="Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar."
+      content="Free acoustic guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string."
     />
-    <meta property="og:title" content="Acoustic Guitar Tuner — Free Forever, No Ads, No App Needed" />
+    <meta property="og:title" content="Ad-Free Tuner — Free Forever, No Ads, No App Needed" />
     <meta
       property="og:description"
-      content="Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar."
+      content="Free acoustic guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://adfreetuner.com/" />
     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Acoustic Guitar Tuner — Free forever, no ads, no app needed" />
+    <meta property="og:image:alt" content="Ad-Free Tuner — Free forever, no ads, no app needed" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Acoustic Guitar Tuner — Free Forever, No Ads, No App Needed" />
+    <meta name="twitter:title" content="Ad-Free Tuner — Free Forever, No Ads, No App Needed" />
     <meta
       name="twitter:description"
-      content="Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar."
+      content="Free acoustic guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string."
     />
     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Acoustic Guitar Tuner",
+        "name": "Ad-Free Tuner",
         "url": "https://adfreetuner.com/",
         "applicationCategory": "MusicApplication",
         "operatingSystem": "Any",
@@ -48,75 +48,32 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free acoustic guitar tuner for standard tuning. No ads, no app needed. Select a string, then pluck it on your guitar."
+        "description": "Free acoustic guitar and ukulele tuners. No ads, no app needed. Choose an instrument, then pluck a string."
       }
     </script>
     <link rel="canonical" href="https://adfreetuner.com/" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <title>Acoustic Guitar Tuner — Free Forever, No Ads, No App Needed</title>
+    <title>Ad-Free Tuner — Free Forever, No Ads, No App Needed</title>
   </head>
   <body>
-    <div id="app">
+    <div id="app" class="home">
       <header class="top">
-        <h1 class="brand">Acoustic Guitar Tuner</h1>
-        <p class="tagline">Free forever · No ads · No app needed</p>
+        <h1 class="brand">Ad-Free Tuner</h1>
+        <p class="tagline">Free forever · No ads · No sign-ups · No app needed</p>
       </header>
 
-      <div class="picker" aria-label="Guitar strings">
-        <div class="peg-col peg-col-left">
-          <button class="string-btn" data-index="2" type="button">
-            <span class="string-casual">4 · D</span>
-            <span class="string-check" aria-hidden="true">✓</span>
-          </button>
-          <button class="string-btn" data-index="1" type="button">
-            <span class="string-casual">5 · A</span>
-            <span class="string-check" aria-hidden="true">✓</span>
-          </button>
-          <button class="string-btn" data-index="0" type="button">
-            <span class="string-casual">6 · Thick E</span>
-            <span class="string-check" aria-hidden="true">✓</span>
-          </button>
-        </div>
-
-        <div id="headstock" class="headstock"></div>
-
-        <div class="peg-col peg-col-right">
-          <button class="string-btn" data-index="3" type="button">
-            <span class="string-casual">3 · G</span>
-            <span class="string-check" aria-hidden="true">✓</span>
-          </button>
-          <button class="string-btn" data-index="4" type="button">
-            <span class="string-casual">2 · B</span>
-            <span class="string-check" aria-hidden="true">✓</span>
-          </button>
-          <button class="string-btn" data-index="5" type="button">
-            <span class="string-casual">1 · Thin e</span>
-            <span class="string-check" aria-hidden="true">✓</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="note-block" id="note-block" aria-live="polite">
-        <div class="note-row">
-          <span id="note-name" class="note-name idle">—</span>
-        </div>
-        <p id="string-label" class="string-label"></p>
-      </div>
-
-      <div class="meter-wrap">
-        <p id="meter-prompt" class="meter-prompt">Select a string above, then pluck it on your guitar</p>
-        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
-        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
-      </div>
-
-      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
-      <label id="mic-picker" class="mic-picker" hidden>
-        <span>Mic</span>
-        <select id="mic-select" aria-label="Microphone"></select>
-      </label>
-      <p id="error" class="error" hidden></p>
+      <nav class="instrument-grid" aria-label="Instruments">
+        <a class="instrument-card" href="./acousticguitar/">
+          <span class="instrument-name">Acoustic Guitar</span>
+          <span class="instrument-tuning">Standard · E A D G B E</span>
+        </a>
+        <a class="instrument-card" href="./ukulele/">
+          <span class="instrument-name">Ukulele</span>
+          <span class="instrument-tuning">Standard · G C E A</span>
+        </a>
+      </nav>
 
       <footer class="footer">
         <ul class="footnote-list">
@@ -131,6 +88,6 @@
         </p>
       </footer>
     </div>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/home.ts"></script>
   </body>
 </html>
