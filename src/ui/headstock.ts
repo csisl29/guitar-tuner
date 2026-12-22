@@ -1,8 +1,12 @@
 import type { InstrumentId } from "../instruments";
 import {
+  BANJO_STRINGS,
   BASS_STRINGS,
+  BOUZOUKI_STRINGS,
   CELLO_STRINGS,
+  MANDOLIN_STRINGS,
   STANDARD_STRINGS,
+  TENOR_BANJO_STRINGS,
   UKULELE_STRINGS,
   VIOLA_STRINGS,
   VIOLIN_STRINGS,
@@ -72,6 +76,23 @@ export const DOUBLE_BASS_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
   { index: 3, side: "right", slot: "bottom", thickness: 2.2 },
 ];
 
+/** Player-facing 2+2 folk layout used by mandolin, tenor banjo, and bouzouki. */
+export const FOLK_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 2.3 },
+  { index: 1, side: "left", slot: "top", thickness: 1.9 },
+  { index: 2, side: "right", slot: "top", thickness: 1.6 },
+  { index: 3, side: "right", slot: "bottom", thickness: 1.3 },
+];
+
+/** 5-string banjo: index 0 is the short 5th string on the side peg. */
+export const BANJO_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 1.2 },
+  { index: 1, side: "left", slot: "bottom", thickness: 2.4 },
+  { index: 2, side: "left", slot: "top", thickness: 2.0 },
+  { index: 3, side: "right", slot: "top", thickness: 1.6 },
+  { index: 4, side: "right", slot: "bottom", thickness: 1.4 },
+];
+
 export function renderHeadstock(container: HTMLElement, instrument: InstrumentId = "acoustic-guitar"): void {
   if (instrument === "ukulele") {
     container.innerHTML = ukuleleMarkup();
@@ -107,6 +128,37 @@ export function renderHeadstock(container: HTMLElement, instrument: InstrumentId
       DOUBLE_BASS_HEADSTOCK_STRINGS,
       "Double bass pegbox facing the player",
       true,
+    );
+    return;
+  }
+  if (instrument === "mandolin") {
+    container.innerHTML = folkMarkup(
+      MANDOLIN_STRINGS,
+      FOLK_HEADSTOCK_STRINGS,
+      "Mandolin headstock facing the player",
+      "mandolin",
+    );
+    return;
+  }
+  if (instrument === "banjo") {
+    container.innerHTML = banjoMarkup();
+    return;
+  }
+  if (instrument === "tenor-banjo") {
+    container.innerHTML = folkMarkup(
+      TENOR_BANJO_STRINGS,
+      FOLK_HEADSTOCK_STRINGS,
+      "Tenor banjo headstock facing the player",
+      "banjo",
+    );
+    return;
+  }
+  if (instrument === "bouzouki") {
+    container.innerHTML = folkMarkup(
+      BOUZOUKI_STRINGS,
+      FOLK_HEADSTOCK_STRINGS,
+      "Bouzouki headstock facing the player",
+      "bouzouki",
     );
     return;
   }
@@ -178,6 +230,55 @@ function classicalMarkup(): string {
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 3, "M180 68 H150 L116 198 V292", 180, 68, 150)}
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 4, "M180 122 H150 L128 198 V292", 180, 122, 150)}
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 5, "M180 176 H150 L140 198 V292", 180, 176, 150)}
+    </svg>
+  `;
+}
+
+function folkMarkup(
+  strings: readonly TunerString[],
+  layout: readonly HeadstockString[],
+  label: string,
+  style: "mandolin" | "banjo" | "bouzouki",
+): string {
+  const head =
+    style === "mandolin"
+      ? `<path class="headstock-wood" d="M78 18c0-10 12-16 32-16s32 6 32 16v168c0 8-6 14-14 14H92c-8 0-14-6-14-14V18z"/>`
+      : style === "bouzouki"
+        ? `<path class="headstock-wood" d="M70 20c0-10 10-16 22-16h36c12 0 22 6 22 16v166c0 8-6 14-14 14H84c-8 0-14-6-14-14V20z"/>
+      <rect class="headstock-slot" x="86" y="36" width="16" height="132" rx="7"/>
+      <rect class="headstock-slot" x="118" y="36" width="16" height="132" rx="7"/>`
+        : `<path class="headstock-wood" d="M72 24c0-10 10-16 22-16h32c12 0 22 6 22 16v162c0 8-6 14-14 14H86c-8 0-14-6-14-14V24z"/>`;
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 292" role="img" aria-label="${label}">
+      ${headstockDefs()}
+      ${head}
+      <rect class="headstock-board" x="78" y="198" width="64" height="94" rx="4"/>
+      <rect class="headstock-nut" x="76" y="194" width="68" height="8" rx="2"/>
+      <line class="headstock-fret" x1="80" y1="228" x2="140" y2="228"/>
+      <line class="headstock-fret" x1="80" y1="258" x2="140" y2="258"/>
+      ${pairedString(strings, layout, 0, "M48 158 H78 L86 198 V292", 48, 158, 78)}
+      ${pairedString(strings, layout, 1, "M48 62 H78 L98 198 V292", 48, 62, 78)}
+      ${pairedString(strings, layout, 2, "M172 62 H142 L122 198 V292", 172, 62, 142)}
+      ${pairedString(strings, layout, 3, "M172 158 H142 L134 198 V292", 172, 158, 142)}
+    </svg>
+  `;
+}
+
+function banjoMarkup(): string {
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 320" role="img" aria-label="Five-string banjo headstock facing the player">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M74 16c0-8 10-14 22-14h28c12 0 22 6 22 14v150c0 8-6 14-14 14H88c-8 0-14-6-14-14V16z"/>
+      <rect class="headstock-board" x="78" y="178" width="64" height="142" rx="4"/>
+      <rect class="headstock-nut" x="76" y="174" width="68" height="8" rx="2"/>
+      <line class="headstock-fret" x1="80" y1="214" x2="140" y2="214"/>
+      <line class="headstock-fret" x1="80" y1="250" x2="140" y2="250"/>
+      <line class="headstock-fret" x1="80" y1="286" x2="140" y2="286"/>
+      ${pairedString(BANJO_STRINGS, BANJO_HEADSTOCK_STRINGS, 0, "M42 236 H78 L92 178 V320", 42, 236, 78)}
+      ${pairedString(BANJO_STRINGS, BANJO_HEADSTOCK_STRINGS, 1, "M48 132 H78 L86 178 V320", 48, 132, 78)}
+      ${pairedString(BANJO_STRINGS, BANJO_HEADSTOCK_STRINGS, 2, "M48 52 H78 L98 178 V320", 48, 52, 78)}
+      ${pairedString(BANJO_STRINGS, BANJO_HEADSTOCK_STRINGS, 3, "M172 52 H142 L122 178 V320", 172, 52, 142)}
+      ${pairedString(BANJO_STRINGS, BANJO_HEADSTOCK_STRINGS, 4, "M172 132 H142 L134 178 V320", 172, 132, 142)}
     </svg>
   `;
 }

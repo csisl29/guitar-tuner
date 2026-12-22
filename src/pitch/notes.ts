@@ -103,7 +103,50 @@ export const CELLO_STRINGS: readonly BowedString[] = [
   { number: 1, name: "A", octave: 3, midi: 57, label: "A3", spoken: "1st string", casual: "1 · A" },
 ];
 
-export type TunerString = GuitarString | UkuleleString | BassString | BowedString;
+export interface FolkString {
+  number: 1 | 2 | 3 | 4 | 5;
+  name: string;
+  octave: number;
+  midi: number;
+  label: string;
+  spoken: string;
+  casual: string;
+}
+
+/** Mandolin courses, low to high: G3 D4 A4 E5. */
+export const MANDOLIN_STRINGS: readonly FolkString[] = [
+  { number: 4, name: "G", octave: 3, midi: 55, label: "G3", spoken: "4th course", casual: "4 · G" },
+  { number: 3, name: "D", octave: 4, midi: 62, label: "D4", spoken: "3rd course", casual: "3 · D" },
+  { number: 2, name: "A", octave: 4, midi: 69, label: "A4", spoken: "2nd course", casual: "2 · A" },
+  { number: 1, name: "E", octave: 5, midi: 76, label: "E5", spoken: "1st course", casual: "1 · E" },
+];
+
+/** 5-string banjo open G, string 5 to string 1: G4 D3 G3 B3 D4. */
+export const BANJO_STRINGS: readonly FolkString[] = [
+  { number: 5, name: "G", octave: 4, midi: 67, label: "G4", spoken: "5th string", casual: "5 · g" },
+  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th string", casual: "4 · D" },
+  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
+  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd string", casual: "2 · B" },
+  { number: 1, name: "D", octave: 4, midi: 62, label: "D4", spoken: "1st string", casual: "1 · D" },
+];
+
+/** Tenor banjo, low to high: C3 G3 D4 A4. */
+export const TENOR_BANJO_STRINGS: readonly FolkString[] = [
+  { number: 4, name: "C", octave: 3, midi: 48, label: "C3", spoken: "4th string", casual: "4 · C" },
+  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
+  { number: 2, name: "D", octave: 4, midi: 62, label: "D4", spoken: "2nd string", casual: "2 · D" },
+  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
+];
+
+/** Irish bouzouki courses, low to high: G2 D3 A3 D4. */
+export const BOUZOUKI_STRINGS: readonly FolkString[] = [
+  { number: 4, name: "G", octave: 2, midi: 43, label: "G2", spoken: "4th course", casual: "4 · G" },
+  { number: 3, name: "D", octave: 3, midi: 50, label: "D3", spoken: "3rd course", casual: "3 · D" },
+  { number: 2, name: "A", octave: 3, midi: 57, label: "A3", spoken: "2nd course", casual: "2 · A" },
+  { number: 1, name: "D", octave: 4, midi: 62, label: "D4", spoken: "1st course", casual: "1 · D" },
+];
+
+export type TunerString = GuitarString | UkuleleString | BassString | BowedString | FolkString;
 
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;
