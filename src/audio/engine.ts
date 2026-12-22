@@ -1,13 +1,15 @@
 import {
   ANALYSIS_BUFFER_SIZE,
+  DEFAULT_MAX_FREQUENCY,
+  DEFAULT_MIN_FREQUENCY,
   computeRms,
   createPitchDetector,
   detectPitch,
   normalizeForDetection,
 } from "../pitch/detect";
-import { GUITAR_FOLD_INDEXES } from "../instruments";
+import { INSTRUMENTS, type InstrumentConfig } from "../instruments";
 import { matchSelectedString, type StringMatch } from "../pitch/match";
-import { STANDARD_STRINGS, type TunerString } from "../pitch/notes";
+import { type TunerString } from "../pitch/notes";
 import { OnsetSettler } from "../pitch/onset";
 import { NoiseGate, PitchSmoother } from "../pitch/smooth";
 
@@ -25,8 +27,8 @@ export interface EngineCallbacks {
   onError: (message: string) => void;
 }
 
-const HIGHPASS_HZ = 55;
-const LOWPASS_HZ = 1200;
+const DEFAULT_HIGHPASS_HZ = 55;
+const DEFAULT_LOWPASS_HZ = 1200;
 
 export class TunerEngine {
   private audioContext: AudioContext | null = null;
@@ -41,8 +43,13 @@ export class TunerEngine {
   private running = false;
   private deviceId: string | undefined;
   private lockedIndex: number | null = null;
-  private strings: readonly TunerString[] = STANDARD_STRINGS;
-  private foldIndexes: ReadonlySet<number> = GUITAR_FOLD_INDEXES;
+  private strings: readonly TunerString[] = INSTRUMENTS["acoustic-guitar"].strings;
+  private foldIndexes: ReadonlySet<number> = INSTRUMENTS["acoustic-guitar"].foldIndexes;
+  private minFrequency = DEFAULT_MIN_FREQUENCY;
+  private maxFrequency = DEFAULT_MAX_FREQUENCY;
+  private bufferSize = ANALYSIS_BUFFER_SIZE;
+  private highpassHz = DEFAULT_HIGHPASS_HZ;
+  private lowpassHz = DEFAULT_LOWPASS_HZ;
   private a4 = 440;
   private lastMatch: StringMatch | null = null;
   private lastFrequency: number | null = null;
@@ -70,9 +77,14 @@ export class TunerEngine {
     this.onset.reset();
   }
 
-  setInstrument(strings: readonly TunerString[], foldIndexes: ReadonlySet<number>): void {
-    this.strings = strings;
-    this.foldIndexes = foldIndexes;
+  setInstrument(instrument: InstrumentConfig): void {
+    this.strings = instrument.strings;
+    this.foldIndexes = instrument.foldIndexes;
+    this.minFrequency = instrument.minFrequency;
+    this.maxFrequency = instrument.maxFrequency;
+    this.bufferSize = instrument.bufferSize;
+    this.highpassHz = instrument.highpassHz;
+    this.lowpassHz = instrument.lowpassHz;
     this.smoother.reset();
     this.onset.reset();
   }
@@ -107,14 +119,14 @@ export class TunerEngine {
     this.source = context.createMediaStreamSource(stream);
     this.highpass = context.createBiquadFilter();
     this.highpass.type = "highpass";
-    this.highpass.frequency.value = HIGHPASS_HZ;
+    this.highpass.frequency.value = this.highpassHz;
     this.highpass.Q.value = 0.707;
     this.lowpass = context.createBiquadFilter();
     this.lowpass.type = "lowpass";
-    this.lowpass.frequency.value = LOWPASS_HZ;
+    this.lowpass.frequency.value = this.lowpassHz;
     this.lowpass.Q.value = 0.707;
     this.analyser = context.createAnalyser();
-    this.analyser.fftSize = ANALYSIS_BUFFER_SIZE;
+    this.analyser.fftSize = this.bufferSize;
     this.analyser.smoothingTimeConstant = 0;
     this.source.connect(this.highpass);
     this.highpass.connect(this.lowpass);
@@ -240,7 +252,13 @@ export class TunerEngine {
     }
 
     const analysisBuffer = normalizeForDetection(this.timeDomain);
-    const pitch = detectPitch(this.detector, analysisBuffer, this.audioContext.sampleRate);
+    const pitch = detectPitch(
+      this.detector,
+      analysisBuffer,
+      this.audioContext.sampleRate,
+      this.minFrequency,
+      this.maxFrequency,
+    );
     if (!pitch || !this.gate.isOpen(rms, pitch.clarity)) {
       this.emitHeld(now, rms);
       return;

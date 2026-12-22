@@ -1,8 +1,16 @@
 import { PitchDetector } from "pitchy";
 
 export const ANALYSIS_BUFFER_SIZE = 4096;
+/** Longer window so bass E1, including a flat note near 32 Hz, still has enough cycles. */
+export const BASS_BUFFER_SIZE = 8192;
 export const MIN_CLARITY = 0.72;
 export const MIN_VOLUME_DB = -58;
+/** Guitar and ukulele keep an open frequency window, matching the previous detector. */
+export const DEFAULT_MIN_FREQUENCY = 0;
+export const DEFAULT_MAX_FREQUENCY = Number.POSITIVE_INFINITY;
+/** Bass E1 can sit near 32 Hz when flat; G2's folded 2nd harmonic stays under this ceiling. */
+export const BASS_MIN_FREQUENCY = 30;
+export const BASS_MAX_FREQUENCY = 280;
 /** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
 export const NORMALIZE_MIN_RMS = 0.0012;
 export const NORMALIZE_TARGET_RMS = 0.08;
@@ -27,6 +35,8 @@ export function detectPitch(
   detector: PitchDetector<Float32Array>,
   buffer: Float32Array,
   sampleRate: number,
+  minFrequency = DEFAULT_MIN_FREQUENCY,
+  maxFrequency = DEFAULT_MAX_FREQUENCY,
 ): PitchReading | null {
   if (buffer.length !== detector.inputLength || sampleRate <= 0) {
     return null;
@@ -34,6 +44,9 @@ export function detectPitch(
 
   const [frequency, clarity] = detector.findPitch(buffer, sampleRate);
   if (!Number.isFinite(frequency) || frequency <= 0 || clarity < MIN_CLARITY) {
+    return null;
+  }
+  if (frequency < minFrequency || frequency > maxFrequency) {
     return null;
   }
 

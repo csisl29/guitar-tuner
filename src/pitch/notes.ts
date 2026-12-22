@@ -51,7 +51,25 @@ export const UKULELE_STRINGS: readonly UkuleleString[] = [
   { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
 ];
 
-export type TunerString = GuitarString | UkuleleString;
+export interface BassString {
+  number: 1 | 2 | 3 | 4;
+  name: string;
+  octave: number;
+  midi: number;
+  label: string;
+  spoken: string;
+  casual: string;
+}
+
+/** Standard 4-string bass tuning, low to high. */
+export const BASS_STRINGS: readonly BassString[] = [
+  { number: 4, name: "E", octave: 1, midi: 28, label: "E1", spoken: "4th string", casual: "4 · E" },
+  { number: 3, name: "A", octave: 1, midi: 33, label: "A1", spoken: "3rd string", casual: "3 · A" },
+  { number: 2, name: "D", octave: 2, midi: 38, label: "D2", spoken: "2nd string", casual: "2 · D" },
+  { number: 1, name: "G", octave: 2, midi: 43, label: "G2", spoken: "1st string", casual: "1 · G" },
+];
+
+export type TunerString = GuitarString | UkuleleString | BassString;
 
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;
