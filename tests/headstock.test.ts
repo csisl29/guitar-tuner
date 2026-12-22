@@ -1,15 +1,21 @@
 import { describe, expect, it } from "vitest";
 import {
   BASS_HEADSTOCK_STRINGS,
+  BANJO_HEADSTOCK_STRINGS,
   BOWED_HEADSTOCK_STRINGS,
   DOUBLE_BASS_HEADSTOCK_STRINGS,
+  FOLK_HEADSTOCK_STRINGS,
   ELECTRIC_HEADSTOCK_STRINGS,
   HEADSTOCK_STRINGS,
   UKULELE_HEADSTOCK_STRINGS,
 } from "../src/ui/headstock";
 import {
+  BANJO_STRINGS,
   BASS_STRINGS,
+  BOUZOUKI_STRINGS,
   CELLO_STRINGS,
+  MANDOLIN_STRINGS,
+  TENOR_BANJO_STRINGS,
   STANDARD_STRINGS,
   UKULELE_STRINGS,
   VIOLA_STRINGS,
@@ -74,6 +80,19 @@ describe("headstock layout", () => {
     expect(VIOLIN_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · D", "2 · A", "1 · E"]);
     expect(VIOLA_STRINGS.map((string) => string.casual)).toEqual(["4 · C", "3 · G", "2 · D", "1 · A"]);
     expect(CELLO_STRINGS.map((string) => string.casual)).toEqual(["4 · C", "3 · G", "2 · D", "1 · A"]);
+  });
+
+  it("places folk and banjo strings in player-facing order", () => {
+    expect(FOLK_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3]);
+    expect(FOLK_HEADSTOCK_STRINGS.filter((string) => string.side === "left").map((string) => string.slot)).toEqual([
+      "bottom",
+      "top",
+    ]);
+    expect(BANJO_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3, 4]);
+    expect(BANJO_STRINGS.map((string) => string.casual)).toEqual(["5 · g", "4 · D", "3 · G", "2 · B", "1 · D"]);
+    expect(MANDOLIN_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · D", "2 · A", "1 · E"]);
+    expect(TENOR_BANJO_STRINGS.map((string) => string.casual)).toEqual(["4 · C", "3 · G", "2 · D", "1 · A"]);
+    expect(BOUZOUKI_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · D", "2 · A", "1 · D"]);
   });
 });
 

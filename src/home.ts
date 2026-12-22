@@ -10,6 +10,10 @@ const groups = [
     toggle: document.querySelector<HTMLButtonElement>("#bowed-toggle"),
     panel: document.querySelector<HTMLElement>("#bowed-panel"),
   },
+  {
+    toggle: document.querySelector<HTMLButtonElement>("#folk-toggle"),
+    panel: document.querySelector<HTMLElement>("#folk-panel"),
+  },
 ];
 
 function setExpanded(toggle: HTMLButtonElement, panel: HTMLElement, expanded: boolean): void {

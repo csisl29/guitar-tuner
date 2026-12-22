@@ -1,7 +1,11 @@
 import {
+  BANJO_STRINGS,
   BASS_STRINGS,
+  BOUZOUKI_STRINGS,
   CELLO_STRINGS,
+  MANDOLIN_STRINGS,
   STANDARD_STRINGS,
+  TENOR_BANJO_STRINGS,
   UKULELE_STRINGS,
   VIOLA_STRINGS,
   VIOLIN_STRINGS,
@@ -32,7 +36,11 @@ export type InstrumentId =
   | "violin"
   | "viola"
   | "cello"
-  | "double-bass";
+  | "double-bass"
+  | "mandolin"
+  | "banjo"
+  | "tenor-banjo"
+  | "bouzouki";
 
 export interface InstrumentConfig {
   id: InstrumentId;
@@ -53,6 +61,10 @@ export const BASS_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2, 3]);
 export const VIOLIN_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const VIOLA_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const CELLO_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1]);
+export const MANDOLIN_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const BANJO_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const TENOR_BANJO_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const BOUZOUKI_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1]);
 
 const GUITAR_DETECTION = {
   minFrequency: DEFAULT_MIN_FREQUENCY,
@@ -154,6 +166,46 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     idlePrompt: "Select a string above, then bow or pluck it on your double bass",
     pickerLabel: "Double bass strings",
     ...BASS_DETECTION,
+  },
+  mandolin: {
+    id: "mandolin",
+    strings: MANDOLIN_STRINGS,
+    foldIndexes: MANDOLIN_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your mandolin",
+    pickerLabel: "Mandolin strings",
+    minFrequency: VIOLIN_MIN_FREQUENCY,
+    maxFrequency: VIOLIN_MAX_FREQUENCY,
+    bufferSize: ANALYSIS_BUFFER_SIZE,
+    highpassHz: 55,
+    lowpassHz: 1200,
+  },
+  banjo: {
+    id: "banjo",
+    strings: BANJO_STRINGS,
+    foldIndexes: BANJO_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your banjo",
+    pickerLabel: "Banjo strings",
+    ...GUITAR_DETECTION,
+  },
+  "tenor-banjo": {
+    id: "tenor-banjo",
+    strings: TENOR_BANJO_STRINGS,
+    foldIndexes: TENOR_BANJO_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your tenor banjo",
+    pickerLabel: "Tenor banjo strings",
+    minFrequency: VIOLA_MIN_FREQUENCY,
+    maxFrequency: VIOLA_MAX_FREQUENCY,
+    bufferSize: ANALYSIS_BUFFER_SIZE,
+    highpassHz: 55,
+    lowpassHz: 1200,
+  },
+  bouzouki: {
+    id: "bouzouki",
+    strings: BOUZOUKI_STRINGS,
+    foldIndexes: BOUZOUKI_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your bouzouki",
+    pickerLabel: "Bouzouki strings",
+    ...GUITAR_DETECTION,
   },
 };
 
