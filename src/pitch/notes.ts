@@ -33,6 +33,26 @@ export const STANDARD_STRINGS: readonly GuitarString[] = [
   { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st string", casual: "1 · Thin e" },
 ];
 
+export interface UkuleleString {
+  number: 1 | 2 | 3 | 4;
+  name: string;
+  octave: number;
+  midi: number;
+  label: string;
+  spoken: string;
+  casual: string;
+}
+
+/** Standard re-entrant ukulele tuning, string 4 to string 1. */
+export const UKULELE_STRINGS: readonly UkuleleString[] = [
+  { number: 4, name: "G", octave: 4, midi: 67, label: "G4", spoken: "4th string", casual: "4 · G" },
+  { number: 3, name: "C", octave: 4, midi: 60, label: "C4", spoken: "3rd string", casual: "3 · C" },
+  { number: 2, name: "E", octave: 4, midi: 64, label: "E4", spoken: "2nd string", casual: "2 · E" },
+  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
+];
+
+export type TunerString = GuitarString | UkuleleString;
+
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;
 export const IN_TUNE_EXIT_CENTS = 10;
@@ -98,7 +118,10 @@ export function detune(frequency: number, cents: number): number {
   return frequency * 2 ** (cents / 1200);
 }
 
-export function stringFrequency(guitarString: GuitarString, a4: number = DEFAULT_A4): number {
+export function stringFrequency(
+  guitarString: Pick<TunerString, "midi">,
+  a4: number = DEFAULT_A4,
+): number {
   return midiToFrequency(guitarString.midi, a4);
 }
 

@@ -2,12 +2,13 @@ import {
   STANDARD_STRINGS,
   centsOff,
   stringFrequency,
-  type GuitarString,
+  type TunerString,
 } from "./notes";
+import { GUITAR_FOLD_INDEXES } from "../instruments";
 
 export interface StringMatch {
   index: number;
-  guitarString: GuitarString;
+  guitarString: TunerString;
   targetFrequency: number;
   cents: number;
   harmonic: number;
@@ -15,30 +16,31 @@ export interface StringMatch {
 
 /** Wide enough for a badly out-of-tune open string, including +750 cents sharp. */
 export const SELECTED_WINDOW_CENTS = 900;
-const LOW_STRING_FOLD_INDEXES = new Set([0, 1, 2]); // E2, A2, D3
 const OCTAVE_FOLD_BAND_CENTS = 200;
 
 /**
  * Compare a detected pitch only against the string the user selected.
- * Low strings may fold a true 2nd-harmonic reading back to the fundamental.
+ * Guitar low strings may fold a true 2nd-harmonic reading back to the fundamental.
  * A pitch that is merely very sharp of 1x stays sharp and is never folded.
  */
-export function matchGuitarString(
+export function matchSelectedString(
   frequency: number,
   a4: number,
   selectedIndex: number,
+  strings: readonly TunerString[],
+  foldIndexes: ReadonlySet<number>,
 ): StringMatch | null {
   if (!Number.isFinite(frequency) || frequency <= 0) {
     return null;
   }
 
-  const guitarString = STANDARD_STRINGS[selectedIndex];
-  if (!guitarString) {
+  const selected = strings[selectedIndex];
+  if (!selected) {
     return null;
   }
 
-  const folded = foldOctaveJump(frequency, a4, selectedIndex, guitarString);
-  const fundamental = stringFrequency(guitarString, a4);
+  const folded = foldOctaveJump(frequency, a4, selectedIndex, selected, foldIndexes);
+  const fundamental = stringFrequency(selected, a4);
   const cents = centsOff(folded, fundamental);
   if (Math.abs(cents) > SELECTED_WINDOW_CENTS) {
     return null;
@@ -46,11 +48,19 @@ export function matchGuitarString(
 
   return {
     index: selectedIndex,
-    guitarString,
+    guitarString: selected,
     targetFrequency: fundamental,
     cents,
     harmonic: folded === frequency ? 1 : 2,
   };
+}
+
+export function matchGuitarString(
+  frequency: number,
+  a4: number,
+  selectedIndex: number,
+): StringMatch | null {
+  return matchSelectedString(frequency, a4, selectedIndex, STANDARD_STRINGS, GUITAR_FOLD_INDEXES);
 }
 
 /**
@@ -61,13 +71,14 @@ function foldOctaveJump(
   frequency: number,
   a4: number,
   selectedIndex: number,
-  guitarString: GuitarString,
+  selected: TunerString,
+  foldIndexes: ReadonlySet<number>,
 ): number {
-  if (!LOW_STRING_FOLD_INDEXES.has(selectedIndex)) {
+  if (!foldIndexes.has(selectedIndex)) {
     return frequency;
   }
 
-  const fundamental = stringFrequency(guitarString, a4);
+  const fundamental = stringFrequency(selected, a4);
   const harmonicCents = centsOff(frequency, fundamental * 2);
   if (Math.abs(harmonicCents) <= OCTAVE_FOLD_BAND_CENTS) {
     return frequency / 2;

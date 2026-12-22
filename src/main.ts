@@ -1,16 +1,20 @@
 import "./style.css";
 import { TunerEngine, type TunerReading } from "./audio/engine";
 import { ScreenWakeLock } from "./audio/wakelock";
+import { instrumentFromId } from "./instruments";
 import { drawGauge } from "./ui/gauge";
 import { renderHeadstock, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
+import { registerAppWorker } from "./pwa";
 import {
   DEFAULT_A4,
-  STANDARD_STRINGS,
   tuneCallout,
   tuneStatus,
   type TuneStatus,
 } from "./pitch/notes";
+
+const instrument = instrumentFromId(document.body.dataset.instrument);
+const strings = instrument.strings;
 
 const stopBtn = required<HTMLButtonElement>("#stop-btn");
 const micPicker = required<HTMLLabelElement>("#mic-picker");
@@ -63,7 +67,7 @@ for (const button of stringButtons) {
   });
 }
 
-renderHeadstock(headstock);
+renderHeadstock(headstock, instrument.id);
 headstock.addEventListener("click", (event) => {
   const target = (event.target as Element | null)?.closest<SVGGElement>(".hs-string");
   if (!target) {
@@ -91,14 +95,9 @@ window.addEventListener("resize", () => {
   drawGauge(gauge, displayCents, inTuneLatched);
 });
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
-      scope: import.meta.env.BASE_URL,
-    });
-  });
-}
+registerAppWorker();
 
+engine.setInstrument(strings, instrument.foldIndexes);
 engine.setA4(DEFAULT_A4);
 drawGauge(gauge, null, false);
 renderIdle();
@@ -221,10 +220,10 @@ function showSelectedString(): void {
     renderIdle();
     return;
   }
-  const guitarString = STANDARD_STRINGS[selectedIndex]!;
+  const selected = strings[selectedIndex]!;
   noteName.classList.remove("idle");
-  noteName.textContent = guitarString.name;
-  stringLabel.textContent = guitarString.casual;
+  noteName.textContent = selected.name;
+  stringLabel.textContent = selected.casual;
   setTuneVisuals("idle");
   meterPrompt.hidden = true;
   updateStringButtons(false);
@@ -247,7 +246,7 @@ function renderReading(reading: TunerReading): void {
 
   if (reading.match && reading.cents !== null) {
     session.noteHeard(now);
-    const guitarString = STANDARD_STRINGS[selectedIndex]!;
+    const selected = strings[selectedIndex]!;
     const cents = reading.cents;
     const status = tuneStatus(cents, lastTuneStatus);
     lastTuneStatus = status;
@@ -260,9 +259,9 @@ function renderReading(reading: TunerReading): void {
     }
 
     noteName.classList.remove("idle");
-    noteName.textContent = guitarString.name;
+    noteName.textContent = selected.name;
     setTuneVisuals(status);
-    stringLabel.textContent = guitarString.casual;
+    stringLabel.textContent = selected.casual;
     updateStringButtons(inTune);
     maybeVibrate(inTune);
     return;
@@ -330,7 +329,7 @@ function updateStringButtons(inTune: boolean): void {
     button.setAttribute("aria-pressed", on ? "true" : "false");
     button.setAttribute(
       "aria-label",
-      `${STANDARD_STRINGS[index]!.casual}${done ? ", tuned" : ""}${on ? ", selected" : ""}`,
+      `${strings[index]!.casual}${done ? ", tuned" : ""}${on ? ", selected" : ""}`,
     );
   }
   updateHeadstock(headstock, selectedIndex, tunedStrings, inTune);
