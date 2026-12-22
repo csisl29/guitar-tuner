@@ -16,6 +16,18 @@
     <loc>https://adfreetuner.com/bassguitar/</loc>
   </url>
   <url>
+    <loc>https://adfreetuner.com/12stringguitar/</loc>
+  </url>
+  <url>
+    <loc>https://adfreetuner.com/7stringguitar/</loc>
+  </url>
+  <url>
+    <loc>https://adfreetuner.com/baritoneguitar/</loc>
+  </url>
+  <url>
+    <loc>https://adfreetuner.com/5stringbass/</loc>
+  </url>
+  <url>
     <loc>https://adfreetuner.com/ukulele/</loc>
   </url>
   <url>
@@ -41,5 +53,8 @@
   </url>
   <url>
     <loc>https://adfreetuner.com/bouzouki/</loc>
+  </url>
+  <url>
+    <loc>https://adfreetuner.com/chromatic/</loc>
   </url>
 </urlset>

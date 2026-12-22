@@ -27,6 +27,10 @@ describe("Vite base path", () => {
       electricguitar: "electricguitar/index.html",
       classicalguitar: "classicalguitar/index.html",
       bassguitar: "bassguitar/index.html",
+      "12stringguitar": "12stringguitar/index.html",
+      "7stringguitar": "7stringguitar/index.html",
+      baritoneguitar: "baritoneguitar/index.html",
+      "5stringbass": "5stringbass/index.html",
       ukulele: "ukulele/index.html",
       violin: "violin/index.html",
       viola: "viola/index.html",
@@ -36,6 +40,7 @@ describe("Vite base path", () => {
       banjo: "banjo/index.html",
       tenorbanjo: "tenorbanjo/index.html",
       bouzouki: "bouzouki/index.html",
+      chromatic: "chromatic/index.html",
     });
   });
 });
