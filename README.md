@@ -1,14 +1,16 @@
-# Acoustic Guitar Tuner
+# Ad-Free Tuner
 
-A mobile-first acoustic guitar tuner for standard tuning: **E2 A2 D3 G3 B3 E4**.
+A mobile-first multi-instrument tuner for guitar, bass, ukulele, bowed strings, folk and plucked instruments, and chromatic tuning.
 
-Open it in Chrome on an Android phone, select a string below, then pluck it on your guitar. The tuner compares the pitch only against the selected string and shows **Tighten ↑**, **Loosen ↓**, or **In tune ✓**.
+Open it in Chrome on an Android phone, choose an instrument, then play or sing a note. Instrument pages compare the pitch only against the selected string and show **Tighten ↑**, **Loosen ↓**, or **In tune ✓**. The chromatic tuner maps any note to the nearest pitch.
 
 ## Features
 
+- Free forever, with no ads, no sign-ups, and no app needed
 - Microphone pitch detection with the Web Audio API
-- McLeod Pitch Method detection via `pitchy`, including low E down to about 65 Hz
-- One-tap flow: select a string to start listening, then Stop or wait for 60 seconds of silence
+- McLeod Pitch Method detection via `pitchy`
+- One-tap flow on instrument pages: select a string to start listening, then Stop or wait for 60 seconds of silence
+- Chromatic tuning for any instrument, winds, brass, and voice
 - Wide selected-string matching, even when a string is badly flat or sharp
 - Fast pluck lock and a short hold after the note decays
 - Screen wake lock while tuning
@@ -22,6 +24,7 @@ npm test
 npm run dev
 npm run build
 npm run preview
+python3 scripts/generate-og-image.py
 ```
 
 Microphone access requires HTTPS or localhost.

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mobile-first acoustic guitar tuner for standard tuning",
+  "description": "Mobile-first Ad-Free Tuner for guitar, bass, ukulele, bowed, folk, and chromatic tuning",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
