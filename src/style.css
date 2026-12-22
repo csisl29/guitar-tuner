@@ -90,30 +90,114 @@ button {
   text-underline-offset: 2px;
 }
 
+.home-prompt {
+  margin: 8px 0 0;
+  text-align: left;
+}
+
 .instrument-grid {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+.instrument-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .instrument-card {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-height: 92px;
-  padding: 18px 16px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 84px;
+  padding: 14px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
+  background: #0c1016;
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.instrument-card:hover,
+.instrument-card:focus-visible,
+.instrument-toggle[aria-expanded="true"] {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.instrument-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  color: var(--gold);
+}
+
+.instrument-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.instrument-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.instrument-chevron {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+  margin-right: 4px;
+}
+
+.instrument-toggle[aria-expanded="true"] .instrument-chevron {
+  transform: rotate(225deg);
+  margin-top: 6px;
+}
+
+.instrument-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 10px;
+}
+
+.instrument-submenu[hidden] {
+  display: none;
+}
+
+.instrument-subcard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: #0c1016;
   color: var(--text);
   text-decoration: none;
   touch-action: manipulation;
 }
 
-.instrument-card:hover,
-.instrument-card:focus-visible {
+.instrument-subcard:hover,
+.instrument-subcard:focus-visible {
   border-color: var(--gold);
   box-shadow: inset 0 0 0 1px var(--gold);
 }
@@ -124,11 +208,19 @@ button {
   line-height: 1.2;
 }
 
+.instrument-subcard .instrument-name {
+  font-size: 16px;
+}
+
 .instrument-tuning {
   color: var(--muted);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
+}
+
+.instrument-subcard .instrument-tuning {
+  font-size: 13px;
 }
 
 .home .footer {
@@ -159,6 +251,66 @@ button {
 
 .picker-ukulele .string-btn:last-child {
   top: calc(54.1% - 26px);
+}
+
+body[data-instrument="electric-guitar"] #app,
+body[data-instrument="bass-guitar"] #app {
+  gap: 6px;
+}
+
+body[data-instrument="electric-guitar"] .note-name.idle,
+body[data-instrument="bass-guitar"] .note-name.idle {
+  font-size: clamp(24px, 7vw, 34px);
+}
+
+body[data-instrument="electric-guitar"] .footer,
+body[data-instrument="bass-guitar"] .footer {
+  margin-top: 8px;
+}
+
+body[data-instrument="electric-guitar"] .headstock-svg {
+  width: auto;
+  height: 328px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.picker-inline {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+
+.picker-inline .peg-col {
+  position: relative;
+  padding: 0;
+}
+
+.picker-inline .string-btn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  min-height: 40px;
+}
+
+.picker-electric .string-btn {
+  min-height: 36px;
+}
+
+.picker-electric .string-btn:nth-child(1) { top: calc(9.4% - 18px); }
+.picker-electric .string-btn:nth-child(2) { top: calc(21.8% - 18px); }
+.picker-electric .string-btn:nth-child(3) { top: calc(34.1% - 18px); }
+.picker-electric .string-btn:nth-child(4) { top: calc(46.5% - 18px); }
+.picker-electric .string-btn:nth-child(5) { top: calc(58.8% - 18px); }
+.picker-electric .string-btn:nth-child(6) { top: calc(71.2% - 18px); }
+
+.picker-bass .string-btn:nth-child(1) { top: calc(12.5% - 20px); }
+.picker-bass .string-btn:nth-child(2) { top: calc(30% - 20px); }
+.picker-bass .string-btn:nth-child(3) { top: calc(47.5% - 20px); }
+.picker-bass .string-btn:nth-child(4) { top: calc(65% - 20px); }
+
+.headstock-slot {
+  fill: #120c08;
+  stroke: #8a5a32;
+  stroke-width: 1.2;
 }
 
 .peg-col {

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { HEADSTOCK_STRINGS, UKULELE_HEADSTOCK_STRINGS } from "../src/ui/headstock";
-import { STANDARD_STRINGS, UKULELE_STRINGS } from "../src/pitch/notes";
+import {
+  BASS_HEADSTOCK_STRINGS,
+  ELECTRIC_HEADSTOCK_STRINGS,
+  HEADSTOCK_STRINGS,
+  UKULELE_HEADSTOCK_STRINGS,
+} from "../src/ui/headstock";
+import { BASS_STRINGS, STANDARD_STRINGS, UKULELE_STRINGS } from "../src/pitch/notes";
 
 describe("headstock layout", () => {
   it("places the six strings in player-facing 3+3 order", () => {
@@ -36,6 +41,14 @@ describe("headstock layout", () => {
       "bottom",
     ]);
     expect(UKULELE_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · C", "2 · E", "1 · A"]);
+  });
+
+  it("keeps electric and bass strings thickest on the low side", () => {
+    expect(ELECTRIC_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(ELECTRIC_HEADSTOCK_STRINGS[0]!.thickness).toBeGreaterThan(ELECTRIC_HEADSTOCK_STRINGS[5]!.thickness);
+    expect(BASS_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3]);
+    expect(BASS_HEADSTOCK_STRINGS[0]!.thickness).toBeGreaterThan(BASS_HEADSTOCK_STRINGS[3]!.thickness);
+    expect(BASS_STRINGS.map((string) => string.casual)).toEqual(["4 · E", "3 · A", "2 · D", "1 · G"]);
   });
 });
 

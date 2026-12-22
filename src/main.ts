@@ -97,7 +97,7 @@ window.addEventListener("resize", () => {
 
 registerAppWorker();
 
-engine.setInstrument(strings, instrument.foldIndexes);
+engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);
 drawGauge(gauge, null, false);
 renderIdle();

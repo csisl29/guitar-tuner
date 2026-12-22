@@ -1,18 +1,33 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
 import guitar from "../acousticguitar/index.html?raw";
+import electric from "../electricguitar/index.html?raw";
+import classical from "../classicalguitar/index.html?raw";
+import bass from "../bassguitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 
 describe("header, footer, and share tags", () => {
-  it("uses a landing page with two instrument cards", () => {
+  it("uses a landing page with Guitar and Ukulele options", () => {
     expect(home).toContain("<title>Ad-Free Tuner — Free Forever, No Ads, No App Needed</title>");
     expect(home).toContain(">Ad-Free Tuner</h1>");
     expect(home).toContain("Free forever · No ads · No sign-ups · No app needed");
+    expect(home).toContain("Select an instrument");
     expect(guitar).toContain("Free forever · No ads · No sign-ups · No app needed");
     expect(ukulele).toContain("Free forever · No ads · No sign-ups · No app needed");
+    expect(home).toContain('id="guitar-toggle"');
+    expect(home).toContain('aria-expanded="false"');
+    expect(home).toContain('aria-controls="guitar-panel"');
+    expect(home).toContain(">Guitar</span>");
     expect(home).toContain('href="./acousticguitar/"');
     expect(home).toContain("Acoustic Guitar");
-    expect(home).toContain("Standard · E A D G B E");
+    expect(home).toContain("E · A · D · G · B · E");
+    expect(home).toContain('href="./electricguitar/"');
+    expect(home).toContain("Electric Guitar");
+    expect(home).toContain('href="./classicalguitar/"');
+    expect(home).toContain("Classical Guitar");
+    expect(home).toContain('href="./bassguitar/"');
+    expect(home).toContain("Bass Guitar");
+    expect(home).toContain("E · A · D · G · 4-string");
     expect(home).toContain('href="./ukulele/"');
     expect(home).toContain("Ukulele");
     expect(home).toContain("Standard · G C E A");
@@ -30,7 +45,7 @@ describe("header, footer, and share tags", () => {
   });
 
   it("lists readable footnotes and a distinct donation link on every page", () => {
-    for (const html of [home, guitar, ukulele]) {
+    for (const html of [home, guitar, electric, classical, bass, ukulele]) {
       expect(html).toContain("Works best on phones. On Windows, turn off");
       expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
       expect(html).toContain("Want it like an app? Add this site to your home screen");
@@ -50,5 +65,13 @@ describe("header, footer, and share tags", () => {
     expect(ukulele).toContain("3 · C");
     expect(ukulele).toContain("2 · E");
     expect(ukulele).toContain("1 · A");
+    expect(electric).toContain('data-instrument="electric-guitar"');
+    expect(electric).toContain("Select a string above, then pluck it on your electric guitar");
+    expect(classical).toContain('data-instrument="classical-guitar"');
+    expect(classical).toContain("Select a string above, then pluck it on your classical guitar");
+    expect(bass).toContain('data-instrument="bass-guitar"');
+    expect(bass).toContain("Select a string above, then pluck it on your bass");
+    expect(bass).toContain("4 · E");
+    expect(bass).toContain("1 · G");
   });
 });

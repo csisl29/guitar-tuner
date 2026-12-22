@@ -12,7 +12,7 @@ function manifestFor(base: string): Record<string, unknown> {
   return {
     name: "Ad-Free Tuner",
     short_name: "Tuner",
-    description: "Free acoustic guitar and ukulele tuners. No ads, no app needed.",
+    description: "Free guitar and ukulele tuners. No ads, no app needed.",
     id: base,
     start_url: base,
     scope: base,
@@ -119,6 +119,9 @@ export default defineConfig({
       input: {
         main: "index.html",
         acousticguitar: "acousticguitar/index.html",
+        electricguitar: "electricguitar/index.html",
+        classicalguitar: "classicalguitar/index.html",
+        bassguitar: "bassguitar/index.html",
         ukulele: "ukulele/index.html",
       },
     },
