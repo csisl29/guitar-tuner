@@ -18,6 +18,7 @@ import seven from "../7stringguitar/index.html?raw";
 import baritone from "../baritoneguitar/index.html?raw";
 import fivebass from "../5stringbass/index.html?raw";
 import chromatic from "../chromatic/index.html?raw";
+import daily from "../daily/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import {
@@ -68,6 +69,8 @@ const FIVE_BASS_DESCRIPTION =
   "Free 5-string bass tuner for standard BEADG tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your 5-string bass.";
 const CHROMATIC_DESCRIPTION =
   "Free chromatic tuner for any instrument, winds, brass, and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note.";
+const DAILY_DESCRIPTION =
+  "Free daily ear training challenge. Hear a short melody, then play or sing it back on any instrument or voice. No ads, no sign-ups, no app needed.";
 
 const PAGES = [
   { html: home, title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://adfreetuner.com/", name: "Ad-Free Tuner" },
@@ -89,6 +92,7 @@ const PAGES = [
   { html: tenorbanjo, title: "Tenor Banjo Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: TENOR_BANJO_DESCRIPTION, url: "https://adfreetuner.com/tenorbanjo/", name: "Tenor Banjo Tuner" },
   { html: bouzouki, title: "Irish Bouzouki Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: BOUZOUKI_DESCRIPTION, url: "https://adfreetuner.com/bouzouki/", name: "Irish Bouzouki Tuner" },
   { html: chromatic, title: "Chromatic Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: CHROMATIC_DESCRIPTION, url: "https://adfreetuner.com/chromatic/", name: "Chromatic Tuner" },
+  { html: daily, title: "Daily Ear Challenge — Free Forever, No Ads, No Sign-ups, No App Needed", description: DAILY_DESCRIPTION, url: "https://adfreetuner.com/daily/", name: "Daily Ear Challenge" },
 ] as const;
 
 describe("SEO files and share metadata", () => {
@@ -117,12 +121,13 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/tenorbanjo/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/bouzouki/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/chromatic/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/daily/</loc>");
     expect(sitemap).not.toContain("/dev/");
-    expect(sitemap.match(/<loc>/g)?.length).toBe(19);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(20);
   });
 
   it("adds tailored WebApplication JSON-LD and social preview tags", () => {
-    expect(PAGES).toHaveLength(19);
+    expect(PAGES).toHaveLength(20);
     expect(home).toContain(`<title>${HOME_TITLE}</title>`);
     expect(home).toContain("no sign-ups");
     expect(home).toContain("chromatic");

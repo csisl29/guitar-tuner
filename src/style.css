@@ -325,6 +325,196 @@ button {
   font-size: 13px;
 }
 
+.daily-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 2px;
+  padding: 10px 12px;
+  border: 1px solid rgba(228, 177, 90, 0.35);
+  border-radius: 999px;
+  background: #0c1016;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.daily-pill:hover,
+.daily-pill:focus-visible {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.daily-pill-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.daily-pill-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.daily-new {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(228, 177, 90, 0.16);
+  color: #f3d08a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.daily-invite {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.daily-invite[hidden] {
+  display: none;
+}
+
+.daily-invite.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.daily-invite:hover,
+.daily-invite:focus-visible {
+  color: #f0c57a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.daily-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daily-title {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.daily-subtitle,
+.round-label,
+.start-note,
+.lock-note,
+.stat-line,
+.note-compare {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.start-note {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.round-label {
+  text-align: center;
+}
+
+.note-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.note-slot {
+  min-width: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0c1016;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.note-slot.pulse {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(228, 177, 90, 0.35);
+  transform: scale(1.06);
+}
+
+.note-slot.heard,
+.note-slot.revealed {
+  border-color: rgba(228, 177, 90, 0.55);
+  color: var(--gold);
+}
+
+.daily-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daily-play,
+.daily-capture,
+.daily-share {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.mode-toggle {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.round-result,
+.daily-summary {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0c1016;
+  text-align: center;
+}
+
+.round-score,
+.overall-score {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.emoji-row {
+  margin: 4px 0;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
 .home .footer {
   margin-top: 8px;
   padding-top: 8px;

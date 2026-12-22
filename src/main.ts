@@ -32,6 +32,7 @@ const stringButtons = [...document.querySelectorAll<HTMLButtonElement>(".string-
 const wakeLock = new ScreenWakeLock();
 const session = new TuneSession();
 const tunedStrings = new Set<number>();
+const dailyInvite = ensureDailyInvite();
 let selectedIndex: number | null = null;
 let displayCents: number | null = null;
 let needleCents: number | null = null;
@@ -333,6 +334,31 @@ function updateStringButtons(inTune: boolean): void {
     );
   }
   updateHeadstock(headstock, selectedIndex, tunedStrings, inTune);
+  revealDailyInvite();
+}
+
+function ensureDailyInvite(): HTMLAnchorElement {
+  const existing = document.querySelector<HTMLAnchorElement>("#daily-invite");
+  if (existing) {
+    return existing;
+  }
+  const link = document.createElement("a");
+  link.id = "daily-invite";
+  link.className = "daily-invite";
+  link.href = "../daily/";
+  link.hidden = true;
+  link.textContent = "All tuned — try today's Daily Ear Challenge →";
+  const meter = document.querySelector(".meter-wrap");
+  meter?.after(link);
+  return link;
+}
+
+function revealDailyInvite(): void {
+  if (tunedStrings.size < strings.length) {
+    return;
+  }
+  dailyInvite.hidden = false;
+  dailyInvite.classList.add("is-visible");
 }
 
 function animateNeedle(): void {

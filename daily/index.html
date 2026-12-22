@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+    <meta
+      name="description"
+      content="Free daily ear training challenge. Hear a short melody, then play or sing it back on any instrument or voice. No ads, no sign-ups, no app needed."
+    />
+    <meta property="og:title" content="Daily Ear Challenge — Free Forever, No Ads, No Sign-ups, No App Needed" />
+    <meta
+      property="og:description"
+      content="Free daily ear training challenge. Hear a short melody, then play or sing it back on any instrument or voice. No ads, no sign-ups, no app needed."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adfreetuner.com/daily/" />
+    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daily Ear Challenge — Free forever, no ads, no sign-ups, no app needed" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daily Ear Challenge — Free Forever, No Ads, No Sign-ups, No App Needed" />
+    <meta
+      name="twitter:description"
+      content="Free daily ear training challenge. Hear a short melody, then play or sing it back on any instrument or voice. No ads, no sign-ups, no app needed."
+    />
+    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Daily Ear Challenge",
+        "url": "https://adfreetuner.com/daily/",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free daily ear training challenge. Hear a short melody, then play or sing it back on any instrument or voice. No ads, no sign-ups, no app needed."
+      }
+    </script>
+    <link rel="canonical" href="https://adfreetuner.com/daily/" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <title>Daily Ear Challenge — Free Forever, No Ads, No Sign-ups, No App Needed</title>
+  </head>
+  <body>
+    <div id="app" class="daily">
+      <header class="top">
+        <a class="back-link" href="../">← All instruments</a>
+        <h1 class="brand brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 28" fill="none">
+              <path d="M7 3.5v8.2c0 2.8 2.2 5 5 5s5-2.2 5-5V3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 16.7V25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M9.2 25h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name"><span class="brand-adfree">Ad-Free</span> <span class="brand-tuner">Tuner</span></span>
+        </h1>
+        <p class="tagline">Free forever · No ads · No sign-ups · No app · Just tune</p>
+      </header>
+
+      <div class="daily-head">
+        <h2 id="daily-title" class="daily-title">Daily Ear Challenge</h2>
+        <p id="daily-subtitle" class="daily-subtitle">Hear the phrase, then play or sing it back. Any octave works.</p>
+        <button id="mode-toggle" class="mode-toggle" type="button" hidden>Free Practice</button>
+      </div>
+
+      <p id="round-label" class="round-label">Round 1 of 3</p>
+      <p id="start-note" class="start-note">Starts on —</p>
+      <div id="note-slots" class="note-slots" aria-live="polite"></div>
+      <p id="daily-prompt" class="meter-prompt">Play the melody as often as you like, then tap Play Back.</p>
+
+      <div class="daily-actions">
+        <button id="play-btn" class="start-btn daily-play" type="button">Play Melody</button>
+        <button id="capture-btn" class="start-btn daily-capture" type="button">Play Back</button>
+        <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
+        <button id="next-btn" class="start-btn" type="button" hidden>Next round</button>
+      </div>
+
+      <section id="round-result" class="round-result" hidden></section>
+      <section id="daily-summary" class="daily-summary" hidden></section>
+
+      <div class="daily-actions">
+        <button id="share-btn" class="start-btn daily-share" type="button" hidden>Share Score</button>
+        <button id="practice-btn" class="mode-toggle" type="button" hidden>Free Practice</button>
+      </div>
+
+      <p id="error" class="error" hidden></p>
+
+      <footer class="footer">
+        <ul class="footnote-list">
+          <li>Works best on phones. On Windows, turn off <span class="nowrap">Mic Audio Enhancements</span> if notes cut out.</li>
+          <li>
+            Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span>
+          </li>
+        </ul>
+        <p class="donate-note">
+          Enjoy using the tuner?
+          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/daily.ts"></script>
+  </body>
+</html>

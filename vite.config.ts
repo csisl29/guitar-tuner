@@ -141,6 +141,7 @@ export default defineConfig({
         tenorbanjo: "tenorbanjo/index.html",
         bouzouki: "bouzouki/index.html",
         chromatic: "chromatic/index.html",
+        daily: "daily/index.html",
       },
     },
   },

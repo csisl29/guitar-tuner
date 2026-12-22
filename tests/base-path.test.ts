@@ -41,6 +41,7 @@ describe("Vite base path", () => {
       tenorbanjo: "tenorbanjo/index.html",
       bouzouki: "bouzouki/index.html",
       chromatic: "chromatic/index.html",
+      daily: "daily/index.html",
     });
   });
 });

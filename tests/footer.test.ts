@@ -18,6 +18,7 @@ import seven from "../7stringguitar/index.html?raw";
 import baritone from "../baritoneguitar/index.html?raw";
 import fivebass from "../5stringbass/index.html?raw";
 import chromatic from "../chromatic/index.html?raw";
+import daily from "../daily/index.html?raw";
 
 describe("header, footer, and share tags", () => {
   it("uses a landing page with Guitar, Ukulele, Bowed Strings, and Folk options", () => {
@@ -90,6 +91,9 @@ describe("header, footer, and share tags", () => {
     expect(home).toContain("Irish Bouzouki");
     expect(home).toContain("G · D · A · D");
     expect(home).toContain('property="og:url" content="https://adfreetuner.com/"');
+    expect(home).toContain('href="./daily/"');
+    expect(home).toContain("Daily Ear Challenge");
+    expect(home).toContain('class="daily-pill"');
   });
 
   it("keeps the guitar tuner heading and a back link", () => {
@@ -103,7 +107,7 @@ describe("header, footer, and share tags", () => {
   });
 
   it("lists readable footnotes and a distinct donation link on every page", () => {
-    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
+    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic, daily]) {
       expect(html).toContain("Works best on phones. On Windows, turn off");
       expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
       expect(html).toContain("Want it like an app? Add this site to your home screen");
@@ -164,5 +168,10 @@ describe("header, footer, and share tags", () => {
     expect(chromatic).toContain("Tap Start, then play or sing any note");
     expect(chromatic).toContain('id="start-btn"');
     expect(chromatic).not.toContain('id="headstock"');
+    expect(daily).toContain("Daily Ear Challenge");
+    expect(daily).toContain('href="../"');
+    expect(daily).toContain("Play Melody");
+    expect(daily).toContain("Play Back");
+    expect(daily).toContain("Share Score");
   });
 });
