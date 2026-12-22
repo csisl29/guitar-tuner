@@ -13,6 +13,11 @@ import mandolin from "../mandolin/index.html?raw";
 import banjo from "../banjo/index.html?raw";
 import tenorbanjo from "../tenorbanjo/index.html?raw";
 import bouzouki from "../bouzouki/index.html?raw";
+import twelve from "../12stringguitar/index.html?raw";
+import seven from "../7stringguitar/index.html?raw";
+import baritone from "../baritoneguitar/index.html?raw";
+import fivebass from "../5stringbass/index.html?raw";
+import chromatic from "../chromatic/index.html?raw";
 
 describe("header, footer, and share tags", () => {
   it("uses a landing page with Guitar, Ukulele, Bowed Strings, and Folk options", () => {
@@ -38,6 +43,23 @@ describe("header, footer, and share tags", () => {
     expect(home).toContain('href="./bassguitar/"');
     expect(home).toContain("Bass Guitar");
     expect(home).toContain("E · A · D · G · 4-string");
+    expect(home).toContain('href="./12stringguitar/"');
+    expect(home).toContain("12-String Guitar");
+    expect(home).toContain("E · A · D · G · B · E · 6 courses");
+    expect(home).toContain('href="./7stringguitar/"');
+    expect(home).toContain("7-String Guitar");
+    expect(home).toContain("B · E · A · D · G · B · E");
+    expect(home).toContain('href="./baritoneguitar/"');
+    expect(home).toContain("Baritone Guitar");
+    expect(home).toContain("B · E · A · D · F# · B");
+    expect(home).toContain('href="./5stringbass/"');
+    expect(home).toContain("5-String Bass");
+    expect(home).toContain("B · E · A · D · G");
+    expect(home).toContain('href="./chromatic/"');
+    expect(home).toContain(">Chromatic</span>");
+    expect(home).toContain("Any instrument · Winds, brass, voice &amp; more");
+    expect(home).toContain("instrument-card-chromatic");
+    expect(home).toContain("instrument-submenu-grid");
     expect(home).toContain('href="./ukulele/"');
     expect(home).toContain("Ukulele");
     expect(home).toContain("Standard · G C E A");
@@ -81,7 +103,7 @@ describe("header, footer, and share tags", () => {
   });
 
   it("lists readable footnotes and a distinct donation link on every page", () => {
-    for (const html of [home, guitar, electric, classical, bass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki]) {
+    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
       expect(html).toContain("Works best on phones. On Windows, turn off");
       expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
       expect(html).toContain("Want it like an app? Add this site to your home screen");
@@ -126,5 +148,21 @@ describe("header, footer, and share tags", () => {
     expect(tenorbanjo).toContain("Select a string above, then pluck it on your tenor banjo");
     expect(bouzouki).toContain('data-instrument="bouzouki"');
     expect(bouzouki).toContain("Select a string above, then pluck it on your bouzouki");
+    expect(twelve).toContain('data-instrument="twelve-string-guitar"');
+    expect(twelve).toContain("Select a course above, then pluck it on your 12-string guitar");
+    expect(twelve).toContain("6 · E / e");
+    expect(seven).toContain('data-instrument="seven-string-guitar"');
+    expect(seven).toContain("Select a string above, then pluck it on your 7-string guitar");
+    expect(seven).toContain("7 · B");
+    expect(baritone).toContain('data-instrument="baritone-guitar"');
+    expect(baritone).toContain("Select a string above, then pluck it on your baritone guitar");
+    expect(baritone).toContain("2 · F#");
+    expect(fivebass).toContain('data-instrument="five-string-bass"');
+    expect(fivebass).toContain("Select a string above, then pluck it on your 5-string bass");
+    expect(fivebass).toContain("5 · B");
+    expect(chromatic).toContain('data-instrument="chromatic"');
+    expect(chromatic).toContain("Tap Start, then play or sing any note");
+    expect(chromatic).toContain('id="start-btn"');
+    expect(chromatic).not.toContain('id="headstock"');
   });
 });

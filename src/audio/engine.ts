@@ -8,7 +8,7 @@ import {
   normalizeForDetection,
 } from "../pitch/detect";
 import { INSTRUMENTS, type InstrumentConfig } from "../instruments";
-import { matchSelectedString, type StringMatch } from "../pitch/match";
+import { matchChromatic, matchSelectedString, type StringMatch } from "../pitch/match";
 import { type TunerString } from "../pitch/notes";
 import { OnsetSettler } from "../pitch/onset";
 import { NoiseGate, PitchSmoother } from "../pitch/smooth";
@@ -50,6 +50,7 @@ export class TunerEngine {
   private bufferSize = ANALYSIS_BUFFER_SIZE;
   private highpassHz = DEFAULT_HIGHPASS_HZ;
   private lowpassHz = DEFAULT_LOWPASS_HZ;
+  private chromatic = false;
   private a4 = 440;
   private lastMatch: StringMatch | null = null;
   private lastFrequency: number | null = null;
@@ -85,6 +86,7 @@ export class TunerEngine {
     this.bufferSize = instrument.bufferSize;
     this.highpassHz = instrument.highpassHz;
     this.lowpassHz = instrument.lowpassHz;
+    this.chromatic = Boolean(instrument.chromatic);
     this.smoother.reset();
     this.onset.reset();
   }
@@ -246,7 +248,7 @@ export class TunerEngine {
     }
     this.lastRms = rms;
 
-    if (this.onset.isSettling(now) || this.lockedIndex === null) {
+    if (this.onset.isSettling(now) || (!this.chromatic && this.lockedIndex === null)) {
       this.emitHeld(now, rms);
       return;
     }
@@ -265,13 +267,15 @@ export class TunerEngine {
     }
 
     const stableFrequency = this.smoother.pushFrequency(pitch.frequency);
-    const match = matchSelectedString(
-      stableFrequency,
-      this.a4,
-      this.lockedIndex,
-      this.strings,
-      this.foldIndexes,
-    );
+    const match = this.chromatic
+      ? matchChromatic(stableFrequency, this.a4)
+      : matchSelectedString(
+          stableFrequency,
+          this.a4,
+          this.lockedIndex ?? 0,
+          this.strings,
+          this.foldIndexes,
+        );
     if (!match) {
       this.emitHeld(now, rms);
       return;

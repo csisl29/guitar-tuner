@@ -1,12 +1,16 @@
 import type { InstrumentId } from "../instruments";
 import {
   BANJO_STRINGS,
+  BARITONE_STRINGS,
   BASS_STRINGS,
   BOUZOUKI_STRINGS,
   CELLO_STRINGS,
+  FIVE_STRING_BASS_STRINGS,
   MANDOLIN_STRINGS,
+  SEVEN_STRING_STRINGS,
   STANDARD_STRINGS,
   TENOR_BANJO_STRINGS,
+  TWELVE_STRING_STRINGS,
   UKULELE_STRINGS,
   VIOLA_STRINGS,
   VIOLIN_STRINGS,
@@ -93,6 +97,46 @@ export const BANJO_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
   { index: 4, side: "right", slot: "bottom", thickness: 1.4 },
 ];
 
+/** Player-facing 6+6 12-string layout. Index matches TWELVE_STRING_STRINGS. */
+export const TWELVE_STRING_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 3.2 },
+  { index: 1, side: "left", slot: "middle", thickness: 2.7 },
+  { index: 2, side: "left", slot: "top", thickness: 2.2 },
+  { index: 3, side: "right", slot: "top", thickness: 1.8 },
+  { index: 4, side: "right", slot: "middle", thickness: 1.4 },
+  { index: 5, side: "right", slot: "bottom", thickness: 1.1 },
+];
+
+/** Player-facing 4+3 7-string layout. Index matches SEVEN_STRING_STRINGS. */
+export const SEVEN_STRING_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 3.5 },
+  { index: 1, side: "left", slot: "middle", thickness: 3.0 },
+  { index: 2, side: "left", slot: "top", thickness: 2.5 },
+  { index: 3, side: "left", slot: "top", thickness: 2.1 },
+  { index: 4, side: "right", slot: "top", thickness: 1.7 },
+  { index: 5, side: "right", slot: "middle", thickness: 1.4 },
+  { index: 6, side: "right", slot: "bottom", thickness: 1.1 },
+];
+
+/** Player-facing 3+3 baritone layout. Index matches BARITONE_STRINGS. */
+export const BARITONE_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 3.5 },
+  { index: 1, side: "left", slot: "middle", thickness: 2.9 },
+  { index: 2, side: "left", slot: "top", thickness: 2.4 },
+  { index: 3, side: "right", slot: "top", thickness: 1.9 },
+  { index: 4, side: "right", slot: "middle", thickness: 1.5 },
+  { index: 5, side: "right", slot: "bottom", thickness: 1.2 },
+];
+
+/** Player-facing 5-in-line bass layout, tip to nut: G down to B. */
+export const FIVE_STRING_BASS_HEADSTOCK_STRINGS: readonly InlineHeadstockString[] = [
+  { index: 0, thickness: 4.1 },
+  { index: 1, thickness: 3.6 },
+  { index: 2, thickness: 3.1 },
+  { index: 3, thickness: 2.6 },
+  { index: 4, thickness: 2.2 },
+];
+
 export function renderHeadstock(container: HTMLElement, instrument: InstrumentId = "acoustic-guitar"): void {
   if (instrument === "ukulele") {
     container.innerHTML = ukuleleMarkup();
@@ -108,6 +152,22 @@ export function renderHeadstock(container: HTMLElement, instrument: InstrumentId
   }
   if (instrument === "bass-guitar") {
     container.innerHTML = bassMarkup();
+    return;
+  }
+  if (instrument === "twelve-string-guitar") {
+    container.innerHTML = twelveStringMarkup();
+    return;
+  }
+  if (instrument === "seven-string-guitar") {
+    container.innerHTML = sevenStringMarkup();
+    return;
+  }
+  if (instrument === "baritone-guitar") {
+    container.innerHTML = baritoneMarkup();
+    return;
+  }
+  if (instrument === "five-string-bass") {
+    container.innerHTML = fiveStringBassMarkup();
     return;
   }
   if (instrument === "violin") {
@@ -358,6 +418,110 @@ function bassMarkup(): string {
       ${inlineString(BASS_STRINGS, BASS_HEADSTOCK_STRINGS, 1, 152, 118, 226)}
       ${inlineString(BASS_STRINGS, BASS_HEADSTOCK_STRINGS, 0, 208, 108, 226)}
     </svg>
+  `;
+}
+
+function twelveStringMarkup(): string {
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 340" role="img" aria-label="12-string guitar headstock facing the player">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M58 14c0-10 10-16 22-16h60c12 0 22 6 22 16v196c0 8-6 14-14 14H72c-8 0-14-6-14-14V14z"/>
+      <rect class="headstock-board" x="70" y="226" width="80" height="114" rx="4"/>
+      <rect class="headstock-nut" x="68" y="222" width="84" height="8" rx="2"/>
+      <line class="headstock-fret" x1="72" y1="262" x2="148" y2="262"/>
+      <line class="headstock-fret" x1="72" y1="298" x2="148" y2="298"/>
+      ${coursePair(0, 44, 188, 168, 76, 80, 86, 226, 340)}
+      ${coursePair(1, 44, 128, 108, 76, 92, 98, 226, 340)}
+      ${coursePair(2, 44, 68, 48, 76, 104, 110, 226, 340)}
+      ${coursePair(3, 176, 48, 68, 144, 116, 110, 226, 340)}
+      ${coursePair(4, 176, 108, 128, 144, 128, 122, 226, 340)}
+      ${coursePair(5, 176, 168, 188, 144, 140, 134, 226, 340)}
+    </svg>
+  `;
+}
+
+function sevenStringMarkup(): string {
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 320" role="img" aria-label="7-string guitar headstock facing the player">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M60 16c0-10 10-16 22-16h56c12 0 22 6 22 16v176c0 8-6 14-14 14H74c-8 0-14-6-14-14V16z"/>
+      <rect class="headstock-board" x="70" y="210" width="80" height="110" rx="4"/>
+      <rect class="headstock-nut" x="68" y="206" width="84" height="8" rx="2"/>
+      <line class="headstock-fret" x1="72" y1="244" x2="148" y2="244"/>
+      <line class="headstock-fret" x1="72" y1="278" x2="148" y2="278"/>
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 0, "M42 188 H74 L78 210 V320", 42, 188, 74)}
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 1, "M42 144 H74 L90 210 V320", 42, 144, 74)}
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 2, "M42 100 H74 L102 210 V320", 42, 100, 74)}
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 3, "M42 56 H74 L114 210 V320", 42, 56, 74)}
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 4, "M178 72 H146 L126 210 V320", 178, 72, 146)}
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 5, "M178 124 H146 L138 210 V320", 178, 124, 146)}
+      ${pairedString(SEVEN_STRING_STRINGS, SEVEN_STRING_HEADSTOCK_STRINGS, 6, "M178 176 H146 L142 210 V320", 178, 176, 146)}
+    </svg>
+  `;
+}
+
+function baritoneMarkup(): string {
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 292" role="img" aria-label="Baritone guitar headstock facing the player">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M62 18c0-10 10-16 22-16h52c12 0 22 6 22 16v168c0 8-6 14-14 14H76c-8 0-14-6-14-14V18z"/>
+      <rect class="headstock-board" x="70" y="198" width="80" height="94" rx="4"/>
+      <rect class="headstock-nut" x="68" y="194" width="84" height="8" rx="2"/>
+      <line class="headstock-fret" x1="72" y1="228" x2="148" y2="228"/>
+      <line class="headstock-fret" x1="72" y1="258" x2="148" y2="258"/>
+      ${pairedString(BARITONE_STRINGS, BARITONE_HEADSTOCK_STRINGS, 0, "M44 176 H76 L80 198 V292", 44, 176, 76)}
+      ${pairedString(BARITONE_STRINGS, BARITONE_HEADSTOCK_STRINGS, 1, "M44 122 H76 L92 198 V292", 44, 122, 76)}
+      ${pairedString(BARITONE_STRINGS, BARITONE_HEADSTOCK_STRINGS, 2, "M44 68 H76 L104 198 V292", 44, 68, 76)}
+      ${pairedString(BARITONE_STRINGS, BARITONE_HEADSTOCK_STRINGS, 3, "M176 68 H144 L116 198 V292", 176, 68, 144)}
+      ${pairedString(BARITONE_STRINGS, BARITONE_HEADSTOCK_STRINGS, 4, "M176 122 H144 L128 198 V292", 176, 122, 144)}
+      ${pairedString(BARITONE_STRINGS, BARITONE_HEADSTOCK_STRINGS, 5, "M176 176 H144 L140 198 V292", 176, 176, 144)}
+    </svg>
+  `;
+}
+
+function fiveStringBassMarkup(): string {
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 340" role="img" aria-label="Five-string bass headstock facing the player">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M84 14c0-8 8-12 20-12h30c14 0 24 8 24 20v196c0 8-6 14-14 14H84c-8 0-14-6-14-14V26c0-7 6-12 14-12z"/>
+      <rect class="headstock-board" x="74" y="242" width="72" height="98" rx="4"/>
+      <rect class="headstock-nut" x="72" y="238" width="76" height="8" rx="2"/>
+      <line class="headstock-fret" x1="76" y1="274" x2="144" y2="274"/>
+      <line class="headstock-fret" x1="76" y1="306" x2="144" y2="306"/>
+      ${inlineString(FIVE_STRING_BASS_STRINGS, FIVE_STRING_BASS_HEADSTOCK_STRINGS, 4, 32, 140, 242)}
+      ${inlineString(FIVE_STRING_BASS_STRINGS, FIVE_STRING_BASS_HEADSTOCK_STRINGS, 3, 78, 132, 242)}
+      ${inlineString(FIVE_STRING_BASS_STRINGS, FIVE_STRING_BASS_HEADSTOCK_STRINGS, 2, 124, 124, 242)}
+      ${inlineString(FIVE_STRING_BASS_STRINGS, FIVE_STRING_BASS_HEADSTOCK_STRINGS, 1, 170, 116, 242)}
+      ${inlineString(FIVE_STRING_BASS_STRINGS, FIVE_STRING_BASS_HEADSTOCK_STRINGS, 0, 216, 108, 242)}
+    </svg>
+  `;
+}
+
+function coursePair(
+  index: number,
+  pegX: number,
+  pegY1: number,
+  pegY2: number,
+  postX: number,
+  nutX1: number,
+  nutX2: number,
+  nutY: number,
+  endY: number,
+): string {
+  const thickness = TWELVE_STRING_HEADSTOCK_STRINGS[index]!.thickness;
+  const companion = Math.max(1, thickness - 0.7);
+  const path1 = `M${pegX} ${pegY1} H${postX} L${nutX1} ${nutY} V${endY}`;
+  const path2 = `M${pegX} ${pegY2} H${postX} L${nutX2} ${nutY} V${endY}`;
+  return `
+    <g class="hs-string" data-index="${index}" role="button" tabindex="0" aria-label="${TWELVE_STRING_STRINGS[index]!.casual}">
+      <path class="hs-line" d="${path1}" stroke-width="${thickness}"/>
+      <path class="hs-line" d="${path2}" stroke-width="${companion}"/>
+      <circle class="hs-peg" cx="${pegX}" cy="${pegY1}" r="10"/>
+      <circle class="hs-peg" cx="${pegX}" cy="${pegY2}" r="10"/>
+      <circle class="hs-post" cx="${postX}" cy="${pegY1}" r="4"/>
+      <circle class="hs-post" cx="${postX}" cy="${pegY2}" r="4"/>
+      <text class="hs-check" x="${pegX}" y="${(pegY1 + pegY2) / 2 + 4}" text-anchor="middle">✓</text>
+    </g>
   `;
 }
 

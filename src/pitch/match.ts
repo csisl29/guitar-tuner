@@ -1,6 +1,9 @@
 import {
+  NOTE_NAMES,
   STANDARD_STRINGS,
   centsOff,
+  frequencyToMidi,
+  midiToFrequency,
   stringFrequency,
   type TunerString,
 } from "./notes";
@@ -61,6 +64,44 @@ export function matchGuitarString(
   selectedIndex: number,
 ): StringMatch | null {
   return matchSelectedString(frequency, a4, selectedIndex, STANDARD_STRINGS, GUITAR_FOLD_INDEXES);
+}
+
+export function chromaticNoteFromMidi(midi: number): {
+  name: string;
+  octave: number;
+  label: string;
+} {
+  const name = NOTE_NAMES[((midi % 12) + 12) % 12]!;
+  const octave = Math.floor(midi / 12) - 1;
+  return { name, octave, label: `${name}${octave}` };
+}
+
+/** Map any detected frequency to the nearest of the 12 chromatic semitones. */
+export function matchChromatic(frequency: number, a4: number): StringMatch | null {
+  if (!Number.isFinite(frequency) || frequency <= 0 || !Number.isFinite(a4) || a4 <= 0) {
+    return null;
+  }
+
+  const midi = Math.round(frequencyToMidi(frequency, a4));
+  const note = chromaticNoteFromMidi(midi);
+  const targetFrequency = midiToFrequency(midi, a4);
+  const cents = centsOff(frequency, targetFrequency);
+
+  return {
+    index: midi,
+    guitarString: {
+      number: 1,
+      name: note.name,
+      octave: note.octave,
+      midi,
+      label: note.label,
+      spoken: note.label,
+      casual: note.label,
+    },
+    targetFrequency,
+    cents,
+    harmonic: 1,
+  };
 }
 
 /**

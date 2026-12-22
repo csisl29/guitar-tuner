@@ -1,11 +1,15 @@
 import {
   BANJO_STRINGS,
+  BARITONE_STRINGS,
   BASS_STRINGS,
   BOUZOUKI_STRINGS,
   CELLO_STRINGS,
+  FIVE_STRING_BASS_STRINGS,
   MANDOLIN_STRINGS,
+  SEVEN_STRING_STRINGS,
   STANDARD_STRINGS,
   TENOR_BANJO_STRINGS,
+  TWELVE_STRING_STRINGS,
   UKULELE_STRINGS,
   VIOLA_STRINGS,
   VIOLIN_STRINGS,
@@ -21,6 +25,15 @@ import {
   CELLO_MIN_FREQUENCY,
   DEFAULT_MAX_FREQUENCY,
   DEFAULT_MIN_FREQUENCY,
+  CHROMATIC_BUFFER_SIZE,
+  CHROMATIC_HIGHPASS_HZ,
+  CHROMATIC_LOWPASS_HZ,
+  CHROMATIC_MAX_FREQUENCY,
+  CHROMATIC_MIN_FREQUENCY,
+  FIVE_STRING_BASS_BUFFER_SIZE,
+  FIVE_STRING_BASS_MIN_FREQUENCY,
+  LOW_B_BUFFER_SIZE,
+  LOW_B_MIN_FREQUENCY,
   VIOLA_MAX_FREQUENCY,
   VIOLA_MIN_FREQUENCY,
   VIOLIN_MAX_FREQUENCY,
@@ -32,6 +45,10 @@ export type InstrumentId =
   | "electric-guitar"
   | "classical-guitar"
   | "bass-guitar"
+  | "twelve-string-guitar"
+  | "seven-string-guitar"
+  | "baritone-guitar"
+  | "five-string-bass"
   | "ukulele"
   | "violin"
   | "viola"
@@ -40,7 +57,8 @@ export type InstrumentId =
   | "mandolin"
   | "banjo"
   | "tenor-banjo"
-  | "bouzouki";
+  | "bouzouki"
+  | "chromatic";
 
 export interface InstrumentConfig {
   id: InstrumentId;
@@ -53,6 +71,7 @@ export interface InstrumentConfig {
   bufferSize: number;
   highpassHz: number;
   lowpassHz: number;
+  chromatic?: boolean;
 }
 
 export const GUITAR_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2]);
@@ -65,6 +84,11 @@ export const MANDOLIN_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const BANJO_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const TENOR_BANJO_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const BOUZOUKI_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1]);
+export const TWELVE_STRING_FOLD_INDEXES: ReadonlySet<number> = GUITAR_FOLD_INDEXES;
+export const SEVEN_STRING_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2, 3]);
+export const BARITONE_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2]);
+export const FIVE_STRING_BASS_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2, 3, 4]);
+export const CHROMATIC_FOLD_INDEXES: ReadonlySet<number> = new Set();
 
 const GUITAR_DETECTION = {
   minFrequency: DEFAULT_MIN_FREQUENCY,
@@ -79,6 +103,22 @@ const BASS_DETECTION = {
   maxFrequency: BASS_MAX_FREQUENCY,
   bufferSize: BASS_BUFFER_SIZE,
   highpassHz: 22,
+  lowpassHz: 1200,
+} as const;
+
+const LOW_B_DETECTION = {
+  minFrequency: LOW_B_MIN_FREQUENCY,
+  maxFrequency: DEFAULT_MAX_FREQUENCY,
+  bufferSize: LOW_B_BUFFER_SIZE,
+  highpassHz: 32,
+  lowpassHz: 1200,
+} as const;
+
+const FIVE_STRING_BASS_DETECTION = {
+  minFrequency: FIVE_STRING_BASS_MIN_FREQUENCY,
+  maxFrequency: BASS_MAX_FREQUENCY,
+  bufferSize: FIVE_STRING_BASS_BUFFER_SIZE,
+  highpassHz: 18,
   lowpassHz: 1200,
 } as const;
 
@@ -114,6 +154,38 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     idlePrompt: "Select a string above, then pluck it on your bass",
     pickerLabel: "Bass strings",
     ...BASS_DETECTION,
+  },
+  "twelve-string-guitar": {
+    id: "twelve-string-guitar",
+    strings: TWELVE_STRING_STRINGS,
+    foldIndexes: TWELVE_STRING_FOLD_INDEXES,
+    idlePrompt: "Select a course above, then pluck it on your 12-string guitar",
+    pickerLabel: "12-string guitar courses",
+    ...GUITAR_DETECTION,
+  },
+  "seven-string-guitar": {
+    id: "seven-string-guitar",
+    strings: SEVEN_STRING_STRINGS,
+    foldIndexes: SEVEN_STRING_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your 7-string guitar",
+    pickerLabel: "7-string guitar strings",
+    ...LOW_B_DETECTION,
+  },
+  "baritone-guitar": {
+    id: "baritone-guitar",
+    strings: BARITONE_STRINGS,
+    foldIndexes: BARITONE_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your baritone guitar",
+    pickerLabel: "Baritone guitar strings",
+    ...LOW_B_DETECTION,
+  },
+  "five-string-bass": {
+    id: "five-string-bass",
+    strings: FIVE_STRING_BASS_STRINGS,
+    foldIndexes: FIVE_STRING_BASS_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your 5-string bass",
+    pickerLabel: "5-string bass strings",
+    ...FIVE_STRING_BASS_DETECTION,
   },
   ukulele: {
     id: "ukulele",
@@ -206,6 +278,19 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     idlePrompt: "Select a string above, then pluck it on your bouzouki",
     pickerLabel: "Bouzouki strings",
     ...GUITAR_DETECTION,
+  },
+  chromatic: {
+    id: "chromatic",
+    strings: [],
+    foldIndexes: CHROMATIC_FOLD_INDEXES,
+    idlePrompt: "Tap Start, then play or sing any note",
+    pickerLabel: "Chromatic tuner",
+    minFrequency: CHROMATIC_MIN_FREQUENCY,
+    maxFrequency: CHROMATIC_MAX_FREQUENCY,
+    bufferSize: CHROMATIC_BUFFER_SIZE,
+    highpassHz: CHROMATIC_HIGHPASS_HZ,
+    lowpassHz: CHROMATIC_LOWPASS_HZ,
+    chromatic: true,
   },
 };
 
