@@ -21,7 +21,7 @@ import chromatic from "../chromatic/index.html?raw";
 
 describe("header, footer, and share tags", () => {
   it("uses a landing page with Guitar, Ukulele, Bowed Strings, and Folk options", () => {
-    expect(home).toContain("<title>Ad-Free Tuner — Free Forever, No Ads, No App Needed</title>");
+    expect(home).toContain("<title>Ad-Free Tuner — Free Guitar, Bass, Ukulele, Violin & Chromatic Tuners</title>");
     expect(home).toContain("Ad-Free");
     expect(home).toContain(">Tuner</span>");
     expect(home).toContain('class="brand brand-lockup"');
@@ -93,7 +93,7 @@ describe("header, footer, and share tags", () => {
   });
 
   it("keeps the guitar tuner heading and a back link", () => {
-    expect(guitar).toContain("<title>Acoustic Guitar Tuner — Free Forever, No Ads, No App Needed</title>");
+    expect(guitar).toContain("<title>Acoustic Guitar Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
     expect(guitar).toContain('Acoustic Guitar <span class="brand-tuner">Tuner</span>');
     expect(guitar).toContain('href="../"');
     expect(guitar).toContain("← All instruments");
@@ -117,7 +117,7 @@ describe("header, footer, and share tags", () => {
     }
     expect(guitar).toContain("Select a string above, then pluck it on your guitar");
     expect(ukulele).toContain("Select a string above, then pluck it on your ukulele");
-    expect(ukulele).toContain("<title>Ukulele Tuner — Free Forever, No Ads, No App Needed</title>");
+    expect(ukulele).toContain("<title>Ukulele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
     expect(ukulele).toContain('data-instrument="ukulele"');
     expect(ukulele).toContain("4 · G");
     expect(ukulele).toContain("3 · C");
