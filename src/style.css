@@ -1047,3 +1047,9 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.tuning-guide .footer {
+  margin-top: 12px;
+  padding: 12px 0 0;
+  background: transparent;
+  border-radius: 0;
+}
