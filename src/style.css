@@ -1028,3 +1028,22 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
 .tuning-guide a {
   color: inherit;
 }
+
+.footer h3 {
+  color: var(--text);
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.footer p a:not(.donate-link) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
