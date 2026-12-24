@@ -314,7 +314,7 @@ function setTuneVisuals(status: TuneStatus): void {
     calloutEl.textContent = "";
     return;
   }
-  calloutEl.textContent = tuneCallout(status);
+  calloutEl.textContent = tuneCallout(status, instrument.calloutStyle);
 }
 
 function updateStringButtons(inTune: boolean): void {

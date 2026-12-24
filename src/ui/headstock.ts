@@ -6,6 +6,7 @@ import {
   BOUZOUKI_STRINGS,
   CELLO_STRINGS,
   FIVE_STRING_BASS_STRINGS,
+  KALIMBA_STRINGS,
   MANDOLIN_STRINGS,
   SEVEN_STRING_STRINGS,
   STANDARD_STRINGS,
@@ -137,7 +138,16 @@ export const FIVE_STRING_BASS_HEADSTOCK_STRINGS: readonly InlineHeadstockString[
   { index: 4, thickness: 2.2 },
 ];
 
+/** Physical left-to-right order of a standard 17-key C major kalimba (indexes into KALIMBA_STRINGS). */
+export const KALIMBA_TINE_ORDER: readonly number[] = [
+  15, 13, 11, 9, 7, 5, 3, 1, 0, 2, 4, 6, 8, 10, 12, 14, 16,
+];
+
 export function renderHeadstock(container: HTMLElement, instrument: InstrumentId = "acoustic-guitar"): void {
+  if (instrument === "kalimba") {
+    container.innerHTML = kalimbaMarkup();
+    return;
+  }
   if (instrument === "ukulele") {
     container.innerHTML = ukuleleMarkup();
     return;
@@ -597,5 +607,39 @@ function stringGroup(
       <circle class="hs-post" cx="${postX}" cy="${pegY}" r="4.5"/>
       <text class="hs-check" x="${pegX}" y="${pegY + 4}" text-anchor="middle">✓</text>
     </g>
+  `;
+}
+
+function kalimbaMarkup(): string {
+  const step = 17.5;
+  const startX = 30;
+  const tineW = 14;
+  const topY = 14;
+  const tines = KALIMBA_TINE_ORDER.map((index, slot) => {
+    const tine = KALIMBA_STRINGS[index]!;
+    const cx = startX + slot * step;
+    const x = cx - tineW / 2;
+    const dist = Math.abs(slot - 8);
+    const height = 136 - dist * 7.5;
+    const labelY = topY + height - 9;
+    const isCenter = index === 0;
+    return `
+      <g class="hs-string kalimba-tine${isCenter ? " is-center" : ""}" data-index="${index}" role="button" tabindex="0" aria-label="${tine.casual}">
+        <rect class="hs-tine" x="${x.toFixed(1)}" y="${topY}" width="${tineW}" height="${height.toFixed(1)}" rx="5"/>
+        <text class="hs-tine-label" x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${tine.label}</text>
+        <text class="hs-check kalimba-check" x="${cx.toFixed(1)}" y="55" text-anchor="middle">✓</text>
+      </g>
+    `;
+  }).join("");
+
+  return `
+    <svg class="headstock-svg kalimba-svg" viewBox="0 0 340 168" role="img" aria-label="17-key C major kalimba facing the player">
+      ${headstockDefs()}
+      <rect class="headstock-wood" x="14" y="6" width="312" height="156" rx="18"/>
+      <circle class="kalimba-hole" cx="170" cy="116" r="24"/>
+      <rect class="kalimba-bar" x="22" y="18" width="296" height="5" rx="2.5"/>
+      <rect class="kalimba-bridge" x="20" y="34" width="300" height="8" rx="3"/>
+      ${tines}
+    </svg>
   `;
 }

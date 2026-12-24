@@ -31,6 +31,7 @@ describe("Vite base path", () => {
       "7stringguitar": "7stringguitar/index.html",
       baritoneguitar: "baritoneguitar/index.html",
       "5stringbass": "5stringbass/index.html",
+      kalimba: "kalimba/index.html",
       ukulele: "ukulele/index.html",
       violin: "violin/index.html",
       viola: "viola/index.html",
