@@ -104,7 +104,7 @@ describe("header, footer, and share tags", () => {
 
   it("lists readable footnotes and a distinct donation link on every page", () => {
     for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
-      expect(html).toContain("Works best on phones. On Windows, turn off");
+      expect(html).toContain("Works best on phones and tablets. On Windows, turn off");
       expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
       expect(html).toContain("Want it like an app? Add this site to your home screen");
       expect(html).toContain(
