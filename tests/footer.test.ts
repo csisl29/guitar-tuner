@@ -4,6 +4,7 @@ import guitar from "../acousticguitar/index.html?raw";
 import electric from "../electricguitar/index.html?raw";
 import classical from "../classicalguitar/index.html?raw";
 import bass from "../bassguitar/index.html?raw";
+import kalimba from "../kalimba/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 import violin from "../violin/index.html?raw";
 import viola from "../viola/index.html?raw";
@@ -21,7 +22,7 @@ import chromatic from "../chromatic/index.html?raw";
 
 describe("header, footer, and share tags", () => {
   it("uses a landing page with Guitar, Ukulele, Bowed Strings, and Folk options", () => {
-    expect(home).toContain("<title>Ad-Free Tuner — Free Guitar, Bass, Ukulele, Violin & Chromatic Tuners</title>");
+    expect(home).toContain("<title>Ad-Free Tuner — Free Kalimba, Guitar, Bass, Ukulele, Violin & Chromatic Tuners</title>");
     expect(home).toContain("Ad-Free");
     expect(home).toContain(">Tuner</span>");
     expect(home).toContain('class="brand brand-lockup"');
@@ -60,6 +61,9 @@ describe("header, footer, and share tags", () => {
     expect(home).toContain("Any instrument · Winds, brass, voice &amp; more");
     expect(home).toContain("instrument-card-chromatic");
     expect(home).toContain("instrument-submenu-grid");
+    expect(home).toContain('href="./kalimba/"');
+    expect(home).toContain("Kalimba");
+    expect(home).toContain("17-key · C major");
     expect(home).toContain('href="./ukulele/"');
     expect(home).toContain("Ukulele");
     expect(home).toContain("Standard · G C E A");
@@ -116,6 +120,14 @@ describe("header, footer, and share tags", () => {
       expect(html).toContain("Enjoy using the tuner?");
     }
     expect(guitar).toContain("Select a string above, then pluck it on your guitar");
+    expect(kalimba).toContain("Select a tine above or below, then pluck it on your kalimba");
+    expect(kalimba).toContain("<title>Kalimba Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
+    expect(kalimba).toContain('data-instrument="kalimba"');
+    expect(kalimba).toContain("Center · C4 (1)");
+    expect(kalimba).toContain("L1 · D4 (2)");
+    expect(kalimba).toContain("R1 · E4 (3)");
+    expect(kalimba).toContain("L8 · D6 (2°°)");
+    expect(kalimba).toContain("R8 · E6 (3°°)");
     expect(ukulele).toContain("Select a string above, then pluck it on your ukulele");
     expect(ukulele).toContain("<title>Ukulele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
     expect(ukulele).toContain('data-instrument="ukulele"');

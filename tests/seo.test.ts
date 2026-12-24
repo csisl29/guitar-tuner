@@ -4,6 +4,7 @@ import guitar from "../acousticguitar/index.html?raw";
 import electric from "../electricguitar/index.html?raw";
 import classical from "../classicalguitar/index.html?raw";
 import bass from "../bassguitar/index.html?raw";
+import kalimba from "../kalimba/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 import violin from "../violin/index.html?raw";
 import viola from "../viola/index.html?raw";
@@ -29,18 +30,20 @@ import {
   shouldNoIndexPreview,
 } from "../vite.config";
 
-const HOME_TITLE = "Ad-Free Tuner — Free Guitar, Bass, Ukulele, Violin & Chromatic Tuners";
+const HOME_TITLE = "Ad-Free Tuner — Free Kalimba, Guitar, Bass, Ukulele, Violin & Chromatic Tuners";
 const GUITAR_DESCRIPTION =
   "Free acoustic guitar tuner for standard tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your guitar.";
 const HOME_DESCRIPTION =
-  "Free forever guitar, bass, ukulele, violin, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed. Choose an instrument, then play or sing a note.";
+  "Free forever kalimba, guitar, bass, ukulele, violin, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed. Choose an instrument, then play or sing a note.";
 const ELECTRIC_DESCRIPTION =
   "Free electric guitar tuner for standard tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your electric guitar.";
 const CLASSICAL_DESCRIPTION =
   "Free classical guitar tuner for standard nylon tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your classical guitar.";
 const BASS_DESCRIPTION =
   "Free bass guitar tuner for standard 4-string tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your bass.";
-const UKULELE_DESCRIPTION =
+const KALIMBA_DESCRIPTION =
+  "Free 17-key kalimba tuner for standard C major tuning. No ads, no sign-ups, no app needed. Select a tine, then pluck it on your kalimba.";
+  const UKULELE_DESCRIPTION =
   "Free ukulele tuner for standard GCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your ukulele.";
 const VIOLIN_DESCRIPTION =
   "Free violin tuner for standard GDAE tuning. No ads, no sign-ups, no app needed. Select a string, then bow or pluck it on your violin.";
@@ -79,6 +82,7 @@ const PAGES = [
   { html: seven, title: "7-String Guitar Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: SEVEN_DESCRIPTION, url: "https://adfreetuner.com/7stringguitar/", name: "7-String Guitar Tuner" },
   { html: baritone, title: "Baritone Guitar Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: BARITONE_DESCRIPTION, url: "https://adfreetuner.com/baritoneguitar/", name: "Baritone Guitar Tuner" },
   { html: fivebass, title: "5-String Bass Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: FIVE_BASS_DESCRIPTION, url: "https://adfreetuner.com/5stringbass/", name: "5-String Bass Tuner" },
+  { html: kalimba, title: "Kalimba Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: KALIMBA_DESCRIPTION, url: "https://adfreetuner.com/kalimba/", name: "Kalimba Tuner" },
   { html: ukulele, title: "Ukulele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
   { html: violin, title: "Violin Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: VIOLIN_DESCRIPTION, url: "https://adfreetuner.com/violin/", name: "Violin Tuner" },
   { html: viola, title: "Viola Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: VIOLA_DESCRIPTION, url: "https://adfreetuner.com/viola/", name: "Viola Tuner" },
@@ -107,6 +111,7 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/7stringguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/baritoneguitar/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/5stringbass/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/kalimba/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/ukulele/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/violin/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/viola/</loc>");
@@ -118,11 +123,11 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/bouzouki/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/chromatic/</loc>");
     expect(sitemap).not.toContain("/dev/");
-    expect(sitemap.match(/<loc>/g)?.length).toBe(19);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(20);
   });
 
   it("adds tailored WebApplication JSON-LD and social preview tags", () => {
-    expect(PAGES).toHaveLength(19);
+    expect(PAGES).toHaveLength(20);
     expect(home).toContain(`<title>${HOME_TITLE}</title>`);
     expect(home).toContain("no sign-ups");
     expect(home).toContain("chromatic");

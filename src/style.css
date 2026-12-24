@@ -1053,3 +1053,102 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
   background: transparent;
   border-radius: 0;
 }
+
+/* 17-key Kalimba board and alternating tine buttons */
+.kalimba-board {
+  width: 100%;
+}
+
+.kalimba-svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.kalimba-hole {
+  fill: #0c0907;
+  stroke: #5b3b20;
+  stroke-width: 1.5;
+}
+
+.kalimba-bar {
+  fill: #8d8170;
+}
+
+.kalimba-bridge {
+  fill: #c4b8a5;
+  stroke: #6e6354;
+  stroke-width: 1;
+}
+
+.kalimba-tine .hs-tine {
+  fill: #d8dee6;
+  stroke: #7a8696;
+  stroke-width: 1;
+  transition: fill 120ms ease, stroke 120ms ease;
+}
+
+.kalimba-tine.is-center .hs-tine {
+  fill: #efe6d4;
+  stroke: #9e8a62;
+}
+
+.kalimba-tine .hs-tine-label {
+  fill: #0c1016;
+  font-size: 7.4px;
+  font-weight: 800;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kalimba-tine .kalimba-check {
+  fill: #072013;
+  font-size: 10px;
+}
+
+.kalimba-tine.is-active .hs-tine {
+  fill: var(--gold);
+  stroke: #f3d59a;
+}
+
+.kalimba-tine.is-done .hs-tine,
+.kalimba-tine.is-in-tune .hs-tine {
+  fill: var(--green);
+  stroke: #1d6b45;
+}
+
+.kalimba-tine.is-dim {
+  opacity: 0.35;
+}
+
+.kalimba-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kalimba-keys-label {
+  margin: 2px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kalimba-center-btn {
+  width: 100%;
+  min-height: 40px;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.kalimba-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kalimba-pair-grid .string-btn {
+  min-height: 38px;
+  flex-direction: row;
+  gap: 6px;
+  padding: 5px 8px;
+}

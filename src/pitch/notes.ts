@@ -189,7 +189,49 @@ export const BOUZOUKI_STRINGS: readonly FolkString[] = [
   { number: 1, name: "D", octave: 4, midi: 62, label: "D4", spoken: "1st course", casual: "1 · D" },
 ];
 
-export type TunerString = GuitarString | UkuleleString | BassString | BowedString | FolkString;
+export interface KalimbaTine {
+  number: number;
+  name: string;
+  octave: number;
+  midi: number;
+  label: string;
+  spoken: string;
+  casual: string;
+  side: "center" | "left" | "right";
+  jianpu: string;
+}
+
+/**
+ * Standard 17-key C major kalimba (Hugh Tracey layout), ordered by pitch
+ * (center outward, alternating left/right):
+ *   index 0 = C4 (center, longest tine)
+ *   odd indexes = left side going outward (D4, F4, A4, C5, E5, G5, B5, D6)
+ *   even indexes > 0 = right side going outward (E4, G4, B4, D5, F5, A5, C6, E6)
+ *
+ * Physical left-to-right visual order:
+ *   D6 B5 G5 E5 C5 A4 F4 D4 [C4] E4 G4 B4 D5 F5 A5 C6 E6
+ */
+export const KALIMBA_STRINGS: readonly KalimbaTine[] = [
+  { number: 1, name: "C", octave: 4, midi: 60, label: "C4", spoken: "center tine", casual: "Center · C4 (1)", side: "center", jianpu: "1" },
+  { number: 2, name: "D", octave: 4, midi: 62, label: "D4", spoken: "1st left tine", casual: "L1 · D4 (2)", side: "left", jianpu: "2" },
+  { number: 3, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st right tine", casual: "R1 · E4 (3)", side: "right", jianpu: "3" },
+  { number: 4, name: "F", octave: 4, midi: 65, label: "F4", spoken: "2nd left tine", casual: "L2 · F4 (4)", side: "left", jianpu: "4" },
+  { number: 5, name: "G", octave: 4, midi: 67, label: "G4", spoken: "2nd right tine", casual: "R2 · G4 (5)", side: "right", jianpu: "5" },
+  { number: 6, name: "A", octave: 4, midi: 69, label: "A4", spoken: "3rd left tine", casual: "L3 · A4 (6)", side: "left", jianpu: "6" },
+  { number: 7, name: "B", octave: 4, midi: 71, label: "B4", spoken: "3rd right tine", casual: "R3 · B4 (7)", side: "right", jianpu: "7" },
+  { number: 8, name: "C", octave: 5, midi: 72, label: "C5", spoken: "4th left tine", casual: "L4 · C5 (1°)", side: "left", jianpu: "1°" },
+  { number: 9, name: "D", octave: 5, midi: 74, label: "D5", spoken: "4th right tine", casual: "R4 · D5 (2°)", side: "right", jianpu: "2°" },
+  { number: 10, name: "E", octave: 5, midi: 76, label: "E5", spoken: "5th left tine", casual: "L5 · E5 (3°)", side: "left", jianpu: "3°" },
+  { number: 11, name: "F", octave: 5, midi: 77, label: "F5", spoken: "5th right tine", casual: "R5 · F5 (4°)", side: "right", jianpu: "4°" },
+  { number: 12, name: "G", octave: 5, midi: 79, label: "G5", spoken: "6th left tine", casual: "L6 · G5 (5°)", side: "left", jianpu: "5°" },
+  { number: 13, name: "A", octave: 5, midi: 81, label: "A5", spoken: "6th right tine", casual: "R6 · A5 (6°)", side: "right", jianpu: "6°" },
+  { number: 14, name: "B", octave: 5, midi: 83, label: "B5", spoken: "7th left tine", casual: "L7 · B5 (7°)", side: "left", jianpu: "7°" },
+  { number: 15, name: "C", octave: 6, midi: 84, label: "C6", spoken: "7th right tine", casual: "R7 · C6 (1°°)", side: "right", jianpu: "1°°" },
+  { number: 16, name: "D", octave: 6, midi: 86, label: "D6", spoken: "8th left tine", casual: "L8 · D6 (2°°)", side: "left", jianpu: "2°°" },
+  { number: 17, name: "E", octave: 6, midi: 88, label: "E6", spoken: "8th right tine", casual: "R8 · E6 (3°°)", side: "right", jianpu: "3°°" },
+];
+
+export type TunerString = GuitarString | UkuleleString | BassString | BowedString | FolkString | KalimbaTine;
 
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;
@@ -214,12 +256,14 @@ export function tuneStatus(
   return cents < 0 ? "flat" : "sharp";
 }
 
-export function tuneCallout(status: TuneStatus): string {
+export type TuneCalloutStyle = "peg" | "tine";
+
+export function tuneCallout(status: TuneStatus, style: TuneCalloutStyle = "peg"): string {
   switch (status) {
     case "flat":
-      return "Tighten ↑";
+      return style === "tine" ? "Tap bottom ↑" : "Tighten ↑";
     case "sharp":
-      return "Loosen ↓";
+      return style === "tine" ? "Tap top ↓" : "Loosen ↓";
     case "in-tune":
       return "In tune ✓";
     default:

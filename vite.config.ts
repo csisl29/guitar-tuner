@@ -5,7 +5,7 @@ const DEFAULT_BASE_PATH = "/";
 export const MANIFEST_NAME = "Ad-Free Tuner";
 export const MANIFEST_SHORT_NAME = "Tuner";
 export const MANIFEST_DESCRIPTION =
-  "Free guitar, bass, ukulele, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed.";
+    "Free kalimba, guitar, bass, ukulele, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed.";
 
 export function normalizeBasePath(value: string | undefined): string {
   const raw = (value ?? "").trim() || DEFAULT_BASE_PATH;
@@ -131,6 +131,7 @@ export default defineConfig({
         "7stringguitar": "7stringguitar/index.html",
         baritoneguitar: "baritoneguitar/index.html",
         "5stringbass": "5stringbass/index.html",
+        kalimba: "kalimba/index.html",
         ukulele: "ukulele/index.html",
         violin: "violin/index.html",
         viola: "viola/index.html",

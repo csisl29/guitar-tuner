@@ -32,6 +32,11 @@ export const CHROMATIC_MAX_FREQUENCY = 2000;
 export const CHROMATIC_BUFFER_SIZE = 8192;
 export const CHROMATIC_HIGHPASS_HZ = 22;
 export const CHROMATIC_LOWPASS_HZ = 2500;
+/** Standard 17-key C major kalimba spans C4 (261.63 Hz) through E6 (1318.51 Hz). */
+export const KALIMBA_MIN_FREQUENCY = 180;
+export const KALIMBA_MAX_FREQUENCY = 1800;
+export const KALIMBA_HIGHPASS_HZ = 120;
+export const KALIMBA_LOWPASS_HZ = 2500;
 /** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
 export const NORMALIZE_MIN_RMS = 0.0012;
 export const NORMALIZE_TARGET_RMS = 0.08;

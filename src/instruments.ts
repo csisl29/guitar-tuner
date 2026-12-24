@@ -5,6 +5,7 @@ import {
   BOUZOUKI_STRINGS,
   CELLO_STRINGS,
   FIVE_STRING_BASS_STRINGS,
+  KALIMBA_STRINGS,
   MANDOLIN_STRINGS,
   SEVEN_STRING_STRINGS,
   STANDARD_STRINGS,
@@ -13,6 +14,7 @@ import {
   UKULELE_STRINGS,
   VIOLA_STRINGS,
   VIOLIN_STRINGS,
+  type TuneCalloutStyle,
   type TunerString,
 } from "./pitch/notes";
 import {
@@ -32,6 +34,10 @@ import {
   CHROMATIC_MIN_FREQUENCY,
   FIVE_STRING_BASS_BUFFER_SIZE,
   FIVE_STRING_BASS_MIN_FREQUENCY,
+  KALIMBA_HIGHPASS_HZ,
+  KALIMBA_LOWPASS_HZ,
+  KALIMBA_MAX_FREQUENCY,
+  KALIMBA_MIN_FREQUENCY,
   LOW_B_BUFFER_SIZE,
   LOW_B_MIN_FREQUENCY,
   VIOLA_MAX_FREQUENCY,
@@ -50,6 +56,7 @@ export type InstrumentId =
   | "baritone-guitar"
   | "five-string-bass"
   | "ukulele"
+  | "kalimba"
   | "violin"
   | "viola"
   | "cello"
@@ -72,10 +79,12 @@ export interface InstrumentConfig {
   highpassHz: number;
   lowpassHz: number;
   chromatic?: boolean;
+  calloutStyle?: TuneCalloutStyle;
 }
 
 export const GUITAR_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2]);
 export const UKULELE_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const KALIMBA_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const BASS_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2, 3]);
 export const VIOLIN_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const VIOLA_FOLD_INDEXES: ReadonlySet<number> = new Set();
@@ -186,6 +195,19 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     idlePrompt: "Select a string above, then pluck it on your 5-string bass",
     pickerLabel: "5-string bass strings",
     ...FIVE_STRING_BASS_DETECTION,
+  },
+  kalimba: {
+    id: "kalimba",
+    strings: KALIMBA_STRINGS,
+    foldIndexes: KALIMBA_FOLD_INDEXES,
+    idlePrompt: "Select a tine above or below, then pluck it on your kalimba",
+    pickerLabel: "Kalimba tines",
+    minFrequency: KALIMBA_MIN_FREQUENCY,
+    maxFrequency: KALIMBA_MAX_FREQUENCY,
+    bufferSize: ANALYSIS_BUFFER_SIZE,
+    highpassHz: KALIMBA_HIGHPASS_HZ,
+    lowpassHz: KALIMBA_LOWPASS_HZ,
+    calloutStyle: "tine",
   },
   ukulele: {
     id: "ukulele",
