@@ -993,3 +993,38 @@ body[data-instrument="seven-string-guitar"] .headstock-svg {
     padding-bottom: 5px;
   }
 }
+
+.tuning-guide {
+  margin-top: 14px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: #0c1016;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.tuning-guide h2,
+.tuning-guide h3 {
+  color: var(--text);
+  margin: 12px 0 6px;
+}
+
+.tuning-guide h2 {
+  font-size: 16px;
+}
+
+.tuning-guide h3 {
+  font-size: 14px;
+}
+
+.tuning-guide p,
+.tuning-guide ol {
+  margin: 0 0 8px;
+}
+
+.tuning-guide a {
+  color: inherit;
+}
