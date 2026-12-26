@@ -6,6 +6,7 @@ import {
   BOUZOUKI_STRINGS,
   CELLO_STRINGS,
   FIVE_STRING_BASS_STRINGS,
+  GUITALELE_STRINGS,
   KALIMBA_STRINGS,
   MANDOLIN_STRINGS,
   SEVEN_STRING_STRINGS,
@@ -152,6 +153,10 @@ export function renderHeadstock(container: HTMLElement, instrument: InstrumentId
     container.innerHTML = ukuleleMarkup();
     return;
   }
+  if (instrument === "guitalele") {
+    container.innerHTML = guitaleleMarkup();
+    return;
+  }
   if (instrument === "electric-guitar") {
     container.innerHTML = electricMarkup();
     return;
@@ -279,6 +284,27 @@ function guitarMarkup(): string {
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 3, "M176 68 H144 L116 198 V292", 176, 68, 144)}
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 4, "M176 122 H144 L128 198 V292", 176, 122, 144)}
       ${pairedString(STANDARD_STRINGS, HEADSTOCK_STRINGS, 5, "M176 176 H144 L140 198 V292", 176, 176, 144)}
+    </svg>
+  `;
+}
+
+function guitaleleMarkup(): string {
+  return `
+    <svg class="headstock-svg" viewBox="0 0 220 292" role="img" aria-label="Guitalele headstock facing the player">
+      ${headstockDefs()}
+      <path class="headstock-wood" d="M58 16c0-10 10-14 22-14h60c12 0 22 4 22 14v172c0 8-6 14-14 14H72c-8 0-14-6-14-14V16z"/>
+      <rect class="headstock-slot" x="78" y="28" width="18" height="148" rx="8"/>
+      <rect class="headstock-slot" x="124" y="28" width="18" height="148" rx="8"/>
+      <rect class="headstock-board" x="70" y="198" width="80" height="94" rx="4"/>
+      <rect class="headstock-nut" x="68" y="194" width="84" height="8" rx="2"/>
+      <line class="headstock-fret" x1="72" y1="228" x2="148" y2="228"/>
+      <line class="headstock-fret" x1="72" y1="258" x2="148" y2="258"/>
+      ${pairedString(GUITALELE_STRINGS, HEADSTOCK_STRINGS, 0, "M40 176 H70 L80 198 V292", 40, 176, 70)}
+      ${pairedString(GUITALELE_STRINGS, HEADSTOCK_STRINGS, 1, "M40 122 H70 L92 198 V292", 40, 122, 70)}
+      ${pairedString(GUITALELE_STRINGS, HEADSTOCK_STRINGS, 2, "M40 68 H70 L104 198 V292", 40, 68, 70)}
+      ${pairedString(GUITALELE_STRINGS, HEADSTOCK_STRINGS, 3, "M180 68 H150 L116 198 V292", 180, 68, 150)}
+      ${pairedString(GUITALELE_STRINGS, HEADSTOCK_STRINGS, 4, "M180 122 H150 L128 198 V292", 180, 122, 150)}
+      ${pairedString(GUITALELE_STRINGS, HEADSTOCK_STRINGS, 5, "M180 176 H150 L140 198 V292", 180, 176, 150)}
     </svg>
   `;
 }

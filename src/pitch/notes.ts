@@ -43,6 +43,16 @@ export interface UkuleleString {
   casual: string;
 }
 
+/** Standard guitalele tuning, low to high: A2 D3 G3 C4 E4 A4 (standard guitar pitched up a fourth). */
+export const GUITALELE_STRINGS: readonly GuitarString[] = [
+  { number: 6, name: "A", octave: 2, midi: 45, label: "A2", spoken: "6th string", casual: "6 · Thick A" },
+  { number: 5, name: "D", octave: 3, midi: 50, label: "D3", spoken: "5th string", casual: "5 · D" },
+  { number: 4, name: "G", octave: 3, midi: 55, label: "G3", spoken: "4th string", casual: "4 · G" },
+  { number: 3, name: "C", octave: 4, midi: 60, label: "C4", spoken: "3rd string", casual: "3 · C" },
+  { number: 2, name: "E", octave: 4, midi: 64, label: "E4", spoken: "2nd string", casual: "2 · E" },
+  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · Thin a" },
+];
+
 /** Standard re-entrant ukulele tuning, string 4 to string 1. */
 export const UKULELE_STRINGS: readonly UkuleleString[] = [
   { number: 4, name: "G", octave: 4, midi: 67, label: "G4", spoken: "4th string", casual: "4 · G" },

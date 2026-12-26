@@ -6,6 +6,7 @@ import classical from "../classicalguitar/index.html?raw";
 import bass from "../bassguitar/index.html?raw";
 import kalimba from "../kalimba/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
+import guitalele from "../guitalele/index.html?raw";
 import violin from "../violin/index.html?raw";
 import viola from "../viola/index.html?raw";
 import cello from "../cello/index.html?raw";
@@ -45,6 +46,8 @@ const KALIMBA_DESCRIPTION =
   "Free 17-key kalimba tuner for standard C major tuning. No ads, no sign-ups, no app needed. Select a tine, then pluck it on your kalimba.";
   const UKULELE_DESCRIPTION =
   "Free ukulele tuner for standard GCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your ukulele.";
+const GUITALELE_DESCRIPTION =
+  "Free guitalele tuner for standard ADGCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your guitalele.";
 const VIOLIN_DESCRIPTION =
   "Free violin tuner for standard GDAE tuning. No ads, no sign-ups, no app needed. Select a string, then bow or pluck it on your violin.";
 const VIOLA_DESCRIPTION =
@@ -84,6 +87,7 @@ const PAGES = [
   { html: fivebass, title: "5-String Bass Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: FIVE_BASS_DESCRIPTION, url: "https://adfreetuner.com/5stringbass/", name: "5-String Bass Tuner" },
   { html: kalimba, title: "Kalimba Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: KALIMBA_DESCRIPTION, url: "https://adfreetuner.com/kalimba/", name: "Kalimba Tuner" },
   { html: ukulele, title: "Ukulele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
+  { html: guitalele, title: "Guitalele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
   { html: violin, title: "Violin Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: VIOLIN_DESCRIPTION, url: "https://adfreetuner.com/violin/", name: "Violin Tuner" },
   { html: viola, title: "Viola Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: VIOLA_DESCRIPTION, url: "https://adfreetuner.com/viola/", name: "Viola Tuner" },
   { html: cello, title: "Cello Tuner — Free Forever, No Ads, No Sign-ups, No App Needed", description: CELLO_DESCRIPTION, url: "https://adfreetuner.com/cello/", name: "Cello Tuner" },
@@ -113,6 +117,7 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/5stringbass/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/kalimba/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/ukulele/</loc>");
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/guitalele/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/violin/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/viola/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/cello/</loc>");
@@ -123,11 +128,11 @@ describe("SEO files and share metadata", () => {
     expect(sitemap).toContain("<loc>https://adfreetuner.com/bouzouki/</loc>");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/chromatic/</loc>");
     expect(sitemap).not.toContain("/dev/");
-    expect(sitemap.match(/<loc>/g)?.length).toBe(20);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(21);
   });
 
   it("adds tailored WebApplication JSON-LD and social preview tags", () => {
-    expect(PAGES).toHaveLength(20);
+    expect(PAGES).toHaveLength(21);
     expect(home).toContain(`<title>${HOME_TITLE}</title>`);
     expect(home).toContain("no sign-ups");
     expect(home).toContain("chromatic");

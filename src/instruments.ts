@@ -5,6 +5,7 @@ import {
   BOUZOUKI_STRINGS,
   CELLO_STRINGS,
   FIVE_STRING_BASS_STRINGS,
+  GUITALELE_STRINGS,
   KALIMBA_STRINGS,
   MANDOLIN_STRINGS,
   SEVEN_STRING_STRINGS,
@@ -56,6 +57,7 @@ export type InstrumentId =
   | "baritone-guitar"
   | "five-string-bass"
   | "ukulele"
+  | "guitalele"
   | "kalimba"
   | "violin"
   | "viola"
@@ -84,6 +86,7 @@ export interface InstrumentConfig {
 
 export const GUITAR_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2]);
 export const UKULELE_FOLD_INDEXES: ReadonlySet<number> = new Set();
+export const GUITALELE_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2]);
 export const KALIMBA_FOLD_INDEXES: ReadonlySet<number> = new Set();
 export const BASS_FOLD_INDEXES: ReadonlySet<number> = new Set([0, 1, 2, 3]);
 export const VIOLIN_FOLD_INDEXES: ReadonlySet<number> = new Set();
@@ -208,6 +211,14 @@ export const INSTRUMENTS: Record<InstrumentId, InstrumentConfig> = {
     highpassHz: KALIMBA_HIGHPASS_HZ,
     lowpassHz: KALIMBA_LOWPASS_HZ,
     calloutStyle: "tine",
+  },
+  guitalele: {
+    id: "guitalele",
+    strings: GUITALELE_STRINGS,
+    foldIndexes: GUITALELE_FOLD_INDEXES,
+    idlePrompt: "Select a string above, then pluck it on your guitalele",
+    pickerLabel: "Guitalele strings",
+    ...GUITAR_DETECTION,
   },
   ukulele: {
     id: "ukulele",

@@ -6,6 +6,7 @@ import classical from "../classicalguitar/index.html?raw";
 import bass from "../bassguitar/index.html?raw";
 import kalimba from "../kalimba/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
+import guitalele from "../guitalele/index.html?raw";
 import violin from "../violin/index.html?raw";
 import viola from "../viola/index.html?raw";
 import cello from "../cello/index.html?raw";
@@ -65,6 +66,9 @@ describe("header, footer, and share tags", () => {
     expect(home).toContain("Kalimba");
     expect(home).toContain("17-key · C major");
     expect(home).toContain('href="./ukulele/"');
+    expect(home).toContain('href="./guitalele/"');
+    expect(home).toContain("Guitalele");
+    expect(home).toContain("Standard · A D G C E A");
     expect(home).toContain("Ukulele");
     expect(home).toContain("Standard · G C E A");
     expect(home).toContain('id="bowed-toggle"');
@@ -107,7 +111,7 @@ describe("header, footer, and share tags", () => {
   });
 
   it("lists readable footnotes and a distinct donation link on every page", () => {
-    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
+    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, guitalele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
       expect(html).toContain("Works best on phones and tablets. On Windows, turn off");
       expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
       expect(html).toContain("Want it like an app? Add this site to your home screen");
@@ -135,6 +139,11 @@ describe("header, footer, and share tags", () => {
     expect(ukulele).toContain("3 · C");
     expect(ukulele).toContain("2 · E");
     expect(ukulele).toContain("1 · A");
+    expect(guitalele).toContain("Select a string above, then pluck it on your guitalele");
+    expect(guitalele).toContain("<title>Guitalele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
+    expect(guitalele).toContain('data-instrument="guitalele"');
+    expect(guitalele).toContain("6 · Thick A");
+    expect(guitalele).toContain("1 · Thin a");
     expect(electric).toContain('data-instrument="electric-guitar"');
     expect(electric).toContain("Select a string above, then pluck it on your electric guitar");
     expect(classical).toContain('data-instrument="classical-guitar"');

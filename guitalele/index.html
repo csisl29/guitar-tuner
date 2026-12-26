@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+    <meta
+      name="description"
+      content="Free guitalele tuner for standard ADGCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your guitalele."
+    />
+    <meta property="og:title" content="Guitalele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed" />
+    <meta
+      property="og:description"
+      content="Free guitalele tuner for standard ADGCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your guitalele."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adfreetuner.com/guitalele/" />
+    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Guitalele Tuner — Free forever, no ads, no sign-ups, no app needed" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Guitalele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed" />
+    <meta
+      name="twitter:description"
+      content="Free guitalele tuner for standard ADGCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your guitalele."
+    />
+    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Guitalele Tuner",
+        "url": "https://adfreetuner.com/guitalele/",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free guitalele tuner for standard ADGCEA tuning. No ads, no sign-ups, no app needed. Select a string, then pluck it on your guitalele."
+      }
+    </script>
+    <link rel="canonical" href="https://adfreetuner.com/guitalele/" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <title>Guitalele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>
+  </head>
+  <body data-instrument="guitalele">
+    <div id="app">
+      <header class="top">
+        <a class="back-link" href="../">← All instruments</a>
+        <h1 class="brand">Guitalele <span class="brand-tuner">Tuner</span></h1>
+        <p class="tagline">Free forever · No ads · No sign-ups · No app · Just tune</p>
+      </header>
+
+      <div class="picker" aria-label="Guitalele strings">
+        <div class="peg-col peg-col-left">
+          <button class="string-btn" data-index="2" type="button">
+            <span class="string-casual">4 · G</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="1" type="button">
+            <span class="string-casual">5 · D</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="0" type="button">
+            <span class="string-casual">6 · Thick A</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <div id="headstock" class="headstock"></div>
+
+        <div class="peg-col peg-col-right">
+          <button class="string-btn" data-index="3" type="button">
+            <span class="string-casual">3 · C</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="4" type="button">
+            <span class="string-casual">2 · E</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="string-btn" data-index="5" type="button">
+            <span class="string-casual">1 · Thin a</span>
+            <span class="string-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="note-block" id="note-block" aria-live="polite">
+        <div class="note-row">
+          <span id="note-name" class="note-name idle">—</span>
+        </div>
+        <p id="string-label" class="string-label"></p>
+      </div>
+
+      <div class="meter-wrap">
+        <p id="meter-prompt" class="meter-prompt">Select a string above, then pluck it on your guitalele</p>
+        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
+        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
+      </div>
+
+      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
+      <label id="mic-picker" class="mic-picker" hidden>
+        <span>Mic</span>
+        <select id="mic-select" aria-label="Microphone"></select>
+      </label>
+      <p id="error" class="error" hidden></p>
+
+      <section class="tuning-guide" aria-labelledby="guitalele-guide-heading">
+        <h2 id="guitalele-guide-heading">How to tune a guitalele</h2>
+        <p>A standard guitalele is tuned A, D, G, C, E, A. The 6th string is A, the 5th is D, the 4th is G, the 3rd is C, the 2nd is E, and the 1st is A.</p>
+        <ol>
+          <li>Allow microphone access when your browser asks.</li>
+          <li>Select a string on the tuner, then pluck that string on your guitalele.</li>
+          <li>Turn the tuning peg until the tuner shows the string is in tune.</li>
+        </ol>
+
+        <h2>Guitalele tuning questions</h2>
+        <h3>What is standard guitalele tuning?</h3>
+        <p>Standard guitalele tuning is A-D-G-C-E-A, from the thickest string to the thinnest. That is the same as a standard guitar tuned up a fourth, or a standard guitar with a capo on the 5th fret.</p>
+        <h3>Is a guitalele tuned like a ukulele?</h3>
+        <p>Not quite. A guitalele has six strings. Its 4th, 3rd, 2nd and 1st strings are G, C, E and A, the same notes as a standard ukulele.</p>
+        <h3>Why does a new guitalele go out of tune?</h3>
+        <p>New strings stretch, so a new guitalele often needs retuning for the first few days.</p>
+
+        <p>Related tuners: <a href="../ukulele/">Ukulele tuner</a> · <a href="../acousticguitar/">Guitar tuner</a> · <a href="../chromatic/">Chromatic tuner</a></p>
+
+        <footer class="footer">
+          <h3>Getting the best results</h3>
+          <p>Works best on phones and tablets. On Windows, turn off <span class="nowrap">Mic Audio Enhancements</span> if notes cut out.</p>
+
+          <h3>Use it like an app</h3>
+          <p>Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span></p>
+
+          <h3>Support Ad-Free Tuner</h3>
+          <p class="donate-note">
+            Enjoy using the tuner?
+            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+          </p>
+        </footer>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -133,6 +133,7 @@ export default defineConfig({
         "5stringbass": "5stringbass/index.html",
         kalimba: "kalimba/index.html",
         ukulele: "ukulele/index.html",
+        guitalele: "guitalele/index.html",
         violin: "violin/index.html",
         viola: "viola/index.html",
         cello: "cello/index.html",
