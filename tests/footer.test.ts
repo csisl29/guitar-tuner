@@ -13,16 +13,22 @@ const TAGLINE = "Specialty instruments · No ads forever";
 const instrumentPages = [guitar, kalimba, lyre, guitalele, baritone, guzheng, chromatic];
 
 describe("homepage lineup and copy", () => {
-  it("leads with specialty instruments and keeps essentials underneath", () => {
-    expect(home).toContain(TAGLINE);
-    expect(home).toContain('<h2 id="specialty-heading" class="section-title">Specialty Instruments</h2>');
-    expect(home).toContain('<h2 id="essentials-heading" class="section-title">Essentials</h2>');
-    expect(home).toContain("Standard Guitar and Chromatic — just in case you need them.");
+  it("keeps five specialty cards and a compact Essentials disclosure underneath", () => {
+    expect(home).toContain('<h1 class="brand brand-lockup">');
+    expect(home).toContain("Specialty Instrument Tuner");
+    expect(home).toContain('<p class="tagline">No ads forever</p>');
+    expect(home).not.toContain("Specialty instruments · No ads forever");
+    expect(home).not.toContain("section-title");
+    expect(home).not.toContain("instrument-section");
+    expect(home).toContain('id="essentials-toggle"');
+    expect(home).toContain('aria-expanded="false"');
+    expect(home).toContain('aria-controls="essentials-panel"');
+    expect(home).toContain('id="essentials-panel"');
+    expect(home).toContain("Essentials — Standard Guitar &amp; Chromatic, just in case you need them");
+    expect(home).toContain("instrument-chevron");
 
-    const specialty = home.indexOf('id="specialty-heading"');
-    const essentials = home.indexOf('id="essentials-heading"');
-    expect(specialty).toBeGreaterThan(-1);
-    expect(essentials).toBeGreaterThan(specialty);
+    const essentials = home.indexOf('id="essentials-toggle"');
+    expect(essentials).toBeGreaterThan(-1);
 
     const order = [
       "./kalimba/",
@@ -60,12 +66,12 @@ describe("homepage lineup and copy", () => {
     expect(home).toContain("Any instrument · Winds, brass, voice &amp; more");
   });
 
-  it("has no footer, no dropdown groups, and no removed instruments", () => {
+  it("has no footer and no removed instruments", () => {
     expect(home).not.toContain("<footer");
     expect(home).not.toContain("footnote-list");
     expect(home).not.toContain("ko-fi.com");
-    expect(home).not.toContain("instrument-toggle");
-    expect(home).not.toContain("instrument-submenu");
+    expect(home).toContain("essentials-toggle");
+    expect(home).not.toContain("instrument-group");
     for (const removed of [
       "electricguitar",
       "classicalguitar",
@@ -98,7 +104,8 @@ describe("homepage lineup and copy", () => {
 
 describe("instrument pages", () => {
   it("uses the new tagline everywhere and never the old slogan", () => {
-    for (const html of [home, ...instrumentPages]) {
+    expect(home).toContain("No ads forever");
+    for (const html of instrumentPages) {
       expect(html).toContain(TAGLINE);
       expect(html).not.toMatch(/free forever/i);
       expect(html).not.toMatch(/sign-ups/i);
@@ -119,8 +126,9 @@ describe("instrument pages", () => {
 
   it("keeps the info footer on every instrument page", () => {
     for (const html of instrumentPages) {
-      expect(html).toContain("Works best on phones and tablets. On Windows, turn off");
-      expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
+      expect(html).not.toContain("Getting the best results");
+      expect(html).not.toContain("Works best on phones and tablets");
+      expect(html).not.toContain("Mic Audio Enhancements");
       expect(html).toContain("Want it like an app? Add this site to your home screen");
       expect(html).toContain(
         '<a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>',

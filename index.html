@@ -16,7 +16,7 @@
       name="description"
       content="Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
     />
-    <meta property="og:title" content="Ad-Free Tuner — Specialty Instrument Tuners for Kalimba, Lyre Harp, Guitalele &amp; Guzheng" />
+    <meta property="og:title" content="Ad-Free Specialty Instrument Tuner" />
     <meta
       property="og:description"
       content="Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
@@ -26,9 +26,9 @@
     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ad-Free Tuner — Specialty instruments, no ads forever" />
+    <meta property="og:image:alt" content="Ad-Free Specialty Instrument Tuner — No ads forever" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ad-Free Tuner — Specialty Instrument Tuners for Kalimba, Lyre Harp, Guitalele &amp; Guzheng" />
+    <meta name="twitter:title" content="Ad-Free Specialty Instrument Tuner" />
     <meta
       name="twitter:description"
       content="Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
@@ -55,7 +55,7 @@
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <title>Ad-Free Tuner — Specialty Instrument Tuners for Kalimba, Lyre Harp, Guitalele &amp; Guzheng</title>
+    <title>Ad-Free Specialty Instrument Tuner</title>
   </head>
   <body>
     <div id="app" class="home">
@@ -68,14 +68,12 @@
               <path d="M9.2 25h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
           </span>
-          <span class="brand-name"><span class="brand-adfree">Ad-Free</span> <span class="brand-tuner">Tuner</span></span>
+          <span class="brand-name"><span class="brand-adfree">Ad-Free</span> <span class="brand-tuner">Specialty Instrument Tuner</span></span>
         </h1>
-        <p class="tagline">Specialty instruments · No ads forever</p>
+        <p class="tagline">No ads forever</p>
       </header>
 
-      <section class="instrument-section" aria-labelledby="specialty-heading">
-        <h2 id="specialty-heading" class="section-title">Specialty Instruments</h2>
-        <nav class="instrument-grid" aria-label="Specialty instruments">
+      <nav class="instrument-grid" aria-label="Instruments">
           <a class="instrument-card" href="./kalimba/">
             <span class="instrument-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none">
@@ -147,13 +145,22 @@
               <span class="instrument-tuning">21-string · D major pentatonic</span>
             </span>
           </a>
-        </nav>
-      </section>
+        
 
-      <section class="instrument-section instrument-section-essentials" aria-labelledby="essentials-heading">
-        <h2 id="essentials-heading" class="section-title">Essentials</h2>
-        <p class="section-subtitle">Standard Guitar and Chromatic — just in case you need them.</p>
-        <nav class="instrument-grid" aria-label="Essentials">
+        </nav>
+
+      <div class="essentials-disclosure">
+        <button
+          id="essentials-toggle"
+          class="essentials-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="essentials-panel"
+        >
+          <span class="essentials-toggle-label">Essentials — Standard Guitar &amp; Chromatic, just in case you need them</span>
+          <span class="instrument-chevron" aria-hidden="true"></span>
+        </button>
+        <div id="essentials-panel" class="instrument-grid essentials-panel" hidden>
           <a class="instrument-card" href="./acousticguitar/">
             <span class="instrument-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none">
@@ -181,8 +188,10 @@
               <span class="instrument-tuning">Any instrument · Winds, brass, voice &amp; more</span>
             </span>
           </a>
-        </nav>
-      </section>
+        </div>
+      </div>
+
+
     </div>
     <script type="module" src="/src/home.ts"></script>
   </body>

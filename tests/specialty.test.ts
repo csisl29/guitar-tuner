@@ -24,6 +24,7 @@ import {
 import lyre from "../lyreharp/index.html?raw";
 import baritone from "../baritoneukulele/index.html?raw";
 import guzheng from "../guzheng/index.html?raw";
+import headstockSource from "../src/ui/headstock.ts?raw";
 
 describe("lyre harp tuning", () => {
   it("uses the standard 16-string C major tuning from G3 to A5", () => {
@@ -61,7 +62,8 @@ describe("lyre harp tuning", () => {
     expect(lyre).toContain("16 · A5");
     expect(lyre).toContain("<h3>How is a 19-string lyre harp tuned?</h3>");
     expect(lyre).toContain("F3, G3, A3, B3, C4");
-    expect(lyre).toContain("<h3>Getting the best results</h3>");
+    expect(lyre).toContain("<h3>Use it like an app</h3>");
+    expect(lyre).not.toContain("Getting the best results");
     expect(lyre).not.toContain("footnote-list");
     expect(lyre.toLowerCase()).not.toContain("acoustic guitar");
   });
@@ -98,7 +100,8 @@ describe("baritone ukulele tuning", () => {
     }
     expect(baritone).toContain('class="picker picker-baritone-ukulele"');
     expect(baritone).toContain("Why does a standard G C E A ukulele tuner not work for a baritone ukulele?");
-    expect(baritone).toContain("<h3>Getting the best results</h3>");
+    expect(baritone).toContain("<h3>Use it like an app</h3>");
+    expect(baritone).not.toContain("Getting the best results");
     expect(baritone).not.toContain("footnote-list");
     expect(baritone.toLowerCase()).not.toContain("acoustic guitar");
   });
@@ -124,6 +127,12 @@ describe("guzheng tuning", () => {
     expect(GUZHENG_STRINGS.filter((string) => string.green).every((string) => string.name === "A")).toBe(true);
   });
 
+  it("keeps the green A strings on the diagram while the buttons stay neutral", () => {
+    expect(headstockSource).toContain('guzheng-string${string.green ? " is-green" : ""}');
+    expect(guzheng).toContain("marked in green on the diagram above");
+    expect(guzheng).not.toContain("diagram and buttons");
+  });
+
   it("registers the guzheng with a range covering D2 to D6", () => {
     const config = instrumentFromId("guzheng");
     expect(config.strings).toBe(GUZHENG_STRINGS);
@@ -140,17 +149,20 @@ describe("guzheng tuning", () => {
     });
   });
 
-  it("shows 21 numbered buttons with green A strings and the combined footer", () => {
+  it("shows 21 numbered buttons that start neutral, with the combined footer", () => {
     for (let i = 0; i < 21; i++) {
       expect(guzheng).toContain(`data-index="${i}"`);
     }
     expect(guzheng).toContain("21 · D2");
     expect(guzheng).toContain("1 · D6");
-    expect(guzheng.match(/string-btn-green/g)?.length).toBe(4);
+    expect(guzheng).not.toContain("string-btn-green");
+    expect(guzheng).not.toContain("Green buttons");
+    expect(guzheng.match(/<button class="string-btn" data-index=/g)?.length).toBe(21);
     expect(guzheng).toContain("<h3>What are the green strings on a guzheng?</h3>");
     expect(guzheng).toContain("movable bridge");
     expect(guzheng).toContain("tuning wrench");
-    expect(guzheng).toContain("<h3>Getting the best results</h3>");
+    expect(guzheng).toContain("<h3>Use it like an app</h3>");
+    expect(guzheng).not.toContain("Getting the best results");
     expect(guzheng).not.toContain("footnote-list");
     expect(guzheng.toLowerCase()).not.toContain("acoustic guitar");
   });

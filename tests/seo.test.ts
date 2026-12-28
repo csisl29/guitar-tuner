@@ -18,7 +18,7 @@ import {
   shouldNoIndexPreview,
 } from "../vite.config";
 
-const HOME_TITLE = "Ad-Free Tuner — Specialty Instrument Tuners for Kalimba, Lyre Harp, Guitalele &amp; Guzheng";
+const HOME_TITLE = "Ad-Free Specialty Instrument Tuner";
 const HOME_DESCRIPTION =
   "Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever.";
 const KALIMBA_DESCRIPTION =

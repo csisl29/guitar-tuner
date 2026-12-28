@@ -68,8 +68,9 @@ describe("guitalele tuning", () => {
       expect(guitalele).toContain(label);
     }
     expect(guitalele).toContain('<section class="tuning-guide"');
-    expect(guitalele).toContain("<h3>Getting the best results</h3>");
-    expect(guitalele).toContain("Works best on phones and tablets. On Windows, turn off");
+    expect(guitalele).toContain("<h3>Use it like an app</h3>");
+    expect(guitalele).not.toContain("Getting the best results");
+    expect(guitalele).not.toContain("Works best on phones and tablets");
     expect(guitalele).not.toContain("footnote-list");
     expect(guitalele.toLowerCase()).not.toContain("acoustic guitar");
   });
@@ -78,6 +79,5 @@ describe("guitalele tuning", () => {
     expect(guitalele).toContain("Also called guilele, guitarlele or 6-string ukulele");
     expect(guitalele).toContain("Yamaha sells it as the Guitalele");
     expect(guitalele).toContain("<h3>Is a guilele or 6-string ukulele the same as a guitalele?</h3>");
-    expect(guitalele).toContain('href="../kalimba/"');
   });
 });

@@ -48,12 +48,14 @@ def main() -> None:
     draw.line((fork_x + 21, fork_y + 46, fork_x + 21, fork_y + 86), fill=GOLD, width=5)
     draw.line((fork_x + 8, fork_y + 86, fork_x + 34, fork_y + 86), fill=GOLD, width=5)
 
-    draw.text((156, 96), "Ad-Free", font=font("Inter-Bold.ttf", 64), fill=TEXT)
-    draw.text((430, 96), "Tuner", font=font("Inter-Bold.ttf", 64), fill=GOLD_SOFT)
+    title_font = font("Inter-Bold.ttf", 46)
+    draw.text((156, 104), "Ad-Free", font=title_font, fill=TEXT)
+    adfree_w = draw.textbbox((156, 104), "Ad-Free", font=title_font)[2]
+    draw.text((adfree_w + 14, 104), "Specialty Instrument Tuner", font=title_font, fill=GOLD_SOFT)
 
     draw.text(
         (92, 196),
-        "Specialty instruments  ·  No ads forever",
+        "No ads forever",
         font=font("Inter-Medium.ttf", 28),
         fill=MUTED,
     )
