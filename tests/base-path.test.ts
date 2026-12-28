@@ -19,29 +19,16 @@ describe("Vite base path", () => {
     expect(normalizeBasePath("/dev")).toBe("/dev/");
   });
 
-  it("builds every instrument page", async () => {
+  it("builds the homepage and the seven kept instrument pages", async () => {
     const config = (await import("../vite.config")).default;
     expect(config.build?.rollupOptions?.input).toEqual({
       main: "index.html",
-      acousticguitar: "acousticguitar/index.html",
-      electricguitar: "electricguitar/index.html",
-      classicalguitar: "classicalguitar/index.html",
-      bassguitar: "bassguitar/index.html",
-      "12stringguitar": "12stringguitar/index.html",
-      "7stringguitar": "7stringguitar/index.html",
-      baritoneguitar: "baritoneguitar/index.html",
-      "5stringbass": "5stringbass/index.html",
       kalimba: "kalimba/index.html",
-      ukulele: "ukulele/index.html",
+      lyreharp: "lyreharp/index.html",
+      baritoneukulele: "baritoneukulele/index.html",
+      guzheng: "guzheng/index.html",
       guitalele: "guitalele/index.html",
-      violin: "violin/index.html",
-      viola: "viola/index.html",
-      cello: "cello/index.html",
-      doublebass: "doublebass/index.html",
-      mandolin: "mandolin/index.html",
-      banjo: "banjo/index.html",
-      tenorbanjo: "tenorbanjo/index.html",
-      bouzouki: "bouzouki/index.html",
+      acousticguitar: "acousticguitar/index.html",
       chromatic: "chromatic/index.html",
     });
   });

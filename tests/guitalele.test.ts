@@ -73,4 +73,11 @@ describe("guitalele tuning", () => {
     expect(guitalele).not.toContain("footnote-list");
     expect(guitalele.toLowerCase()).not.toContain("acoustic guitar");
   });
+
+  it("names the other common guitalele names on the page", () => {
+    expect(guitalele).toContain("Also called guilele, guitarlele or 6-string ukulele");
+    expect(guitalele).toContain("Yamaha sells it as the Guitalele");
+    expect(guitalele).toContain("<h3>Is a guilele or 6-string ukulele the same as a guitalele?</h3>");
+    expect(guitalele).toContain('href="../kalimba/"');
+  });
 });

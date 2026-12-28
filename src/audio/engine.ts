@@ -27,6 +27,48 @@ export interface EngineCallbacks {
   onError: (message: string) => void;
 }
 
+/**
+ * What the browser reports it is actually doing to the microphone signal.
+ * null means the browser did not report that setting.
+ */
+export interface MicProcessingState {
+  echoCancellation: boolean | null;
+  noiseSuppression: boolean | null;
+  autoGainControl: boolean | null;
+  voiceIsolation: boolean | null;
+  /** True when the browser reports at least one processing stage still on. */
+  processingEnabled: boolean;
+}
+
+type ReportedMicSettings = MediaTrackSettings & { voiceIsolation?: boolean };
+
+function reportedFlag(value: unknown): boolean | null {
+  return typeof value === "boolean" ? value : null;
+}
+
+/**
+ * Reads track.getSettings() after the microphone opens. Browsers should honour
+ * the raw-capture constraints, but some still leave processing on, and this is
+ * the only way the page can tell. Operating-system enhancements (for example
+ * Windows "Audio Enhancements") are applied before the browser sees the audio
+ * and are not reported here.
+ */
+export function readMicProcessing(
+  settings: MediaTrackSettings | undefined,
+): MicProcessingState {
+  const reported = (settings ?? {}) as ReportedMicSettings;
+  const state = {
+    echoCancellation: reportedFlag(reported.echoCancellation),
+    noiseSuppression: reportedFlag(reported.noiseSuppression),
+    autoGainControl: reportedFlag(reported.autoGainControl),
+    voiceIsolation: reportedFlag(reported.voiceIsolation),
+  };
+  return {
+    ...state,
+    processingEnabled: Object.values(state).some((value) => value === true),
+  };
+}
+
 const DEFAULT_HIGHPASS_HZ = 55;
 const DEFAULT_LOWPASS_HZ = 1200;
 
@@ -42,6 +84,7 @@ export class TunerEngine {
   private raf = 0;
   private running = false;
   private deviceId: string | undefined;
+  private micProcessing: MicProcessingState = readMicProcessing(undefined);
   private lockedIndex: number | null = null;
   private strings: readonly TunerString[] = INSTRUMENTS["acoustic-guitar"].strings;
   private foldIndexes: ReadonlySet<number> = INSTRUMENTS["acoustic-guitar"].foldIndexes;
@@ -95,6 +138,11 @@ export class TunerEngine {
     return this.deviceId;
   }
 
+  /** Browser-reported processing on the active microphone (see readMicProcessing). */
+  get micProcessingState(): MicProcessingState {
+    return this.micProcessing;
+  }
+
   async start(deviceId?: string): Promise<void> {
     if (this.running) {
       return;
@@ -116,7 +164,9 @@ export class TunerEngine {
       throw new Error(micErrorMessage(error));
     }
 
-    this.deviceId = deviceId ?? stream.getAudioTracks()[0]?.getSettings().deviceId;
+    const trackSettings = stream.getAudioTracks()[0]?.getSettings();
+    this.deviceId = deviceId ?? trackSettings?.deviceId;
+    this.micProcessing = readMicProcessing(trackSettings);
     this.mediaStream = stream;
     this.source = context.createMediaStreamSource(stream);
     this.highpass = context.createBiquadFilter();
@@ -164,6 +214,7 @@ export class TunerEngine {
     this.mediaStream = null;
     this.timeDomain = null;
     this.deviceId = undefined;
+    this.micProcessing = readMicProcessing(undefined);
     this.smoother.reset();
     this.gate.reset();
     this.onset.reset();
@@ -189,6 +240,7 @@ export class TunerEngine {
     this.mediaStream?.getTracks().forEach((track) => track.stop());
     this.mediaStream = stream;
     this.deviceId = deviceId;
+    this.micProcessing = readMicProcessing(stream.getAudioTracks()[0]?.getSettings());
     this.source = this.audioContext.createMediaStreamSource(stream);
     this.source.connect(this.highpass!);
   }
