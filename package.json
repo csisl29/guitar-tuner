@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mobile-first Ad-Free Tuner for specialty instruments such as kalimba, lyre harp, guitalele, baritone ukulele, and guzheng, plus standard guitar and chromatic",
+  "description": "Mobile-first Ad-Free Guitar & Ukulele Tuner for guitar, ukulele, baritone ukulele, guitalele, and chromatic",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

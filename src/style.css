@@ -79,14 +79,14 @@ button {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 18px;
+  width: 22px;
   height: 22px;
   color: var(--gold);
-  flex: 0 0 18px;
+  flex: 0 0 22px;
 }
 
 .brand-mark svg {
-  width: 18px;
+  width: 22px;
   height: 22px;
 }
 
@@ -328,21 +328,25 @@ button {
   align-items: stretch;
 }
 
+.picker-ukulele .peg-col,
 .picker-baritone-ukulele .peg-col {
   position: relative;
   padding: 0;
 }
 
+.picker-ukulele .string-btn,
 .picker-baritone-ukulele .string-btn {
   position: absolute;
   left: 0;
   right: 0;
 }
 
+.picker-ukulele .string-btn:first-child,
 .picker-baritone-ukulele .string-btn:first-child {
   top: calc(21.2% - 26px);
 }
 
+.picker-ukulele .string-btn:last-child,
 .picker-baritone-ukulele .string-btn:last-child {
   top: calc(54.1% - 26px);
 }
@@ -904,339 +908,6 @@ button {
   border-radius: 0;
 }
 
-/* 17-key Kalimba board and alternating tine buttons */
-.kalimba-board {
-  width: 100%;
-}
-
-.kalimba-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-.kalimba-hole {
-  fill: #0c0907;
-  stroke: #5b3b20;
-  stroke-width: 1.5;
-}
-
-.kalimba-bar {
-  fill: #8d8170;
-}
-
-.kalimba-bridge {
-  fill: #c4b8a5;
-  stroke: #6e6354;
-  stroke-width: 1;
-}
-
-.kalimba-tine .hs-tine {
-  fill: #d8dee6;
-  stroke: #7a8696;
-  stroke-width: 1;
-  transition: fill 120ms ease, stroke 120ms ease;
-}
-
-.kalimba-tine.is-center .hs-tine {
-  fill: #efe6d4;
-  stroke: #9e8a62;
-}
-
-.kalimba-tine .hs-tine-label {
-  fill: #0c1016;
-  font-size: 7.4px;
-  font-weight: 800;
-  pointer-events: none;
-  user-select: none;
-}
-
-.kalimba-tine .kalimba-check {
-  fill: #072013;
-  font-size: 10px;
-}
-
-.kalimba-tine.is-active .hs-tine {
-  fill: var(--gold);
-  stroke: #f3d59a;
-}
-
-.kalimba-tine.is-done .hs-tine,
-.kalimba-tine.is-in-tune .hs-tine {
-  fill: var(--green);
-  stroke: #1d6b45;
-}
-
-.kalimba-tine.is-dim {
-  opacity: 0.35;
-}
-
-.kalimba-keys {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.kalimba-keys-label {
-  margin: 2px 0 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.kalimba-center-btn {
-  width: 100%;
-  min-height: 40px;
-  flex-direction: row;
-  gap: 6px;
-}
-
-.kalimba-pair-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.kalimba-pair-grid .string-btn {
-  min-height: 38px;
-  flex-direction: row;
-  gap: 6px;
-  padding: 5px 8px;
-}
-.windows-tip {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  width: 100%;
-  margin: 4px 0 0;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #0c1016;
-  text-align: left;
-}
-
-.windows-tip[hidden] {
-  display: none;
-}
-
-.windows-tip-text {
-  flex: 1;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.windows-tip-dismiss {
-  flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  margin: -4px -4px 0 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.windows-tip-dismiss:hover,
-.windows-tip-dismiss:focus-visible {
-  color: var(--text);
-}
-
-/* Lyre harp and guzheng diagrams with numbered string buttons */
-.lyre-board,
-.guzheng-board {
-  width: 100%;
-}
-
-.lyre-svg,
-.guzheng-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-.guzheng-svg {
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-.hs-hit {
-  fill: transparent;
-  pointer-events: all;
-}
-
-.lyre-yoke,
-.lyre-bridge {
-  fill: #c4b8a5;
-  stroke: #6e6354;
-  stroke-width: 1;
-}
-
-.lyre-pin {
-  fill: #c4a574;
-  stroke: #8a6a32;
-  stroke-width: 1;
-}
-
-.lyre-hole {
-  fill: #0c0907;
-  stroke: #5b3b20;
-  stroke-width: 1.2;
-}
-
-.lyre-note,
-.lyre-number,
-.guzheng-note,
-.guzheng-number {
-  fill: #efe6d4;
-  font-size: 9px;
-  font-weight: 700;
-  pointer-events: none;
-  user-select: none;
-}
-
-.lyre-number,
-.guzheng-number {
-  fill: #9aa6b5;
-  font-size: 8px;
-}
-
-.lyre-check {
-  fill: #072013;
-  font-size: 9px;
-}
-
-.guzheng-check {
-  fill: var(--green);
-  font-size: 9px;
-}
-
-.guzheng-rail {
-  fill: #2a1b10;
-}
-
-.guzheng-bridge {
-  fill: #d8c39a;
-  stroke: #8a6a32;
-  stroke-width: 0.6;
-  pointer-events: none;
-}
-
-.guzheng-string.is-green .guzheng-line {
-  stroke: #4ccf7a;
-}
-
-.guzheng-string.is-green .guzheng-note,
-.guzheng-string.is-green .guzheng-number {
-  fill: #7ee2a0;
-}
-
-.lyre-string.is-active .lyre-pin,
-.lyre-string.is-active .lyre-note {
-  fill: var(--gold);
-}
-
-.lyre-string.is-done .lyre-pin,
-.lyre-string.is-in-tune .lyre-pin {
-  fill: var(--green);
-}
-
-.guzheng-string.is-active .guzheng-note {
-  fill: var(--gold);
-}
-
-.string-keys {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.string-keys-label {
-  margin: 2px 0 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.string-key-grid {
-  display: grid;
-  gap: 6px;
-}
-
-.string-key-grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.string-key-grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.string-key-grid .string-btn {
-  min-height: 40px;
-  flex-direction: row;
-  gap: 6px;
-  padding: 5px 6px;
-}
-
-.string-key-grid .string-casual {
-  font-size: 13px;
-}
-
-
-/* Compact Essentials disclosure under the five specialty cards */
-.essentials-disclosure {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.essentials-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  margin: 0;
-  padding: 8px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: center;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.essentials-toggle:hover,
-.essentials-toggle:focus-visible {
-  color: var(--text);
-}
-
-.essentials-toggle:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.essentials-toggle .instrument-chevron {
-  margin-top: -3px;
-}
-
-.essentials-toggle[aria-expanded="true"] .instrument-chevron {
-  transform: rotate(225deg);
-  margin-top: 4px;
-}
-
-.essentials-panel[hidden] {
-  display: none;
-}
-
 .home .brand-lockup {
   align-items: flex-start;
 }
@@ -1248,57 +919,4 @@ button {
 .home .brand-lockup {
   font-size: clamp(13px, 4.5vw, 18px);
   white-space: nowrap;
-}
-
-/* Guzheng page EN / 中文 toggle */
-.top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-}
-
-.lang-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px 6px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.lang-toggle button {
-  margin: 0;
-  padding: 3px 6px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.lang-toggle button[aria-pressed="true"] {
-  color: var(--gold);
-}
-
-.lang-toggle button:hover,
-.lang-toggle button:focus-visible {
-  color: var(--text);
-}
-
-.lang-toggle button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
-}
-
-.lang-toggle-sep {
-  color: var(--line);
 }

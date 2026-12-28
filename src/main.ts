@@ -8,12 +8,6 @@ import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
 import {
-  GUZHENG_LANG_EVENT,
-  initGuzhengLanguage,
-  translateDynamic,
-  translateSuffix,
-} from "./ui/guzheng-lang";
-import {
   DEFAULT_A4,
   tuneCallout,
   tuneStatus,
@@ -105,10 +99,6 @@ window.addEventListener("resize", () => {
 registerAppWorker();
 
 renderHeadstock(headstock, instrument.id);
-initGuzhengLanguage();
-document.addEventListener(GUZHENG_LANG_EVENT, () => {
-  refreshLanguageText();
-});
 
 engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);
@@ -155,7 +145,7 @@ async function startTuning(): Promise<void> {
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not start the microphone.";
-    showError(translateDynamic(message));
+    showError(message);
     setListeningUi(false);
     hideMicPicker();
   } finally {
@@ -199,7 +189,7 @@ async function refreshMicPicker(): Promise<void> {
     ...devices.map((device, index) => {
       const option = document.createElement("option");
       option.value = device.deviceId;
-      option.textContent = device.label.trim() || translateDynamic(`Microphone ${index + 1}`);
+      option.textContent = device.label.trim() || `Microphone ${index + 1}`;
       option.selected = device.deviceId === current;
       return option;
     }),
@@ -217,7 +207,7 @@ async function switchMic(deviceId: string): Promise<void> {
     hideError();
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not switch microphones.";
-    showError(translateDynamic(message));
+    showError(message);
     await refreshMicPicker();
   }
 }
@@ -331,7 +321,7 @@ function setTuneVisuals(status: TuneStatus): void {
     calloutEl.textContent = "";
     return;
   }
-  calloutEl.textContent = translateDynamic(tuneCallout(status, instrument.calloutStyle));
+  calloutEl.textContent = tuneCallout(status, instrument.calloutStyle);
 }
 
 function updateStringButtons(inTune: boolean): void {
@@ -346,7 +336,7 @@ function updateStringButtons(inTune: boolean): void {
     button.setAttribute("aria-pressed", on ? "true" : "false");
     button.setAttribute(
       "aria-label",
-      `${strings[index]!.casual}${done ? translateSuffix(", tuned") : ""}${on ? translateSuffix(", selected") : ""}`,
+      `${strings[index]!.casual}${done ? ", tuned" : ""}${on ? ", selected" : ""}`,
     );
   }
   updateHeadstock(headstock, selectedIndex, tunedStrings, inTune);
@@ -387,22 +377,6 @@ function showError(message: string): void {
 function hideError(): void {
   errorEl.hidden = true;
   errorEl.textContent = "";
-}
-
-/** Re-render runtime text after the guzheng EN / 中文 toggle changes language. */
-function refreshLanguageText(): void {
-  if (!errorEl.hidden && errorEl.textContent) {
-    errorEl.textContent = translateDynamic(errorEl.textContent);
-  }
-  for (const option of micSelect.options) {
-    option.textContent = translateDynamic(option.textContent ?? "");
-  }
-  if (selectedIndex === null) {
-    updateStringButtons(false);
-    return;
-  }
-  setTuneVisuals(lastTuneStatus);
-  updateStringButtons(inTuneLatched && lastTuneStatus === "in-tune");
 }
 
 function required<T extends Element>(selector: string): T {

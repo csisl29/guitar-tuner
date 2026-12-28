@@ -5,7 +5,7 @@ const DEFAULT_BASE_PATH = "/";
 export const MANIFEST_NAME = "Ad-Free Tuner";
 export const MANIFEST_SHORT_NAME = "Tuner";
 export const MANIFEST_DESCRIPTION =
-    "Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele, baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever.";
+    "Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele, and chromatic. Zero ads, no sign-ups, just tune.";
 
 export function normalizeBasePath(value: string | undefined): string {
   const raw = (value ?? "").trim() || DEFAULT_BASE_PATH;
@@ -123,10 +123,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
-        kalimba: "kalimba/index.html",
-        lyreharp: "lyreharp/index.html",
         baritoneukulele: "baritoneukulele/index.html",
-        guzheng: "guzheng/index.html",
+        ukulele: "ukulele/index.html",
         guitalele: "guitalele/index.html",
         acousticguitar: "acousticguitar/index.html",
         chromatic: "chromatic/index.html",

@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   BARITONE_UKULELE_HEADSTOCK_STRINGS,
   HEADSTOCK_STRINGS,
+  UKULELE_HEADSTOCK_STRINGS,
 } from "../src/ui/headstock";
 import {
   BARITONE_UKULELE_STRINGS,
   GUITALELE_STRINGS,
-  GUZHENG_STRINGS,
-  LYRE_HARP_STRINGS,
   STANDARD_STRINGS,
+  UKULELE_STRINGS,
 } from "../src/pitch/notes";
 import { INSTRUMENTS } from "../src/instruments";
 import headstockSource from "../src/ui/headstock.ts?raw";
@@ -53,18 +53,26 @@ describe("headstock layout", () => {
     expect(GUITALELE_STRINGS).toHaveLength(HEADSTOCK_STRINGS.length);
   });
 
-  it("draws a lyre harp diagram with all 16 strings and a guzheng diagram with all 21", () => {
-    expect(headstockSource).toContain("lyreHarpMarkup");
-    expect(headstockSource).toContain("guzhengMarkup");
-    expect(LYRE_HARP_STRINGS).toHaveLength(16);
-    expect(GUZHENG_STRINGS).toHaveLength(21);
+  it("places the four ukulele strings in player-facing 2+2 order", () => {
+    expect(UKULELE_HEADSTOCK_STRINGS.map((string) => string.index)).toEqual([0, 1, 2, 3]);
+    expect(UKULELE_HEADSTOCK_STRINGS.filter((string) => string.side === "left").map((string) => string.slot)).toEqual([
+      "bottom",
+      "top",
+    ]);
+    expect(UKULELE_HEADSTOCK_STRINGS.filter((string) => string.side === "right").map((string) => string.slot)).toEqual([
+      "top",
+      "bottom",
+    ]);
+    expect(UKULELE_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · C", "2 · E", "1 · A"]);
+    expect(headstockSource).toContain("ukuleleMarkup");
+    expect(headstockSource).toContain('aria-label="Ukulele headstock facing the player"');
   });
 
   it("only knows the kept instruments", () => {
     expect(Object.keys(INSTRUMENTS).sort()).toEqual(
-      ["acoustic-guitar", "baritone-ukulele", "chromatic", "guitalele", "guzheng", "kalimba", "lyre-harp"],
+      ["acoustic-guitar", "baritone-ukulele", "chromatic", "guitalele", "ukulele"],
     );
-    for (const removed of ["electric", "classical", "bass", "twelve", "seven", "baritone-guitar", "bowed", "folk", "banjo", "function ukuleleMarkup"]) {
+    for (const removed of ["electric", "classical", "bass", "twelve", "seven", "baritone-guitar", "bowed", "folk", "banjo", "kalimba", "lyre", "guzheng"]) {
       expect(headstockSource.toLowerCase()).not.toContain(removed.toLowerCase());
     }
   });
