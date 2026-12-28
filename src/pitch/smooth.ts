@@ -111,6 +111,11 @@ export class PitchSmoother {
   }
 }
 
+/** Minimum clarity for the quieter-pluck path through the noise gate. */
+export const QUIET_PLUCK_CLARITY = 0.9;
+/** Absolute RMS floor for the quieter-pluck path, above typical mic hiss. */
+export const QUIET_PLUCK_MIN_RMS = 0.0014;
+
 export class NoiseGate {
   private floor = 0.0016;
   private open = false;
@@ -142,12 +147,29 @@ export class NoiseGate {
     }
 
     if (rms < openRms || clarity < openClarity) {
+      if (this.isQuietClearPluck(rms, clarity, openRms)) {
+        this.open = true;
+        return true;
+      }
       this.updateFloorFromAmbient(rms, openRms);
       return false;
     }
 
     this.open = true;
     return true;
+  }
+
+  /**
+   * Lets a quieter but very clear pluck through, such as a desktop microphone
+   * whose level was pulled down by OS audio enhancements. The frame must be
+   * clearly above the learned ambient floor, so steady hiss still stays closed.
+   */
+  private isQuietClearPluck(rms: number, clarity: number, openRms: number): boolean {
+    if (clarity < QUIET_PLUCK_CLARITY || rms < QUIET_PLUCK_MIN_RMS) {
+      return false;
+    }
+    const quietOpenRms = Math.min(openRms, Math.max(QUIET_PLUCK_MIN_RMS, this.floor * 1.35));
+    return rms >= quietOpenRms;
   }
 
   /** Learn the noise floor only from quiet ambient audio, never from a loud attack. */

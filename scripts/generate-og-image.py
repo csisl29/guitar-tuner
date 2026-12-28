@@ -19,8 +19,18 @@ GOLD_SOFT = (243, 208, 138)
 GREEN = (62, 224, 138)
 
 
+INTER_VARIABLE = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
+WEIGHTS = {"Bold": "Bold", "Medium": "Medium", "SemiBold": "SemiBold", "Regular": "Regular"}
+
+
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(f"/usr/share/fonts/truetype/macos/{name}", size)
+    macos_path = f"/usr/share/fonts/truetype/macos/{name}"
+    if Path(macos_path).exists():
+        return ImageFont.truetype(macos_path, size)
+    loaded = ImageFont.truetype(INTER_VARIABLE, size)
+    weight = name.removeprefix("Inter-").removesuffix(".ttf")
+    loaded.set_variation_by_name(WEIGHTS.get(weight, "Regular"))
+    return loaded
 
 
 def main() -> None:
@@ -38,37 +48,39 @@ def main() -> None:
     draw.line((fork_x + 21, fork_y + 46, fork_x + 21, fork_y + 86), fill=GOLD, width=5)
     draw.line((fork_x + 8, fork_y + 86, fork_x + 34, fork_y + 86), fill=GOLD, width=5)
 
-    draw.text((156, 96), "Ad-Free", font=font("Inter-Bold.ttf", 64), fill=TEXT)
-    draw.text((430, 96), "Tuner", font=font("Inter-Bold.ttf", 64), fill=GOLD_SOFT)
+    title_font = font("Inter-Bold.ttf", 46)
+    draw.text((156, 104), "Ad-Free", font=title_font, fill=TEXT)
+    adfree_w = draw.textbbox((156, 104), "Ad-Free", font=title_font)[2]
+    draw.text((adfree_w + 14, 104), "Specialty Instrument Tuner", font=title_font, fill=GOLD_SOFT)
 
     draw.text(
         (92, 196),
-        "Free forever  ·  No ads  ·  No sign-ups  ·  No app  ·  Just tune",
+        "No ads forever",
         font=font("Inter-Medium.ttf", 28),
         fill=MUTED,
     )
     draw.rounded_rectangle((92, 250, 250, 258), radius=4, fill=GOLD)
 
     families = [
-        "Guitar",
-        "Ukulele",
-        "Bowed Strings",
-        "Folk & Plucked",
-        "Chromatic",
+        "Kalimba",
+        "Lyre Harp",
+        "Guitalele",
+        "Baritone Ukulele",
+        "Guzheng",
     ]
     x = 92
     y = 292
-    chip_font = font("Inter-SemiBold.ttf", 24)
+    chip_font = font("Inter-SemiBold.ttf", 22)
     for label in families:
         bbox = draw.textbbox((0, 0), label, font=chip_font)
-        chip_w = bbox[2] - bbox[0] + 36
-        draw.rounded_rectangle((x, y, x + chip_w, y + 48), radius=14, outline=LINE, width=2, fill=BG)
-        draw.text((x + 18, y + 10), label, font=chip_font, fill=TEXT)
-        x += chip_w + 12
+        chip_w = bbox[2] - bbox[0] + 32
+        draw.rounded_rectangle((x, y, x + chip_w, y + 46), radius=14, outline=LINE, width=2, fill=BG)
+        draw.text((x + 16, y + 9), label, font=chip_font, fill=TEXT)
+        x += chip_w + 10
 
     draw.text(
         (92, 372),
-        "Guitar, bass, ukulele, violin, folk strings, and chromatic tuning.",
+        "Kalimba, lyre harp, guitalele, baritone ukulele and guzheng.",
         font=font("Inter-Regular.ttf", 26),
         fill=MUTED,
     )

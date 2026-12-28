@@ -4,6 +4,7 @@ import { ScreenWakeLock } from "./audio/wakelock";
 import { INSTRUMENTS } from "./instruments";
 import { drawGauge } from "./ui/gauge";
 import { TuneSession } from "./ui/session";
+import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
 import { DEFAULT_A4, tuneCallout, tuneStatus, type TuneStatus } from "./pitch/notes";
 
@@ -14,6 +15,7 @@ const stopBtn = required<HTMLButtonElement>("#stop-btn");
 const micPicker = required<HTMLLabelElement>("#mic-picker");
 const micSelect = required<HTMLSelectElement>("#mic-select");
 const errorEl = required<HTMLElement>("#error");
+const windowsTip = createWindowsTip(errorEl);
 const noteBlock = required<HTMLElement>("#note-block");
 const noteName = required<HTMLElement>("#note-name");
 const noteHz = required<HTMLElement>("#note-hz");
@@ -86,6 +88,7 @@ async function startTuning(): Promise<void> {
     await wakeLock.request();
     session.start(performance.now());
     setListeningUi(true);
+    windowsTip.started(engine.micProcessingState.processingEnabled);
     await refreshMicPicker();
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not start the microphone.";
@@ -102,6 +105,7 @@ async function stopTuning(): Promise<void> {
     return;
   }
   engine.stop();
+  windowsTip.stopped();
   session.stop();
   await wakeLock.release();
   displayCents = null;
@@ -146,6 +150,7 @@ async function switchMic(deviceId: string): Promise<void> {
   }
   try {
     await engine.switchMicrophone(deviceId);
+    windowsTip.started(engine.micProcessingState.processingEnabled);
     hideError();
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not switch microphones.";
@@ -172,6 +177,7 @@ function renderReading(reading: TunerReading): void {
   if (!engine.isRunning) {
     return;
   }
+  windowsTip.reading(reading.listening, reading.match !== null && reading.cents !== null);
 
   const now = performance.now();
   if (session.shouldAutoStop(now)) {

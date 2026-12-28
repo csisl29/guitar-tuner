@@ -14,24 +14,24 @@
     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
     <meta
       name="description"
-      content="Free forever kalimba, guitar, bass, ukulele, violin, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed. Choose an instrument, then play or sing a note."
+      content="Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
     />
-    <meta property="og:title" content="Ad-Free Tuner — Free Kalimba, Guitar, Bass, Ukulele, Violin & Chromatic Tuners" />
+    <meta property="og:title" content="Ad-Free Specialty Instrument Tuner" />
     <meta
       property="og:description"
-      content="Free forever kalimba, guitar, bass, ukulele, violin, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed. Choose an instrument, then play or sing a note."
+      content="Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://adfreetuner.com/" />
     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ad-Free Tuner — Free forever, no ads, no sign-ups, no app needed" />
+    <meta property="og:image:alt" content="Ad-Free Specialty Instrument Tuner — No ads forever" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ad-Free Tuner — Free Kalimba, Guitar, Bass, Ukulele, Violin & Chromatic Tuners" />
+    <meta name="twitter:title" content="Ad-Free Specialty Instrument Tuner" />
     <meta
       name="twitter:description"
-      content="Free forever kalimba, guitar, bass, ukulele, violin, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed. Choose an instrument, then play or sing a note."
+      content="Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
     />
     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
     <script type="application/ld+json">
@@ -48,14 +48,14 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free forever kalimba, guitar, bass, ukulele, violin, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed. Choose an instrument, then play or sing a note."
+        "description": "Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele (guilele, guitarlele, 6-string ukulele), baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever."
       }
     </script>
     <link rel="canonical" href="https://adfreetuner.com/" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <title>Ad-Free Tuner — Free Kalimba, Guitar, Bass, Ukulele, Violin & Chromatic Tuners</title>
+    <title>Ad-Free Specialty Instrument Tuner</title>
   </head>
   <body>
     <div id="app" class="home">
@@ -68,22 +68,100 @@
               <path d="M9.2 25h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
           </span>
-          <span class="brand-name"><span class="brand-adfree">Ad-Free</span> <span class="brand-tuner">Tuner</span></span>
+          <span class="brand-name"><span class="brand-adfree">Ad-Free</span> <span class="brand-tuner">Specialty Instrument Tuner</span></span>
         </h1>
-        <p class="tagline">Free forever · No ads · No sign-ups · No app · Just tune</p>
+        <p class="tagline">No ads forever</p>
       </header>
 
-      <p class="meter-prompt home-prompt">Select an instrument</p>
-
       <nav class="instrument-grid" aria-label="Instruments">
-        <div class="instrument-group">
-          <button
-            id="guitar-toggle"
-            class="instrument-card instrument-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="guitar-panel"
-          >
+          <a class="instrument-card" href="./kalimba/">
+            <span class="instrument-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="8" y="6" width="24" height="28" rx="4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M11 11h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="20" cy="26" r="4.2" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M12.5 11v6.5M15 11v8.8M17.5 11v10.8M20 11v12M22.5 11v10.8M25 11v8.8M27.5 11v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="instrument-copy">
+              <span class="instrument-name">Kalimba</span>
+              <span class="instrument-tuning">17-key · C major</span>
+            </span>
+          </a>
+
+          <a class="instrument-card" href="./lyreharp/">
+            <span class="instrument-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M9 34V14c0-6 4-9 7-9M31 34V14c0-6-4-9-7-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M7 34h26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12 9h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M15 10v20M18.3 10v20M21.7 10v20M25 10v20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="instrument-copy">
+              <span class="instrument-name">Lyre Harp</span>
+              <span class="instrument-tuning">16-string · C major · G3 to A5</span>
+            </span>
+          </a>
+
+          <a class="instrument-card" href="./guitalele/">
+            <span class="instrument-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M18.2 2.8h3.6v7.4h2.2l.6 2.8h-1.8v4.4c1 .3 1.8 1 2.3 1.9 1.5-.5 3.2.1 4.1 1.5 1.2 1.8.9 4.3-.6 5.8-1.2 1.2-3 1.6-4.5 1.1-.7 1.6-2.3 2.7-4.1 2.7s-3.4-1.1-4.1-2.7c-1.5.5-3.3.1-4.5-1.1-1.5-1.5-1.8-4-.6-5.8.9-1.4 2.6-2 4.1-1.5.5-.9 1.3-1.6 2.3-1.9V13h-1.8l.6-2.8h2.2V2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="20" cy="26.8" r="1.7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M18.6 6.2h2.8M18.6 8.2h2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="instrument-copy">
+              <span class="instrument-name">Guitalele</span>
+              <span class="instrument-tuning">Standard · A D G C E A</span>
+              <span class="instrument-aliases">Also called guilele, guitarlele or 6-string ukulele</span>
+            </span>
+          </a>
+          <a class="instrument-card" href="./baritoneukulele/">
+            <span class="instrument-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M18.4 8.2h3.2v4.6h1.5l.5 2.3h-1.4v3.4c2.3.7 3.9 2.8 3.9 5.3 0 3.3-2.7 5.9-6.1 5.9s-6.1-2.6-6.1-5.9c0-2.5 1.6-4.6 3.9-5.3v-3.4h-1.4l.5-2.3h1.5V8.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="20" cy="24.2" r="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M18.8 10.6h2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="instrument-copy">
+              <span class="instrument-name">Baritone Ukulele</span>
+              <span class="instrument-tuning">Standard · D G B E</span>
+            </span>
+          </a>
+
+          <a class="instrument-card" href="./guzheng/">
+            <span class="instrument-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M6 30 30 8h5L11 32z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M9.5 28.5 30.5 10M12 29.5 32 11.5M15 30.5 33.5 13" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                <path d="M17 24.5l3-2.5 1.5 3z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="instrument-copy">
+              <span class="instrument-name">Guzheng</span>
+              <span class="instrument-tuning">21-string · D major pentatonic</span>
+            </span>
+          </a>
+        
+
+        </nav>
+
+      <div class="essentials-disclosure">
+        <button
+          id="essentials-toggle"
+          class="essentials-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="essentials-panel"
+        >
+          <span class="essentials-toggle-label">Essentials — Standard Guitar &amp; Chromatic, just in case you need them</span>
+          <span class="instrument-chevron" aria-hidden="true"></span>
+        </button>
+        <div id="essentials-panel" class="instrument-grid essentials-panel" hidden>
+          <a class="instrument-card" href="./acousticguitar/">
             <span class="instrument-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none">
                 <path d="M18.2 2.8h3.6v7.4h2.2l.6 2.8h-1.8v4.4c1 .3 1.8 1 2.3 1.9 1.5-.5 3.2.1 4.1 1.5 1.2 1.8.9 4.3-.6 5.8-1.2 1.2-3 1.6-4.5 1.1-.7 1.6-2.3 2.7-4.1 2.7s-3.4-1.1-4.1-2.7c-1.5.5-3.3.1-4.5-1.1-1.5-1.5-1.8-4-.6-5.8.9-1.4 2.6-2 4.1-1.5.5-.9 1.3-1.6 2.3-1.9V13h-1.8l.6-2.8h2.2V2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -93,198 +171,27 @@
             </span>
             <span class="instrument-copy">
               <span class="instrument-name">Guitar</span>
-              <span class="instrument-tuning">Acoustic, 12-string, 7-string, bass</span>
+              <span class="instrument-tuning">Standard · E A D G B E</span>
             </span>
-            <span class="instrument-chevron" aria-hidden="true"></span>
-          </button>
-          <div id="guitar-panel" class="instrument-submenu instrument-submenu-grid" hidden>
-            <a class="instrument-subcard" href="./acousticguitar/">
-              <span class="instrument-name">Acoustic Guitar</span>
-              <span class="instrument-tuning">E · A · D · G · B · E</span>
-            </a>
-            <a class="instrument-subcard" href="./electricguitar/">
-              <span class="instrument-name">Electric Guitar</span>
-              <span class="instrument-tuning">E · A · D · G · B · E</span>
-            </a>
-            <a class="instrument-subcard" href="./classicalguitar/">
-              <span class="instrument-name">Classical Guitar</span>
-              <span class="instrument-tuning">E · A · D · G · B · E</span>
-            </a>
-            <a class="instrument-subcard" href="./bassguitar/">
-              <span class="instrument-name">Bass Guitar</span>
-              <span class="instrument-tuning">E · A · D · G · 4-string</span>
-            </a>
-            <a class="instrument-subcard" href="./12stringguitar/">
-              <span class="instrument-name">12-String Guitar</span>
-              <span class="instrument-tuning">E · A · D · G · B · E · 6 courses</span>
-            </a>
-            <a class="instrument-subcard" href="./7stringguitar/">
-              <span class="instrument-name">7-String Guitar</span>
-              <span class="instrument-tuning">B · E · A · D · G · B · E</span>
-            </a>
-            <a class="instrument-subcard" href="./baritoneguitar/">
-              <span class="instrument-name">Baritone Guitar</span>
-              <span class="instrument-tuning">B · E · A · D · F# · B</span>
-            </a>
-            <a class="instrument-subcard" href="./5stringbass/">
-              <span class="instrument-name">5-String Bass</span>
-              <span class="instrument-tuning">B · E · A · D · G</span>
-            </a>
-          </div>
-        </div>
+          </a>
 
-        <a class="instrument-card" href="./kalimba/">
-          <span class="instrument-icon" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <rect x="8" y="6" width="24" height="28" rx="4" stroke="currentColor" stroke-width="1.7"/>
-              <path d="M11 11h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="20" cy="26" r="4.2" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M12.5 11v6.5M15 11v8.8M17.5 11v10.8M20 11v12M22.5 11v10.8M25 11v8.8M27.5 11v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="instrument-copy">
-            <span class="instrument-name">Kalimba</span>
-            <span class="instrument-tuning">17-key · C major</span>
-          </span>
-        </a>
-
-        <a class="instrument-card" href="./ukulele/">
-          <span class="instrument-icon" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M18.4 8.2h3.2v4.6h1.5l.5 2.3h-1.4v3.4c2.3.7 3.9 2.8 3.9 5.3 0 3.3-2.7 5.9-6.1 5.9s-6.1-2.6-6.1-5.9c0-2.5 1.6-4.6 3.9-5.3v-3.4h-1.4l.5-2.3h1.5V8.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <circle cx="20" cy="24.2" r="1.5" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M18.8 10.6h2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="instrument-copy">
-            <span class="instrument-name">Ukulele</span>
-            <span class="instrument-tuning">Standard · G C E A</span>
-          </span>
-        </a>
-
-        <a class="instrument-card" href="./guitalele/">
-          <span class="instrument-icon" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M18.2 2.8h3.6v7.4h2.2l.6 2.8h-1.8v4.4c1 .3 1.8 1 2.3 1.9 1.5-.5 3.2.1 4.1 1.5 1.2 1.8.9 4.3-.6 5.8-1.2 1.2-3 1.6-4.5 1.1-.7 1.6-2.3 2.7-4.1 2.7s-3.4-1.1-4.1-2.7c-1.5.5-3.3.1-4.5-1.1-1.5-1.5-1.8-4-.6-5.8.9-1.4 2.6-2 4.1-1.5.5-.9 1.3-1.6 2.3-1.9V13h-1.8l.6-2.8h2.2V2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <circle cx="20" cy="26.8" r="1.7" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M18.6 6.2h2.8M18.6 8.2h2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="instrument-copy">
-            <span class="instrument-name">Guitalele</span>
-            <span class="instrument-tuning">Standard · A D G C E A</span>
-          </span>
-        </a>
-
-        <div class="instrument-group">
-          <button
-            id="bowed-toggle"
-            class="instrument-card instrument-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="bowed-panel"
-          >
+          <a class="instrument-card" href="./chromatic/">
             <span class="instrument-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none">
-                <path d="M20 4.2c-2.4 0-4 1.6-4 3.4 0 1.2.6 2.1 1.5 2.7L16 14.8c-2.6.8-4.4 3.1-4.4 5.9 0 1.7.7 3.2 1.9 4.3-.8.8-1.3 1.9-1.3 3.2 0 2.8 2.5 5 5.8 5s5.8-2.2 5.8-5c0-1.3-.5-2.4-1.3-3.2 1.2-1.1 1.9-2.6 1.9-4.3 0-2.8-1.8-5.1-4.4-5.9l-1.5-4.5c.9-.6 1.5-1.5 1.5-2.7 0-1.8-1.6-3.4-4-3.4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M17.2 22.4c.6 1.4.6 3.2 0 4.6M22.8 22.4c-.6 1.4-.6 3.2 0 4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <path d="M18.4 8.2h3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M8 22c2.4-6 4.2-6 6.6 0s4.2 6 6.6 0 4.2-6 6.6 0 4.2 6 6.6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M14.5 8.5v7.2c0 2.4 1.9 4.3 4.3 4.3s4.3-1.9 4.3-4.3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M18.8 20v8.2M16.4 28.2h4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
             </span>
             <span class="instrument-copy">
-              <span class="instrument-name">Bowed Strings</span>
-              <span class="instrument-tuning">Violin, viola, cello, double bass</span>
+              <span class="instrument-name">Chromatic</span>
+              <span class="instrument-tuning">Any instrument · Winds, brass, voice &amp; more</span>
             </span>
-            <span class="instrument-chevron" aria-hidden="true"></span>
-          </button>
-          <div id="bowed-panel" class="instrument-submenu" hidden>
-            <a class="instrument-subcard" href="./violin/">
-              <span class="instrument-name">Violin</span>
-              <span class="instrument-tuning">G · D · A · E</span>
-            </a>
-            <a class="instrument-subcard" href="./viola/">
-              <span class="instrument-name">Viola</span>
-              <span class="instrument-tuning">C · G · D · A</span>
-            </a>
-            <a class="instrument-subcard" href="./cello/">
-              <span class="instrument-name">Cello</span>
-              <span class="instrument-tuning">C · G · D · A · low</span>
-            </a>
-            <a class="instrument-subcard" href="./doublebass/">
-              <span class="instrument-name">Double Bass</span>
-              <span class="instrument-tuning">E · A · D · G</span>
-            </a>
-          </div>
+          </a>
         </div>
+      </div>
 
-        <div class="instrument-group">
-          <button
-            id="folk-toggle"
-            class="instrument-card instrument-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="folk-panel"
-          >
-            <span class="instrument-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none">
-                <path d="M18.6 3.2h2.8v6.4h2.4l.7 3h-1.9v4.2c2.8.8 4.8 3.3 4.8 6.3 0 1.6-.6 3-1.6 4.1 1.3.9 2.1 2.3 2.1 4 0 2.9-2.7 5.2-6 5.2s-6-2.3-6-5.2c0-1.7.8-3.1 2.1-4-1-1.1-1.6-2.5-1.6-4.1 0-3 2-5.5 4.8-6.3v-4.2h-1.9l.7-3h2.4V3.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                <circle cx="20" cy="27.4" r="1.6" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M18.8 6.6h2.4M18.8 8.6h2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="instrument-copy">
-              <span class="instrument-name">Folk &amp; Plucked</span>
-              <span class="instrument-tuning">Mandolin, banjo, bouzouki</span>
-            </span>
-            <span class="instrument-chevron" aria-hidden="true"></span>
-          </button>
-          <div id="folk-panel" class="instrument-submenu" hidden>
-            <a class="instrument-subcard" href="./mandolin/">
-              <span class="instrument-name">Mandolin</span>
-              <span class="instrument-tuning">G · D · A · E</span>
-            </a>
-            <a class="instrument-subcard" href="./banjo/">
-              <span class="instrument-name">5-String Banjo</span>
-              <span class="instrument-tuning">G · D · G · B · D</span>
-            </a>
-            <a class="instrument-subcard" href="./tenorbanjo/">
-              <span class="instrument-name">Tenor Banjo</span>
-              <span class="instrument-tuning">C · G · D · A</span>
-            </a>
-            <a class="instrument-subcard" href="./bouzouki/">
-              <span class="instrument-name">Irish Bouzouki</span>
-              <span class="instrument-tuning">G · D · A · D</span>
-            </a>
-          </div>
-        </div>
 
-        <a class="instrument-card instrument-card-chromatic" href="./chromatic/">
-          <span class="instrument-icon" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M8 22c2.4-6 4.2-6 6.6 0s4.2 6 6.6 0 4.2-6 6.6 0 4.2 6 6.6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M14.5 8.5v7.2c0 2.4 1.9 4.3 4.3 4.3s4.3-1.9 4.3-4.3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M18.8 20v8.2M16.4 28.2h4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="instrument-copy">
-            <span class="instrument-name">Chromatic</span>
-            <span class="instrument-tuning">Any instrument · Winds, brass, voice &amp; more</span>
-          </span>
-        </a>
-      </nav>
-
-      <footer class="footer">
-        <ul class="footnote-list">
-          <li>Works best on phones and tablets. On Windows, turn off <span class="nowrap">Mic Audio Enhancements</span> if notes cut out.</li>
-          <li>
-            Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span>
-          </li>
-        </ul>
-        <p class="donate-note">
-          Enjoy using the tuner?
-          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
-        </p>
-      </footer>
     </div>
     <script type="module" src="/src/home.ts"></script>
   </body>

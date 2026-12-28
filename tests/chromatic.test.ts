@@ -15,11 +15,11 @@ import { centsOff, detune, midiToFrequency } from "../src/pitch/notes";
 import { centsError, guitarWave } from "./helpers";
 
 describe("chromatic tuner", () => {
-  it("keeps guitar and ukulele detector defaults unchanged", () => {
+  it("keeps guitar and guitalele detector defaults unchanged", () => {
     expect(INSTRUMENTS["acoustic-guitar"].minFrequency).toBe(DEFAULT_MIN_FREQUENCY);
     expect(INSTRUMENTS["acoustic-guitar"].maxFrequency).toBe(DEFAULT_MAX_FREQUENCY);
     expect(INSTRUMENTS["acoustic-guitar"].bufferSize).toBe(ANALYSIS_BUFFER_SIZE);
-    expect(INSTRUMENTS.ukulele.highpassHz).toBe(55);
+    expect(INSTRUMENTS.guitalele.highpassHz).toBe(55);
     expect(INSTRUMENTS.chromatic.minFrequency).toBe(CHROMATIC_MIN_FREQUENCY);
     expect(INSTRUMENTS.chromatic.maxFrequency).toBe(CHROMATIC_MAX_FREQUENCY);
     expect(INSTRUMENTS.chromatic.bufferSize).toBe(CHROMATIC_BUFFER_SIZE);

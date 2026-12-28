@@ -33,16 +33,6 @@ export const STANDARD_STRINGS: readonly GuitarString[] = [
   { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st string", casual: "1 · Thin e" },
 ];
 
-export interface UkuleleString {
-  number: 1 | 2 | 3 | 4;
-  name: string;
-  octave: number;
-  midi: number;
-  label: string;
-  spoken: string;
-  casual: string;
-}
-
 /** Standard guitalele tuning, low to high: A2 D3 G3 C4 E4 A4 (standard guitar pitched up a fourth). */
 export const GUITALELE_STRINGS: readonly GuitarString[] = [
   { number: 6, name: "A", octave: 2, midi: 45, label: "A2", spoken: "6th string", casual: "6 · Thick A" },
@@ -53,76 +43,7 @@ export const GUITALELE_STRINGS: readonly GuitarString[] = [
   { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · Thin a" },
 ];
 
-/** Standard re-entrant ukulele tuning, string 4 to string 1. */
-export const UKULELE_STRINGS: readonly UkuleleString[] = [
-  { number: 4, name: "G", octave: 4, midi: 67, label: "G4", spoken: "4th string", casual: "4 · G" },
-  { number: 3, name: "C", octave: 4, midi: 60, label: "C4", spoken: "3rd string", casual: "3 · C" },
-  { number: 2, name: "E", octave: 4, midi: 64, label: "E4", spoken: "2nd string", casual: "2 · E" },
-  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
-];
-
-export interface BassString {
-  number: 1 | 2 | 3 | 4 | 5;
-  name: string;
-  octave: number;
-  midi: number;
-  label: string;
-  spoken: string;
-  casual: string;
-}
-
-/** Standard 4-string bass tuning, low to high. */
-export const BASS_STRINGS: readonly BassString[] = [
-  { number: 4, name: "E", octave: 1, midi: 28, label: "E1", spoken: "4th string", casual: "4 · E" },
-  { number: 3, name: "A", octave: 1, midi: 33, label: "A1", spoken: "3rd string", casual: "3 · A" },
-  { number: 2, name: "D", octave: 2, midi: 38, label: "D2", spoken: "2nd string", casual: "2 · D" },
-  { number: 1, name: "G", octave: 2, midi: 43, label: "G2", spoken: "1st string", casual: "1 · G" },
-];
-
-/**
- * 12-string guitar courses, low to high. Same fundamentals as standard guitar:
- * courses 6–3 are octave-paired and courses 2–1 are unison.
- */
-export const TWELVE_STRING_STRINGS: readonly GuitarString[] = [
-  { number: 6, name: "E", octave: 2, midi: 40, label: "E2", spoken: "6th course", casual: "6 · E / e" },
-  { number: 5, name: "A", octave: 2, midi: 45, label: "A2", spoken: "5th course", casual: "5 · A / a" },
-  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th course", casual: "4 · D / d" },
-  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd course", casual: "3 · G / g" },
-  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd course", casual: "2 · B" },
-  { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st course", casual: "1 · E" },
-];
-
-/** 7-string guitar, low to high: B1 E2 A2 D3 G3 B3 E4. */
-export const SEVEN_STRING_STRINGS: readonly GuitarString[] = [
-  { number: 7, name: "B", octave: 1, midi: 35, label: "B1", spoken: "7th string", casual: "7 · B" },
-  { number: 6, name: "E", octave: 2, midi: 40, label: "E2", spoken: "6th string", casual: "6 · E" },
-  { number: 5, name: "A", octave: 2, midi: 45, label: "A2", spoken: "5th string", casual: "5 · A" },
-  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th string", casual: "4 · D" },
-  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
-  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd string", casual: "2 · B" },
-  { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st string", casual: "1 · E" },
-];
-
-/** Baritone guitar, low to high: B1 E2 A2 D3 F#3 B3. */
-export const BARITONE_STRINGS: readonly GuitarString[] = [
-  { number: 6, name: "B", octave: 1, midi: 35, label: "B1", spoken: "6th string", casual: "6 · B" },
-  { number: 5, name: "E", octave: 2, midi: 40, label: "E2", spoken: "5th string", casual: "5 · E" },
-  { number: 4, name: "A", octave: 2, midi: 45, label: "A2", spoken: "4th string", casual: "4 · A" },
-  { number: 3, name: "D", octave: 3, midi: 50, label: "D3", spoken: "3rd string", casual: "3 · D" },
-  { number: 2, name: "F#", octave: 3, midi: 54, label: "F#3", spoken: "2nd string", casual: "2 · F#" },
-  { number: 1, name: "B", octave: 3, midi: 59, label: "B3", spoken: "1st string", casual: "1 · B" },
-];
-
-/** Standard 5-string bass tuning, low to high: B0 E1 A1 D2 G2. */
-export const FIVE_STRING_BASS_STRINGS: readonly BassString[] = [
-  { number: 5, name: "B", octave: 0, midi: 23, label: "B0", spoken: "5th string", casual: "5 · B" },
-  { number: 4, name: "E", octave: 1, midi: 28, label: "E1", spoken: "4th string", casual: "4 · E" },
-  { number: 3, name: "A", octave: 1, midi: 33, label: "A1", spoken: "3rd string", casual: "3 · A" },
-  { number: 2, name: "D", octave: 2, midi: 38, label: "D2", spoken: "2nd string", casual: "2 · D" },
-  { number: 1, name: "G", octave: 2, midi: 43, label: "G2", spoken: "1st string", casual: "1 · G" },
-];
-
-export interface BowedString {
+export interface BaritoneUkuleleString {
   number: 1 | 2 | 3 | 4;
   name: string;
   octave: number;
@@ -132,32 +53,16 @@ export interface BowedString {
   casual: string;
 }
 
-/** Violin, low to high: G3 D4 A4 E5. */
-export const VIOLIN_STRINGS: readonly BowedString[] = [
-  { number: 4, name: "G", octave: 3, midi: 55, label: "G3", spoken: "4th string", casual: "4 · G" },
-  { number: 3, name: "D", octave: 4, midi: 62, label: "D4", spoken: "3rd string", casual: "3 · D" },
-  { number: 2, name: "A", octave: 4, midi: 69, label: "A4", spoken: "2nd string", casual: "2 · A" },
-  { number: 1, name: "E", octave: 5, midi: 76, label: "E5", spoken: "1st string", casual: "1 · E" },
-];
-
-/** Viola, low to high: C3 G3 D4 A4. */
-export const VIOLA_STRINGS: readonly BowedString[] = [
-  { number: 4, name: "C", octave: 3, midi: 48, label: "C3", spoken: "4th string", casual: "4 · C" },
+/** Standard linear baritone ukulele tuning, string 4 to string 1: D3 G3 B3 E4 (the top four guitar strings). */
+export const BARITONE_UKULELE_STRINGS: readonly BaritoneUkuleleString[] = [
+  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th string", casual: "4 · D" },
   { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
-  { number: 2, name: "D", octave: 4, midi: 62, label: "D4", spoken: "2nd string", casual: "2 · D" },
-  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
+  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd string", casual: "2 · B" },
+  { number: 1, name: "E", octave: 4, midi: 64, label: "E4", spoken: "1st string", casual: "1 · E" },
 ];
 
-/** Cello, low to high: C2 G2 D3 A3. */
-export const CELLO_STRINGS: readonly BowedString[] = [
-  { number: 4, name: "C", octave: 2, midi: 36, label: "C2", spoken: "4th string", casual: "4 · C" },
-  { number: 3, name: "G", octave: 2, midi: 43, label: "G2", spoken: "3rd string", casual: "3 · G" },
-  { number: 2, name: "D", octave: 3, midi: 50, label: "D3", spoken: "2nd string", casual: "2 · D" },
-  { number: 1, name: "A", octave: 3, midi: 57, label: "A3", spoken: "1st string", casual: "1 · A" },
-];
-
-export interface FolkString {
-  number: 1 | 2 | 3 | 4 | 5;
+export interface LyreString {
+  number: number;
   name: string;
   octave: number;
   midi: number;
@@ -166,37 +71,64 @@ export interface FolkString {
   casual: string;
 }
 
-/** Mandolin courses, low to high: G3 D4 A4 E5. */
-export const MANDOLIN_STRINGS: readonly FolkString[] = [
-  { number: 4, name: "G", octave: 3, midi: 55, label: "G3", spoken: "4th course", casual: "4 · G" },
-  { number: 3, name: "D", octave: 4, midi: 62, label: "D4", spoken: "3rd course", casual: "3 · D" },
-  { number: 2, name: "A", octave: 4, midi: 69, label: "A4", spoken: "2nd course", casual: "2 · A" },
-  { number: 1, name: "E", octave: 5, midi: 76, label: "E5", spoken: "1st course", casual: "1 · E" },
+/** Standard 16-string C major lyre harp, low to high: string 1 = G3 through string 16 = A5. */
+export const LYRE_HARP_STRINGS: readonly LyreString[] = [
+  { number: 1, name: "G", octave: 3, midi: 55, label: "G3", spoken: "string 1", casual: "1 · G3" },
+  { number: 2, name: "A", octave: 3, midi: 57, label: "A3", spoken: "string 2", casual: "2 · A3" },
+  { number: 3, name: "B", octave: 3, midi: 59, label: "B3", spoken: "string 3", casual: "3 · B3" },
+  { number: 4, name: "C", octave: 4, midi: 60, label: "C4", spoken: "string 4", casual: "4 · C4" },
+  { number: 5, name: "D", octave: 4, midi: 62, label: "D4", spoken: "string 5", casual: "5 · D4" },
+  { number: 6, name: "E", octave: 4, midi: 64, label: "E4", spoken: "string 6", casual: "6 · E4" },
+  { number: 7, name: "F", octave: 4, midi: 65, label: "F4", spoken: "string 7", casual: "7 · F4" },
+  { number: 8, name: "G", octave: 4, midi: 67, label: "G4", spoken: "string 8", casual: "8 · G4" },
+  { number: 9, name: "A", octave: 4, midi: 69, label: "A4", spoken: "string 9", casual: "9 · A4" },
+  { number: 10, name: "B", octave: 4, midi: 71, label: "B4", spoken: "string 10", casual: "10 · B4" },
+  { number: 11, name: "C", octave: 5, midi: 72, label: "C5", spoken: "string 11", casual: "11 · C5" },
+  { number: 12, name: "D", octave: 5, midi: 74, label: "D5", spoken: "string 12", casual: "12 · D5" },
+  { number: 13, name: "E", octave: 5, midi: 76, label: "E5", spoken: "string 13", casual: "13 · E5" },
+  { number: 14, name: "F", octave: 5, midi: 77, label: "F5", spoken: "string 14", casual: "14 · F5" },
+  { number: 15, name: "G", octave: 5, midi: 79, label: "G5", spoken: "string 15", casual: "15 · G5" },
+  { number: 16, name: "A", octave: 5, midi: 81, label: "A5", spoken: "string 16", casual: "16 · A5" },
 ];
 
-/** 5-string banjo open G, string 5 to string 1: G4 D3 G3 B3 D4. */
-export const BANJO_STRINGS: readonly FolkString[] = [
-  { number: 5, name: "G", octave: 4, midi: 67, label: "G4", spoken: "5th string", casual: "5 · g" },
-  { number: 4, name: "D", octave: 3, midi: 50, label: "D3", spoken: "4th string", casual: "4 · D" },
-  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
-  { number: 2, name: "B", octave: 3, midi: 59, label: "B3", spoken: "2nd string", casual: "2 · B" },
-  { number: 1, name: "D", octave: 4, midi: 62, label: "D4", spoken: "1st string", casual: "1 · D" },
-];
+export interface GuzhengString {
+  number: number;
+  name: string;
+  octave: number;
+  midi: number;
+  label: string;
+  spoken: string;
+  casual: string;
+  /** Green-coloured A strings on a standard guzheng: strings 3, 8, 13 and 18. */
+  green: boolean;
+}
 
-/** Tenor banjo, low to high: C3 G3 D4 A4. */
-export const TENOR_BANJO_STRINGS: readonly FolkString[] = [
-  { number: 4, name: "C", octave: 3, midi: 48, label: "C3", spoken: "4th string", casual: "4 · C" },
-  { number: 3, name: "G", octave: 3, midi: 55, label: "G3", spoken: "3rd string", casual: "3 · G" },
-  { number: 2, name: "D", octave: 4, midi: 62, label: "D4", spoken: "2nd string", casual: "2 · D" },
-  { number: 1, name: "A", octave: 4, midi: 69, label: "A4", spoken: "1st string", casual: "1 · A" },
-];
-
-/** Irish bouzouki courses, low to high: G2 D3 A3 D4. */
-export const BOUZOUKI_STRINGS: readonly FolkString[] = [
-  { number: 4, name: "G", octave: 2, midi: 43, label: "G2", spoken: "4th course", casual: "4 · G" },
-  { number: 3, name: "D", octave: 3, midi: 50, label: "D3", spoken: "3rd course", casual: "3 · D" },
-  { number: 2, name: "A", octave: 3, midi: 57, label: "A3", spoken: "2nd course", casual: "2 · A" },
-  { number: 1, name: "D", octave: 4, midi: 62, label: "D4", spoken: "1st course", casual: "1 · D" },
+/**
+ * Standard 21-string guzheng in D major pentatonic, ordered low to high
+ * (index 0 = string 21 = D2, index 20 = string 1 = D6).
+ */
+export const GUZHENG_STRINGS: readonly GuzhengString[] = [
+  { number: 21, name: "D", octave: 2, midi: 38, label: "D2", spoken: "string 21", casual: "21 · D2", green: false },
+  { number: 20, name: "E", octave: 2, midi: 40, label: "E2", spoken: "string 20", casual: "20 · E2", green: false },
+  { number: 19, name: "F#", octave: 2, midi: 42, label: "F#2", spoken: "string 19", casual: "19 · F#2", green: false },
+  { number: 18, name: "A", octave: 2, midi: 45, label: "A2", spoken: "string 18", casual: "18 · A2", green: true },
+  { number: 17, name: "B", octave: 2, midi: 47, label: "B2", spoken: "string 17", casual: "17 · B2", green: false },
+  { number: 16, name: "D", octave: 3, midi: 50, label: "D3", spoken: "string 16", casual: "16 · D3", green: false },
+  { number: 15, name: "E", octave: 3, midi: 52, label: "E3", spoken: "string 15", casual: "15 · E3", green: false },
+  { number: 14, name: "F#", octave: 3, midi: 54, label: "F#3", spoken: "string 14", casual: "14 · F#3", green: false },
+  { number: 13, name: "A", octave: 3, midi: 57, label: "A3", spoken: "string 13", casual: "13 · A3", green: true },
+  { number: 12, name: "B", octave: 3, midi: 59, label: "B3", spoken: "string 12", casual: "12 · B3", green: false },
+  { number: 11, name: "D", octave: 4, midi: 62, label: "D4", spoken: "string 11", casual: "11 · D4", green: false },
+  { number: 10, name: "E", octave: 4, midi: 64, label: "E4", spoken: "string 10", casual: "10 · E4", green: false },
+  { number: 9, name: "F#", octave: 4, midi: 66, label: "F#4", spoken: "string 9", casual: "9 · F#4", green: false },
+  { number: 8, name: "A", octave: 4, midi: 69, label: "A4", spoken: "string 8", casual: "8 · A4", green: true },
+  { number: 7, name: "B", octave: 4, midi: 71, label: "B4", spoken: "string 7", casual: "7 · B4", green: false },
+  { number: 6, name: "D", octave: 5, midi: 74, label: "D5", spoken: "string 6", casual: "6 · D5", green: false },
+  { number: 5, name: "E", octave: 5, midi: 76, label: "E5", spoken: "string 5", casual: "5 · E5", green: false },
+  { number: 4, name: "F#", octave: 5, midi: 78, label: "F#5", spoken: "string 4", casual: "4 · F#5", green: false },
+  { number: 3, name: "A", octave: 5, midi: 81, label: "A5", spoken: "string 3", casual: "3 · A5", green: true },
+  { number: 2, name: "B", octave: 5, midi: 83, label: "B5", spoken: "string 2", casual: "2 · B5", green: false },
+  { number: 1, name: "D", octave: 6, midi: 86, label: "D6", spoken: "string 1", casual: "1 · D6", green: false },
 ];
 
 export interface KalimbaTine {
@@ -241,7 +173,7 @@ export const KALIMBA_STRINGS: readonly KalimbaTine[] = [
   { number: 17, name: "E", octave: 6, midi: 88, label: "E6", spoken: "8th right tine", casual: "R8 · E6 (3°°)", side: "right", jianpu: "3°°" },
 ];
 
-export type TunerString = GuitarString | UkuleleString | BassString | BowedString | FolkString | KalimbaTine;
+export type TunerString = GuitarString | BaritoneUkuleleString | LyreString | GuzhengString | KalimbaTine;
 
 export const DEFAULT_A4 = 440;
 export const IN_TUNE_CENTS = 8;

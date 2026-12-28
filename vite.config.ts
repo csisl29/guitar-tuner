@@ -5,7 +5,7 @@ const DEFAULT_BASE_PATH = "/";
 export const MANIFEST_NAME = "Ad-Free Tuner";
 export const MANIFEST_SHORT_NAME = "Tuner";
 export const MANIFEST_DESCRIPTION =
-    "Free kalimba, guitar, bass, ukulele, bowed, folk, and chromatic tuners. No ads, no sign-ups, no app needed.";
+    "Ad-free tuners for specialty instruments: kalimba, lyre harp, guitalele, baritone ukulele, and guzheng, plus standard guitar and chromatic. No ads forever.";
 
 export function normalizeBasePath(value: string | undefined): string {
   const raw = (value ?? "").trim() || DEFAULT_BASE_PATH;
@@ -123,25 +123,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
-        acousticguitar: "acousticguitar/index.html",
-        electricguitar: "electricguitar/index.html",
-        classicalguitar: "classicalguitar/index.html",
-        bassguitar: "bassguitar/index.html",
-        "12stringguitar": "12stringguitar/index.html",
-        "7stringguitar": "7stringguitar/index.html",
-        baritoneguitar: "baritoneguitar/index.html",
-        "5stringbass": "5stringbass/index.html",
         kalimba: "kalimba/index.html",
-        ukulele: "ukulele/index.html",
+        lyreharp: "lyreharp/index.html",
+        baritoneukulele: "baritoneukulele/index.html",
+        guzheng: "guzheng/index.html",
         guitalele: "guitalele/index.html",
-        violin: "violin/index.html",
-        viola: "viola/index.html",
-        cello: "cello/index.html",
-        doublebass: "doublebass/index.html",
-        mandolin: "mandolin/index.html",
-        banjo: "banjo/index.html",
-        tenorbanjo: "tenorbanjo/index.html",
-        bouzouki: "bouzouki/index.html",
+        acousticguitar: "acousticguitar/index.html",
         chromatic: "chromatic/index.html",
       },
     },

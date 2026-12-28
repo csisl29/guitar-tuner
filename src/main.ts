@@ -5,6 +5,7 @@ import { instrumentFromId } from "./instruments";
 import { drawGauge } from "./ui/gauge";
 import { renderHeadstock, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
+import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
 import {
   DEFAULT_A4,
@@ -20,6 +21,7 @@ const stopBtn = required<HTMLButtonElement>("#stop-btn");
 const micPicker = required<HTMLLabelElement>("#mic-picker");
 const micSelect = required<HTMLSelectElement>("#mic-select");
 const errorEl = required<HTMLElement>("#error");
+const windowsTip = createWindowsTip(errorEl);
 const noteBlock = required<HTMLElement>("#note-block");
 const noteName = required<HTMLElement>("#note-name");
 const stringLabel = required<HTMLElement>("#string-label");
@@ -135,6 +137,7 @@ async function startTuning(): Promise<void> {
     await wakeLock.request();
     session.start(performance.now());
     setListeningUi(true);
+    windowsTip.started(engine.micProcessingState.processingEnabled);
     await refreshMicPicker();
     if (selectedIndex !== null) {
       showSelectedString();
@@ -154,6 +157,7 @@ async function stopTuning(): Promise<void> {
     return;
   }
   engine.stop();
+  windowsTip.stopped();
   session.stop();
   await wakeLock.release();
   selectedIndex = null;
@@ -198,6 +202,7 @@ async function switchMic(deviceId: string): Promise<void> {
   }
   try {
     await engine.switchMicrophone(deviceId);
+    windowsTip.started(engine.micProcessingState.processingEnabled);
     hideError();
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not switch microphones.";
@@ -233,6 +238,7 @@ function renderReading(reading: TunerReading): void {
   if (!engine.isRunning) {
     return;
   }
+  windowsTip.reading(reading.listening, reading.match !== null && reading.cents !== null);
 
   const now = performance.now();
   if (session.shouldAutoStop(now)) {

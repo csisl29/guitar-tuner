@@ -1,189 +1,167 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
 import guitar from "../acousticguitar/index.html?raw";
-import electric from "../electricguitar/index.html?raw";
-import classical from "../classicalguitar/index.html?raw";
-import bass from "../bassguitar/index.html?raw";
 import kalimba from "../kalimba/index.html?raw";
-import ukulele from "../ukulele/index.html?raw";
+import lyre from "../lyreharp/index.html?raw";
+import baritone from "../baritoneukulele/index.html?raw";
+import guzheng from "../guzheng/index.html?raw";
 import guitalele from "../guitalele/index.html?raw";
-import violin from "../violin/index.html?raw";
-import viola from "../viola/index.html?raw";
-import cello from "../cello/index.html?raw";
-import doublebass from "../doublebass/index.html?raw";
-import mandolin from "../mandolin/index.html?raw";
-import banjo from "../banjo/index.html?raw";
-import tenorbanjo from "../tenorbanjo/index.html?raw";
-import bouzouki from "../bouzouki/index.html?raw";
-import twelve from "../12stringguitar/index.html?raw";
-import seven from "../7stringguitar/index.html?raw";
-import baritone from "../baritoneguitar/index.html?raw";
-import fivebass from "../5stringbass/index.html?raw";
 import chromatic from "../chromatic/index.html?raw";
+import styles from "../src/style.css?raw";
 
-describe("header, footer, and share tags", () => {
-  it("uses a landing page with Guitar, Ukulele, Bowed Strings, and Folk options", () => {
-    expect(home).toContain("<title>Ad-Free Tuner — Free Kalimba, Guitar, Bass, Ukulele, Violin & Chromatic Tuners</title>");
-    expect(home).toContain("Ad-Free");
-    expect(home).toContain(">Tuner</span>");
-    expect(home).toContain('class="brand brand-lockup"');
-    expect(home).toContain("Free forever · No ads · No sign-ups · No app · Just tune");
-    expect(home).toContain("Select an instrument");
-    expect(guitar).toContain("Free forever · No ads · No sign-ups · No app · Just tune");
-    expect(ukulele).toContain("Free forever · No ads · No sign-ups · No app · Just tune");
-    expect(home).toContain('id="guitar-toggle"');
+const TAGLINE = "Specialty instruments · No ads forever";
+const instrumentPages = [guitar, kalimba, lyre, guitalele, baritone, guzheng, chromatic];
+
+describe("homepage lineup and copy", () => {
+  it("keeps five specialty cards and a compact Essentials disclosure underneath", () => {
+    expect(home).toContain('<h1 class="brand brand-lockup">');
+    expect(home).toContain("Specialty Instrument Tuner");
+    expect(home).toContain('<p class="tagline">No ads forever</p>');
+    expect(home).not.toContain("Specialty instruments · No ads forever");
+    expect(home).not.toContain("section-title");
+    expect(home).not.toContain("instrument-section");
+    expect(home).toContain('id="essentials-toggle"');
     expect(home).toContain('aria-expanded="false"');
-    expect(home).toContain('aria-controls="guitar-panel"');
+    expect(home).toContain('aria-controls="essentials-panel"');
+    expect(home).toContain('id="essentials-panel"');
+    expect(home).toContain("Essentials — Standard Guitar &amp; Chromatic, just in case you need them");
+    expect(home).toContain("instrument-chevron");
+
+    const essentials = home.indexOf('id="essentials-toggle"');
+    expect(essentials).toBeGreaterThan(-1);
+
+    const order = [
+      "./kalimba/",
+      "./lyreharp/",
+      "./guitalele/",
+      "./baritoneukulele/",
+      "./guzheng/",
+      "./acousticguitar/",
+      "./chromatic/",
+    ].map(
+      (href) => home.indexOf(`href="${href}"`),
+    );
+    for (const index of order) {
+      expect(index).toBeGreaterThan(-1);
+    }
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(order[4]!).toBeLessThan(essentials);
+    expect(order[5]!).toBeGreaterThan(essentials);
+
+    expect(home).toContain(">Kalimba</span>");
+    expect(home).toContain("17-key · C major");
+    expect(home).toContain(">Lyre Harp</span>");
+    expect(home).toContain("16-string · C major · G3 to A5");
+    expect(home).toContain(">Baritone Ukulele</span>");
+    expect(home).toContain("Standard · D G B E");
+    expect(home).toContain(">Guzheng</span>");
+    expect(home).toContain("21-string · D major pentatonic");
+    expect(home).not.toContain('href="./ukulele/"');
+    expect(home).toContain(">Guitalele</span>");
+    expect(home).toContain("Standard · A D G C E A");
+    expect(home).toContain("Also called guilele, guitarlele or 6-string ukulele");
     expect(home).toContain(">Guitar</span>");
-    expect(home).toContain('href="./acousticguitar/"');
-    expect(home).toContain("Acoustic Guitar");
-    expect(home).toContain("E · A · D · G · B · E");
-    expect(home).toContain('href="./electricguitar/"');
-    expect(home).toContain("Electric Guitar");
-    expect(home).toContain('href="./classicalguitar/"');
-    expect(home).toContain("Classical Guitar");
-    expect(home).toContain('href="./bassguitar/"');
-    expect(home).toContain("Bass Guitar");
-    expect(home).toContain("E · A · D · G · 4-string");
-    expect(home).toContain('href="./12stringguitar/"');
-    expect(home).toContain("12-String Guitar");
-    expect(home).toContain("E · A · D · G · B · E · 6 courses");
-    expect(home).toContain('href="./7stringguitar/"');
-    expect(home).toContain("7-String Guitar");
-    expect(home).toContain("B · E · A · D · G · B · E");
-    expect(home).toContain('href="./baritoneguitar/"');
-    expect(home).toContain("Baritone Guitar");
-    expect(home).toContain("B · E · A · D · F# · B");
-    expect(home).toContain('href="./5stringbass/"');
-    expect(home).toContain("5-String Bass");
-    expect(home).toContain("B · E · A · D · G");
-    expect(home).toContain('href="./chromatic/"');
+    expect(home).toContain("Standard · E A D G B E");
     expect(home).toContain(">Chromatic</span>");
     expect(home).toContain("Any instrument · Winds, brass, voice &amp; more");
-    expect(home).toContain("instrument-card-chromatic");
-    expect(home).toContain("instrument-submenu-grid");
-    expect(home).toContain('href="./kalimba/"');
-    expect(home).toContain("Kalimba");
-    expect(home).toContain("17-key · C major");
-    expect(home).toContain('href="./ukulele/"');
-    expect(home).toContain('href="./guitalele/"');
-    expect(home).toContain("Guitalele");
-    expect(home).toContain("Standard · A D G C E A");
-    expect(home).toContain("Ukulele");
-    expect(home).toContain("Standard · G C E A");
-    expect(home).toContain('id="bowed-toggle"');
-    expect(home).toContain('aria-controls="bowed-panel"');
-    expect(home).toContain(">Bowed Strings</span>");
-    expect(home).toContain('href="./violin/"');
-    expect(home).toContain("Violin");
-    expect(home).toContain("G · D · A · E");
-    expect(home).toContain('href="./viola/"');
-    expect(home).toContain("Viola");
-    expect(home).toContain('href="./cello/"');
-    expect(home).toContain("Cello");
-    expect(home).toContain("C · G · D · A · low");
-    expect(home).toContain('href="./doublebass/"');
-    expect(home).toContain("Double Bass");
-    expect(home).toContain('id="folk-toggle"');
-    expect(home).toContain('aria-controls="folk-panel"');
-    expect(home).toContain(">Folk &amp; Plucked</span>");
-    expect(home).toContain('href="./mandolin/"');
-    expect(home).toContain("Mandolin");
-    expect(home).toContain('href="./banjo/"');
-    expect(home).toContain("5-String Banjo");
-    expect(home).toContain("G · D · G · B · D");
-    expect(home).toContain('href="./tenorbanjo/"');
-    expect(home).toContain("Tenor Banjo");
-    expect(home).toContain('href="./bouzouki/"');
-    expect(home).toContain("Irish Bouzouki");
-    expect(home).toContain("G · D · A · D");
-    expect(home).toContain('property="og:url" content="https://adfreetuner.com/"');
   });
 
-  it("keeps the guitar tuner heading and a back link", () => {
-    expect(guitar).toContain("<title>Acoustic Guitar Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
-    expect(guitar).toContain('Acoustic Guitar <span class="brand-tuner">Tuner</span>');
+  it("has no footer and no removed instruments", () => {
+    expect(home).not.toContain("<footer");
+    expect(home).not.toContain("footnote-list");
+    expect(home).not.toContain("ko-fi.com");
+    expect(home).toContain("essentials-toggle");
+    expect(home).not.toContain("instrument-group");
+    for (const removed of [
+      "electricguitar",
+      "classicalguitar",
+      "bassguitar",
+      "12stringguitar",
+      "7stringguitar",
+      "baritoneguitar",
+      "5stringbass",
+      "violin",
+      "viola",
+      "cello",
+      "doublebass",
+      "mandolin",
+      "banjo",
+      "bouzouki",
+      'href="./ukulele/"',
+      "Standard · G C E A",
+      "Bowed Strings",
+      "Folk &amp; Plucked",
+    ]) {
+      expect(home).not.toContain(removed);
+    }
+  });
+
+  it("drops the golden hue from the chromatic card", () => {
+    expect(home).not.toContain("instrument-card-chromatic");
+    expect(styles).not.toContain("instrument-card-chromatic");
+  });
+});
+
+describe("instrument pages", () => {
+  it("uses the new tagline everywhere and never the old slogan", () => {
+    expect(home).toContain("No ads forever");
+    for (const html of instrumentPages) {
+      expect(html).toContain(TAGLINE);
+      expect(html).not.toMatch(/free forever/i);
+      expect(html).not.toMatch(/sign-ups/i);
+      expect(html).not.toMatch(/just tune/i);
+    }
+  });
+
+  it("labels the standard guitar page as Guitar while keeping /acousticguitar/", () => {
+    expect(guitar).toContain('Guitar <span class="brand-tuner">Tuner</span>');
+    expect(guitar).not.toContain("Acoustic Guitar <span");
+    expect(guitar).toContain("Standard tuning · E A D G B E");
+    expect(guitar).toContain('data-instrument="acoustic-guitar"');
+    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
     expect(guitar).toContain('href="../"');
     expect(guitar).toContain("← All instruments");
-    expect(guitar).toContain('data-instrument="acoustic-guitar"');
-    expect(guitar).toContain('property="og:url" content="https://adfreetuner.com/acousticguitar/"');
-    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
+    expect(guitar).toContain("Select a string above, then pluck it on your guitar");
   });
 
-  it("lists readable footnotes and a distinct donation link on every page", () => {
-    for (const html of [home, guitar, electric, classical, bass, twelve, seven, baritone, fivebass, ukulele, guitalele, violin, viola, cello, doublebass, mandolin, banjo, tenorbanjo, bouzouki, chromatic]) {
-      expect(html).toContain("Works best on phones and tablets. On Windows, turn off");
-      expect(html).toContain('<span class="nowrap">Mic Audio Enhancements</span>');
+  it("keeps the info footer on every instrument page", () => {
+    for (const html of instrumentPages) {
+      expect(html).not.toContain("Getting the best results");
+      expect(html).not.toContain("Works best on phones and tablets");
+      expect(html).not.toContain("Mic Audio Enhancements");
       expect(html).toContain("Want it like an app? Add this site to your home screen");
-      expect(html).toContain(
-        '<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a>',
-      );
       expect(html).toContain(
         '<a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>',
       );
-      expect(html).toContain("Enjoy using the tuner?");
     }
-    expect(guitar).toContain("Select a string above, then pluck it on your guitar");
-    expect(kalimba).toContain("Select a tine above or below, then pluck it on your kalimba");
-    expect(kalimba).toContain("<title>Kalimba Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
+  });
+
+  it("keeps each instrument page wired to its instrument", () => {
     expect(kalimba).toContain('data-instrument="kalimba"');
-    expect(kalimba).toContain("Center · C4 (1)");
-    expect(kalimba).toContain("L1 · D4 (2)");
-    expect(kalimba).toContain("R1 · E4 (3)");
-    expect(kalimba).toContain("L8 · D6 (2°°)");
-    expect(kalimba).toContain("R8 · E6 (3°°)");
-    expect(ukulele).toContain("Select a string above, then pluck it on your ukulele");
-    expect(ukulele).toContain("<title>Ukulele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
-    expect(ukulele).toContain('data-instrument="ukulele"');
-    expect(ukulele).toContain("4 · G");
-    expect(ukulele).toContain("3 · C");
-    expect(ukulele).toContain("2 · E");
-    expect(ukulele).toContain("1 · A");
-    expect(guitalele).toContain("Select a string above, then pluck it on your guitalele");
-    expect(guitalele).toContain("<title>Guitalele Tuner — Free Forever, No Ads, No Sign-ups, No App Needed</title>");
+    expect(kalimba).toContain("Select a tine above or below, then pluck it on your kalimba");
+    expect(lyre).toContain('data-instrument="lyre-harp"');
+    expect(lyre).toContain("Select a string above or below, then pluck it on your lyre harp");
+    expect(baritone).toContain('data-instrument="baritone-ukulele"');
+    expect(baritone).toContain("Select a string above, then pluck it on your baritone ukulele");
+    expect(guzheng).toContain('data-instrument="guzheng"');
+    expect(guzheng).toContain("Select a string above or below, then pluck it on your guzheng");
     expect(guitalele).toContain('data-instrument="guitalele"');
-    expect(guitalele).toContain("6 · Thick A");
-    expect(guitalele).toContain("1 · Thin a");
-    expect(electric).toContain('data-instrument="electric-guitar"');
-    expect(electric).toContain("Select a string above, then pluck it on your electric guitar");
-    expect(classical).toContain('data-instrument="classical-guitar"');
-    expect(classical).toContain("Select a string above, then pluck it on your classical guitar");
-    expect(bass).toContain('data-instrument="bass-guitar"');
-    expect(bass).toContain("Select a string above, then pluck it on your bass");
-    expect(bass).toContain("4 · E");
-    expect(bass).toContain("1 · G");
-    expect(violin).toContain('data-instrument="violin"');
-    expect(violin).toContain("Select a string above, then bow or pluck it on your violin");
-    expect(viola).toContain('data-instrument="viola"');
-    expect(viola).toContain("Select a string above, then bow or pluck it on your viola");
-    expect(cello).toContain('data-instrument="cello"');
-    expect(cello).toContain("Select a string above, then bow or pluck it on your cello");
-    expect(doublebass).toContain('data-instrument="double-bass"');
-    expect(doublebass).toContain("Select a string above, then bow or pluck it on your double bass");
-    expect(mandolin).toContain('data-instrument="mandolin"');
-    expect(mandolin).toContain("Select a string above, then pluck it on your mandolin");
-    expect(banjo).toContain('data-instrument="banjo"');
-    expect(banjo).toContain("Select a string above, then pluck it on your banjo");
-    expect(banjo).toContain("5 · g");
-    expect(tenorbanjo).toContain('data-instrument="tenor-banjo"');
-    expect(tenorbanjo).toContain("Select a string above, then pluck it on your tenor banjo");
-    expect(bouzouki).toContain('data-instrument="bouzouki"');
-    expect(bouzouki).toContain("Select a string above, then pluck it on your bouzouki");
-    expect(twelve).toContain('data-instrument="twelve-string-guitar"');
-    expect(twelve).toContain("Select a course above, then pluck it on your 12-string guitar");
-    expect(twelve).toContain("6 · E / e");
-    expect(seven).toContain('data-instrument="seven-string-guitar"');
-    expect(seven).toContain("Select a string above, then pluck it on your 7-string guitar");
-    expect(seven).toContain("7 · B");
-    expect(baritone).toContain('data-instrument="baritone-guitar"');
-    expect(baritone).toContain("Select a string above, then pluck it on your baritone guitar");
-    expect(baritone).toContain("2 · F#");
-    expect(fivebass).toContain('data-instrument="five-string-bass"');
-    expect(fivebass).toContain("Select a string above, then pluck it on your 5-string bass");
-    expect(fivebass).toContain("5 · B");
+    expect(guitalele).toContain("Select a string above, then pluck it on your guitalele");
     expect(chromatic).toContain('data-instrument="chromatic"');
     expect(chromatic).toContain("Tap Start, then play or sing any note");
     expect(chromatic).toContain('id="start-btn"');
     expect(chromatic).not.toContain('id="headstock"');
+  });
+
+  it("only links to pages that still exist", () => {
+    const kept = new Set(["../", "../kalimba/", "../lyreharp/", "../guitalele/", "../baritoneukulele/", "../guzheng/", "../acousticguitar/", "../chromatic/"]);
+    for (const html of instrumentPages) {
+      for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
+        expect(kept.has(match[1]!)).toBe(true);
+      }
+    }
+    for (const match of home.matchAll(/href="(\.\/[^"]*)"/g)) {
+      expect(kept.has(match[1]!.replace("./", "../"))).toBe(true);
+    }
   });
 });

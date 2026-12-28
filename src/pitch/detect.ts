@@ -1,31 +1,11 @@
 import { PitchDetector } from "pitchy";
 
 export const ANALYSIS_BUFFER_SIZE = 4096;
-/** Longer window so bass E1, including a flat note near 32 Hz, still has enough cycles. */
-export const BASS_BUFFER_SIZE = 8192;
 export const MIN_CLARITY = 0.72;
 export const MIN_VOLUME_DB = -58;
-/** Guitar and ukulele keep an open frequency window, matching the previous detector. */
+/** Guitar and guitalele keep an open frequency window, matching the previous detector. */
 export const DEFAULT_MIN_FREQUENCY = 0;
 export const DEFAULT_MAX_FREQUENCY = Number.POSITIVE_INFINITY;
-/** Bass E1 can sit near 32 Hz when flat; G2's folded 2nd harmonic stays under this ceiling. */
-export const BASS_MIN_FREQUENCY = 30;
-export const BASS_MAX_FREQUENCY = 280;
-/** Violin E5 is 659 Hz; sharp detuning still stays under this ceiling. */
-export const VIOLIN_MIN_FREQUENCY = 140;
-export const VIOLIN_MAX_FREQUENCY = 1200;
-export const VIOLA_MIN_FREQUENCY = 90;
-export const VIOLA_MAX_FREQUENCY = 900;
-/** Cello C2 can sit near 45 Hz when flat. */
-export const CELLO_MIN_FREQUENCY = 42;
-export const CELLO_MAX_FREQUENCY = 500;
-export const CELLO_BUFFER_SIZE = 8192;
-/** 7-string and baritone B1 is 61.74 Hz; a flat note can sit near 42 Hz. */
-export const LOW_B_MIN_FREQUENCY = 42;
-export const LOW_B_BUFFER_SIZE = 8192;
-/** 5-string bass B0 is 30.87 Hz; a flat note can sit near 24 Hz. */
-export const FIVE_STRING_BASS_MIN_FREQUENCY = 24;
-export const FIVE_STRING_BASS_BUFFER_SIZE = 8192;
 /** Chromatic covers C1 (~32.7 Hz) through B6 (~1975.5 Hz). */
 export const CHROMATIC_MIN_FREQUENCY = 32;
 export const CHROMATIC_MAX_FREQUENCY = 2000;
@@ -37,8 +17,20 @@ export const KALIMBA_MIN_FREQUENCY = 180;
 export const KALIMBA_MAX_FREQUENCY = 1800;
 export const KALIMBA_HIGHPASS_HZ = 120;
 export const KALIMBA_LOWPASS_HZ = 2500;
+/** 16-string lyre harp G3 (~196 Hz) to A5 (~880 Hz); also covers 19-string F3 (~175 Hz) to C6 (~1047 Hz). */
+export const LYRE_HARP_MIN_FREQUENCY = 130;
+export const LYRE_HARP_MAX_FREQUENCY = 1400;
+export const LYRE_HARP_HIGHPASS_HZ = 100;
+export const LYRE_HARP_LOWPASS_HZ = 2500;
+/** 21-string guzheng D2 (~73 Hz) to D6 (~1175 Hz). Longer window for the low D2/E2 strings. */
+export const GUZHENG_MIN_FREQUENCY = 55;
+export const GUZHENG_MAX_FREQUENCY = 1600;
+export const GUZHENG_BUFFER_SIZE = 8192;
+export const GUZHENG_HIGHPASS_HZ = 40;
+export const GUZHENG_LOWPASS_HZ = 3000;
 /** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
-export const NORMALIZE_MIN_RMS = 0.0012;
+/** Lowered from 0.0012 so quiet, enhancement-gated desktop plucks are still boosted. */
+export const NORMALIZE_MIN_RMS = 0.0008;
 export const NORMALIZE_TARGET_RMS = 0.08;
 /** MPM relative peak threshold k. Keep high so harmonic-rich guitar locks to the fundamental. */
 export const MPM_PEAK_THRESHOLD = 0.92;
