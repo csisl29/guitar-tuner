@@ -12,22 +12,6 @@ export const CHROMATIC_MAX_FREQUENCY = 2000;
 export const CHROMATIC_BUFFER_SIZE = 8192;
 export const CHROMATIC_HIGHPASS_HZ = 22;
 export const CHROMATIC_LOWPASS_HZ = 2500;
-/** Standard 17-key C major kalimba spans C4 (261.63 Hz) through E6 (1318.51 Hz). */
-export const KALIMBA_MIN_FREQUENCY = 180;
-export const KALIMBA_MAX_FREQUENCY = 1800;
-export const KALIMBA_HIGHPASS_HZ = 120;
-export const KALIMBA_LOWPASS_HZ = 2500;
-/** 16-string lyre harp G3 (~196 Hz) to A5 (~880 Hz); also covers 19-string F3 (~175 Hz) to C6 (~1047 Hz). */
-export const LYRE_HARP_MIN_FREQUENCY = 130;
-export const LYRE_HARP_MAX_FREQUENCY = 1400;
-export const LYRE_HARP_HIGHPASS_HZ = 100;
-export const LYRE_HARP_LOWPASS_HZ = 2500;
-/** 21-string guzheng D2 (~73 Hz) to D6 (~1175 Hz). Longer window for the low D2/E2 strings. */
-export const GUZHENG_MIN_FREQUENCY = 55;
-export const GUZHENG_MAX_FREQUENCY = 1600;
-export const GUZHENG_BUFFER_SIZE = 8192;
-export const GUZHENG_HIGHPASS_HZ = 40;
-export const GUZHENG_LOWPASS_HZ = 3000;
 /** Boost only when the raw frame is above this, so silence is not amplified into false pitches. */
 /** Lowered from 0.0012 so quiet, enhancement-gated desktop plucks are still boosted. */
 export const NORMALIZE_MIN_RMS = 0.0008;

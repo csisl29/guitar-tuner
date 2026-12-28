@@ -40,33 +40,31 @@ def main() -> None:
     draw.rounded_rectangle((28, 28, WIDTH - 28, HEIGHT - 28), radius=28, outline=LINE, width=2)
     draw.rounded_rectangle((48, 48, WIDTH - 48, HEIGHT - 48), radius=22, fill=PANEL)
 
-    # Tuning-fork mark
-    fork_x, fork_y = 96, 88
-    draw.arc((fork_x, fork_y, fork_x + 42, fork_y + 50), 200, 340, fill=GOLD, width=5)
-    draw.line((fork_x + 8, fork_y + 8, fork_x + 8, fork_y + 28), fill=GOLD, width=5)
-    draw.line((fork_x + 34, fork_y + 8, fork_x + 34, fork_y + 28), fill=GOLD, width=5)
-    draw.line((fork_x + 21, fork_y + 46, fork_x + 21, fork_y + 86), fill=GOLD, width=5)
-    draw.line((fork_x + 8, fork_y + 86, fork_x + 34, fork_y + 86), fill=GOLD, width=5)
+    # Centered tuner dial and needle mark
+    dial_cx, dial_cy, dial_r = 117, 140, 30
+    draw.arc((dial_cx - dial_r, dial_cy - dial_r, dial_cx + dial_r, dial_cy + dial_r), 180, 360, fill=GOLD, width=6)
+    draw.line((dial_cx, dial_cy, dial_cx, dial_cy - dial_r + 2), fill=GREEN, width=4)
+    draw.ellipse((dial_cx - 5, dial_cy - 5, dial_cx + 5, dial_cy + 5), fill=GOLD)
 
     title_font = font("Inter-Bold.ttf", 46)
     draw.text((156, 104), "Ad-Free", font=title_font, fill=TEXT)
     adfree_w = draw.textbbox((156, 104), "Ad-Free", font=title_font)[2]
-    draw.text((adfree_w + 14, 104), "Specialty Instrument Tuner", font=title_font, fill=GOLD_SOFT)
+    draw.text((adfree_w + 14, 104), "Guitar & Ukulele Tuner", font=title_font, fill=GOLD_SOFT)
 
     draw.text(
         (92, 196),
-        "Built for Specialty Instruments · Zero Ads",
+        "Zero Ads · No Sign-Ups · Just Tune",
         font=font("Inter-Medium.ttf", 28),
         fill=MUTED,
     )
     draw.rounded_rectangle((92, 250, 250, 258), radius=4, fill=GOLD)
 
     families = [
-        "Kalimba",
-        "Lyre Harp",
-        "Guitalele",
+        "Guitar",
+        "Ukulele",
         "Baritone Ukulele",
-        "Guzheng",
+        "Guitalele",
+        "Chromatic",
     ]
     x = 92
     y = 292
@@ -80,7 +78,7 @@ def main() -> None:
 
     draw.text(
         (92, 372),
-        "Kalimba, lyre harp, guitalele, baritone ukulele and guzheng.",
+        "Guitar, ukulele, baritone ukulele, guitalele and chromatic.",
         font=font("Inter-Regular.ttf", 26),
         fill=MUTED,
     )

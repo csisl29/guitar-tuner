@@ -2,10 +2,8 @@ import type { InstrumentId } from "../instruments";
 import {
   BARITONE_UKULELE_STRINGS,
   GUITALELE_STRINGS,
-  GUZHENG_STRINGS,
-  KALIMBA_STRINGS,
-  LYRE_HARP_STRINGS,
   STANDARD_STRINGS,
+  UKULELE_STRINGS,
   type TunerString,
 } from "../pitch/notes";
 
@@ -26,6 +24,14 @@ export const HEADSTOCK_STRINGS: readonly HeadstockString[] = [
   { index: 5, side: "right", slot: "bottom", thickness: 1.1 },
 ];
 
+/** Player-facing 2+2 ukulele layout. Index matches UKULELE_STRINGS. */
+export const UKULELE_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
+  { index: 0, side: "left", slot: "bottom", thickness: 2.6 },
+  { index: 1, side: "left", slot: "top", thickness: 2.2 },
+  { index: 2, side: "right", slot: "top", thickness: 1.8 },
+  { index: 3, side: "right", slot: "bottom", thickness: 1.4 },
+];
+
 /** Player-facing 2+2 baritone ukulele layout. Index matches BARITONE_UKULELE_STRINGS. */
 export const BARITONE_UKULELE_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
   { index: 0, side: "left", slot: "bottom", thickness: 2.6 },
@@ -35,26 +41,13 @@ export const BARITONE_UKULELE_HEADSTOCK_STRINGS: readonly HeadstockString[] = [
 ];
 
 
-export const KALIMBA_TINE_ORDER: readonly number[] = [
-  15, 13, 11, 9, 7, 5, 3, 1, 0, 2, 4, 6, 8, 10, 12, 14, 16,
-];
-
-
 export function renderHeadstock(container: HTMLElement, instrument: InstrumentId = "acoustic-guitar"): void {
-  if (instrument === "kalimba") {
-    container.innerHTML = kalimbaMarkup();
-    return;
-  }
   if (instrument === "baritone-ukulele") {
     container.innerHTML = baritoneUkuleleMarkup();
     return;
   }
-  if (instrument === "lyre-harp") {
-    container.innerHTML = lyreHarpMarkup();
-    return;
-  }
-  if (instrument === "guzheng") {
-    container.innerHTML = guzhengMarkup();
+  if (instrument === "ukulele") {
+    container.innerHTML = ukuleleMarkup();
     return;
   }
   if (instrument === "guitalele") {
@@ -151,70 +144,20 @@ function baritoneUkuleleMarkup(): string {
   `;
 }
 
-/** 16-string lyre harp facing the player: string 1 (G3) on the left to string 16 (A5) on the right. */
-function lyreHarpMarkup(): string {
-  const count = LYRE_HARP_STRINGS.length;
-  const left = 62;
-  const right = 278;
-  const step = (right - left) / (count - 1);
-  const topY = 50;
-  const bottomY = 200;
-  const strings = LYRE_HARP_STRINGS.map((string, index) => {
-    const x = left + index * step;
-    return `
-      <g class="hs-string lyre-string" data-index="${index}" role="button" tabindex="0" aria-label="String ${string.number}, ${string.label}">
-        <rect class="hs-hit" x="${(x - step / 2).toFixed(1)}" y="${topY - 22}" width="${step.toFixed(1)}" height="${bottomY - topY + 30}"/>
-        <circle class="lyre-pin" cx="${x.toFixed(1)}" cy="${topY - 8}" r="4"/>
-        <line class="hs-line" x1="${x.toFixed(1)}" y1="${topY}" x2="${x.toFixed(1)}" y2="${bottomY}" stroke-width="1.8"/>
-        <text class="lyre-note" x="${x.toFixed(1)}" y="${(bottomY + (index % 2 === 0 ? 14 : 28)).toFixed(1)}" text-anchor="end" transform="rotate(-55 ${x.toFixed(1)} ${(bottomY + (index % 2 === 0 ? 14 : 28)).toFixed(1)})">${string.label}</text>
-        <text class="lyre-number" x="${x.toFixed(1)}" y="${topY - 26}" text-anchor="middle">${string.number}</text>
-        <text class="hs-check lyre-check" x="${x.toFixed(1)}" y="${(topY + bottomY) / 2}" text-anchor="middle">✓</text>
-      </g>
-    `;
-  }).join("");
 
+function ukuleleMarkup(): string {
   return `
-    <svg class="headstock-svg lyre-svg" viewBox="0 0 340 262" role="img" aria-label="16-string lyre harp facing the player">
+    <svg class="headstock-svg" viewBox="0 0 220 292" role="img" aria-label="Ukulele headstock facing the player">
       ${headstockDefs()}
-      <path class="headstock-wood" d="M40 254V70c0-30 18-52 44-58 8-2 14 4 12 12-2 8-12 12-18 20-6 8-8 18-8 28v168c0 8 6 14 14 14h172c8 0 14-6 14-14V72c0-10-2-20-8-28-6-8-16-12-18-20-2-8 4-14 12-12 26 6 44 28 44 58v184c0 6-4 8-10 8H50c-6 0-10-2-10-8z"/>
-      <rect class="lyre-yoke" x="52" y="40" width="236" height="12" rx="5"/>
-      <rect class="lyre-bridge" x="54" y="${bottomY - 4}" width="232" height="9" rx="3"/>
-      <circle class="lyre-hole" cx="170" cy="248" r="5"/>
-      ${strings}
-    </svg>
-  `;
-}
-
-/**
- * 21-string guzheng seen from above, drawn with the player at the bottom:
- * string 21 (lowest, D2) at the top, string 1 (highest, D6) at the bottom.
- */
-function guzhengMarkup(): string {
-  const rowH = 15;
-  const top = 26;
-  const rows = GUZHENG_STRINGS.map((string, row) => {
-    const index = GUZHENG_STRINGS.indexOf(string);
-    const y = top + row * rowH + rowH / 2;
-    return `
-      <g class="hs-string guzheng-string${string.green ? " is-green" : ""}" data-index="${index}" role="button" tabindex="0" aria-label="String ${string.number}, ${string.label}${string.green ? ", green A string" : ""}">
-        <rect class="hs-hit" x="4" y="${(y - rowH / 2).toFixed(1)}" width="352" height="${rowH}"/>
-        <text class="guzheng-number" x="22" y="${(y + 3.5).toFixed(1)}" text-anchor="middle">${string.number}</text>
-        <line class="hs-line guzheng-line" x1="40" y1="${y.toFixed(1)}" x2="296" y2="${y.toFixed(1)}" stroke-width="1.6"/>
-        <path class="guzheng-bridge" d="M${(150 + row * 2.2).toFixed(1)} ${(y - 5).toFixed(1)} l5 10 h-10 z"/>
-        <text class="guzheng-note" x="322" y="${(y + 3.5).toFixed(1)}" text-anchor="middle">${string.label}</text>
-        <text class="hs-check guzheng-check" x="344" y="${(y + 4).toFixed(1)}" text-anchor="middle">✓</text>
-      </g>
-    `;
-  }).join("");
-  const height = top + GUZHENG_STRINGS.length * rowH + 12;
-
-  return `
-    <svg class="headstock-svg guzheng-svg" viewBox="0 0 360 ${height}" role="img" aria-label="21-string guzheng seen from above, lowest string at the top">
-      ${headstockDefs()}
-      <rect class="headstock-wood" x="34" y="8" width="270" height="${height - 16}" rx="14"/>
-      <rect class="guzheng-rail" x="38" y="14" width="8" height="${height - 28}" rx="3"/>
-      <rect class="guzheng-rail" x="290" y="14" width="8" height="${height - 28}" rx="3"/>
-      ${rows}
+      <path class="headstock-wood" d="M70 22c0-10 10-16 22-16h36c12 0 22 6 22 16v164c0 8-6 14-14 14H84c-8 0-14-6-14-14V22z"/>
+      <rect class="headstock-board" x="78" y="198" width="64" height="94" rx="4"/>
+      <rect class="headstock-nut" x="76" y="194" width="68" height="8" rx="2"/>
+      <line class="headstock-fret" x1="80" y1="228" x2="140" y2="228"/>
+      <line class="headstock-fret" x1="80" y1="258" x2="140" y2="258"/>
+      ${pairedString(UKULELE_STRINGS, UKULELE_HEADSTOCK_STRINGS, 0, "M48 158 H78 L86 198 V292", 48, 158, 78)}
+      ${pairedString(UKULELE_STRINGS, UKULELE_HEADSTOCK_STRINGS, 1, "M48 62 H78 L98 198 V292", 48, 62, 78)}
+      ${pairedString(UKULELE_STRINGS, UKULELE_HEADSTOCK_STRINGS, 2, "M172 62 H142 L122 198 V292", 172, 62, 142)}
+      ${pairedString(UKULELE_STRINGS, UKULELE_HEADSTOCK_STRINGS, 3, "M172 158 H142 L134 198 V292", 172, 158, 142)}
     </svg>
   `;
 }
@@ -280,39 +223,5 @@ function stringGroup(
       <circle class="hs-post" cx="${postX}" cy="${pegY}" r="4.5"/>
       <text class="hs-check" x="${pegX}" y="${pegY + 4}" text-anchor="middle">✓</text>
     </g>
-  `;
-}
-
-function kalimbaMarkup(): string {
-  const step = 17.5;
-  const startX = 30;
-  const tineW = 14;
-  const topY = 14;
-  const tines = KALIMBA_TINE_ORDER.map((index, slot) => {
-    const tine = KALIMBA_STRINGS[index]!;
-    const cx = startX + slot * step;
-    const x = cx - tineW / 2;
-    const dist = Math.abs(slot - 8);
-    const height = 136 - dist * 7.5;
-    const labelY = topY + height - 9;
-    const isCenter = index === 0;
-    return `
-      <g class="hs-string kalimba-tine${isCenter ? " is-center" : ""}" data-index="${index}" role="button" tabindex="0" aria-label="${tine.casual}">
-        <rect class="hs-tine" x="${x.toFixed(1)}" y="${topY}" width="${tineW}" height="${height.toFixed(1)}" rx="5"/>
-        <text class="hs-tine-label" x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${tine.label}</text>
-        <text class="hs-check kalimba-check" x="${cx.toFixed(1)}" y="55" text-anchor="middle">✓</text>
-      </g>
-    `;
-  }).join("");
-
-  return `
-    <svg class="headstock-svg kalimba-svg" viewBox="0 0 340 168" role="img" aria-label="17-key C major kalimba facing the player">
-      ${headstockDefs()}
-      <rect class="headstock-wood" x="14" y="6" width="312" height="156" rx="18"/>
-      <circle class="kalimba-hole" cx="170" cy="116" r="24"/>
-      <rect class="kalimba-bar" x="22" y="18" width="296" height="5" rx="2.5"/>
-      <rect class="kalimba-bridge" x="20" y="34" width="300" height="8" rx="3"/>
-      ${tines}
-    </svg>
   `;
 }

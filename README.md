@@ -1,12 +1,12 @@
 # Ad-Free Tuner
 
-A mobile-first tuner focused on specialty instruments such as kalimba, lyre harp, guitalele, baritone ukulele, and guzheng, with standard guitar and chromatic tuners under Essentials.
+A mobile-first tuner for guitar (acoustic, classical, and electric), ukulele, baritone ukulele, and guitalele, plus a chromatic tuner for any instrument. Zero ads, no sign-ups, just tune.
 
 Open it in Chrome on an Android phone, choose an instrument, then play or sing a note. Instrument pages compare the pitch only against the selected string and show **Tighten ↑**, **Loosen ↓**, or **In tune ✓**. The chromatic tuner maps any note to the nearest pitch.
 
 ## Features
 
-- No ads forever, and no app needed
+- Zero ads, no sign-ups, and no app needed
 - Microphone pitch detection with the Web Audio API
 - McLeod Pitch Method detection via `pitchy`
 - One-tap flow on instrument pages: select a string to start listening, then Stop or wait for 60 seconds of silence
