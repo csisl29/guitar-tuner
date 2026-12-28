@@ -60,13 +60,20 @@
   <body data-instrument="guzheng">
     <div id="app">
       <header class="top">
-        <a class="back-link" href="../">← All instruments</a>
-        <h1 class="brand">Guzheng <span class="brand-tuner">Tuner</span></h1>
-        <p class="instrument-aliases">21-string · D major pentatonic · D2 to D6</p>
-        <p class="tagline">Specialty instruments · No ads forever</p>
+        <div class="top-bar">
+          <a class="back-link" href="../" data-i18n="back">← All instruments</a>
+          <div class="lang-toggle" role="group" aria-label="Language / 语言">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+            <span class="lang-toggle-sep" aria-hidden="true">|</span>
+            <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+          </div>
+        </div>
+        <h1 class="brand" data-i18n-html="heading">Guzheng <span class="brand-tuner">Tuner</span></h1>
+        <p class="instrument-aliases" data-i18n="aliases">21-string · D major pentatonic · D2 to D6</p>
+        <p class="tagline" data-i18n="tagline">Specialty instruments · No ads forever</p>
       </header>
 
-      <div class="guzheng-board" aria-label="21-string guzheng diagram">
+      <div class="guzheng-board" aria-label="21-string guzheng diagram" data-i18n-aria="board">
         <div id="headstock" class="headstock"></div>
       </div>
 
@@ -78,20 +85,20 @@
       </div>
 
       <div class="meter-wrap">
-        <p id="meter-prompt" class="meter-prompt">Select a string above or below, then pluck it on your guzheng</p>
+        <p id="meter-prompt" class="meter-prompt" data-i18n="prompt">Select a string above or below, then pluck it on your guzheng</p>
         <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
         <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
       </div>
 
-      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
+      <button id="stop-btn" class="stop-btn" type="button" hidden data-i18n="stop">Stop</button>
       <label id="mic-picker" class="mic-picker" hidden>
-        <span>Mic</span>
-        <select id="mic-select" aria-label="Microphone"></select>
+        <span data-i18n="mic">Mic</span>
+        <select id="mic-select" aria-label="Microphone" data-i18n-aria="micSelect"></select>
       </label>
       <p id="error" class="error" hidden></p>
 
-      <div class="string-keys" aria-label="Guzheng strings from 21 (lowest) to 1 (highest)">
-        <p class="string-keys-label">String 21 (lowest) to string 1 (highest).</p>
+      <div class="string-keys" aria-label="Guzheng strings from 21 (lowest) to 1 (highest)" data-i18n-aria="keys">
+        <p class="string-keys-label" data-i18n="keysLabel">String 21 (lowest) to string 1 (highest).</p>
         <div class="string-key-grid string-key-grid-3">
           <button class="string-btn" data-index="0" type="button">
             <span class="string-casual">21 · D2</span>
@@ -181,30 +188,30 @@
       </div>
 
       <section class="tuning-guide" aria-labelledby="guzheng-guide-heading">
-        <h2 id="guzheng-guide-heading">How to tune a 21-string guzheng</h2>
-        <p>A standard 21-string guzheng is tuned to the D major pentatonic scale: D, E, F#, A, B. Guzheng strings are numbered from 1 to 21, where string 1 is the highest string closest to the player and string 21 is the lowest string farthest from the player. From lowest to highest: 21 D2, 20 E2, 19 F#2, 18 A2, 17 B2, 16 D3, 15 E3, 14 F#3, 13 A3, 12 B3, 11 D4, 10 E4, 9 F#4, 8 A4, 7 B4, 6 D5, 5 E5, 4 F#5, 3 A5, 2 B5, 1 D6.</p>
+        <h2 id="guzheng-guide-heading" data-i18n="guideHeading">How to tune a 21-string guzheng</h2>
+        <p data-i18n="guideIntro">A standard 21-string guzheng is tuned to the D major pentatonic scale: D, E, F#, A, B. Guzheng strings are numbered from 1 to 21, where string 1 is the highest string closest to the player and string 21 is the lowest string farthest from the player. From lowest to highest: 21 D2, 20 E2, 19 F#2, 18 A2, 17 B2, 16 D3, 15 E3, 14 F#3, 13 A3, 12 B3, 11 D4, 10 E4, 9 F#4, 8 A4, 7 B4, 6 D5, 5 E5, 4 F#5, 3 A5, 2 B5, 1 D6.</p>
         <ol>
-          <li>Allow microphone access when your browser asks.</li>
-          <li>Tap a string on the guzheng diagram or in the numbered list, starting with 21 · D2.</li>
-          <li>Pluck that string on the right side of the bridges with your finger or a pick.</li>
-          <li>Turn its tuning pin with a guzheng tuning wrench until the tuner shows it is in tune.</li>
+          <li data-i18n="step1">Allow microphone access when your browser asks.</li>
+          <li data-i18n="step2">Tap a string on the guzheng diagram or in the numbered list, starting with 21 · D2.</li>
+          <li data-i18n="step3">Pluck that string on the right side of the bridges with your finger or a pick.</li>
+          <li data-i18n="step4">Turn its tuning pin with a guzheng tuning wrench until the tuner shows it is in tune.</li>
         </ol>
 
-        <h2>Guzheng tuning questions</h2>
-        <h3>What are the green strings on a guzheng?</h3>
-        <p>On a standard guzheng the A strings are coloured green: strings 3, 8, 13 and 18 (A5, A4, A3 and A2). They are marked in green on the diagram above, so you can quickly find your place among the 21 strings.</p>
-        <h3>What do the movable bridges do?</h3>
-        <p>Each string rests on a movable bridge. The tuning pin sets the string's pitch, and sliding the bridge changes the vibrating length for fine adjustment and for setting up the scale. Tune with the pins first, then check the bridge positions.</p>
-        <h3>How do I use a guzheng tuning wrench?</h3>
-        <p>Fit the wrench onto the tuning pin at the end of the string and turn it slowly. Tightening raises the pitch and loosening lowers it. Turn a little at a time, because guzheng strings can change pitch quickly.</p>
+        <h2 data-i18n="faqHeading">Guzheng tuning questions</h2>
+        <h3 data-i18n="greenQ">What are the green strings on a guzheng?</h3>
+        <p data-i18n="greenA">On a standard guzheng the A strings are coloured green: strings 3, 8, 13 and 18 (A5, A4, A3 and A2). They are marked in green on the diagram above, so you can quickly find your place among the 21 strings.</p>
+        <h3 data-i18n="bridgeQ">What do the movable bridges do?</h3>
+        <p data-i18n="bridgeA">Each string rests on a movable bridge. The tuning pin sets the string's pitch, and sliding the bridge changes the vibrating length for fine adjustment and for setting up the scale. Tune with the pins first, then check the bridge positions.</p>
+        <h3 data-i18n="wrenchQ">How do I use a guzheng tuning wrench?</h3>
+        <p data-i18n="wrenchA">Fit the wrench onto the tuning pin at the end of the string and turn it slowly. Tightening raises the pitch and loosening lowers it. Turn a little at a time, because guzheng strings can change pitch quickly.</p>
 
 
         <footer class="footer">
-          <h3>Use it like an app</h3>
-          <p>Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span></p>
+          <h3 data-i18n="appHeading">Use it like an app</h3>
+          <p data-i18n-html="appText">Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span></p>
 
-          <h3>Support Ad-Free Tuner</h3>
-          <p class="donate-note">
+          <h3 data-i18n="supportHeading">Support Ad-Free Tuner</h3>
+          <p class="donate-note" data-i18n-html="supportText">
             Enjoy using the tuner?
             <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
           </p>
