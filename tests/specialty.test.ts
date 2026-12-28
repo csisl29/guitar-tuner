@@ -25,6 +25,14 @@ import lyre from "../lyreharp/index.html?raw";
 import baritone from "../baritoneukulele/index.html?raw";
 import guzheng from "../guzheng/index.html?raw";
 import headstockSource from "../src/ui/headstock.ts?raw";
+// CSS ?raw imports come back empty under Vitest, so read the stylesheet from disk.
+const { readFileSync } = (globalThis as unknown as {
+  process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
+}).process.getBuiltinModule("fs");
+const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+import ogScript from "../scripts/generate-og-image.py?raw";
+import langSource from "../src/ui/guzheng-lang.ts?raw";
+import mainSource from "../src/main.ts?raw";
 
 describe("lyre harp tuning", () => {
   it("uses the standard 16-string C major tuning from G3 to A5", () => {
@@ -158,10 +166,10 @@ describe("guzheng tuning", () => {
     expect(guzheng).not.toContain("string-btn-green");
     expect(guzheng).not.toContain("Green buttons");
     expect(guzheng.match(/<button class="string-btn" data-index=/g)?.length).toBe(21);
-    expect(guzheng).toContain("<h3>What are the green strings on a guzheng?</h3>");
+    expect(guzheng).toContain("What are the green strings on a guzheng?</h3>");
     expect(guzheng).toContain("movable bridge");
     expect(guzheng).toContain("tuning wrench");
-    expect(guzheng).toContain("<h3>Use it like an app</h3>");
+    expect(guzheng).toContain("Use it like an app</h3>");
     expect(guzheng).not.toContain("Getting the best results");
     expect(guzheng).not.toContain("footnote-list");
     expect(guzheng.toLowerCase()).not.toContain("acoustic guitar");
@@ -171,5 +179,69 @@ describe("guzheng tuning", () => {
 describe("standard guitar defaults", () => {
   it("keeps E2 A2 D3 G3 B3 E4", () => {
     expect(INSTRUMENTS["acoustic-guitar"].strings.map((string) => string.label)).toEqual(["E2", "A2", "D3", "G3", "B3", "E4"]);
+  });
+});
+
+describe("homepage subtitle and equal-height cards", () => {
+  it("uses the Built for Specialty Instruments subtitle in the OG image script", () => {
+    expect(ogScript).toContain('"Built for Specialty Instruments · Zero Ads"');
+    expect(ogScript).not.toContain('"No ads forever",');
+    expect(ogScript).not.toContain("Niche");
+  });
+
+  it("makes every homepage card the same height with equal grid rows", () => {
+    const grid = /\.home \.instrument-grid \{[^}]*\}/.exec(styles)?.[0] ?? "";
+    expect(grid).toContain("display: grid");
+    expect(grid).toContain("grid-auto-rows: 1fr");
+    expect(styles).toMatch(/\.home \.instrument-grid \.instrument-card \{[^}]*height: 100%/);
+    expect(styles).toMatch(/\.essentials-panel\[hidden\] \{\s*display: none/);
+  });
+});
+
+describe("guzheng EN / 中文 toggle", () => {
+  it("adds an EN | 中文 toggle to the guzheng header only", () => {
+    expect(guzheng).toContain('class="lang-toggle"');
+    expect(guzheng).toContain('data-lang="en"');
+    expect(guzheng).toContain('data-lang="zh"');
+    expect(guzheng).toContain(">中文</button>");
+    expect(guzheng).toContain('<html lang="en">');
+    for (const html of [lyre, baritone]) {
+      expect(html).not.toContain("lang-toggle");
+    }
+  });
+
+  it("includes Simplified Chinese copy for the heading, controls, guide and green A-string FAQ", () => {
+    for (const text of [
+      "古筝调音器",
+      "21弦 · D大调五声音阶 (D2–D6)",
+      "停止调音",
+      "第21弦（最低音）至 第1弦（最高音）",
+      "如何为21弦古筝调音",
+      "古筝调音常见问题",
+      "绿色琴弦为A音（简谱5音）",
+      "第3、8、13和18弦",
+      "已在上方图示标出",
+      "像应用一样使用",
+      "支持 Ad-Free Tuner",
+      "偏低 ↑",
+      "偏高 ↓",
+      "音准 ✓",
+    ]) {
+      expect(langSource).toContain(text);
+    }
+    expect(langSource).toContain('"zh-Hans"');
+    expect(langSource).toContain("localStorage");
+    expect(langSource).toContain("adfreetuner-guzheng-lang");
+    expect(mainSource).toContain("initGuzhengLanguage()");
+    expect(guzheng.toLowerCase()).not.toContain("acoustic guitar");
+    expect(langSource.toLowerCase()).not.toContain("acoustic guitar");
+  });
+
+  it("marks the translatable guzheng copy with i18n keys that all have Chinese text", () => {
+    const keys = [...guzheng.matchAll(/data-i18n(?:-html|-aria)?="([^"]+)"/g)].map((m) => m[1]!);
+    expect(keys.length).toBeGreaterThan(20);
+    for (const key of keys) {
+      expect(langSource).toMatch(new RegExp(`\\b${key}:`));
+    }
   });
 });

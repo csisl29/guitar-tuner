@@ -55,7 +55,7 @@ def main() -> None:
 
     draw.text(
         (92, 196),
-        "No ads forever",
+        "Built for Specialty Instruments · Zero Ads",
         font=font("Inter-Medium.ttf", 28),
         fill=MUTED,
     )

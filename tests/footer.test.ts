@@ -16,7 +16,11 @@ describe("homepage lineup and copy", () => {
   it("keeps five specialty cards and a compact Essentials disclosure underneath", () => {
     expect(home).toContain('<h1 class="brand brand-lockup">');
     expect(home).toContain("Specialty Instrument Tuner");
-    expect(home).toContain('<p class="tagline">No ads forever</p>');
+    expect(home).toContain('<p class="tagline">Built for Specialty Instruments · Zero Ads</p>');
+    expect(home).not.toContain('<p class="tagline">No ads forever</p>');
+    expect(home).toContain("<title>Ad-Free Specialty Instrument Tuner</title>");
+    expect(home).toContain('property="og:title" content="Ad-Free Specialty Instrument Tuner"');
+    expect(home).toContain('name="twitter:title" content="Ad-Free Specialty Instrument Tuner"');
     expect(home).not.toContain("Specialty instruments · No ads forever");
     expect(home).not.toContain("section-title");
     expect(home).not.toContain("instrument-section");
