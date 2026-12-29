@@ -23,8 +23,8 @@ function manifestFor(base: string): Record<string, unknown> {
     scope: base,
     display: "standalone",
     orientation: "portrait",
-    background_color: "#07090c",
-    theme_color: "#07090c",
+    background_color: "#f4f6f5",
+    theme_color: "#f4f6f5",
     icons: [
       {
         src: `${base}icon-192.png`,

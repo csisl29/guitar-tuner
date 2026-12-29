@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Write simple PNG tuner icons without third-party imaging libraries."""
+"""Old gauge-style PNG app icons.
+
+Since December 2026 the app icons (icon-192.png, icon-512.png, apple-touch-icon.png)
+are the emerald guitar logo on a light background, rendered from public/favicon.svg in a browser. Running this
+script would replace them with the old gauge, so it now refuses to write anything.
+"""
 
 from __future__ import annotations
 
@@ -80,6 +85,10 @@ def draw_icon(size: int) -> list[tuple[int, int, int, int]]:
 
 
 def main() -> None:
+    raise SystemExit(
+        "Not written: the app icons are now the guitar logo from public/favicon.svg. "
+        "Edit that file and re-export the PNGs instead of running this script."
+    )
     ROOT.mkdir(parents=True, exist_ok=True)
     for size, name in ((192, "icon-192.png"), (512, "icon-512.png"), (180, "apple-touch-icon.png")):
         write_png(ROOT / name, size, draw_icon(size))

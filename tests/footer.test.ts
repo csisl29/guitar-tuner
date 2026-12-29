@@ -41,7 +41,9 @@ describe("homepage lineup and copy", () => {
     expect(home.match(/class="instrument-card"/g)?.length).toBe(5);
 
     expect(home).toContain(">Guitar</span>");
-    expect(home).toContain("Acoustic, classical, electric · E A D G B E");
+    expect(home).toContain("Standard · E A D G B E");
+    expect(home).toContain("For acoustic, classical and electric guitars");
+    expect(home).not.toContain("Acoustic, classical, electric · E A D G B E");
     expect(home).toContain(">Ukulele</span>");
     expect(home).toContain("Standard · G C E A");
     expect(home).toContain(">Baritone Ukulele</span>");
@@ -152,5 +154,67 @@ describe("instrument pages", () => {
     for (const match of home.matchAll(/href="(\.\/[^"]*)"/g)) {
       expect(kept.has(match[1]!.replace("./", "../"))).toBe(true);
     }
+  });
+});
+
+describe("homepage polish: guitar logo and distinct card icons", () => {
+  const cardIcons = [...home.matchAll(/<span class="instrument-icon"[^>]*>([\s\S]*?)<\/span>/g)].map(
+    (match) => (match[1] ?? "").replace(/\s+/g, " ").trim(),
+  );
+
+  it("gives every homepage card its own icon", () => {
+    expect(cardIcons).toHaveLength(5);
+    expect(new Set(cardIcons).size).toBe(5);
+  });
+
+  it("uses a guitar logo in the homepage header instead of the old gauge", () => {
+    const mark = home.match(/<span class="brand-mark"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? "";
+    expect(mark).toContain("<svg");
+    expect(mark).not.toContain("M3 16.5a9 9 0 0 1 18 0");
+  });
+});
+
+describe("light theme with a soft emerald glow", () => {
+  const pages = ["index.html", "acousticguitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
+  const { readFileSync } = (globalThis as unknown as {
+    process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
+  }).process.getBuiltinModule("fs");
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+
+  it("uses a light colour scheme and a light theme colour on every page", () => {
+    for (const path of pages) {
+      const html = read(path);
+      expect(html).toContain('<meta name="theme-color" content="#f4f6f5" />');
+      expect(html).toContain('<meta name="color-scheme" content="light" />');
+      expect(html).not.toContain("black-translucent");
+    }
+    expect(css).toMatch(/:root \{[^}]*color-scheme: light;/);
+    expect(css).toContain("--bg: #f4f6f5;");
+  });
+
+  it("uses the light colours in the install manifest", async () => {
+    const readFs = readFileSync;
+    const config = readFs(new URL("../vite.config.ts", import.meta.url), "utf8");
+    expect(config).toContain('background_color: "#f4f6f5"');
+    expect(config).toContain('theme_color: "#f4f6f5"');
+  });
+
+  it("replaces the amber accent with emerald and keeps no gold values", () => {
+    expect(css).toContain("--accent: #047857;");
+    expect(css).not.toMatch(/--gold/);
+    for (const gold of ["#e4b15a", "#f3d08a", "228, 177, 90"]) {
+      expect(css.toLowerCase()).not.toContain(gold);
+    }
+    expect(read("src/ui/headstock.ts").toLowerCase()).not.toContain("#e4b15a");
+    expect(read("public/favicon.svg")).toContain("#047857");
+  });
+
+  it("keeps in tune distinct from a selected string", () => {
+    // Selected: white button with an emerald edge and glow. In tune: solid green fill with white text and a tick.
+    expect(css).toMatch(/\.string-btn\.in-tune,[^{]*\{[^}]*#15803d[\s\S]*?color: #ffffff;/);
+    // In tune on the headstock: the tuner key fills solid green and shows its tick straight away.
+    expect(css).toMatch(/\.hs-string\.is-in-tune \.hs-check \{\s*display: block;/);
+    expect(css).toMatch(/\.hs-string\.is-in-tune \.hs-key,[^{]*\{[^}]*fill: #22c55e;/);
   });
 });

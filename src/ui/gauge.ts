@@ -29,19 +29,19 @@ export function drawGauge(
 
   ctx.lineCap = "round";
   ctx.lineWidth = 10;
-  ctx.strokeStyle = "#243040";
+  ctx.strokeStyle = "#dfe5e2";
   ctx.beginPath();
   ctx.arc(cx, cy, radius, start, end);
   ctx.stroke();
 
   const inTuneSpan = (IN_TUNE_CENTS / 50) * Math.PI;
-  ctx.strokeStyle = inTune ? "#3ee08a" : "#1d6b45";
+  ctx.strokeStyle = inTune ? "#16a34a" : "#86d9a6";
   ctx.lineWidth = 10;
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 1.5 * Math.PI - inTuneSpan, 1.5 * Math.PI + inTuneSpan);
   ctx.stroke();
 
-  ctx.fillStyle = "#9aa6b5";
+  ctx.fillStyle = "#55616e";
   ctx.font = "12px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("♭", cx - radius + 4, cy - 8);
@@ -54,7 +54,7 @@ export function drawGauge(
   const ny = cy + Math.sin(angle) * needleLength;
 
   const needleColor =
-    cents === null ? "#5c6774" : inTune ? "#3ee08a" : cents < 0 ? "#7eb6ff" : "#ff8a6a";
+    cents === null ? "#8a95a1" : inTune ? "#15803d" : cents < 0 ? "#1d4ed8" : "#c2410c";
   ctx.strokeStyle = needleColor;
   ctx.lineWidth = 3;
   ctx.beginPath();
