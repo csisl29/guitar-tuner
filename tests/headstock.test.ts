@@ -65,14 +65,14 @@ describe("headstock layout", () => {
     ]);
     expect(UKULELE_STRINGS.map((string) => string.casual)).toEqual(["4 · G", "3 · C", "2 · E", "1 · A"]);
     expect(headstockSource).toContain("ukuleleMarkup");
-    expect(headstockSource).toContain('aria-label="Ukulele headstock facing the player"');
+    expect(headstockSource).toContain("Ukulele headstock facing the player");
   });
 
   it("only knows the kept instruments", () => {
     expect(Object.keys(INSTRUMENTS).sort()).toEqual(
       ["acoustic-guitar", "baritone-ukulele", "chromatic", "guitalele", "ukulele"],
     );
-    for (const removed of ["electric", "classical", "bass", "twelve", "seven", "baritone-guitar", "bowed", "folk", "banjo", "kalimba", "lyre", "guzheng"]) {
+    for (const removed of ["classical", "bass", "twelve", "seven", "baritone-guitar", "bowed", "folk", "banjo", "kalimba", "lyre", "guzheng"]) {
       expect(headstockSource.toLowerCase()).not.toContain(removed.toLowerCase());
     }
   });

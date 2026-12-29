@@ -51,6 +51,54 @@
         "description": "Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar."
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this guitar tuner free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It's completely free, with no ads, ever."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account or an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is tuning less accurate on my computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is standard guitar tuning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string."
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="canonical" href="https://adfreetuner.com/acousticguitar/" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
@@ -63,7 +111,13 @@
         <a class="back-link" href="../">← All instruments</a>
         <h1 class="brand">Guitar <span class="brand-tuner">Tuner</span></h1>
         <p class="instrument-aliases">Acoustic, classical, electric · E A D G B E</p>
-        <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+        <div class="head-meta">
+          <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+          <div class="hs-style" id="headstock-style" role="group" aria-label="Headstock picture">
+            <button class="hs-style-btn" type="button" data-headstock="acoustic" aria-pressed="true">Acoustic</button>
+            <button class="hs-style-btn" type="button" data-headstock="electric" aria-pressed="false">Electric</button>
+          </div>
+        </div>
       </header>
 
       <div class="picker" aria-label="Guitar strings">
@@ -120,12 +174,44 @@
       </label>
       <p id="error" class="error" hidden></p>
 
-      <footer class="footer">
-        <ul class="footnote-list">
-          <li>
-            Want it like an app? Add this site to your home screen <span class="nowrap">(<a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">iPhone</a> / <a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener noreferrer">Android</a>).</span>
-          </li>
-        </ul>
+      <footer class="footer footer-guide">
+        <section class="footer-section" aria-labelledby="guitar-tips-heading">
+          <h2 id="guitar-tips-heading">Quick tuning tips</h2>
+          <ul class="tip-list">
+            <li><strong>Find a quiet spot.</strong> Background noise can confuse the microphone.</li>
+            <li><strong>Tune one string at a time.</strong> Tap a string on the headstock, then pluck just that string.</li>
+            <li><strong>Tune up to the note.</strong> If a string is flat, tighten it slowly until it reads in tune. Strings hold their tuning better this way.</li>
+            <li><strong>Pluck gently</strong> and let the note ring for a second or two.</li>
+          </ul>
+        </section>
+
+        <section class="footer-section" aria-labelledby="guitar-tuning-heading">
+          <h2 id="guitar-tuning-heading">Standard guitar tuning</h2>
+          <ol class="tuning-notes" aria-label="Standard tuning from the thickest string to the thinnest">
+            <li><span class="tuning-note">E</span><span class="tuning-string">6 · Thick</span></li>
+            <li><span class="tuning-note">A</span><span class="tuning-string">5</span></li>
+            <li><span class="tuning-note">D</span><span class="tuning-string">4</span></li>
+            <li><span class="tuning-note">G</span><span class="tuning-string">3</span></li>
+            <li><span class="tuning-note">B</span><span class="tuning-string">2</span></li>
+            <li><span class="tuning-note">E</span><span class="tuning-string">1 · Thin</span></li>
+          </ol>
+          <p>An easy way to remember it: <strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie.</p>
+        </section>
+
+        <section class="footer-section footer-faq" aria-labelledby="guitar-faq-heading">
+          <h2 id="guitar-faq-heading">Guitar tuner questions</h2>
+          <h3>Is this guitar tuner free?</h3>
+          <p>Yes. It's completely free, with no ads, ever.</p>
+          <h3>Do I need an account or an app?</h3>
+          <p>No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning.</p>
+          <h3>Does it work offline?</h3>
+          <p>Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush.</p>
+          <h3>Why is tuning less accurate on my computer?</h3>
+          <p>Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help.</p>
+          <h3>What is standard guitar tuning?</h3>
+          <p>Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string.</p>
+        </section>
+
         <p class="donate-note">
           Enjoy using the tuner?
           <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>

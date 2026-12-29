@@ -920,3 +920,910 @@ button {
   font-size: clamp(13px, 4.5vw, 18px);
   white-space: nowrap;
 }
+
+/* ---------- Homepage install button ---------- */
+
+.install-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.install-wrap[hidden] {
+  display: none;
+}
+
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1d1810 0%, #120f0a 100%);
+  color: #f3d08a;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 0 0 1px rgba(228, 177, 90, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.install-btn:hover,
+.install-btn:focus-visible {
+  border-color: var(--gold);
+  color: #ffe2a8;
+}
+
+.install-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.install-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.install-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px calc(16px + var(--safe-bottom));
+  background: rgba(3, 4, 6, 0.66);
+}
+
+.install-sheet[hidden] {
+  display: none;
+}
+
+.install-sheet-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #10141b;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  animation: sheet-up 220ms ease-out;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.install-sheet-card h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.install-steps {
+  margin: 0 0 14px;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.install-steps li::marker {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.install-steps strong {
+  color: #f3d08a;
+}
+
+.share-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  color: #7eb6ff;
+  margin-left: 2px;
+}
+
+.install-step-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.install-close {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #1a1206;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+body.sheet-open {
+  overflow: hidden;
+}
+
+/* ---------- Guitar headstock style switch ---------- */
+
+.head-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hs-style {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0c1016;
+}
+
+.hs-style-btn {
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hs-style-btn[aria-pressed="true"] {
+  background: #2a2214;
+  color: #f3d08a;
+  box-shadow: inset 0 0 0 1px var(--gold-dim);
+}
+
+.hs-style-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* ---------- Premium headstocks ---------- */
+
+.hs-outline {
+  stroke: rgba(255, 236, 200, 0.22);
+  stroke-width: 1;
+}
+
+.hs-binding {
+  stroke: #efe3c8;
+  stroke-width: 1.6;
+  opacity: 0.8;
+}
+
+.hs-electric .hs-outline {
+  stroke: rgba(90, 50, 20, 0.55);
+}
+
+.hs-board-edge {
+  stroke: rgba(255, 230, 190, 0.08);
+  stroke-width: 1.5;
+}
+
+.hs-nut-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+}
+
+.hs-nut {
+  fill: url(#hsBone);
+  stroke: #9c8a68;
+  stroke-width: 0.5;
+}
+
+.hs-nut-shine {
+  fill: rgba(255, 255, 255, 0.75);
+}
+
+.hs-fret-shadow {
+  fill: rgba(0, 0, 0, 0.55);
+}
+
+.hs-slot-shadow {
+  fill: rgba(0, 0, 0, 0.35);
+}
+
+.hs-slot {
+  fill: #3a2216;
+  stroke: #c9a36a;
+  stroke-width: 1;
+}
+
+.hs-slot-inner {
+  fill: #0a0705;
+}
+
+.hs-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.hs-line-shadow {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translate(0.8px, 1.2px);
+}
+
+.hs-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hs-wind {
+  fill: none;
+  stroke: rgba(60, 36, 12, 0.55);
+  stroke-linecap: butt;
+}
+
+.hs-sheen {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-linecap: round;
+  transform: translateX(-0.35px);
+}
+
+.hs-glow-line {
+  fill: none;
+  stroke: transparent;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hs-halo {
+  fill: url(#hsGlow);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.hs-part-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+}
+
+.hs-coil {
+  fill: none;
+  stroke: #b9a27a;
+  stroke-width: 1.1;
+  stroke-dasharray: 1.1 0.8;
+}
+
+.hs-spec {
+  fill: #ffffff;
+  opacity: 0.9;
+}
+
+.hs-gear-teeth {
+  fill: none;
+  stroke: #6e4c1b;
+  stroke-width: 1.2;
+  stroke-dasharray: 1.3 1.1;
+}
+
+.hs-pearl-shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.hs-knob {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hs-turn-hint {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.hs-turn-arrow {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.hs-check {
+  display: none;
+  fill: #0c2a1a;
+  font-size: 12px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.4px;
+  pointer-events: none;
+}
+
+.hs-string:focus-visible {
+  outline: none;
+}
+
+.hs-string:focus-visible .hs-halo {
+  opacity: 0.7;
+}
+
+.hs-string.is-dim {
+  opacity: 0.38;
+}
+
+.hs-string.is-active .hs-glow-line {
+  stroke: rgba(255, 206, 110, 0.38);
+}
+
+.hs-string.is-active .hs-halo {
+  opacity: 1;
+}
+
+.hs-string.is-active .hs-sheen {
+  stroke: #fff6dc;
+}
+
+.hs-string.is-hearing.is-active .hs-vibrate {
+  animation: hs-vibrate 110ms linear infinite;
+}
+
+@keyframes hs-vibrate {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(0.7px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-0.7px); }
+  100% { transform: translateX(0); }
+}
+
+.hs-string.is-flat .hs-knob {
+  animation: hs-tighten 1.5s ease-in-out infinite;
+}
+
+.hs-string.is-sharp .hs-knob {
+  animation: hs-loosen 1.5s ease-in-out infinite;
+}
+
+.hs-string.is-flat .hs-turn-hint,
+.hs-string.is-sharp .hs-turn-hint {
+  opacity: 1;
+}
+
+.hs-string.is-sharp .hs-turn-hint {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes hs-tighten {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes hs-loosen {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-22deg); }
+}
+
+.hs-string.is-in-tune .hs-glow-line {
+  stroke: rgba(62, 224, 138, 0.55);
+  animation: hs-shimmer 1.4s ease-in-out infinite;
+}
+
+.hs-string.is-in-tune .hs-halo {
+  opacity: 1;
+  fill: rgba(62, 224, 138, 0.28);
+  animation: hs-halo-pulse 1.4s ease-in-out infinite;
+}
+
+.hs-string.is-in-tune .hs-line {
+  stroke: #7df0b0;
+}
+
+@keyframes hs-shimmer {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes hs-halo-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.hs-string.is-done .hs-check {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-string.is-hearing.is-active .hs-vibrate,
+  .hs-string.is-flat .hs-knob,
+  .hs-string.is-sharp .hs-knob,
+  .hs-string.is-in-tune .hs-glow-line,
+  .hs-string.is-in-tune .hs-halo,
+  .install-sheet-card {
+    animation: none;
+  }
+}
+
+/* ---------- Richer guitar footer ---------- */
+
+.footer-guide {
+  gap: 14px;
+  padding: 14px 14px 12px;
+  border: 1px solid #1b2330;
+  background: linear-gradient(180deg, #0e1219 0%, #0b0e13 100%);
+}
+
+.footer-section h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+
+.footer-section h2::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.tip-list {
+  margin: 0;
+  padding-left: 1.15em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.tip-list li::marker {
+  color: var(--gold-dim);
+}
+
+.tip-list strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tuning-notes {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.tuning-notes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px 5px;
+  border: 1px solid #2a2418;
+  border-radius: 10px;
+  background: #14110c;
+}
+
+.tuning-note {
+  color: #f3d08a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tuning-string {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.footer-section > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.footer-section > p strong {
+  color: #f3d08a;
+}
+
+.footer-faq h3 {
+  margin: 10px 0 3px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.footer-faq p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.footer-guide .donate-note {
+  padding-top: 10px;
+  border-top: 1px solid #1b2330;
+}
+
+.hs-string.is-dim.is-done {
+  opacity: 0.8;
+}
+
+/* ---------- Headstock polish pass ---------- */
+
+.hs-purfling {
+  stroke: rgba(20, 10, 6, 0.55);
+  stroke-width: 0.7;
+}
+
+.hs-electric-edge {
+  stroke: rgba(255, 226, 170, 0.35);
+  stroke-width: 1.2;
+}
+
+.hs-slot-lip {
+  stroke: rgba(255, 214, 160, 0.35);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.hs-sparkle {
+  fill: #d8ffe9;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.hs-turn-head {
+  fill: var(--gold);
+  stroke: none;
+}
+
+.hs-turn-arrow {
+  stroke-width: 2;
+}
+
+.hs-halo-green {
+  fill: url(#hsGlowGreen);
+  opacity: 0;
+}
+
+/* Selected string: warm glow along the string and around its tuner. */
+.hs-string.is-active .hs-glow-line {
+  stroke: rgba(255, 206, 110, 0.42);
+}
+
+.hs-string.is-active .hs-line {
+  stroke: #ffe2a0;
+}
+
+.hs-string.is-in-tune.is-active .hs-line {
+  stroke: #7df0b0;
+}
+
+.hs-string.is-hearing.is-active .hs-vibrate {
+  animation: hs-vibrate 120ms ease-in-out infinite;
+}
+
+@keyframes hs-vibrate {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(0.9px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-0.9px); }
+  100% { transform: translateX(0); }
+}
+
+.hs-string.is-hearing.is-active .hs-glow-line {
+  animation: hs-ring 480ms ease-in-out infinite;
+}
+
+@keyframes hs-ring {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* In tune: green shimmer plus two small sparkles. */
+.hs-string.is-in-tune .hs-halo {
+  opacity: 0;
+  animation: none;
+}
+
+.hs-string.is-in-tune .hs-halo-green {
+  opacity: 1;
+  animation: hs-halo-pulse 1.4s ease-in-out infinite;
+}
+
+.hs-string.is-in-tune .hs-sparkle {
+  animation: hs-sparkle 1.6s ease-in-out infinite;
+}
+
+.hs-string.is-in-tune .hs-sparkle:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+@keyframes hs-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+.hs-string.is-in-tune .hs-turn-hint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-string.is-hearing.is-active .hs-glow-line,
+  .hs-string.is-in-tune .hs-halo-green,
+  .hs-string.is-in-tune .hs-sparkle {
+    animation: none;
+  }
+
+  .hs-string.is-in-tune .hs-sparkle {
+    opacity: 0.9;
+  }
+
+  .hs-string.is-flat .hs-knob,
+  .hs-string.is-sharp .hs-knob {
+    animation: none;
+  }
+}
+
+/* ---------- Sleek modern headstocks ---------- */
+
+.hs-rim {
+  stroke: url(#hsRim);
+  stroke-width: 1.2;
+}
+
+.hs-neck-edge {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+}
+
+.hs-fret {
+  stroke: #4a5361;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.headstock-svg .hs-nut {
+  fill: url(#hsNutFill);
+  stroke: none;
+}
+
+.hs-slot {
+  fill: #07090c;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+}
+
+.hs-shaft {
+  stroke: #6b7482;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.hs-key {
+  fill: url(#hsMetal);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.hs-key-line {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.hs-post-ring {
+  fill: #141920;
+  stroke: url(#hsPostFill);
+  stroke-width: 1.6;
+}
+
+.hs-post-dot {
+  fill: #8d97a4;
+}
+
+.hs-guide {
+  fill: #2b323c;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 0.8;
+}
+
+.hs-guide-pin {
+  fill: #aab3bf;
+}
+
+.headstock-svg .hs-line {
+  stroke: #b9c0c9;
+}
+
+.hs-line-shadow,
+.hs-wind,
+.hs-sheen {
+  display: none;
+}
+
+.hs-glow-line {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.hs-string.is-active .hs-glow-line {
+  opacity: 1;
+  stroke: rgba(228, 177, 90, 0.28);
+}
+
+.hs-string.is-active .hs-line {
+  stroke: #f1c77a;
+}
+
+.hs-string.is-active .hs-key {
+  stroke: var(--gold);
+  fill: #2a2316;
+}
+
+.hs-string.is-active .hs-shaft {
+  stroke: var(--gold-dim);
+}
+
+.hs-string.is-active .hs-post-ring {
+  stroke: var(--gold);
+}
+
+.hs-string.is-active .hs-post-dot {
+  fill: var(--gold);
+}
+
+.hs-halo {
+  fill: url(#hsGlow);
+}
+
+.hs-string.is-active .hs-halo {
+  opacity: 0.9;
+}
+
+.hs-string.is-in-tune.is-active .hs-line {
+  stroke: #6fe9a6;
+}
+
+.hs-string.is-in-tune .hs-glow-line {
+  stroke: rgba(62, 224, 138, 0.3);
+}
+
+.hs-string.is-in-tune.is-active .hs-key {
+  stroke: var(--green);
+  fill: #12261b;
+}
+
+.hs-string.is-in-tune .hs-post-ring {
+  stroke: var(--green);
+}
+
+.hs-string.is-in-tune .hs-shaft {
+  stroke: var(--green-dim);
+}
+
+.hs-done-dot {
+  display: none;
+}
+
+.headstock-svg .hs-check {
+  display: none;
+  fill: none;
+  stroke: #0b1f14;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hs-string.is-done .hs-check {
+  display: block;
+}
+
+.hs-string.is-done .hs-key {
+  fill: var(--green);
+  stroke: #8ff0bb;
+}
+
+.hs-string.is-done .hs-shaft {
+  stroke: var(--green-dim);
+}
+
+.hs-string.is-dim {
+  opacity: 0.42;
+}
+
+.hs-string.is-dim.is-done {
+  opacity: 0.85;
+}
+
+.hs-turn-arrow {
+  stroke-width: 1.4;
+}
+
+.hs-string.is-hearing.is-active .hs-vibrate {
+  animation: hs-vibrate 140ms ease-in-out infinite;
+}
+
+@keyframes hs-vibrate {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(0.6px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-0.6px); }
+  100% { transform: translateX(0); }
+}
+
+.hs-sparkles {
+  display: none;
+}
+
+/* Sleek pass: in-tune glow stays a soft halo, finished pegs are outlined rather than filled. */
+.hs-string.is-in-tune .hs-halo-green {
+  opacity: 0.55;
+}
+
+.hs-string.is-done .hs-key {
+  fill: #12261b;
+  stroke: var(--green);
+}
+
+.hs-string.is-in-tune .hs-halo.hs-halo-green,
+.hs-string .hs-halo.hs-halo-green {
+  fill: none;
+  stroke: rgba(62, 224, 138, 0.45);
+  stroke-width: 1.2;
+}
+
+.hs-string.is-in-tune .hs-halo:not(.hs-halo-green) {
+  opacity: 0;
+}
+
+.hs-string .hs-halo.hs-halo-green {
+  opacity: 0;
+}
+
+.hs-string.is-in-tune .hs-halo.hs-halo-green {
+  opacity: 0.7;
+}

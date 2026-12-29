@@ -141,10 +141,40 @@
             </span>
             <span class="instrument-copy">
               <span class="instrument-name">Chromatic</span>
-              <span class="instrument-tuning">Any instrument · Winds, brass, voice &amp; more</span>
             </span>
           </a>
       </nav>
+
+      <div class="install-wrap" id="install-wrap" hidden>
+        <button class="install-btn" id="install-btn" type="button" aria-haspopup="dialog" aria-controls="install-sheet">
+          <svg class="install-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3.5v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 15.5v2.5a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="install-label">Install app</span>
+        </button>
+        <p class="install-note">Keep it on your home screen for one-tap tuning.</p>
+      </div>
+
+      <div class="install-sheet" id="install-sheet" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title" hidden>
+        <div class="install-sheet-card">
+          <h2 id="install-sheet-title">Add to your Home Screen</h2>
+          <ol class="install-steps">
+            <li>
+              <span>Tap the <strong>Share</strong> button
+                <svg class="share-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v12m0-12L8.5 6.5M12 3l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v8A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 9H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="install-step-note">It's at the bottom of the screen in Safari, or in the menu in Chrome and Edge.</span>
+            </li>
+            <li><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span></li>
+            <li><span>Tap <strong>Add</strong> in the top corner.</span></li>
+          </ol>
+          <button class="install-close" id="install-close" type="button">Got it</button>
+        </div>
+      </div>
 
     </div>
     <script type="module" src="/src/home.ts"></script>
