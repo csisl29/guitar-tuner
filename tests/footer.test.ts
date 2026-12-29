@@ -41,7 +41,9 @@ describe("homepage lineup and copy", () => {
     expect(home.match(/class="instrument-card"/g)?.length).toBe(5);
 
     expect(home).toContain(">Guitar</span>");
-    expect(home).toContain("Acoustic, classical, electric · E A D G B E");
+    expect(home).toContain("Standard · E A D G B E");
+    expect(home).toContain("For acoustic, classical and electric guitars");
+    expect(home).not.toContain("Acoustic, classical, electric · E A D G B E");
     expect(home).toContain(">Ukulele</span>");
     expect(home).toContain("Standard · G C E A");
     expect(home).toContain(">Baritone Ukulele</span>");
@@ -152,5 +154,97 @@ describe("instrument pages", () => {
     for (const match of home.matchAll(/href="(\.\/[^"]*)"/g)) {
       expect(kept.has(match[1]!.replace("./", "../"))).toBe(true);
     }
+  });
+});
+
+describe("homepage header: original tuning icon and distinct card icons", () => {
+  const cardIcons = [...home.matchAll(/<span class="instrument-icon"[^>]*>([\s\S]*?)<\/span>/g)].map(
+    (match) => (match[1] ?? "").replace(/\s+/g, " ").trim(),
+  );
+
+  it("gives every homepage card its own icon", () => {
+    expect(cardIcons).toHaveLength(5);
+    expect(new Set(cardIcons).size).toBe(5);
+  });
+
+  it("uses the original tuning gauge icon in the homepage header", () => {
+    const mark = home.match(/<span class="brand-mark"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? "";
+    expect(mark).toContain("<svg");
+    expect(mark).toContain("M3 16.5a9 9 0 0 1 18 0");
+    expect(mark).toContain("M12 16.5V6.5");
+    expect(mark).toContain('<circle cx="12" cy="16.5" r="2" fill="currentColor"/>');
+    expect(mark).not.toContain("M9.6 1.4h4.8v4.2h-4.8z");
+  });
+});
+
+describe("light theme with emerald accents", () => {
+  const pages = ["index.html", "acousticguitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
+  const { readFileSync } = (globalThis as unknown as {
+    process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
+  }).process.getBuiltinModule("fs");
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+
+  it("uses a light colour scheme and a light theme colour on every page", () => {
+    for (const path of pages) {
+      const html = read(path);
+      expect(html).toContain('<meta name="theme-color" content="#f4f6f5" />');
+      expect(html).toContain('<meta name="color-scheme" content="light" />');
+      expect(html).not.toContain("black-translucent");
+    }
+    expect(css).toMatch(/:root \{[^}]*color-scheme: light;/);
+    expect(css).toContain("--bg: #f4f6f5;");
+  });
+
+  it("uses the light colours in the install manifest", async () => {
+    const readFs = readFileSync;
+    const config = readFs(new URL("../vite.config.ts", import.meta.url), "utf8");
+    expect(config).toContain('background_color: "#f4f6f5"');
+    expect(config).toContain('theme_color: "#f4f6f5"');
+  });
+
+  it("replaces the amber accent with emerald and keeps no gold values", () => {
+    expect(css).toContain("--accent: #047857;");
+    expect(css).not.toMatch(/--gold/);
+    for (const gold of ["#e4b15a", "#f3d08a", "228, 177, 90"]) {
+      expect(css.toLowerCase()).not.toContain(gold);
+    }
+    expect(read("src/ui/headstock.ts").toLowerCase()).not.toContain("#e4b15a");
+    expect(read("public/favicon.svg")).toContain("#047857");
+  });
+
+  it("keeps in tune distinct from a selected string", () => {
+    // Selected: light green tint with an emerald edge. In tune: solid green fill with white text and a tick.
+    expect(css).toMatch(/\.string-btn\.in-tune,[^{]*\{[^}]*#15803d[\s\S]*?color: #ffffff;/);
+    // In tune on the headstock: the tuner key fills solid green and shows its tick straight away.
+    expect(css).toMatch(/\.hs-string\.is-in-tune \.hs-check \{\s*display: block;/);
+    expect(css).toMatch(/\.hs-string\.is-in-tune \.hs-key,[^{]*\{[^}]*fill: #22c55e;/);
+  });
+
+  it("keeps glow off the page and only on the selected headstock string", () => {
+    const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(clean).not.toMatch(/text-shadow\s*:/);
+    expect(clean).not.toMatch(/radial-gradient\s*\(/);
+    expect(clean).not.toMatch(/drop-shadow\(\s*0\s+0\s/);
+    expect(clean).not.toContain("hs-halo");
+    expect(read("src/ui/headstock.ts")).not.toContain("hs-halo");
+    expect(clean).toMatch(/\.hs-string\.is-active \.hs-glow-line\s*\{[^}]*stroke: rgba\(110, 231, 183, 0\.34\)/);
+    expect(clean).toMatch(/\.hs-string:focus-visible \.hs-focus-ring\s*\{[^}]*display: block/);
+    expect(clean).toMatch(/a:focus-visible,[\s\S]*?outline: 2px solid var\(--accent\)/);
+
+    for (const declaration of clean.matchAll(/box-shadow:\s*([^;]+);/g)) {
+      for (const layer of (declaration[1] ?? "").split(/,(?![^(]*\))/)) {
+        // A zero-offset shadow is only allowed as a crisp border with no blur.
+        expect(layer.trim()).not.toMatch(/^(?:inset\s+)?0\s+0\s+[1-9]/);
+      }
+    }
+  });
+
+  it("puts the header on every page in a distinct panel", () => {
+    for (const path of pages) {
+      expect(read(path)).toContain('<header class="top">');
+    }
+    expect(css).toMatch(/#app > \.top\s*\{[^}]*background: #065f46;/);
+    expect(css).toMatch(/#app > \.top :focus-visible\s*\{[^}]*outline: 2px solid #ffffff;/);
   });
 });
