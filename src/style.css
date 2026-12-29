@@ -2481,3 +2481,122 @@ summary:focus-visible {
   grid-row: 1 / span 2;
   align-self: end;
 }
+
+/* ---------- Olive branch logo on every page ---------- */
+
+.brand-lockup .brand-mark {
+  width: 34px;
+  height: 26px;
+  flex-basis: 34px;
+}
+
+.brand-lockup .brand-mark svg {
+  width: 34px;
+  height: 26px;
+}
+
+@media (max-width: 335px) {
+  #app:not(.home) .brand-lockup .brand-mark {
+    width: 28px;
+    flex-basis: 28px;
+  }
+
+  #app:not(.home) .brand-lockup .brand-mark svg {
+    width: 28px;
+  }
+}
+
+/* ---------- Dial / Resonance display switch ---------- */
+
+.note-block {
+  position: relative;
+}
+
+.display-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  z-index: 1;
+}
+
+.display-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.display-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.display-btn[aria-pressed="true"] {
+  background: #e6f4ec;
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+@media (hover: hover) {
+  .display-btn:not([aria-pressed="true"]):hover {
+    color: var(--accent-strong);
+    background: #f1faf5;
+  }
+}
+
+/* ---------- Privacy links and privacy page ---------- */
+
+.privacy-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.privacy-note a,
+.home-links a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacy-note a:hover,
+.privacy-note a:focus-visible,
+.home-links a:hover,
+.home-links a:focus-visible {
+  color: var(--accent-strong);
+}
+
+.home-links {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.privacy-content {
+  margin-top: 4px;
+}
+
+.privacy-content .footer-section h2 {
+  margin-top: 0;
+}
+
+.privacy-updated {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}

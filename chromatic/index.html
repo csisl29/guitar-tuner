@@ -9,18 +9,18 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
-    <meta name="description" content="Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note." />
-    <meta property="og:title" content="Chromatic Tuner — No Ads Forever" />
-    <meta property="og:description" content="Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note." />
+    <meta name="description" content="Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note." />
+    <meta property="og:title" content="Free Chromatic Tuner Online – No Ads | Ad-Free Tuner" />
+    <meta property="og:description" content="Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://adfreetuner.com/chromatic/" />
     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Chromatic Tuner — No ads forever" />
+    <meta property="og:image:alt" content="Free Chromatic Tuner Online – No Ads | Ad-Free Tuner" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chromatic Tuner — No Ads Forever" />
-    <meta name="twitter:description" content="Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note." />
+    <meta name="twitter:title" content="Free Chromatic Tuner Online – No Ads | Ad-Free Tuner" />
+    <meta name="twitter:description" content="Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note." />
     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
     <script type="application/ld+json">
       {
@@ -36,26 +36,82 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note."
+        "description": "Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a chromatic tuner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A chromatic tuner shows the nearest note for any pitch, including sharps and flats, so it works for any instrument, winds, brass and voice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this chromatic tuner free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It's completely free, with no ads and no sign-ups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap Start, allow microphone access if your browser asks, then play or sing any note."
+            }
+          }
+        ]
       }
     </script>
     <link rel="canonical" href="https://adfreetuner.com/chromatic/" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <title>Chromatic Tuner — No Ads Forever</title>
+    <title>Free Chromatic Tuner Online – No Ads | Ad-Free Tuner</title>
   </head>
   <body data-instrument="chromatic">
     <div id="app">
       <header class="top">
         <a class="back-link" href="../">← All instruments</a>
-        <h1 class="brand">Chromatic <span class="brand-tuner">Tuner</span></h1>
+        <h1 class="brand brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="6 17.5 52 33.5" fill="none">
+              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <g fill="currentColor">
+                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
+                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
+                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
+                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
+              </g>
+              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
+              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
+              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Chromatic <span class="brand-tuner">Tuner</span></h1>
         <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
       </header>
 
       <button id="start-btn" class="start-btn" type="button" aria-pressed="false">Start</button>
 
       <div class="note-block" id="note-block" aria-live="polite">
+        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
+        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+        </button>
+        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
         <div class="note-row">
           <span id="note-name" class="note-name idle">—</span>
           <span id="note-check" class="note-check" aria-hidden="true">✓</span>
@@ -76,11 +132,22 @@
       </label>
       <p id="error" class="error" hidden></p>
 
-      <footer class="footer">
+      <footer class="footer footer-guide">
+        <section class="footer-section footer-faq" aria-labelledby="chromatic-faq-heading">
+          <h2 id="chromatic-faq-heading">Chromatic tuner questions</h2>
+          <h3>What is a chromatic tuner?</h3>
+          <p>A chromatic tuner shows the nearest note for any pitch, including sharps and flats, so it works for any instrument, winds, brass and voice.</p>
+          <h3>Is this chromatic tuner free?</h3>
+          <p>Yes. It's completely free, with no ads and no sign-ups.</p>
+          <h3>How do I use it?</h3>
+          <p>Tap Start, allow microphone access if your browser asks, then play or sing any note.</p>
+        </section>
+
         <p class="donate-note">
           Enjoy using the tuner?
           <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
         </p>
+        <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
       </footer>
     </div>
     <script type="module" src="/src/chromatic.ts"></script>

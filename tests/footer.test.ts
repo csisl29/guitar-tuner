@@ -16,9 +16,9 @@ describe("homepage lineup and copy", () => {
     expect(home).toContain('<h1 class="brand brand-lockup">');
     expect(home).toContain('<span class="brand-tuner">Guitar &amp; Ukulele Tuner</span>');
     expect(home).toContain(`<p class="tagline">${TAGLINE}</p>`);
-    expect(home).toContain("<title>Ad-Free Guitar &amp; Ukulele Tuner</title>");
-    expect(home).toContain('property="og:title" content="Ad-Free Guitar &amp; Ukulele Tuner"');
-    expect(home).toContain('name="twitter:title" content="Ad-Free Guitar &amp; Ukulele Tuner"');
+    expect(home).toContain("<title>Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner</title>");
+    expect(home).toContain('property="og:title" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner"');
+    expect(home).toContain('name="twitter:title" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner"');
     expect(home).not.toMatch(/specialty/i);
     expect(home).not.toContain("section-title");
     expect(home).not.toContain("instrument-section");
@@ -107,7 +107,7 @@ describe("instrument pages", () => {
     expect(guitar).toContain('Guitar <span class="brand-tuner">Tuner</span>');
     expect(guitar).not.toContain("Acoustic Guitar <span");
     expect(guitar).toContain("Acoustic, classical, electric · E A D G B E");
-    expect(guitar).toContain("acoustic, electric, and classical guitars");
+    expect(guitar).toContain("acoustic, classical and electric guitars");
     expect(guitar).toContain('data-instrument="acoustic-guitar"');
     expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
     expect(guitar).toContain('href="../"');
@@ -145,7 +145,7 @@ describe("instrument pages", () => {
   });
 
   it("only links to pages that still exist", () => {
-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/"]);
+    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/", "../privacy/"]);
     for (const html of instrumentPages) {
       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
         expect(kept.has(match[1]!)).toBe(true);
@@ -157,7 +157,7 @@ describe("instrument pages", () => {
   });
 });
 
-describe("homepage header: original tuning icon and distinct card icons", () => {
+describe("homepage header: olive branch logo and distinct card icons", () => {
   const cardIcons = [...home.matchAll(/<span class="instrument-icon"[^>]*>([\s\S]*?)<\/span>/g)].map(
     (match) => (match[1] ?? "").replace(/\s+/g, " ").trim(),
   );
@@ -167,13 +167,19 @@ describe("homepage header: original tuning icon and distinct card icons", () => 
     expect(new Set(cardIcons).size).toBe(5);
   });
 
-  it("uses the original tuning gauge icon in the homepage header", () => {
+  it("uses the olive branch and tuner dial logo in the homepage header", () => {
     const mark = home.match(/<span class="brand-mark"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? "";
     expect(mark).toContain("<svg");
-    expect(mark).toContain("M3 16.5a9 9 0 0 1 18 0");
-    expect(mark).toContain("M12 16.5V6.5");
-    expect(mark).toContain('<circle cx="12" cy="16.5" r="2" fill="currentColor"/>');
-    expect(mark).not.toContain("M9.6 1.4h4.8v4.2h-4.8z");
+    expect(mark).toContain('<path d="M9 46a23 23 0 0 1 46 0"');
+    expect(mark).toContain("M32 46c-1-8-4-15-9-21");
+    expect(mark).not.toContain("M3 16.5a9 9 0 0 1 18 0");
+  });
+
+  it("uses the same olive logo in every instrument page header", () => {
+    for (const html of instrumentPages) {
+      expect(html).toContain('<h1 class="brand brand-lockup">');
+      expect(html).toContain("M32 46c-1-8-4-15-9-21");
+    }
   });
 });
 
@@ -210,7 +216,8 @@ describe("light theme with emerald accents", () => {
       expect(css.toLowerCase()).not.toContain(gold);
     }
     expect(read("src/ui/headstock.ts").toLowerCase()).not.toContain("#e4b15a");
-    expect(read("public/favicon.svg")).toContain("#047857");
+    expect(read("public/favicon.svg")).toContain("#065f46");
+    expect(read("public/favicon.svg")).toContain("M32 46c-1-8-4-15-9-21");
   });
 
   it("keeps in tune distinct from a selected string", () => {

@@ -128,6 +128,7 @@ export default defineConfig({
         guitalele: "guitalele/index.html",
         acousticguitar: "acousticguitar/index.html",
         chromatic: "chromatic/index.html",
+        privacy: "privacy/index.html",
       },
     },
   },
