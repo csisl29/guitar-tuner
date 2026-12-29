@@ -3,7 +3,7 @@ import { TunerEngine, type TunerReading } from "./audio/engine";
 import { ScreenWakeLock } from "./audio/wakelock";
 import { instrumentFromId } from "./instruments";
 import { drawGauge } from "./ui/gauge";
-import { renderHeadstock, updateHeadstock } from "./ui/headstock";
+import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
@@ -99,6 +99,11 @@ window.addEventListener("resize", () => {
 registerAppWorker();
 
 renderHeadstock(headstock, instrument.id);
+if (instrument.id === "acoustic-guitar") {
+  setupGuitarHeadstockSwitch(headstock, document.querySelector<HTMLElement>("#headstock-style"), () => {
+    updateStringButtons(inTuneLatched);
+  });
+}
 
 engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);
@@ -339,7 +344,14 @@ function updateStringButtons(inTune: boolean): void {
       `${strings[index]!.casual}${done ? ", tuned" : ""}${on ? ", selected" : ""}`,
     );
   }
-  updateHeadstock(headstock, selectedIndex, tunedStrings, inTune);
+  updateHeadstock(
+    headstock,
+    selectedIndex,
+    tunedStrings,
+    inTune,
+    lastTuneStatus,
+    engine.isRunning && selectedIndex !== null && displayCents !== null,
+  );
 }
 
 function animateNeedle(): void {

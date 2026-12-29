@@ -50,7 +50,8 @@ describe("homepage lineup and copy", () => {
     expect(home).toContain("Standard · A D G C E A");
     expect(home).toContain("Also called guilele, guitarlele or 6-string ukulele");
     expect(home).toContain(">Chromatic</span>");
-    expect(home).toContain("Any instrument · Winds, brass, voice &amp; more");
+    expect(home).not.toContain("Any instrument · Winds, brass, voice &amp; more");
+    expect(home).not.toContain('instrument-tuning">Any instrument');
   });
 
   it("has no footer and no removed instruments", () => {
@@ -112,13 +113,16 @@ describe("instrument pages", () => {
     expect(guitar).toContain("Select a string above, then pluck it on your guitar");
   });
 
-  it("keeps the info footer on every instrument page", () => {
+  it("keeps the donation link and drops the home-screen instructions on every instrument page", () => {
     for (const html of instrumentPages) {
       expect(html).not.toContain("Getting the best results");
       expect(html).not.toContain("Works best on phones and tablets");
       expect(html).not.toContain("Mic Audio Enhancements");
       expect(html).not.toContain("Related tuners");
-      expect(html).toContain("Want it like an app? Add this site to your home screen");
+      expect(html).not.toContain("Want it like an app");
+      expect(html).not.toContain("like an app");
+      expect(html).not.toContain("home screen");
+      expect(html).not.toContain("footnote-list");
       expect(html).toContain(
         '<a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>',
       );
