@@ -1,0 +1,2069 @@
+diff -ruN -x .git -x dist -x node_modules base/acousticguitar/index.html work/acousticguitar/index.html
+--- base/acousticguitar/index.html	2026-12-29 15:23:43.000000000 +0800
++++ work/acousticguitar/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -14,24 +14,24 @@
+     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+     <meta
+       name="description"
+-      content="Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar."
++      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+     />
+-    <meta property="og:title" content="Guitar Tuner — Standard Tuning, No Ads Forever" />
++    <meta property="og:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
+     <meta
+       property="og:description"
+-      content="Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar."
++      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+     />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://adfreetuner.com/acousticguitar/" />
+     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Guitar Tuner — No ads forever" />
++    <meta property="og:image:alt" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Guitar Tuner — Standard Tuning, No Ads Forever" />
++    <meta name="twitter:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
+     <meta
+       name="twitter:description"
+-      content="Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar."
++      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+     />
+     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+     <script type="application/ld+json">
+@@ -48,7 +48,7 @@
+           "price": "0",
+           "priceCurrency": "USD"
+         },
+-        "description": "Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar."
++        "description": "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+       }
+     </script>
+     <script type="application/ld+json">
+@@ -103,13 +103,29 @@
+     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Guitar Tuner — Standard Tuning, No Ads Forever</title>
++    <title>Free Online Guitar Tuner – No Ads | Ad-Free Tuner</title>
+   </head>
+   <body data-instrument="acoustic-guitar">
+     <div id="app">
+       <header class="top">
+         <a class="back-link" href="../">← All instruments</a>
+-        <h1 class="brand">Guitar <span class="brand-tuner">Tuner</span></h1>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Guitar <span class="brand-tuner">Tuner</span></h1>
+         <p class="instrument-aliases">Acoustic, classical, electric · E A D G B E</p>
+         <div class="head-meta">
+           <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+@@ -155,6 +171,14 @@
+       </div>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
++        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
++        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
++        </button>
++        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
++        </button>
++      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+@@ -216,6 +240,7 @@
+           Enjoy using the tuner?
+           <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+         </p>
++          <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+       </footer>
+     </div>
+     <script type="module" src="/src/main.ts"></script>
+diff -ruN -x .git -x dist -x node_modules base/baritoneukulele/index.html work/baritoneukulele/index.html
+--- base/baritoneukulele/index.html	2026-12-29 15:23:43.000000000 +0800
++++ work/baritoneukulele/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -14,24 +14,24 @@
+     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+     <meta
+       name="description"
+-      content="Baritone ukulele tuner for standard linear DGBE tuning, the same notes as the top four guitar strings. No ads forever. Select a string, then pluck it."
++      content="Free online baritone ukulele tuner for standard DGBE tuning, the same notes as the top four guitar strings. No ads, no sign-ups. Select a string, then pluck it."
+     />
+-    <meta property="og:title" content="Baritone Ukulele Tuner — DGBE Tuning, No Ads Forever" />
++    <meta property="og:title" content="Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner" />
+     <meta
+       property="og:description"
+-      content="Baritone ukulele tuner for standard linear DGBE tuning, the same notes as the top four guitar strings. No ads forever. Select a string, then pluck it."
++      content="Free online baritone ukulele tuner for standard DGBE tuning, the same notes as the top four guitar strings. No ads, no sign-ups. Select a string, then pluck it."
+     />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://adfreetuner.com/baritoneukulele/" />
+     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Baritone Ukulele Tuner — No ads forever" />
++    <meta property="og:image:alt" content="Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Baritone Ukulele Tuner — DGBE Tuning, No Ads Forever" />
++    <meta name="twitter:title" content="Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner" />
+     <meta
+       name="twitter:description"
+-      content="Baritone ukulele tuner for standard linear DGBE tuning, the same notes as the top four guitar strings. No ads forever. Select a string, then pluck it."
++      content="Free online baritone ukulele tuner for standard DGBE tuning, the same notes as the top four guitar strings. No ads, no sign-ups. Select a string, then pluck it."
+     />
+     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+     <script type="application/ld+json">
+@@ -48,20 +48,60 @@
+           "price": "0",
+           "priceCurrency": "USD"
+         },
+-        "description": "Baritone ukulele tuner for standard linear DGBE tuning, the same notes as the top four guitar strings. No ads forever. Select a string, then pluck it."
++        "description": "Free online baritone ukulele tuner for standard DGBE tuning, the same notes as the top four guitar strings. No ads, no sign-ups. Select a string, then pluck it."
++      }
++    </script>
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "Why does a standard G C E A ukulele tuner not work for a baritone ukulele?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "A standard soprano, concert or tenor ukulele is tuned G4, C4, E4, A4, often with a high re-entrant G string. A baritone ukulele is tuned lower, to D3, G3, B3, E4. A tuner set up for G C E A compares your strings against the wrong target notes, so use this baritone ukulele tuner instead."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Is baritone ukulele tuning the same as a guitar?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Yes, the four baritone ukulele strings match the 4th, 3rd, 2nd and 1st strings of a standard guitar (D, G, B, E). Guitar chord shapes played on those four strings work on a baritone ukulele."
++            }
++          }
++        ]
+       }
+     </script>
+     <link rel="canonical" href="https://adfreetuner.com/baritoneukulele/" />
+     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Baritone Ukulele Tuner — DGBE Tuning, No Ads Forever</title>
++    <title>Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner</title>
+   </head>
+   <body data-instrument="baritone-ukulele">
+     <div id="app">
+       <header class="top">
+         <a class="back-link" href="../">← All instruments</a>
+-        <h1 class="brand">Baritone Ukulele <span class="brand-tuner">Tuner</span></h1>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Baritone Ukulele <span class="brand-tuner">Tuner</span></h1>
+         <p class="instrument-aliases">Standard · D G B E · linear</p>
+         <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+       </header>
+@@ -93,6 +133,14 @@
+       </div>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
++        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
++        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
++        </button>
++        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
++        </button>
++      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+@@ -134,6 +182,7 @@
+             Enjoy using the tuner?
+             <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+           </p>
++            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+         </footer>
+       </section>
+     </div>
+diff -ruN -x .git -x dist -x node_modules base/chromatic/index.html work/chromatic/index.html
+--- base/chromatic/index.html	2026-12-29 15:23:43.000000000 +0800
++++ work/chromatic/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -9,18 +9,18 @@
+     <meta name="apple-mobile-web-app-capable" content="yes" />
+     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+-    <meta name="description" content="Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note." />
+-    <meta property="og:title" content="Chromatic Tuner — No Ads Forever" />
+-    <meta property="og:description" content="Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note." />
++    <meta name="description" content="Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note." />
++    <meta property="og:title" content="Free Chromatic Tuner Online – No Ads | Ad-Free Tuner" />
++    <meta property="og:description" content="Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note." />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://adfreetuner.com/chromatic/" />
+     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Chromatic Tuner — No ads forever" />
++    <meta property="og:image:alt" content="Free Chromatic Tuner Online – No Ads | Ad-Free Tuner" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Chromatic Tuner — No Ads Forever" />
+-    <meta name="twitter:description" content="Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note." />
++    <meta name="twitter:title" content="Free Chromatic Tuner Online – No Ads | Ad-Free Tuner" />
++    <meta name="twitter:description" content="Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note." />
+     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+     <script type="application/ld+json">
+       {
+@@ -36,26 +36,82 @@
+           "price": "0",
+           "priceCurrency": "USD"
+         },
+-        "description": "Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note."
++        "description": "Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note."
++      }
++    </script>
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "What is a chromatic tuner?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "A chromatic tuner shows the nearest note for any pitch, including sharps and flats, so it works for any instrument, winds, brass and voice."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Is this chromatic tuner free?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Yes. It's completely free, with no ads and no sign-ups."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "How do I use it?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Tap Start, allow microphone access if your browser asks, then play or sing any note."
++            }
++          }
++        ]
+       }
+     </script>
+     <link rel="canonical" href="https://adfreetuner.com/chromatic/" />
+     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Chromatic Tuner — No Ads Forever</title>
++    <title>Free Chromatic Tuner Online – No Ads | Ad-Free Tuner</title>
+   </head>
+   <body data-instrument="chromatic">
+     <div id="app">
+       <header class="top">
+         <a class="back-link" href="../">← All instruments</a>
+-        <h1 class="brand">Chromatic <span class="brand-tuner">Tuner</span></h1>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Chromatic <span class="brand-tuner">Tuner</span></h1>
+         <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+       </header>
+ 
+       <button id="start-btn" class="start-btn" type="button" aria-pressed="false">Start</button>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
++        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
++        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
++        </button>
++        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
++        </button>
++      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+           <span id="note-check" class="note-check" aria-hidden="true">✓</span>
+@@ -76,11 +132,22 @@
+       </label>
+       <p id="error" class="error" hidden></p>
+ 
+-      <footer class="footer">
++      <footer class="footer footer-guide">
++        <section class="footer-section footer-faq" aria-labelledby="chromatic-faq-heading">
++          <h2 id="chromatic-faq-heading">Chromatic tuner questions</h2>
++          <h3>What is a chromatic tuner?</h3>
++          <p>A chromatic tuner shows the nearest note for any pitch, including sharps and flats, so it works for any instrument, winds, brass and voice.</p>
++          <h3>Is this chromatic tuner free?</h3>
++          <p>Yes. It's completely free, with no ads and no sign-ups.</p>
++          <h3>How do I use it?</h3>
++          <p>Tap Start, allow microphone access if your browser asks, then play or sing any note.</p>
++        </section>
++
+         <p class="donate-note">
+           Enjoy using the tuner?
+           <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+         </p>
++        <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+       </footer>
+     </div>
+     <script type="module" src="/src/chromatic.ts"></script>
+diff -ruN -x .git -x dist -x node_modules base/guitalele/index.html work/guitalele/index.html
+--- base/guitalele/index.html	2026-12-29 15:23:43.000000000 +0800
++++ work/guitalele/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -14,24 +14,24 @@
+     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+     <meta
+       name="description"
+-      content="Guitalele tuner for standard ADGCEA tuning. Also called guilele, guitarlele, or 6-string ukulele. No ads forever. Select a string, then pluck it."
++      content="Free online guitalele tuner for standard A D G C E A tuning. Also called Guilele, Guitarlele or 6-String Ukulele. No ads, no sign-ups. Select a string, then pluck it."
+     />
+-    <meta property="og:title" content="Guitalele Tuner (Guilele, Guitarlele, 6-String Ukulele) — No Ads Forever" />
++    <meta property="og:title" content="Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner" />
+     <meta
+       property="og:description"
+-      content="Guitalele tuner for standard ADGCEA tuning. Also called guilele, guitarlele, or 6-string ukulele. No ads forever. Select a string, then pluck it."
++      content="Free online guitalele tuner for standard A D G C E A tuning. Also called Guilele, Guitarlele or 6-String Ukulele. No ads, no sign-ups. Select a string, then pluck it."
+     />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://adfreetuner.com/guitalele/" />
+     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Guitalele Tuner — No ads forever" />
++    <meta property="og:image:alt" content="Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Guitalele Tuner (Guilele, Guitarlele, 6-String Ukulele) — No Ads Forever" />
++    <meta name="twitter:title" content="Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner" />
+     <meta
+       name="twitter:description"
+-      content="Guitalele tuner for standard ADGCEA tuning. Also called guilele, guitarlele, or 6-string ukulele. No ads forever. Select a string, then pluck it."
++      content="Free online guitalele tuner for standard A D G C E A tuning. Also called Guilele, Guitarlele or 6-String Ukulele. No ads, no sign-ups. Select a string, then pluck it."
+     />
+     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+     <script type="application/ld+json">
+@@ -48,20 +48,68 @@
+           "price": "0",
+           "priceCurrency": "USD"
+         },
+-        "description": "Guitalele tuner for standard ADGCEA tuning. Also called guilele, guitarlele, or 6-string ukulele. No ads forever. Select a string, then pluck it."
++        "description": "Free online guitalele tuner for standard A D G C E A tuning. Also called Guilele, Guitarlele or 6-String Ukulele. No ads, no sign-ups. Select a string, then pluck it."
++      }
++    </script>
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "What is standard guitalele tuning?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Standard guitalele tuning is A-D-G-C-E-A, from the thickest string to the thinnest. That is the same as a standard guitar tuned up a fourth, or a standard guitar with a capo on the 5th fret."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Is a guilele or 6-string ukulele the same as a guitalele?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Yes. Guilele, guitarlele, and 6-string ukulele are other names for the guitalele, so this tuner works for all of them with standard A-D-G-C-E-A tuning."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Is a guitalele tuned like a ukulele?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Not quite. A guitalele has six strings. Its 4th, 3rd, 2nd and 1st strings are G, C, E and A, the same notes as a standard ukulele."
++            }
++          }
++        ]
+       }
+     </script>
+     <link rel="canonical" href="https://adfreetuner.com/guitalele/" />
+     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Guitalele Tuner (Guilele, Guitarlele, 6-String Ukulele) — No Ads Forever</title>
++    <title>Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner</title>
+   </head>
+   <body data-instrument="guitalele">
+     <div id="app">
+       <header class="top">
+         <a class="back-link" href="../">← All instruments</a>
+-        <h1 class="brand">Guitalele <span class="brand-tuner">Tuner</span></h1>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Guitalele <span class="brand-tuner">Tuner</span></h1>
+         <p class="instrument-aliases">Also called guilele, guitarlele or 6-string ukulele</p>
+         <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+       </header>
+@@ -101,6 +149,14 @@
+       </div>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
++        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
++        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
++        </button>
++        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
++        </button>
++      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+@@ -144,6 +200,7 @@
+             Enjoy using the tuner?
+             <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+           </p>
++            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+         </footer>
+       </section>
+     </div>
+diff -ruN -x .git -x dist -x node_modules base/index.html work/index.html
+--- base/index.html	2026-12-29 15:39:54.000000000 +0800
++++ work/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -14,24 +14,24 @@
+     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+     <meta
+       name="description"
+-      content="Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele (guilele, guitarlele, 6-string ukulele), and chromatic. Zero ads, no sign-ups, just tune."
++      content="Free online guitar and ukulele tuner with zero ads and no sign-ups. Tune guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele and any instrument with the chromatic tuner."
+     />
+-    <meta property="og:title" content="Ad-Free Guitar &amp; Ukulele Tuner" />
++    <meta property="og:title" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner" />
+     <meta
+       property="og:description"
+-      content="Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele (guilele, guitarlele, 6-string ukulele), and chromatic. Zero ads, no sign-ups, just tune."
++      content="Free online guitar and ukulele tuner with zero ads and no sign-ups. Tune guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele and any instrument with the chromatic tuner."
+     />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://adfreetuner.com/" />
+     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Ad-Free Guitar &amp; Ukulele Tuner — Zero Ads · No Sign-Ups · Just Tune" />
++    <meta property="og:image:alt" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Ad-Free Guitar &amp; Ukulele Tuner" />
++    <meta name="twitter:title" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner" />
+     <meta
+       name="twitter:description"
+-      content="Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele (guilele, guitarlele, 6-string ukulele), and chromatic. Zero ads, no sign-ups, just tune."
++      content="Free online guitar and ukulele tuner with zero ads and no sign-ups. Tune guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele and any instrument with the chromatic tuner."
+     />
+     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+     <script type="application/ld+json">
+@@ -48,24 +48,32 @@
+           "price": "0",
+           "priceCurrency": "USD"
+         },
+-        "description": "Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele (guilele, guitarlele, 6-string ukulele), and chromatic. Zero ads, no sign-ups, just tune."
++        "description": "Free online guitar and ukulele tuner with zero ads and no sign-ups. Tune guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele and any instrument with the chromatic tuner."
+       }
+     </script>
+     <link rel="canonical" href="https://adfreetuner.com/" />
+     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Ad-Free Guitar &amp; Ukulele Tuner</title>
++    <title>Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner</title>
+   </head>
+   <body>
+     <div id="app" class="home">
+       <header class="top">
+         <h1 class="brand brand-lockup">
+           <span class="brand-mark" aria-hidden="true">
+-            <svg viewBox="0 0 24 24" fill="none">
+-              <path d="M3 16.5a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+-              <path d="M12 16.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+-              <circle cx="12" cy="16.5" r="2" fill="currentColor"/>
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+             </svg>
+           </span>
+           <span class="brand-name"><span class="brand-adfree">Ad-Free</span> <span class="brand-tuner">Guitar &amp; Ukulele Tuner</span></span>
+@@ -77,12 +85,13 @@
+           <a class="instrument-card" href="./acousticguitar/">
+             <span class="instrument-icon" aria-hidden="true">
+               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M17.2 1.4h5.6v6h-5.6z"/>
+-                <path d="M18.2 7.4v6.8M21.8 7.4v6.8"/>
+-                <path d="M17 14.6c-3.8.4-6.2 2.9-6.2 5.9 0 1.8.9 3.2 2.1 4.2-1.4 1.3-2.4 3.1-2.4 5.2 0 4.5 4.2 7.7 9.5 7.7s9.5-3.2 9.5-7.7c0-2.1-1-3.9-2.4-5.2 1.2-1 2.1-2.4 2.1-4.2 0-3-2.4-5.5-6.2-5.9"/>
+-                <circle cx="20" cy="25.6" r="2.5"/>
+-                <path d="M16.6 32.2h6.8"/>
+-                <path d="M17.2 3.1h-1.8M17.2 5.5h-1.8M22.8 3.1h1.8M22.8 5.5h1.8" stroke-width="1.8"/>
++              <path d="M17.2 1.5h5.6v6.3h-5.6z"/>
++              <path d="M17.2 3.1h-2.1M17.2 5.7h-2.1M22.8 3.1h2.1M22.8 5.7h2.1"/>
++              <path d="M18.2 7.8v6.4M21.8 7.8v6.4"/>
++              <path d="M17 14.6c-4 .4-6.5 3-6.5 6.1 0 1.9.9 3.3 2.2 4.4-1.5 1.3-2.5 3.2-2.5 5.3 0 4.6 4.4 7.9 9.8 7.9s9.8-3.3 9.8-7.9c0-2.1-1-4-2.5-5.3 1.3-1.1 2.2-2.5 2.2-4.4 0-3.1-2.5-5.7-6.5-6.1"/>
++              <circle cx="20" cy="25.8" r="2.6"/>
++              <path d="M16.4 32.6h7.2"/>
++              <path d="M18.9 8v24.6M20 8v24.6M21.1 8v24.6" stroke-width="0.7"/>
+               </svg>
+             </span>
+             <span class="instrument-copy">
+@@ -95,11 +104,13 @@
+           <a class="instrument-card" href="./ukulele/">
+             <span class="instrument-icon" aria-hidden="true">
+               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M18 12.2h4v3.6h-4z"/>
+-                <path d="M18.6 15.8v4.2M21.4 15.8v4.2"/>
+-                <path d="M20 20c-4.4 0-7.2 3-7.2 7 0 4.4 3.2 7.6 7.2 7.6s7.2-3.2 7.2-7.6c0-4-2.8-7-7.2-7z"/>
+-                <circle cx="20" cy="27" r="2"/>
+-                <path d="M17.6 31.2h4.8"/>
++              <path d="M17.6 1.8h4.8v4.4h-4.8z"/>
++              <path d="M17.6 3.1h-2M17.6 4.9h-2M22.4 3.1h2M22.4 4.9h2"/>
++              <path d="M18.7 6.2v7.2M21.3 6.2v7.2"/>
++              <circle cx="20" cy="24.6" r="11.4"/>
++              <circle cx="20" cy="23.4" r="2.8"/>
++              <path d="M16.6 31.4h6.8"/>
++              <path d="M19.3 6.4v25M20.7 6.4v25" stroke-width="0.8"/>
+               </svg>
+             </span>
+             <span class="instrument-copy">
+@@ -111,11 +122,13 @@
+           <a class="instrument-card" href="./baritoneukulele/">
+             <span class="instrument-icon" aria-hidden="true">
+               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M18.2 3.6h3.6v4.6h-3.6z"/>
+-                <path d="M18.7 8.2v7M21.3 8.2v7"/>
+-                <path d="M20 15.2c-3.6 0-5.8 2.8-5.8 6.6v6.4c0 4.6 2.4 7.8 5.8 7.8s5.8-3.2 5.8-7.8v-6.4c0-3.8-2.2-6.6-5.8-6.6z"/>
+-                <circle cx="20" cy="26.4" r="1.9"/>
+-                <path d="M17.8 31.2h4.4"/>
++              <path d="M17.8 1.6h4.4v4.6h-4.4z"/>
++              <path d="M17.8 2.8h-2M17.8 4.7h-2M22.2 2.8h2M22.2 4.7h2"/>
++              <path d="M18.8 6.2v8.6M21.2 6.2v8.6"/>
++              <path d="M15.4 14.8h9.2a2.4 2.4 0 0 1 2.4 2.4v16.2a4.6 4.6 0 0 1-4.6 4.6h-4.8a4.6 4.6 0 0 1-4.6-4.6V17.2a2.4 2.4 0 0 1 2.4-2.4z"/>
++              <circle cx="20" cy="25.2" r="2.4"/>
++              <path d="M17 32.6h6"/>
++              <path d="M19.3 6.4v26.2M20.7 6.4v26.2" stroke-width="0.8"/>
+               </svg>
+             </span>
+             <span class="instrument-copy">
+@@ -127,12 +140,14 @@
+           <a class="instrument-card" href="./guitalele/">
+             <span class="instrument-icon" aria-hidden="true">
+               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M17.9 7.2h4.2v5h-4.2z"/>
+-                <path d="M19 8.4v2.6M21 8.4v2.6" stroke-width="1.3"/>
+-                <path d="M18.7 12.2v4.2M21.3 12.2v4.2"/>
+-                <path d="M18 16.8c-2.6.2-4.2 2-4.2 4.1 0 1.3.6 2.3 1.4 3.1-.9.9-1.6 2.2-1.6 3.6 0 3.2 2.9 5.6 6.4 5.6s6.4-2.4 6.4-5.6c0-1.4-.7-2.7-1.6-3.6.8-.8 1.4-1.8 1.4-3.1 0-2.1-1.6-3.9-4.2-4.1"/>
+-                <circle cx="20" cy="24.6" r="1.8"/>
+-                <path d="M17.8 29.4h4.4"/>
++              <path d="M16.6 1.6h6.8v6.2h-6.8z"/>
++              <path d="M18.7 2.6v4.2M21.3 2.6v4.2" stroke-width="1.2"/>
++              <path d="M16.6 3.1h-2M16.6 5.9h-2M23.4 3.1h2M23.4 5.9h2"/>
++              <path d="M18.5 7.8v6M21.5 7.8v6"/>
++              <ellipse cx="20" cy="25" rx="10.6" ry="11.6"/>
++              <circle cx="20" cy="23.8" r="2.7"/>
++              <path d="M16.6 31.8h6.8"/>
++              <path d="M18.7 8v23.8M19.35 8v23.8M20 8v23.8M20.65 8v23.8M21.3 8v23.8" stroke-width="0.6"/>
+               </svg>
+             </span>
+             <span class="instrument-copy">
+@@ -145,10 +160,11 @@
+           <a class="instrument-card" href="./chromatic/">
+             <span class="instrument-icon" aria-hidden="true">
+               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M6 29a14 14 0 0 1 28 0"/>
+-                <path d="M8.8 20.4l2 1.4M20 13v2.6M31.2 20.4l-2 1.4"/>
+-                <path d="M20 29 26.6 18.8"/>
+-                <circle cx="20" cy="29" r="2.1"/>
++              <path d="M15.2 3.2v13.2c0 2.7 2.1 4.8 4.8 4.8s4.8-2.1 4.8-4.8V3.2"/>
++              <path d="M20 21.2v13.6"/>
++              <circle cx="20" cy="36.2" r="1.6" fill="currentColor" stroke="none"/>
++              <path d="M10.6 8.2c-1.8 2.2-1.8 5.6 0 7.8M7.2 5.6c-3 3.8-3 9.8 0 13.6"/>
++              <path d="M29.4 8.2c1.8 2.2 1.8 5.6 0 7.8M32.8 5.6c3 3.8 3 9.8 0 13.6"/>
+               </svg>
+             </span>
+             <span class="instrument-copy">
+@@ -188,6 +204,7 @@
+         </div>
+       </div>
+ 
++      <p class="home-links"><a href="./privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/home.ts"></script>
+   </body>
+diff -ruN -x .git -x dist -x node_modules base/privacy/index.html work/privacy/index.html
+--- base/privacy/index.html	1970-01-01 08:00:00.000000000 +0800
++++ work/privacy/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -0,0 +1,96 @@
++<!DOCTYPE html>
++<html lang="en">
++  <head>
++    <meta charset="UTF-8" />
++    <meta
++      name="viewport"
++      content="width=device-width, initial-scale=1, viewport-fit=cover"
++    />
++    <meta name="theme-color" content="#f4f6f5" />
++    <meta name="color-scheme" content="light" />
++    <meta name="mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
++    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
++    <meta
++      name="description"
++      content="Privacy information for the Ad-Free Guitar &amp; Ukulele Tuner. Microphone audio is processed only on your device, and there are no accounts, cookies or ads."
++    />
++    <meta property="og:title" content="Privacy | Ad-Free Tuner" />
++    <meta
++      property="og:description"
++      content="Privacy information for the Ad-Free Guitar &amp; Ukulele Tuner. Microphone audio is processed only on your device, and there are no accounts, cookies or ads."
++    />
++    <meta property="og:type" content="website" />
++    <meta property="og:url" content="https://adfreetuner.com/privacy/" />
++    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
++    <meta property="og:image:width" content="1200" />
++    <meta property="og:image:height" content="630" />
++    <meta property="og:image:alt" content="Privacy | Ad-Free Tuner" />
++    <meta name="twitter:card" content="summary_large_image" />
++    <meta name="twitter:title" content="Privacy | Ad-Free Tuner" />
++    <meta
++      name="twitter:description"
++      content="Privacy information for the Ad-Free Guitar &amp; Ukulele Tuner. Microphone audio is processed only on your device, and there are no accounts, cookies or ads."
++    />
++    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
++    <link rel="canonical" href="https://adfreetuner.com/privacy/" />
++    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
++    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
++    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
++    <title>Privacy | Ad-Free Tuner</title>
++  </head>
++  <body>
++    <div id="app" class="privacy-page">
++      <header class="top">
++        <a class="back-link" href="../">← All instruments</a>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          <span>Privacy</span>
++        </h1>
++        <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
++      </header>
++
++      <main class="footer footer-guide privacy-content">
++        <section class="footer-section">
++          <h2>Microphone</h2>
++          <p>The tuner listens through your microphone only while it is tuning, and only after you allow microphone access. The sound is processed on your device to work out the pitch. It is not recorded, stored or uploaded anywhere.</p>
++        </section>
++
++        <section class="footer-section">
++          <h2>No accounts, cookies or ads</h2>
++          <p>There are no accounts and nothing to sign up for. This site does not use cookies and does not show ads.</p>
++          <p>Your browser may save a copy of the site so it can keep working offline, and it remembers two display choices on your device: the Acoustic or Electric headstock picture, and the Dial or Resonance display. These stay on your device and are not sent anywhere.</p>
++        </section>
++
++        <section class="footer-section">
++          <h2>Anonymous visit counts</h2>
++          <p>The live site uses Cloudflare Web Analytics to count page views. It does not use cookies and does not track you across other sites. It gives anonymous totals, such as how many visits came from each country or type of device.</p>
++        </section>
++
++        <section class="footer-section">
++          <h2>Hosting and links</h2>
++          <p>This site is hosted on GitHub Pages. Like most web hosts, GitHub may process technical information such as IP addresses to serve and protect the site.</p>
++          <p>The Ko-fi link is an external site with its own privacy policy. Nothing is sent to Ko-fi unless you choose to open that link.</p>
++        </section>
++
++        <p class="privacy-updated">Last updated 29 December 2026.</p>
++      </main>
++    </div>
++    <script type="module" src="/src/privacy.ts"></script>
++  </body>
++</html>
+Binary files base/public/apple-touch-icon.png and work/public/apple-touch-icon.png differ
+diff -ruN -x .git -x dist -x node_modules base/public/favicon.svg work/public/favicon.svg
+--- base/public/favicon.svg	2026-12-29 15:30:08.000000000 +0800
++++ work/public/favicon.svg	2026-12-29 22:24:46.335665408 +0800
+@@ -1,25 +1,19 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+-  <defs>
+-    <radialGradient id="bg" cx="50%" cy="18%" r="80%">
+-      <stop offset="0%" stop-color="#ffffff"/>
+-      <stop offset="100%" stop-color="#e8f3ee"/>
+-    </radialGradient>
+-    <radialGradient id="glow" cx="50%" cy="62%" r="45%">
+-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+-    </radialGradient>
+-    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+-      <stop offset="0%" stop-color="#10a06f"/>
+-      <stop offset="100%" stop-color="#047857"/>
+-    </linearGradient>
+-  </defs>
+-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+-  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
+-  <rect class="edge" x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#047857" stroke-opacity="0.22" stroke-width="1.5"/>
+-  <g fill="none" stroke="url(#green)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+-    <path d="M26.6 6.5h10.8v9.2H26.6z"/>
+-    <path d="M29.2 15.7v9.4M34.8 15.7v9.4" stroke-width="2.6"/>
+-    <path d="M27 25.6c-5 .5-8.2 3.8-8.2 7.8 0 2.4 1.2 4.2 2.8 5.5-1.9 1.7-3.2 4.1-3.2 6.9 0 6 5.6 10.2 13.6 10.2s13.6-4.2 13.6-10.2c0-2.8-1.3-5.2-3.2-6.9 1.6-1.3 2.8-3.1 2.8-5.5 0-4-3.2-7.3-8.2-7.8"/>
+-    <circle cx="32" cy="40.2" r="3.3"/>
++  <!-- Olive branch as the needle of a tuner dial. App icons are rendered from this file. -->
++  <rect width="64" height="64" rx="14" fill="#065f46"/>
++  <g color="#d1fae5" fill="none">
++    <g transform="translate(32 32) scale(1.04) translate(-32 -34.25)">
++      <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++      <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++      <g fill="currentColor">
++        <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++        <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++        <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++        <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++      </g>
++      <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++      <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++      <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++    </g>
+   </g>
+ </svg>
+Binary files base/public/icon-192.png and work/public/icon-192.png differ
+Binary files base/public/icon-512.png and work/public/icon-512.png differ
+Binary files base/public/og-image.png and work/public/og-image.png differ
+diff -ruN -x .git -x dist -x node_modules base/public/sitemap.xml work/public/sitemap.xml
+--- base/public/sitemap.xml	2026-12-29 15:09:49.000000000 +0800
++++ work/public/sitemap.xml	2026-12-29 22:15:34.398417442 +0800
+@@ -2,20 +2,30 @@
+ <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+   <url>
+     <loc>https://adfreetuner.com/</loc>
++    <lastmod>2026-12-29</lastmod>
+   </url>
+   <url>
+     <loc>https://adfreetuner.com/acousticguitar/</loc>
++    <lastmod>2026-12-29</lastmod>
+   </url>
+   <url>
+     <loc>https://adfreetuner.com/ukulele/</loc>
++    <lastmod>2026-12-29</lastmod>
+   </url>
+   <url>
+     <loc>https://adfreetuner.com/baritoneukulele/</loc>
++    <lastmod>2026-12-29</lastmod>
+   </url>
+   <url>
+     <loc>https://adfreetuner.com/guitalele/</loc>
++    <lastmod>2026-12-29</lastmod>
+   </url>
+   <url>
+     <loc>https://adfreetuner.com/chromatic/</loc>
++    <lastmod>2026-12-29</lastmod>
++  </url>
++  <url>
++    <loc>https://adfreetuner.com/privacy/</loc>
++    <lastmod>2026-12-29</lastmod>
+   </url>
+ </urlset>
+diff -ruN -x .git -x dist -x node_modules base/scripts/generate-og-image.py work/scripts/generate-og-image.py
+--- base/scripts/generate-og-image.py	2026-12-29 15:09:49.000000000 +0800
++++ work/scripts/generate-og-image.py	2026-12-29 22:19:49.602999308 +0800
+@@ -1,99 +1,18 @@
+ #!/usr/bin/env python3
+-"""Generate the 1200x630 Ad-Free Tuner social preview card."""
++"""Social preview image (public/og-image.png, 1200x630).
+ 
+-from pathlib import Path
+-
+-from PIL import Image, ImageDraw, ImageFont
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-OUT = ROOT / "public" / "og-image.png"
+-WIDTH, HEIGHT = 1200, 630
+-
+-BG = (7, 9, 12)
+-PANEL = (12, 16, 22)
+-LINE = (36, 48, 64)
+-TEXT = (246, 241, 232)
+-MUTED = (154, 166, 181)
+-GOLD = (228, 177, 90)
+-GOLD_SOFT = (243, 208, 138)
+-GREEN = (62, 224, 138)
+-
+-
+-INTER_VARIABLE = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
+-WEIGHTS = {"Bold": "Bold", "Medium": "Medium", "SemiBold": "SemiBold", "Regular": "Regular"}
+-
+-
+-def font(name: str, size: int) -> ImageFont.FreeTypeFont:
+-    macos_path = f"/usr/share/fonts/truetype/macos/{name}"
+-    if Path(macos_path).exists():
+-        return ImageFont.truetype(macos_path, size)
+-    loaded = ImageFont.truetype(INTER_VARIABLE, size)
+-    weight = name.removeprefix("Inter-").removesuffix(".ttf")
+-    loaded.set_variation_by_name(WEIGHTS.get(weight, "Regular"))
+-    return loaded
+-
+-
+-def main() -> None:
+-    image = Image.new("RGB", (WIDTH, HEIGHT), BG)
+-    draw = ImageDraw.Draw(image)
+-
+-    draw.rounded_rectangle((28, 28, WIDTH - 28, HEIGHT - 28), radius=28, outline=LINE, width=2)
+-    draw.rounded_rectangle((48, 48, WIDTH - 48, HEIGHT - 48), radius=22, fill=PANEL)
+-
+-    # Centered tuner dial and needle mark
+-    dial_cx, dial_cy, dial_r = 117, 140, 30
+-    draw.arc((dial_cx - dial_r, dial_cy - dial_r, dial_cx + dial_r, dial_cy + dial_r), 180, 360, fill=GOLD, width=6)
+-    draw.line((dial_cx, dial_cy, dial_cx, dial_cy - dial_r + 2), fill=GREEN, width=4)
+-    draw.ellipse((dial_cx - 5, dial_cy - 5, dial_cx + 5, dial_cy + 5), fill=GOLD)
+-
+-    title_font = font("Inter-Bold.ttf", 46)
+-    draw.text((156, 104), "Ad-Free", font=title_font, fill=TEXT)
+-    adfree_w = draw.textbbox((156, 104), "Ad-Free", font=title_font)[2]
+-    draw.text((adfree_w + 14, 104), "Guitar & Ukulele Tuner", font=title_font, fill=GOLD_SOFT)
+-
+-    draw.text(
+-        (92, 196),
+-        "Zero Ads · No Sign-Ups · Just Tune",
+-        font=font("Inter-Medium.ttf", 28),
+-        fill=MUTED,
+-    )
+-    draw.rounded_rectangle((92, 250, 250, 258), radius=4, fill=GOLD)
+-
+-    families = [
+-        "Guitar",
+-        "Ukulele",
+-        "Baritone Ukulele",
+-        "Guitalele",
+-        "Chromatic",
+-    ]
+-    x = 92
+-    y = 292
+-    chip_font = font("Inter-SemiBold.ttf", 22)
+-    for label in families:
+-        bbox = draw.textbbox((0, 0), label, font=chip_font)
+-        chip_w = bbox[2] - bbox[0] + 32
+-        draw.rounded_rectangle((x, y, x + chip_w, y + 46), radius=14, outline=LINE, width=2, fill=BG)
+-        draw.text((x + 16, y + 9), label, font=chip_font, fill=TEXT)
+-        x += chip_w + 10
+-
+-    draw.text(
+-        (92, 372),
+-        "Guitar, ukulele, baritone ukulele, guitalele and chromatic.",
+-        font=font("Inter-Regular.ttf", 26),
+-        fill=MUTED,
+-    )
+-    draw.text((92, 520), "adfreetuner.com", font=font("Inter-SemiBold.ttf", 28), fill=GOLD)
+-
+-    # Compact tuning gauge, kept clear of the family chips
+-    cx, cy, radius = 1010, 455, 92
+-    draw.arc((cx - radius, cy - radius, cx + radius, cy + radius), 200, 340, fill=LINE, width=14)
+-    draw.arc((cx - radius, cy - radius, cx + radius, cy + radius), 250, 290, fill=GREEN, width=14)
+-    draw.line((cx, cy, cx, cy - 66), fill=GOLD, width=5)
+-    draw.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=GOLD)
+-
+-    image.save(OUT, format="PNG", optimize=True)
+-    print(f"wrote {OUT} ({WIDTH}x{HEIGHT})")
+-
+-
+-if __name__ == "__main__":
+-    main()
++Since December 2026 the preview uses the light emerald look and the olive
++branch logo. It is rendered from scripts/og-image.html in a browser, for
++example with Playwright or by opening the file and taking a 1200x630
++screenshot. This script no longer draws the old dark card, so it refuses to
++write anything.
++
++The card shows "Ad-Free", "Guitar & Ukulele Tuner" and
++"Zero Ads · No Sign-Ups · Just Tune", with the Guitar, Ukulele,
++Baritone Ukulele, Guitalele and Chromatic icons underneath.
++"""
++
++raise SystemExit(
++    "public/og-image.png is rendered from scripts/og-image.html. "
++    "Open that file in a browser at 1200x630 and save a screenshot instead."
++)
+diff -ruN -x .git -x dist -x node_modules base/scripts/make_icons.py work/scripts/make_icons.py
+--- base/scripts/make_icons.py	2026-12-29 15:23:43.000000000 +0800
++++ work/scripts/make_icons.py	2026-12-29 22:24:46.335665408 +0800
+@@ -1,98 +1,14 @@
+ #!/usr/bin/env python3
+-"""Old gauge-style PNG app icons.
++"""App icons (icon-192.png, icon-512.png, apple-touch-icon.png).
+ 
+-Since December 2026 the app icons (icon-192.png, icon-512.png, apple-touch-icon.png)
+-are the emerald guitar logo on a light background, rendered from public/favicon.svg in a browser. Running this
+-script would replace them with the old gauge, so it now refuses to write anything.
++Since December 2026 the app icons use the olive branch needle and tuner dial logo on
++the deep emerald background, rendered from public/favicon.svg in a browser.
++The 192 and 512 px icons are maskable, so the logo is kept inside the safe
++zone. This script no longer draws the old gauge, so it refuses to write
++anything.
+ """
+ 
+-from __future__ import annotations
+-
+-import math
+-import struct
+-import zlib
+-from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parents[1] / "public"
+-
+-
+-def chunk(tag: bytes, data: bytes) -> bytes:
+-    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+-
+-
+-def write_png(path: Path, size: int, pixels: list[tuple[int, int, int, int]]) -> None:
+-    raw = bytearray()
+-    for y in range(size):
+-        raw.append(0)
+-        for x in range(size):
+-            raw.extend(pixels[y * size + x])
+-    ihdr = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
+-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
+-    path.write_bytes(png)
+-
+-
+-def lerp(a: float, b: float, t: float) -> float:
+-    return a + (b - a) * t
+-
+-
+-def draw_icon(size: int) -> list[tuple[int, int, int, int]]:
+-    pixels: list[tuple[int, int, int, int]] = []
+-    cx = cy = (size - 1) / 2
+-    radius = size * 0.46
+-    arc_r = size * 0.30
+-    arc_cy = size * 0.60
+-
+-    for y in range(size):
+-        for x in range(size):
+-            dx = x - cx
+-            dy = y - cy
+-            dist = math.hypot(dx, dy)
+-            corner = size * 0.18
+-            # Rounded-square mask
+-            ax = abs(dx) - (cx - corner)
+-            ay = abs(dy) - (cy - corner)
+-            outside = False
+-            if ax > 0 and ay > 0 and math.hypot(ax, ay) > corner:
+-                outside = True
+-            elif abs(dx) > cx or abs(dy) > cy:
+-                outside = True
+-
+-            if outside:
+-                pixels.append((0, 0, 0, 0))
+-                continue
+-
+-            r, g, b = 7, 9, 12
+-
+-            adx = x - cx
+-            ady = y - arc_cy
+-            adist = math.hypot(adx, ady)
+-            angle = math.atan2(ady, adx)
+-            on_arc = abs(adist - arc_r) < size * 0.035 and -math.pi <= angle <= 0
+-            if on_arc:
+-                r, g, b = 228, 177, 90
+-
+-            # Needle
+-            needle_top = size * 0.30
+-            if abs(x - cx) < size * 0.018 and needle_top <= y <= arc_cy:
+-                r, g, b = 62, 224, 138
+-
+-            hub = math.hypot(x - cx, y - arc_cy)
+-            if hub < size * 0.045:
+-                r, g, b = 228, 177, 90
+-
+-            pixels.append((r, g, b, 255))
+-    return pixels
+-
+-
+-def main() -> None:
+-    raise SystemExit(
+-        "Not written: the app icons are now the guitar logo from public/favicon.svg. "
+-        "Edit that file and re-export the PNGs instead of running this script."
+-    )
+-    ROOT.mkdir(parents=True, exist_ok=True)
+-    for size, name in ((192, "icon-192.png"), (512, "icon-512.png"), (180, "apple-touch-icon.png")):
+-        write_png(ROOT / name, size, draw_icon(size))
+-
+-
+-if __name__ == "__main__":
+-    main()
++raise SystemExit(
++    "The app icons are rendered from public/favicon.svg. "
++    "Render that file at 180, 192 and 512 px instead."
++)
+diff -ruN -x .git -x dist -x node_modules base/scripts/og-image.html work/scripts/og-image.html
+--- base/scripts/og-image.html	1970-01-01 08:00:00.000000000 +0800
++++ work/scripts/og-image.html	2026-12-29 22:24:46.335665408 +0800
+@@ -0,0 +1,71 @@
++<!DOCTYPE html><html><head><meta charset="utf-8"><style>
++html,body{margin:0;width:1200px;height:630px;background:#f4f6f5;font-family:"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden}
++.card{position:absolute;inset:28px;border-radius:32px;background:#fff;border:1px solid #e1e7e4;overflow:hidden}
++.panel{position:absolute;left:28px;right:28px;top:28px;height:250px;border-radius:26px;background:#065f46;color:#fff;display:flex;align-items:center;gap:34px;padding:0 48px;box-sizing:border-box}
++.panel svg{width:210px;height:136px;color:#a7f3d0;flex:none}
++h1{margin:0;font-size:64px;line-height:1.08;font-weight:750;letter-spacing:.005em}
++h1 span{color:#a7f3d0}
++.tag{margin:16px 0 0;font-size:32px;font-weight:600;color:#ecfdf5}
++.row{position:absolute;left:28px;right:28px;top:306px;bottom:28px;display:flex;align-items:center;justify-content:space-around;padding:0 30px}
++.item{display:flex;flex-direction:column;align-items:center;gap:10px;color:#047857}
++.item svg{width:118px;height:118px}
++.item b{font-size:26px;color:#1b2430;font-weight:700}
++</style></head><body>
++<div class="card"></div>
++<div class="panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="6 17.5 52 33.5" fill="none">
++  <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++  <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++  <g fill="currentColor">
++    <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++    <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++    <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++    <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++  </g>
++  <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++  <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++  <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++</svg>
++<div><h1>Ad-Free<br><span>Guitar &amp; Ukulele Tuner</span></h1><p class="tag">Zero Ads · No Sign-Ups · Just Tune</p></div></div>
++<div class="row">
++<div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++  <path d="M17.2 1.5h5.6v6.3h-5.6z"/>
++  <path d="M17.2 3.1h-2.1M17.2 5.7h-2.1M22.8 3.1h2.1M22.8 5.7h2.1"/>
++  <path d="M18.2 7.8v6.4M21.8 7.8v6.4"/>
++  <path d="M17 14.6c-4 .4-6.5 3-6.5 6.1 0 1.9.9 3.3 2.2 4.4-1.5 1.3-2.5 3.2-2.5 5.3 0 4.6 4.4 7.9 9.8 7.9s9.8-3.3 9.8-7.9c0-2.1-1-4-2.5-5.3 1.3-1.1 2.2-2.5 2.2-4.4 0-3.1-2.5-5.7-6.5-6.1"/>
++  <circle cx="20" cy="25.8" r="2.6"/>
++  <path d="M16.4 32.6h7.2"/>
++  <path d="M18.9 8v24.6M20 8v24.6M21.1 8v24.6" stroke-width="0.7"/>
++</svg><b>Guitar</b></div><div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++  <path d="M17.6 1.8h4.8v4.4h-4.8z"/>
++  <path d="M17.6 3.1h-2M17.6 4.9h-2M22.4 3.1h2M22.4 4.9h2"/>
++  <path d="M18.7 6.2v7.2M21.3 6.2v7.2"/>
++  <circle cx="20" cy="24.6" r="11.4"/>
++  <circle cx="20" cy="23.4" r="2.8"/>
++  <path d="M16.6 31.4h6.8"/>
++  <path d="M19.3 6.4v25M20.7 6.4v25" stroke-width="0.8"/>
++</svg><b>Ukulele</b></div><div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++  <path d="M17.8 1.6h4.4v4.6h-4.4z"/>
++  <path d="M17.8 2.8h-2M17.8 4.7h-2M22.2 2.8h2M22.2 4.7h2"/>
++  <path d="M18.8 6.2v8.6M21.2 6.2v8.6"/>
++  <path d="M15.4 14.8h9.2a2.4 2.4 0 0 1 2.4 2.4v16.2a4.6 4.6 0 0 1-4.6 4.6h-4.8a4.6 4.6 0 0 1-4.6-4.6V17.2a2.4 2.4 0 0 1 2.4-2.4z"/>
++  <circle cx="20" cy="25.2" r="2.4"/>
++  <path d="M17 32.6h6"/>
++  <path d="M19.3 6.4v26.2M20.7 6.4v26.2" stroke-width="0.8"/>
++</svg><b>Baritone Ukulele</b></div><div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++  <path d="M16.6 1.6h6.8v6.2h-6.8z"/>
++  <path d="M18.7 2.6v4.2M21.3 2.6v4.2" stroke-width="1.2"/>
++  <path d="M16.6 3.1h-2M16.6 5.9h-2M23.4 3.1h2M23.4 5.9h2"/>
++  <path d="M18.5 7.8v6M21.5 7.8v6"/>
++  <ellipse cx="20" cy="25" rx="10.6" ry="11.6"/>
++  <circle cx="20" cy="23.8" r="2.7"/>
++  <path d="M16.6 31.8h6.8"/>
++  <path d="M18.7 8v23.8M19.35 8v23.8M20 8v23.8M20.65 8v23.8M21.3 8v23.8" stroke-width="0.6"/>
++</svg><b>Guitalele</b></div><div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++  <path d="M15.2 3.2v13.2c0 2.7 2.1 4.8 4.8 4.8s4.8-2.1 4.8-4.8V3.2"/>
++  <path d="M20 21.2v13.6"/>
++  <circle cx="20" cy="36.2" r="1.6" fill="currentColor" stroke="none"/>
++  <path d="M10.6 8.2c-1.8 2.2-1.8 5.6 0 7.8M7.2 5.6c-3 3.8-3 9.8 0 13.6"/>
++  <path d="M29.4 8.2c1.8 2.2 1.8 5.6 0 7.8M32.8 5.6c3 3.8 3 9.8 0 13.6"/>
++</svg><b>Chromatic</b></div>
++</div>
++</body></html>
+\ No newline at end of file
+diff -ruN -x .git -x dist -x node_modules base/src/chromatic.ts work/src/chromatic.ts
+--- base/src/chromatic.ts	2026-12-29 15:09:49.000000000 +0800
++++ work/src/chromatic.ts	2026-12-29 22:14:05.558206535 +0800
+@@ -3,6 +3,8 @@
+ import { ScreenWakeLock } from "./audio/wakelock";
+ import { INSTRUMENTS } from "./instruments";
+ import { drawGauge } from "./ui/gauge";
++import { drawResonance } from "./ui/resonance";
++import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
+ import { TuneSession } from "./ui/session";
+ import { createWindowsTip } from "./ui/windows-tip";
+ import { registerAppWorker } from "./pwa";
+@@ -62,15 +64,27 @@
+ });
+ 
+ window.addEventListener("resize", () => {
+-  drawGauge(gauge, displayCents, inTuneLatched);
++  drawDisplay(performance.now());
+ });
+ 
++setupDisplayToggle(() => {
++  drawDisplay(performance.now());
++});
++
++function drawDisplay(timeMs: number): void {
++  if (getDisplayMode() === "resonance") {
++    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
++  } else {
++    drawGauge(gauge, needleCents, inTuneLatched);
++  }
++}
++
+ registerAppWorker();
+ 
+ engine.setInstrument(instrument);
+ engine.setA4(DEFAULT_A4);
+ engine.setLockedIndex(0);
+-drawGauge(gauge, null, false);
++drawDisplay(performance.now());
+ renderIdle();
+ animateNeedle();
+ 
+@@ -236,7 +250,7 @@
+   noteBlock.classList.remove("is-held");
+   meterPrompt.hidden = false;
+   setTuneVisuals("idle");
+-  drawGauge(gauge, null, false);
++  drawDisplay(performance.now());
+ }
+ 
+ function showListeningIdle(): void {
+@@ -276,7 +290,7 @@
+     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
+     needleCents += delta * alpha;
+   }
+-  drawGauge(gauge, needleCents, inTuneLatched);
++  drawDisplay(performance.now());
+   requestAnimationFrame(animateNeedle);
+ }
+ 
+diff -ruN -x .git -x dist -x node_modules base/src/main.ts work/src/main.ts
+--- base/src/main.ts	2026-12-29 15:09:49.000000000 +0800
++++ work/src/main.ts	2026-12-29 22:14:05.558206535 +0800
+@@ -3,6 +3,8 @@
+ import { ScreenWakeLock } from "./audio/wakelock";
+ import { instrumentFromId } from "./instruments";
+ import { drawGauge } from "./ui/gauge";
++import { drawResonance } from "./ui/resonance";
++import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
+ import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./ui/headstock";
+ import { TuneSession } from "./ui/session";
+ import { createWindowsTip } from "./ui/windows-tip";
+@@ -93,9 +95,21 @@
+ });
+ 
+ window.addEventListener("resize", () => {
+-  drawGauge(gauge, displayCents, inTuneLatched);
++  drawDisplay(performance.now());
+ });
+ 
++setupDisplayToggle(() => {
++  drawDisplay(performance.now());
++});
++
++function drawDisplay(timeMs: number): void {
++  if (getDisplayMode() === "resonance") {
++    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
++  } else {
++    drawGauge(gauge, needleCents, inTuneLatched);
++  }
++}
++
+ registerAppWorker();
+ 
+ renderHeadstock(headstock, instrument.id);
+@@ -107,7 +121,7 @@
+ 
+ engine.setInstrument(instrument);
+ engine.setA4(DEFAULT_A4);
+-drawGauge(gauge, null, false);
++drawDisplay(performance.now());
+ renderIdle();
+ animateNeedle();
+ 
+@@ -311,7 +325,7 @@
+   meterPrompt.hidden = false;
+   setTuneVisuals("idle");
+   updateStringButtons(false);
+-  drawGauge(gauge, null, false);
++  drawDisplay(performance.now());
+ }
+ 
+ function setTuneVisuals(status: TuneStatus): void {
+@@ -364,7 +378,7 @@
+     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
+     needleCents += delta * alpha;
+   }
+-  drawGauge(gauge, needleCents, inTuneLatched);
++  drawDisplay(performance.now());
+   requestAnimationFrame(animateNeedle);
+ }
+ 
+diff -ruN -x .git -x dist -x node_modules base/src/privacy.ts work/src/privacy.ts
+--- base/src/privacy.ts	1970-01-01 08:00:00.000000000 +0800
++++ work/src/privacy.ts	2026-12-29 22:15:24.658394686 +0800
+@@ -0,0 +1,4 @@
++import "./style.css";
++import { registerAppWorker } from "./pwa";
++
++registerAppWorker();
+diff -ruN -x .git -x dist -x node_modules base/src/style.css work/src/style.css
+--- base/src/style.css	2026-12-29 15:42:48.000000000 +0800
++++ work/src/style.css	2026-12-29 22:26:13.167859982 +0800
+@@ -2481,3 +2481,122 @@
+   grid-row: 1 / span 2;
+   align-self: end;
+ }
++
++/* ---------- Olive branch logo on every page ---------- */
++
++.brand-lockup .brand-mark {
++  width: 34px;
++  height: 26px;
++  flex-basis: 34px;
++}
++
++.brand-lockup .brand-mark svg {
++  width: 34px;
++  height: 26px;
++}
++
++@media (max-width: 335px) {
++  #app:not(.home) .brand-lockup .brand-mark {
++    width: 28px;
++    flex-basis: 28px;
++  }
++
++  #app:not(.home) .brand-lockup .brand-mark svg {
++    width: 28px;
++  }
++}
++
++/* ---------- Dial / Resonance display switch ---------- */
++
++.note-block {
++  position: relative;
++}
++
++.display-toggle {
++  position: absolute;
++  right: 0;
++  top: 50%;
++  transform: translateY(-50%);
++  display: inline-flex;
++  gap: 2px;
++  padding: 2px;
++  border: 1px solid var(--line);
++  border-radius: 999px;
++  background: #ffffff;
++  z-index: 1;
++}
++
++.display-btn {
++  display: grid;
++  place-items: center;
++  width: 34px;
++  height: 28px;
++  padding: 0;
++  border: 0;
++  border-radius: 999px;
++  background: transparent;
++  color: var(--muted);
++  cursor: pointer;
++  touch-action: manipulation;
++}
++
++.display-btn svg {
++  width: 18px;
++  height: 18px;
++}
++
++.display-btn[aria-pressed="true"] {
++  background: #e6f4ec;
++  color: var(--accent-strong);
++  box-shadow: inset 0 0 0 1px var(--accent);
++}
++
++@media (hover: hover) {
++  .display-btn:not([aria-pressed="true"]):hover {
++    color: var(--accent-strong);
++    background: #f1faf5;
++  }
++}
++
++/* ---------- Privacy links and privacy page ---------- */
++
++.privacy-note {
++  margin: 0;
++  font-size: 13px;
++  line-height: 1.4;
++}
++
++.privacy-note a,
++.home-links a {
++  color: var(--muted);
++  text-decoration: underline;
++  text-underline-offset: 2px;
++}
++
++.privacy-note a:hover,
++.privacy-note a:focus-visible,
++.home-links a:hover,
++.home-links a:focus-visible {
++  color: var(--accent-strong);
++}
++
++.home-links {
++  margin: 2px 0 0;
++  text-align: center;
++  font-size: 13px;
++  line-height: 1.4;
++}
++
++.privacy-content {
++  margin-top: 4px;
++}
++
++.privacy-content .footer-section h2 {
++  margin-top: 0;
++}
++
++.privacy-updated {
++  margin: 0;
++  color: var(--muted);
++  font-size: 13px;
++}
+diff -ruN -x .git -x dist -x node_modules base/src/ui/display-mode.ts work/src/ui/display-mode.ts
+--- base/src/ui/display-mode.ts	1970-01-01 08:00:00.000000000 +0800
++++ work/src/ui/display-mode.ts	2026-12-29 22:13:52.238174084 +0800
+@@ -0,0 +1,87 @@
++/**
++ * Display switch: needle-and-dial (default) or resonance bars.
++ * The choice is remembered in localStorage on this device only.
++ */
++
++export type DisplayMode = "dial" | "resonance";
++
++export const DISPLAY_MODE_STORAGE_KEY = "adfreetuner-display-mode";
++
++export function parseDisplayMode(value: string | null | undefined): DisplayMode {
++  return value === "resonance" ? "resonance" : "dial";
++}
++
++export function readDisplayMode(): DisplayMode {
++  try {
++    return parseDisplayMode(localStorage.getItem(DISPLAY_MODE_STORAGE_KEY));
++  } catch {
++    return "dial";
++  }
++}
++
++function saveDisplayMode(mode: DisplayMode): void {
++  try {
++    localStorage.setItem(DISPLAY_MODE_STORAGE_KEY, mode);
++  } catch {
++    // Storage can be unavailable (private mode); the choice just won't be remembered.
++  }
++}
++
++let current: DisplayMode = readDisplayMode();
++const listeners = new Set<(mode: DisplayMode) => void>();
++
++export function getDisplayMode(): DisplayMode {
++  return current;
++}
++
++export function prefersReducedMotion(): boolean {
++  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
++}
++
++/** Wires up the segmented switch in the page, if it has one. */
++export function setupDisplayToggle(onChange?: () => void): void {
++  const group = document.querySelector<HTMLElement>("#display-toggle");
++  if (onChange) {
++    listeners.add(onChange);
++  }
++  if (!group) {
++    return;
++  }
++  const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-display]")];
++
++  const paint = (): void => {
++    for (const button of buttons) {
++      button.setAttribute("aria-pressed", button.dataset.display === current ? "true" : "false");
++    }
++    document.documentElement.dataset.display = current;
++  };
++
++  for (const button of buttons) {
++    button.addEventListener("click", () => {
++      const next = parseDisplayMode(button.dataset.display);
++      if (next === current) {
++        return;
++      }
++      current = next;
++      saveDisplayMode(next);
++      paint();
++      for (const listener of listeners) {
++        listener(current);
++      }
++    });
++  }
++
++  // Keep other open tabs in step.
++  window.addEventListener("storage", (event) => {
++    if (event.key !== DISPLAY_MODE_STORAGE_KEY) {
++      return;
++    }
++    current = parseDisplayMode(event.newValue);
++    paint();
++    for (const listener of listeners) {
++      listener(current);
++    }
++  });
++
++  paint();
++}
+diff -ruN -x .git -x dist -x node_modules base/src/ui/resonance.ts work/src/ui/resonance.ts
+--- base/src/ui/resonance.ts	1970-01-01 08:00:00.000000000 +0800
++++ work/src/ui/resonance.ts	2026-12-29 22:13:58.990190569 +0800
+@@ -0,0 +1,147 @@
++/**
++ * Resonance display: an alternative to the needle-and-dial gauge.
++ *
++ * It only draws. It reads the same smoothed cents value and in-tune flag that
++ * the dial uses, so pitch detection and the in-tune thresholds are untouched.
++ *
++ * The picture is a row of upright bars, like a soft equaliser. Far from the
++ * note the bars ripple; as the pitch gets closer they settle into a smooth,
++ * even shape, and when the string is in tune they turn green with a tick in
++ * the middle. Flat leans the shape to the left (blue), sharp to the right
++ * (orange), matching the dial's colours.
++ */
++
++export interface ResonanceColours {
++  idle: string;
++  flat: string;
++  sharp: string;
++  inTune: string;
++  track: string;
++}
++
++const COLOURS: ResonanceColours = {
++  idle: "#b8c2bd",
++  flat: "#1d4ed8",
++  sharp: "#c2410c",
++  inTune: "#15803d",
++  track: "#dfe5e2",
++};
++
++const BAR_COUNT = 21;
++
++function clamp(value: number, min: number, max: number): number {
++  return Math.max(min, Math.min(max, value));
++}
++
++/**
++ * How settled the bars are: 0 = far from the note (lively ripple),
++ * 1 = in tune (calm, even shape).
++ */
++export function resonanceSettled(cents: number | null, inTune: boolean): number {
++  if (cents === null) {
++    return 0;
++  }
++  if (inTune) {
++    return 1;
++  }
++  return clamp(1 - Math.abs(cents) / 50, 0, 0.92);
++}
++
++/** Height (0..1) of one bar at a moment in time. Exported for tests. */
++export function resonanceBarHeight(
++  index: number,
++  count: number,
++  cents: number | null,
++  inTune: boolean,
++  timeMs: number,
++): number {
++  const x = count <= 1 ? 0.5 : index / (count - 1); // 0..1 across the row
++  const centre = Math.sin(Math.PI * x); // 0 at the edges, 1 in the middle
++  const settled = resonanceSettled(cents, inTune);
++
++  // Calm shape: a smooth hill centred in the middle.
++  const calm = 0.22 + 0.78 * Math.pow(centre, 1.4);
++
++  if (cents === null) {
++    // Idle: low, quiet bars with a very gentle breathing motion.
++    const breath = 0.5 + 0.5 * Math.sin(timeMs / 900 + x * Math.PI * 2);
++    return 0.08 + 0.1 * centre + 0.03 * breath;
++  }
++
++  // Lively shape: a ripple that travels, leaning towards the flat or sharp side.
++  const lean = clamp(cents / 50, -1, 1);
++  const direction = lean < 0 ? 1 : -1;
++  const phase = (timeMs / 1000) * (2.2 + 3 * Math.abs(lean)) * direction;
++  const ripple = 0.5 + 0.5 * Math.sin(x * Math.PI * 5 + phase * Math.PI * 2);
++  const leanShape = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(Math.PI * (x - (0.5 + lean * 0.3))));
++  const lively = (0.18 + 0.82 * ripple) * leanShape;
++
++  const mix = lively * (1 - settled) + calm * settled;
++  return clamp(mix, 0.06, 1);
++}
++
++export function resonanceColour(cents: number | null, inTune: boolean): string {
++  if (cents === null) {
++    return COLOURS.idle;
++  }
++  if (inTune) {
++    return COLOURS.inTune;
++  }
++  return cents < 0 ? COLOURS.flat : COLOURS.sharp;
++}
++
++export function drawResonance(
++  canvas: HTMLCanvasElement,
++  cents: number | null,
++  inTune: boolean,
++  timeMs: number,
++): void {
++  const ctx = canvas.getContext("2d");
++  if (!ctx) {
++    return;
++  }
++
++  const dpr = Math.min(window.devicePixelRatio || 1, 2);
++  const cssWidth = canvas.clientWidth || 360;
++  const cssHeight = canvas.clientHeight || 120;
++  if (canvas.width !== Math.round(cssWidth * dpr) || canvas.height !== Math.round(cssHeight * dpr)) {
++    canvas.width = Math.round(cssWidth * dpr);
++    canvas.height = Math.round(cssHeight * dpr);
++  }
++
++  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
++  ctx.clearRect(0, 0, cssWidth, cssHeight);
++
++  const labelSpace = 16;
++  const top = 6;
++  const bottom = cssHeight - labelSpace;
++  const height = Math.max(10, bottom - top);
++  const side = Math.max(18, cssWidth * 0.06);
++  const width = cssWidth - side * 2;
++  const slot = width / BAR_COUNT;
++  const barWidth = Math.max(3, slot * 0.56);
++  const colour = resonanceColour(cents, inTune);
++
++  // Baseline track.
++  ctx.fillStyle = COLOURS.track;
++  ctx.beginPath();
++  ctx.roundRect(side, bottom + 3, width, 3, 1.5);
++  ctx.fill();
++
++  ctx.fillStyle = colour;
++  for (let i = 0; i < BAR_COUNT; i++) {
++    const h = resonanceBarHeight(i, BAR_COUNT, cents, inTune, timeMs) * height;
++    const x = side + slot * i + (slot - barWidth) / 2;
++    ctx.beginPath();
++    ctx.roundRect(x, bottom - h, barWidth, h, barWidth / 2);
++    ctx.fill();
++  }
++
++  // Flat and sharp labels, same as the dial.
++  ctx.fillStyle = "#55616e";
++  ctx.font = "12px system-ui, sans-serif";
++  ctx.textAlign = "center";
++  ctx.textBaseline = "alphabetic";
++  ctx.fillText("♭", side - 9, bottom + 2);
++  ctx.fillText("♯", cssWidth - side + 9, bottom + 2);
++}
+diff -ruN -x .git -x dist -x node_modules base/tests/base-path.test.ts work/tests/base-path.test.ts
+--- base/tests/base-path.test.ts	2026-12-29 15:09:49.000000000 +0800
++++ work/tests/base-path.test.ts	2026-12-29 22:16:05.914490626 +0800
+@@ -19,7 +19,7 @@
+     expect(normalizeBasePath("/dev")).toBe("/dev/");
+   });
+ 
+-  it("builds the homepage and the five kept instrument pages", async () => {
++  it("builds the homepage, the five kept instrument pages and privacy", async () => {
+     const config = (await import("../vite.config")).default;
+     expect(config.build?.rollupOptions?.input).toEqual({
+       main: "index.html",
+@@ -28,6 +28,7 @@
+       guitalele: "guitalele/index.html",
+       acousticguitar: "acousticguitar/index.html",
+       chromatic: "chromatic/index.html",
++      privacy: "privacy/index.html",
+     });
+   });
+ });
+diff -ruN -x .git -x dist -x node_modules base/tests/display-privacy.test.ts work/tests/display-privacy.test.ts
+--- base/tests/display-privacy.test.ts	1970-01-01 08:00:00.000000000 +0800
++++ work/tests/display-privacy.test.ts	2026-12-29 22:24:46.335665408 +0800
+@@ -0,0 +1,101 @@
++import { describe, expect, it } from "vitest";
++import home from "../index.html?raw";
++import guitar from "../acousticguitar/index.html?raw";
++import ukulele from "../ukulele/index.html?raw";
++import baritone from "../baritoneukulele/index.html?raw";
++import guitalele from "../guitalele/index.html?raw";
++import chromatic from "../chromatic/index.html?raw";
++import privacy from "../privacy/index.html?raw";
++import { parseDisplayMode, DISPLAY_MODE_STORAGE_KEY } from "../src/ui/display-mode";
++import { resonanceBarHeight, resonanceColour, resonanceSettled } from "../src/ui/resonance";
++
++const instrumentPages = [guitar, ukulele, baritone, guitalele, chromatic];
++
++function faqFromJsonLd(html: string): { name: string; text: string }[] {
++  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
++  const faq = blocks.map((m) => JSON.parse(m[1] ?? "")).find((data) => data["@type"] === "FAQPage");
++  if (!faq) {
++    return [];
++  }
++  return faq.mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => ({
++    name: q.name,
++    text: q.acceptedAnswer.text,
++  }));
++}
++
++function visibleText(html: string): string {
++  return html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "");
++}
++
++describe("FAQ structured data", () => {
++  it("adds FAQPage data to every tuner page, matching the visible questions and answers", () => {
++    for (const html of instrumentPages) {
++      const faq = faqFromJsonLd(html);
++      expect(faq.length).toBeGreaterThanOrEqual(2);
++      const visible = visibleText(html);
++      for (const item of faq) {
++        expect(visible).toContain(item.name);
++        expect(visible).toContain(item.text);
++      }
++    }
++  });
++});
++
++describe("privacy page and links", () => {
++  it("explains on-device microphone processing, no cookies and analytics", () => {
++    expect(privacy).toContain("<title>Privacy | Ad-Free Tuner</title>");
++    expect(privacy).toContain('rel="canonical" href="https://adfreetuner.com/privacy/"');
++    expect(privacy).toContain('property="og:image" content="https://adfreetuner.com/og-image.png"');
++    expect(privacy).toContain("processed on your device");
++    expect(privacy).toContain("not recorded, stored or uploaded");
++    expect(privacy).toContain("does not use cookies");
++    expect(privacy).toContain("Cloudflare Web Analytics");
++    expect(privacy).toContain("GitHub Pages");
++    expect(privacy).toContain("Ko-fi");
++    expect(privacy).toContain('<header class="top">');
++    expect(privacy).not.toMatch(/contact|placeholder|mailto:/i);
++    expect(privacy).toContain("M32 46c-1-8-4-15-9-21");
++  });
++
++  it("links to the privacy page from every page", () => {
++    expect(home).toContain('href="./privacy/"');
++    for (const html of instrumentPages) {
++      expect(html).toContain('href="../privacy/"');
++    }
++  });
++});
++
++describe("dial and resonance display switch", () => {
++  it("puts the switch on every tuner page", () => {
++    for (const html of instrumentPages) {
++      expect(html).toContain('id="display-toggle"');
++      expect(html).toContain('data-display="dial"');
++      expect(html).toContain('data-display="resonance"');
++    }
++  });
++
++  it("defaults to the dial and remembers only known modes", () => {
++    expect(DISPLAY_MODE_STORAGE_KEY).toBe("adfreetuner-display-mode");
++    expect(parseDisplayMode(null)).toBe("dial");
++    expect(parseDisplayMode("dial")).toBe("dial");
++    expect(parseDisplayMode("something")).toBe("dial");
++    expect(parseDisplayMode("resonance")).toBe("resonance");
++  });
++
++  it("settles the resonance bars as the pitch gets closer and turns green in tune", () => {
++    expect(resonanceSettled(null, false)).toBe(0);
++    expect(resonanceSettled(40, false)).toBeLessThan(resonanceSettled(15, false));
++    expect(resonanceSettled(2, true)).toBe(1);
++    expect(resonanceColour(null, false)).toBe("#b8c2bd");
++    expect(resonanceColour(-20, false)).toBe("#1d4ed8");
++    expect(resonanceColour(20, false)).toBe("#c2410c");
++    expect(resonanceColour(1, true)).toBe("#15803d");
++    for (let i = 0; i < 21; i++) {
++      const h = resonanceBarHeight(i, 21, 0, true, 1234);
++      expect(h).toBeGreaterThan(0);
++      expect(h).toBeLessThanOrEqual(1);
++    }
++    // In tune, the shape is steady over time.
++    expect(resonanceBarHeight(5, 21, 0, true, 0)).toBeCloseTo(resonanceBarHeight(5, 21, 0, true, 700), 6);
++  });
++});
+diff -ruN -x .git -x dist -x node_modules base/tests/footer.test.ts work/tests/footer.test.ts
+--- base/tests/footer.test.ts	2026-12-29 15:41:48.000000000 +0800
++++ work/tests/footer.test.ts	2026-12-29 22:24:46.335665408 +0800
+@@ -16,9 +16,9 @@
+     expect(home).toContain('<h1 class="brand brand-lockup">');
+     expect(home).toContain('<span class="brand-tuner">Guitar &amp; Ukulele Tuner</span>');
+     expect(home).toContain(`<p class="tagline">${TAGLINE}</p>`);
+-    expect(home).toContain("<title>Ad-Free Guitar &amp; Ukulele Tuner</title>");
+-    expect(home).toContain('property="og:title" content="Ad-Free Guitar &amp; Ukulele Tuner"');
+-    expect(home).toContain('name="twitter:title" content="Ad-Free Guitar &amp; Ukulele Tuner"');
++    expect(home).toContain("<title>Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner</title>");
++    expect(home).toContain('property="og:title" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner"');
++    expect(home).toContain('name="twitter:title" content="Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner"');
+     expect(home).not.toMatch(/specialty/i);
+     expect(home).not.toContain("section-title");
+     expect(home).not.toContain("instrument-section");
+@@ -107,7 +107,7 @@
+     expect(guitar).toContain('Guitar <span class="brand-tuner">Tuner</span>');
+     expect(guitar).not.toContain("Acoustic Guitar <span");
+     expect(guitar).toContain("Acoustic, classical, electric · E A D G B E");
+-    expect(guitar).toContain("acoustic, electric, and classical guitars");
++    expect(guitar).toContain("acoustic, classical and electric guitars");
+     expect(guitar).toContain('data-instrument="acoustic-guitar"');
+     expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
+     expect(guitar).toContain('href="../"');
+@@ -145,7 +145,7 @@
+   });
+ 
+   it("only links to pages that still exist", () => {
+-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/"]);
++    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/", "../privacy/"]);
+     for (const html of instrumentPages) {
+       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
+         expect(kept.has(match[1]!)).toBe(true);
+@@ -157,7 +157,7 @@
+   });
+ });
+ 
+-describe("homepage header: original tuning icon and distinct card icons", () => {
++describe("homepage header: olive branch logo and distinct card icons", () => {
+   const cardIcons = [...home.matchAll(/<span class="instrument-icon"[^>]*>([\s\S]*?)<\/span>/g)].map(
+     (match) => (match[1] ?? "").replace(/\s+/g, " ").trim(),
+   );
+@@ -167,13 +167,19 @@
+     expect(new Set(cardIcons).size).toBe(5);
+   });
+ 
+-  it("uses the original tuning gauge icon in the homepage header", () => {
++  it("uses the olive branch and tuner dial logo in the homepage header", () => {
+     const mark = home.match(/<span class="brand-mark"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? "";
+     expect(mark).toContain("<svg");
+-    expect(mark).toContain("M3 16.5a9 9 0 0 1 18 0");
+-    expect(mark).toContain("M12 16.5V6.5");
+-    expect(mark).toContain('<circle cx="12" cy="16.5" r="2" fill="currentColor"/>');
+-    expect(mark).not.toContain("M9.6 1.4h4.8v4.2h-4.8z");
++    expect(mark).toContain('<path d="M9 46a23 23 0 0 1 46 0"');
++    expect(mark).toContain("M32 46c-1-8-4-15-9-21");
++    expect(mark).not.toContain("M3 16.5a9 9 0 0 1 18 0");
++  });
++
++  it("uses the same olive logo in every instrument page header", () => {
++    for (const html of instrumentPages) {
++      expect(html).toContain('<h1 class="brand brand-lockup">');
++      expect(html).toContain("M32 46c-1-8-4-15-9-21");
++    }
+   });
+ });
+ 
+@@ -210,7 +216,8 @@
+       expect(css.toLowerCase()).not.toContain(gold);
+     }
+     expect(read("src/ui/headstock.ts").toLowerCase()).not.toContain("#e4b15a");
+-    expect(read("public/favicon.svg")).toContain("#047857");
++    expect(read("public/favicon.svg")).toContain("#065f46");
++    expect(read("public/favicon.svg")).toContain("M32 46c-1-8-4-15-9-21");
+   });
+ 
+   it("keeps in tune distinct from a selected string", () => {
+diff -ruN -x .git -x dist -x node_modules base/tests/seo.test.ts work/tests/seo.test.ts
+--- base/tests/seo.test.ts	2026-12-29 15:09:49.000000000 +0800
++++ work/tests/seo.test.ts	2026-12-29 22:15:50.686455344 +0800
+@@ -16,31 +16,31 @@
+   shouldNoIndexPreview,
+ } from "../vite.config";
+ 
+-const HOME_TITLE = "Ad-Free Guitar &amp; Ukulele Tuner";
++const HOME_TITLE = "Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner";
+ const HOME_DESCRIPTION =
+-  "Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele (guilele, guitarlele, 6-string ukulele), and chromatic. Zero ads, no sign-ups, just tune.";
++  "Free online guitar and ukulele tuner with zero ads and no sign-ups. Tune guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele and any instrument with the chromatic tuner.";
+ const UKULELE_DESCRIPTION =
+-  "Ukulele tuner for standard re-entrant GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it.";
++  "Free online ukulele tuner for standard GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it.";
+ const BARITONE_UKULELE_DESCRIPTION =
+-  "Baritone ukulele tuner for standard linear DGBE tuning, the same notes as the top four guitar strings. No ads forever. Select a string, then pluck it.";
++  "Free online baritone ukulele tuner for standard DGBE tuning, the same notes as the top four guitar strings. No ads, no sign-ups. Select a string, then pluck it.";
+ const GUITALELE_DESCRIPTION =
+-  "Guitalele tuner for standard ADGCEA tuning. Also called guilele, guitarlele, or 6-string ukulele. No ads forever. Select a string, then pluck it.";
++  "Free online guitalele tuner for standard A D G C E A tuning. Also called Guilele, Guitarlele or 6-String Ukulele. No ads, no sign-ups. Select a string, then pluck it.";
+ const GUITAR_DESCRIPTION =
+-  "Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar.";
++  "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it.";
+ const CHROMATIC_DESCRIPTION =
+-  "Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note.";
++  "Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note.";
+ 
+ const PAGES = [
+   { html: home, title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://adfreetuner.com/", name: "Ad-Free Guitar & Ukulele Tuner" },
+-  { html: guitar, title: "Guitar Tuner — Standard Tuning, No Ads Forever", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/acousticguitar/", name: "Guitar Tuner" },
+-  { html: ukulele, title: "Ukulele Tuner — Standard GCEA Tuning, No Ads, No Sign-Ups", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
+-  { html: baritone, title: "Baritone Ukulele Tuner — DGBE Tuning, No Ads Forever", description: BARITONE_UKULELE_DESCRIPTION, url: "https://adfreetuner.com/baritoneukulele/", name: "Baritone Ukulele Tuner" },
+-  { html: guitalele, title: "Guitalele Tuner (Guilele, Guitarlele, 6-String Ukulele) — No Ads Forever", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
+-  { html: chromatic, title: "Chromatic Tuner — No Ads Forever", description: CHROMATIC_DESCRIPTION, url: "https://adfreetuner.com/chromatic/", name: "Chromatic Tuner" },
++  { html: guitar, title: "Free Online Guitar Tuner – No Ads | Ad-Free Tuner", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/acousticguitar/", name: "Guitar Tuner" },
++  { html: ukulele, title: "Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
++  { html: baritone, title: "Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner", description: BARITONE_UKULELE_DESCRIPTION, url: "https://adfreetuner.com/baritoneukulele/", name: "Baritone Ukulele Tuner" },
++  { html: guitalele, title: "Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
++  { html: chromatic, title: "Free Chromatic Tuner Online – No Ads | Ad-Free Tuner", description: CHROMATIC_DESCRIPTION, url: "https://adfreetuner.com/chromatic/", name: "Chromatic Tuner" },
+ ] as const;
+ 
+ describe("SEO files and share metadata", () => {
+-  it("publishes robots.txt and a production sitemap for the six kept pages", () => {
++  it("publishes robots.txt and a production sitemap for the kept pages and privacy", () => {
+     expect(robots).toContain("User-agent: *");
+     expect(robots).toContain("Allow: /");
+     expect(robots).toContain("Disallow: /dev/");
+@@ -50,7 +50,9 @@
+       expect(sitemap).toContain(`<loc>${page.url}</loc>`);
+     }
+     expect(sitemap).not.toContain("/dev/");
+-    expect(sitemap.match(/<loc>/g)?.length).toBe(6);
++    expect(sitemap).toContain("<loc>https://adfreetuner.com/privacy/</loc>");
++    expect(sitemap.match(/<loc>/g)?.length).toBe(7);
++    expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(7);
+     for (const removed of ["kalimba", "lyreharp", "guzheng"]) {
+       expect(sitemap).not.toContain(removed);
+     }
+@@ -75,6 +77,7 @@
+       expect(page.html).toContain(`"url": "${page.url}"`);
+       expect(page.html).toContain(`"description": "${page.description}"`);
+       expect(page.html).not.toMatch(/free forever/i);
++      expect(page.html).not.toMatch(/no ads forever/i);
+       expect(page.html).not.toMatch(/specialty/i);
+       expect(page.html).toContain('apple-mobile-web-app-title" content="Ad-Free Tuner"');
+       expect(page.html).toContain('<script type="application/ld+json">');
+diff -ruN -x .git -x dist -x node_modules base/tests/specialty.test.ts work/tests/specialty.test.ts
+--- base/tests/specialty.test.ts	2026-12-29 15:09:49.000000000 +0800
++++ work/tests/specialty.test.ts	2026-12-29 22:19:58.111018468 +0800
+@@ -75,9 +75,12 @@
+     expect(ogScript).toContain('"Zero Ads · No Sign-Ups · Just Tune"');
+     expect(ogScript).not.toContain("Specialty");
+     expect(ogScript).not.toContain("Niche");
++    const ogHtml = readFileSync(new URL("../scripts/og-image.html", import.meta.url), "utf8");
+     for (const label of ["Guitar", "Ukulele", "Baritone Ukulele", "Guitalele", "Chromatic"]) {
+-      expect(ogScript).toContain(`"${label}",`);
++      expect(ogHtml).toContain(`<b>${label}</b>`);
+     }
++    expect(ogHtml).toContain("Guitar &amp; Ukulele Tuner");
++    expect(ogHtml).toContain("Zero Ads · No Sign-Ups · Just Tune");
+   });
+ 
+   it("makes every homepage card the same height with equal grid rows and no Essentials toggle", () => {
+diff -ruN -x .git -x dist -x node_modules base/ukulele/index.html work/ukulele/index.html
+--- base/ukulele/index.html	2026-12-29 15:23:43.000000000 +0800
++++ work/ukulele/index.html	2026-12-29 22:24:46.335665408 +0800
+@@ -14,24 +14,24 @@
+     <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+     <meta
+       name="description"
+-      content="Ukulele tuner for standard re-entrant GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
++      content="Free online ukulele tuner for standard GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
+     />
+-    <meta property="og:title" content="Ukulele Tuner — Standard GCEA Tuning, No Ads, No Sign-Ups" />
++    <meta property="og:title" content="Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner" />
+     <meta
+       property="og:description"
+-      content="Ukulele tuner for standard re-entrant GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
++      content="Free online ukulele tuner for standard GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
+     />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://adfreetuner.com/ukulele/" />
+     <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Ukulele Tuner — No ads, no sign-ups" />
++    <meta property="og:image:alt" content="Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Ukulele Tuner — Standard GCEA Tuning, No Ads, No Sign-Ups" />
++    <meta name="twitter:title" content="Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner" />
+     <meta
+       name="twitter:description"
+-      content="Ukulele tuner for standard re-entrant GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
++      content="Free online ukulele tuner for standard GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
+     />
+     <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+     <script type="application/ld+json">
+@@ -48,20 +48,60 @@
+           "price": "0",
+           "priceCurrency": "USD"
+         },
+-        "description": "Ukulele tuner for standard re-entrant GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
++        "description": "Free online ukulele tuner for standard GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it."
++      }
++    </script>
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "What is standard ukulele tuning?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Standard ukulele tuning is G-C-E-A, usually with a high, re-entrant G as the 4th string."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Can I use this tuner for a baritone ukulele?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "A baritone ukulele is tuned lower, to D3, G3, B3, E4, so use the baritone ukulele tuner for that instrument."
++            }
++          }
++        ]
+       }
+     </script>
+     <link rel="canonical" href="https://adfreetuner.com/ukulele/" />
+     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Ukulele Tuner — Standard GCEA Tuning, No Ads, No Sign-Ups</title>
++    <title>Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner</title>
+   </head>
+   <body data-instrument="ukulele">
+     <div id="app">
+       <header class="top">
+         <a class="back-link" href="../">← All instruments</a>
+-        <h1 class="brand">Ukulele <span class="brand-tuner">Tuner</span></h1>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Ukulele <span class="brand-tuner">Tuner</span></h1>
+         <p class="instrument-aliases">Standard · G C E A · high G</p>
+         <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+       </header>
+@@ -93,6 +133,14 @@
+       </div>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
++        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
++        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
++        </button>
++        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
++        </button>
++      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+@@ -134,6 +182,7 @@
+             Enjoy using the tuner?
+             <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+           </p>
++            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+         </footer>
+       </section>
+     </div>
+diff -ruN -x .git -x dist -x node_modules base/vite.config.ts work/vite.config.ts
+--- base/vite.config.ts	2026-12-29 15:23:43.000000000 +0800
++++ work/vite.config.ts	2026-12-29 22:15:34.398417442 +0800
+@@ -128,6 +128,7 @@
+         guitalele: "guitalele/index.html",
+         acousticguitar: "acousticguitar/index.html",
+         chromatic: "chromatic/index.html",
++        privacy: "privacy/index.html",
+       },
+     },
+   },

@@ -75,9 +75,12 @@ describe("homepage title and equal-height cards", () => {
     expect(ogScript).toContain('"Zero Ads · No Sign-Ups · Just Tune"');
     expect(ogScript).not.toContain("Specialty");
     expect(ogScript).not.toContain("Niche");
+    const ogHtml = readFileSync(new URL("../scripts/og-image.html", import.meta.url), "utf8");
     for (const label of ["Guitar", "Ukulele", "Baritone Ukulele", "Guitalele", "Chromatic"]) {
-      expect(ogScript).toContain(`"${label}",`);
+      expect(ogHtml).toContain(`<b>${label}</b>`);
     }
+    expect(ogHtml).toContain("Guitar &amp; Ukulele Tuner");
+    expect(ogHtml).toContain("Zero Ads · No Sign-Ups · Just Tune");
   });
 
   it("makes every homepage card the same height with equal grid rows and no Essentials toggle", () => {

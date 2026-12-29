@@ -16,31 +16,31 @@ import {
   shouldNoIndexPreview,
 } from "../vite.config";
 
-const HOME_TITLE = "Ad-Free Guitar &amp; Ukulele Tuner";
+const HOME_TITLE = "Free Online Guitar &amp; Ukulele Tuner – No Ads | Ad-Free Tuner";
 const HOME_DESCRIPTION =
-  "Ad-free tuners for guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele (guilele, guitarlele, 6-string ukulele), and chromatic. Zero ads, no sign-ups, just tune.";
+  "Free online guitar and ukulele tuner with zero ads and no sign-ups. Tune guitar (acoustic, classical, electric), ukulele, baritone ukulele, guitalele and any instrument with the chromatic tuner.";
 const UKULELE_DESCRIPTION =
-  "Ukulele tuner for standard re-entrant GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it.";
+  "Free online ukulele tuner for standard GCEA tuning with a high G string, for soprano, concert and tenor ukuleles. No ads, no sign-ups. Select a string, then pluck it.";
 const BARITONE_UKULELE_DESCRIPTION =
-  "Baritone ukulele tuner for standard linear DGBE tuning, the same notes as the top four guitar strings. No ads forever. Select a string, then pluck it.";
+  "Free online baritone ukulele tuner for standard DGBE tuning, the same notes as the top four guitar strings. No ads, no sign-ups. Select a string, then pluck it.";
 const GUITALELE_DESCRIPTION =
-  "Guitalele tuner for standard ADGCEA tuning. Also called guilele, guitarlele, or 6-string ukulele. No ads forever. Select a string, then pluck it.";
+  "Free online guitalele tuner for standard A D G C E A tuning. Also called Guilele, Guitarlele or 6-String Ukulele. No ads, no sign-ups. Select a string, then pluck it.";
 const GUITAR_DESCRIPTION =
-  "Guitar tuner for standard EADGBE tuning on acoustic, electric, and classical guitars. No ads forever, no app needed. Select a string, then pluck it on your guitar.";
+  "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it.";
 const CHROMATIC_DESCRIPTION =
-  "Chromatic tuner for any instrument, winds, brass, and voice. No ads forever, no app needed. Tap Start, then play or sing any note.";
+  "Free chromatic tuner online for any instrument, including winds, brass and voice. No ads, no sign-ups, no app needed. Tap Start, then play or sing any note.";
 
 const PAGES = [
   { html: home, title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://adfreetuner.com/", name: "Ad-Free Guitar & Ukulele Tuner" },
-  { html: guitar, title: "Guitar Tuner — Standard Tuning, No Ads Forever", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/acousticguitar/", name: "Guitar Tuner" },
-  { html: ukulele, title: "Ukulele Tuner — Standard GCEA Tuning, No Ads, No Sign-Ups", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
-  { html: baritone, title: "Baritone Ukulele Tuner — DGBE Tuning, No Ads Forever", description: BARITONE_UKULELE_DESCRIPTION, url: "https://adfreetuner.com/baritoneukulele/", name: "Baritone Ukulele Tuner" },
-  { html: guitalele, title: "Guitalele Tuner (Guilele, Guitarlele, 6-String Ukulele) — No Ads Forever", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
-  { html: chromatic, title: "Chromatic Tuner — No Ads Forever", description: CHROMATIC_DESCRIPTION, url: "https://adfreetuner.com/chromatic/", name: "Chromatic Tuner" },
+  { html: guitar, title: "Free Online Guitar Tuner – No Ads | Ad-Free Tuner", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/acousticguitar/", name: "Guitar Tuner" },
+  { html: ukulele, title: "Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
+  { html: baritone, title: "Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner", description: BARITONE_UKULELE_DESCRIPTION, url: "https://adfreetuner.com/baritoneukulele/", name: "Baritone Ukulele Tuner" },
+  { html: guitalele, title: "Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
+  { html: chromatic, title: "Free Chromatic Tuner Online – No Ads | Ad-Free Tuner", description: CHROMATIC_DESCRIPTION, url: "https://adfreetuner.com/chromatic/", name: "Chromatic Tuner" },
 ] as const;
 
 describe("SEO files and share metadata", () => {
-  it("publishes robots.txt and a production sitemap for the six kept pages", () => {
+  it("publishes robots.txt and a production sitemap for the kept pages and privacy", () => {
     expect(robots).toContain("User-agent: *");
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Disallow: /dev/");
@@ -50,7 +50,9 @@ describe("SEO files and share metadata", () => {
       expect(sitemap).toContain(`<loc>${page.url}</loc>`);
     }
     expect(sitemap).not.toContain("/dev/");
-    expect(sitemap.match(/<loc>/g)?.length).toBe(6);
+    expect(sitemap).toContain("<loc>https://adfreetuner.com/privacy/</loc>");
+    expect(sitemap.match(/<loc>/g)?.length).toBe(7);
+    expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(7);
     for (const removed of ["kalimba", "lyreharp", "guzheng"]) {
       expect(sitemap).not.toContain(removed);
     }
@@ -75,6 +77,7 @@ describe("SEO files and share metadata", () => {
       expect(page.html).toContain(`"url": "${page.url}"`);
       expect(page.html).toContain(`"description": "${page.description}"`);
       expect(page.html).not.toMatch(/free forever/i);
+      expect(page.html).not.toMatch(/no ads forever/i);
       expect(page.html).not.toMatch(/specialty/i);
       expect(page.html).toContain('apple-mobile-web-app-title" content="Ad-Free Tuner"');
       expect(page.html).toContain('<script type="application/ld+json">');

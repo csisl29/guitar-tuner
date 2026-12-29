@@ -3,6 +3,8 @@ import { TunerEngine, type TunerReading } from "./audio/engine";
 import { ScreenWakeLock } from "./audio/wakelock";
 import { instrumentFromId } from "./instruments";
 import { drawGauge } from "./ui/gauge";
+import { drawResonance } from "./ui/resonance";
+import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
 import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
@@ -93,8 +95,20 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("resize", () => {
-  drawGauge(gauge, displayCents, inTuneLatched);
+  drawDisplay(performance.now());
 });
+
+setupDisplayToggle(() => {
+  drawDisplay(performance.now());
+});
+
+function drawDisplay(timeMs: number): void {
+  if (getDisplayMode() === "resonance") {
+    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
+  } else {
+    drawGauge(gauge, needleCents, inTuneLatched);
+  }
+}
 
 registerAppWorker();
 
@@ -107,7 +121,7 @@ if (instrument.id === "acoustic-guitar") {
 
 engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);
-drawGauge(gauge, null, false);
+drawDisplay(performance.now());
 renderIdle();
 animateNeedle();
 
@@ -311,7 +325,7 @@ function renderIdle(): void {
   meterPrompt.hidden = false;
   setTuneVisuals("idle");
   updateStringButtons(false);
-  drawGauge(gauge, null, false);
+  drawDisplay(performance.now());
 }
 
 function setTuneVisuals(status: TuneStatus): void {
@@ -364,7 +378,7 @@ function animateNeedle(): void {
     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
     needleCents += delta * alpha;
   }
-  drawGauge(gauge, needleCents, inTuneLatched);
+  drawDisplay(performance.now());
   requestAnimationFrame(animateNeedle);
 }
 

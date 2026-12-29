@@ -3,6 +3,8 @@ import { TunerEngine, type TunerReading } from "./audio/engine";
 import { ScreenWakeLock } from "./audio/wakelock";
 import { INSTRUMENTS } from "./instruments";
 import { drawGauge } from "./ui/gauge";
+import { drawResonance } from "./ui/resonance";
+import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
 import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
@@ -62,15 +64,27 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("resize", () => {
-  drawGauge(gauge, displayCents, inTuneLatched);
+  drawDisplay(performance.now());
 });
+
+setupDisplayToggle(() => {
+  drawDisplay(performance.now());
+});
+
+function drawDisplay(timeMs: number): void {
+  if (getDisplayMode() === "resonance") {
+    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
+  } else {
+    drawGauge(gauge, needleCents, inTuneLatched);
+  }
+}
 
 registerAppWorker();
 
 engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);
 engine.setLockedIndex(0);
-drawGauge(gauge, null, false);
+drawDisplay(performance.now());
 renderIdle();
 animateNeedle();
 
@@ -236,7 +250,7 @@ function renderIdle(): void {
   noteBlock.classList.remove("is-held");
   meterPrompt.hidden = false;
   setTuneVisuals("idle");
-  drawGauge(gauge, null, false);
+  drawDisplay(performance.now());
 }
 
 function showListeningIdle(): void {
@@ -276,7 +290,7 @@ function animateNeedle(): void {
     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
     needleCents += delta * alpha;
   }
-  drawGauge(gauge, needleCents, inTuneLatched);
+  drawDisplay(performance.now());
   requestAnimationFrame(animateNeedle);
 }
 

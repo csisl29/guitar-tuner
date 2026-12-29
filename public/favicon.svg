@@ -1,25 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="18%" r="80%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#e8f3ee"/>
-    </radialGradient>
-    <radialGradient id="glow" cx="50%" cy="62%" r="45%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#10a06f"/>
-      <stop offset="100%" stop-color="#047857"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
-  <rect class="edge" x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#047857" stroke-opacity="0.22" stroke-width="1.5"/>
-  <g fill="none" stroke="url(#green)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M26.6 6.5h10.8v9.2H26.6z"/>
-    <path d="M29.2 15.7v9.4M34.8 15.7v9.4" stroke-width="2.6"/>
-    <path d="M27 25.6c-5 .5-8.2 3.8-8.2 7.8 0 2.4 1.2 4.2 2.8 5.5-1.9 1.7-3.2 4.1-3.2 6.9 0 6 5.6 10.2 13.6 10.2s13.6-4.2 13.6-10.2c0-2.8-1.3-5.2-3.2-6.9 1.6-1.3 2.8-3.1 2.8-5.5 0-4-3.2-7.3-8.2-7.8"/>
-    <circle cx="32" cy="40.2" r="3.3"/>
+  <!-- Olive branch as the needle of a tuner dial. App icons are rendered from this file. -->
+  <rect width="64" height="64" rx="14" fill="#065f46"/>
+  <g color="#d1fae5" fill="none">
+    <g transform="translate(32 32) scale(1.04) translate(-32 -34.25)">
+      <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
+        <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
+        <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
+        <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
+      </g>
+      <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
+      <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
+      <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
   </g>
 </svg>
