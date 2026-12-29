@@ -69,7 +69,7 @@ describe("guitalele tuning", () => {
     }
     expect(guitalele).toContain('<section class="tuning-guide"');
     expect(guitalele).not.toContain("Use it like an app");
-    expect(guitalele).toContain("<h3>Support Ad-Free Tuner</h3>");
+    expect(guitalele).toContain("<p class=\"home-links\">");
     expect(guitalele).not.toContain("Getting the best results");
     expect(guitalele).not.toContain("Works best on phones and tablets");
     expect(guitalele).not.toContain("footnote-list");

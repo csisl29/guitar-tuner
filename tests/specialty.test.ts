@@ -52,7 +52,7 @@ describe("baritone ukulele tuning", () => {
     expect(baritone).toContain('class="picker picker-baritone-ukulele"');
     expect(baritone).toContain("Why does a standard G C E A ukulele tuner not work for a baritone ukulele?");
     expect(baritone).not.toContain("Use it like an app");
-    expect(baritone).toContain("<h3>Support Ad-Free Tuner</h3>");
+    expect(baritone).toContain("<p class=\"home-links\">");
     expect(baritone).not.toContain("Getting the best results");
     expect(baritone).not.toContain("footnote-list");
     expect(baritone.toLowerCase()).not.toContain("acoustic guitar");

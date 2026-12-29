@@ -1,1413 +1,1193 @@
-diff -ruN -x node_modules -x dist -x .git base6/acousticguitar/index.html work/acousticguitar/index.html
---- base6/acousticguitar/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ work/acousticguitar/index.html	2026-12-29 22:44:58.456561227 +0800
-@@ -176,7 +176,7 @@
-           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
-         </button>
-         <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-         </button>
-       </div>
-         <div class="note-row">
-diff -ruN -x node_modules -x dist -x .git base6/baritoneukulele/index.html work/baritoneukulele/index.html
---- base6/baritoneukulele/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ work/baritoneukulele/index.html	2026-12-29 22:44:58.456561227 +0800
-@@ -138,7 +138,7 @@
-           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
-         </button>
-         <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-         </button>
-       </div>
-         <div class="note-row">
-diff -ruN -x node_modules -x dist -x .git base6/chromatic/index.html work/chromatic/index.html
---- base6/chromatic/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ work/chromatic/index.html	2026-12-29 22:44:58.456561227 +0800
-@@ -109,7 +109,7 @@
-           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
-         </button>
-         <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-         </button>
-       </div>
-         <div class="note-row">
-diff -ruN -x node_modules -x dist -x .git base6/guitalele/index.html work/guitalele/index.html
---- base6/guitalele/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ work/guitalele/index.html	2026-12-29 22:44:58.456561227 +0800
-@@ -154,7 +154,7 @@
-           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
-         </button>
-         <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-         </button>
-       </div>
-         <div class="note-row">
-diff -ruN -x node_modules -x dist -x .git base6/index.html work/index.html
---- base6/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ work/index.html	2026-12-29 22:44:58.456561227 +0800
-@@ -169,6 +169,7 @@
-             </span>
-             <span class="instrument-copy">
-               <span class="instrument-name">Chromatic</span>
-+              <span class="instrument-aliases">Any note · Dial or resonance view</span>
-             </span>
-           </a>
-       </nav>
-diff -ruN -x node_modules -x dist -x .git base6/src/audio/engine.ts work/src/audio/engine.ts
---- base6/src/audio/engine.ts	2026-12-29 15:09:49.732843331 +0800
-+++ work/src/audio/engine.ts	2026-12-29 22:44:03.136523579 +0800
-@@ -134,6 +134,19 @@
-     this.onset.reset();
-   }
+diff -ruN -x node_modules -x dist -x .git update7/README.md update8/README.md
+--- update7/README.md	2026-12-29 15:09:49.728843292 +0800
++++ update8/README.md	2026-12-30 07:24:15.193816617 +0800
+@@ -34,3 +34,5 @@
+ The production site is [https://adfreetuner.com/](https://adfreetuner.com/). The `dev` branch preview is [https://adfreetuner.com/dev/](https://adfreetuner.com/dev/). Vite `base` reads `VITE_BASE_PATH` (default `/`) so assets, the PWA manifest, and the service worker stay under the matching path. Each scope uses its own service-worker cache.
  
-+  /**
-+   * Read-only tap for the resonance (spectrum) view: the existing audio
-+   * context and microphone source node, or null while the mic is off.
-+   * The caller may connect its own analyser to the source; the pitch
-+   * detection chain is not changed.
-+   */
-+  getSpectrumTap(): { context: AudioContext; source: AudioNode } | null {
-+    if (!this.running || !this.audioContext || !this.source) {
-+      return null;
-+    }
-+    return { context: this.audioContext, source: this.source };
-+  }
+ Pushes to `main` or `dev` run `.github/workflows/deploy-pages.yml`, which builds `main` at `/` and `dev` at `/dev/`, writes `adfreetuner.com` into the Pages `CNAME` file, then deploys the combined site. In the repository settings, set **Pages** to **GitHub Actions** and set the custom domain to `adfreetuner.com`. Point the apex domain at GitHub Pages with the registrar DNS records GitHub documents for custom domains. GitHub Pages for a private repository requires GitHub Pro, Team, or Enterprise; a public repository can use Pages on GitHub Free.
 +
-   get activeDeviceId(): string | undefined {
-     return this.deviceId;
-   }
-diff -ruN -x node_modules -x dist -x .git base6/src/chromatic.ts work/src/chromatic.ts
---- base6/src/chromatic.ts	2026-12-29 22:14:05.558206535 +0800
-+++ work/src/chromatic.ts	2026-12-29 22:44:49.516554714 +0800
-@@ -3,8 +3,8 @@
- import { ScreenWakeLock } from "./audio/wakelock";
- import { INSTRUMENTS } from "./instruments";
- import { drawGauge } from "./ui/gauge";
--import { drawResonance } from "./ui/resonance";
--import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
-+import { SpectrumView } from "./ui/spectrum";
-+import { getDisplayMode, setupDisplayToggle } from "./ui/display-mode";
- import { TuneSession } from "./ui/session";
- import { createWindowsTip } from "./ui/windows-tip";
- import { registerAppWorker } from "./pwa";
-@@ -33,6 +33,26 @@
- let lastTuneStatus: TuneStatus = "idle";
- let starting = false;
- let heldInTune = false;
-+let displayFrequency: number | null = null;
-+let displayTargetHz: number | null = null;
++The guitar tuner is at [https://adfreetuner.com/guitar/](https://adfreetuner.com/guitar/). Keep `acousticguitar/index.html` in place: it redirects the old `/acousticguitar/` address to the new one, preserving query strings and fragments. It loads neither the app nor analytics.
+diff -ruN -x node_modules -x dist -x .git update7/acousticguitar/index.html update8/acousticguitar/index.html
+--- update7/acousticguitar/index.html	2026-12-29 22:44:58.456561227 +0800
++++ update8/acousticguitar/index.html	2026-12-30 07:24:25.145555885 +0800
+@@ -2,247 +2,16 @@
+ <html lang="en">
+   <head>
+     <meta charset="UTF-8" />
+-    <meta
+-      name="viewport"
+-      content="width=device-width, initial-scale=1, viewport-fit=cover"
+-    />
+-    <meta name="theme-color" content="#f4f6f5" />
+-    <meta name="color-scheme" content="light" />
+-    <meta name="mobile-web-app-capable" content="yes" />
+-    <meta name="apple-mobile-web-app-capable" content="yes" />
+-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+-    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
+-    <meta
+-      name="description"
+-      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+-    />
+-    <meta property="og:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
+-    <meta
+-      property="og:description"
+-      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+-    />
+-    <meta property="og:type" content="website" />
+-    <meta property="og:url" content="https://adfreetuner.com/acousticguitar/" />
+-    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
+-    <meta property="og:image:width" content="1200" />
+-    <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
+-    <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
+-    <meta
+-      name="twitter:description"
+-      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+-    />
+-    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
+-    <script type="application/ld+json">
+-      {
+-        "@context": "https://schema.org",
+-        "@type": "WebApplication",
+-        "name": "Guitar Tuner",
+-        "url": "https://adfreetuner.com/acousticguitar/",
+-        "applicationCategory": "MusicApplication",
+-        "operatingSystem": "Any",
+-        "isAccessibleForFree": true,
+-        "offers": {
+-          "@type": "Offer",
+-          "price": "0",
+-          "priceCurrency": "USD"
+-        },
+-        "description": "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
+-      }
++    <meta name="viewport" content="width=device-width, initial-scale=1" />
++    <title>Guitar Tuner has moved | Ad-Free Tuner</title>
++    <link rel="canonical" href="https://adfreetuner.com/guitar/" />
++    <meta name="robots" content="noindex" />
++    <script>
++      location.replace("%BASE_URL%guitar/" + location.search + location.hash);
+     </script>
+-    <script type="application/ld+json">
+-      {
+-        "@context": "https://schema.org",
+-        "@type": "FAQPage",
+-        "mainEntity": [
+-          {
+-            "@type": "Question",
+-            "name": "Is this guitar tuner free?",
+-            "acceptedAnswer": {
+-              "@type": "Answer",
+-              "text": "Yes. It's completely free, with no ads, ever."
+-            }
+-          },
+-          {
+-            "@type": "Question",
+-            "name": "Do I need an account or an app?",
+-            "acceptedAnswer": {
+-              "@type": "Answer",
+-              "text": "No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning."
+-            }
+-          },
+-          {
+-            "@type": "Question",
+-            "name": "Does it work offline?",
+-            "acceptedAnswer": {
+-              "@type": "Answer",
+-              "text": "Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush."
+-            }
+-          },
+-          {
+-            "@type": "Question",
+-            "name": "Why is tuning less accurate on my computer?",
+-            "acceptedAnswer": {
+-              "@type": "Answer",
+-              "text": "Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help."
+-            }
+-          },
+-          {
+-            "@type": "Question",
+-            "name": "What is standard guitar tuning?",
+-            "acceptedAnswer": {
+-              "@type": "Answer",
+-              "text": "Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string."
+-            }
+-          }
+-        ]
+-      }
+-    </script>
+-    <link rel="canonical" href="https://adfreetuner.com/acousticguitar/" />
+-    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+-    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+-    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+-    <title>Free Online Guitar Tuner – No Ads | Ad-Free Tuner</title>
++    <meta http-equiv="refresh" content="0; url=%BASE_URL%guitar/" />
+   </head>
+-  <body data-instrument="acoustic-guitar">
+-    <div id="app">
+-      <header class="top">
+-        <a class="back-link" href="../">← All instruments</a>
+-        <h1 class="brand brand-lockup">
+-          <span class="brand-mark" aria-hidden="true">
+-            <svg viewBox="6 17.5 52 33.5" fill="none">
+-              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+-              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+-              <g fill="currentColor">
+-                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
+-                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
+-                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
+-                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
+-              </g>
+-              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
+-              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
+-              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+-            </svg>
+-          </span>
+-          Guitar <span class="brand-tuner">Tuner</span></h1>
+-        <p class="instrument-aliases">Acoustic, classical, electric · E A D G B E</p>
+-        <div class="head-meta">
+-          <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
+-          <div class="hs-style" id="headstock-style" role="group" aria-label="Headstock picture">
+-            <button class="hs-style-btn" type="button" data-headstock="acoustic" aria-pressed="true">Acoustic</button>
+-            <button class="hs-style-btn" type="button" data-headstock="electric" aria-pressed="false">Electric</button>
+-          </div>
+-        </div>
+-      </header>
+-
+-      <div class="picker" aria-label="Guitar strings">
+-        <div class="peg-col peg-col-left">
+-          <button class="string-btn" data-index="2" type="button">
+-            <span class="string-casual">4 · D</span>
+-            <span class="string-check" aria-hidden="true">✓</span>
+-          </button>
+-          <button class="string-btn" data-index="1" type="button">
+-            <span class="string-casual">5 · A</span>
+-            <span class="string-check" aria-hidden="true">✓</span>
+-          </button>
+-          <button class="string-btn" data-index="0" type="button">
+-            <span class="string-casual">6 · Thick E</span>
+-            <span class="string-check" aria-hidden="true">✓</span>
+-          </button>
+-        </div>
+-
+-        <div id="headstock" class="headstock"></div>
+-
+-        <div class="peg-col peg-col-right">
+-          <button class="string-btn" data-index="3" type="button">
+-            <span class="string-casual">3 · G</span>
+-            <span class="string-check" aria-hidden="true">✓</span>
+-          </button>
+-          <button class="string-btn" data-index="4" type="button">
+-            <span class="string-casual">2 · B</span>
+-            <span class="string-check" aria-hidden="true">✓</span>
+-          </button>
+-          <button class="string-btn" data-index="5" type="button">
+-            <span class="string-casual">1 · Thin e</span>
+-            <span class="string-check" aria-hidden="true">✓</span>
+-          </button>
+-        </div>
+-      </div>
+-
+-      <div class="note-block" id="note-block" aria-live="polite">
+-        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
+-        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+-        </button>
+-        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+-        </button>
+-      </div>
+-        <div class="note-row">
+-          <span id="note-name" class="note-name idle">—</span>
+-        </div>
+-        <p id="string-label" class="string-label"></p>
+-      </div>
+-
+-      <div class="meter-wrap">
+-        <p id="meter-prompt" class="meter-prompt">Select a string above, then pluck it on your guitar</p>
+-        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
+-        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
+-      </div>
+-
+-      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
+-      <label id="mic-picker" class="mic-picker" hidden>
+-        <span>Mic</span>
+-        <select id="mic-select" aria-label="Microphone"></select>
+-      </label>
+-      <p id="error" class="error" hidden></p>
+-
+-      <footer class="footer footer-guide">
+-        <section class="footer-section" aria-labelledby="guitar-tips-heading">
+-          <h2 id="guitar-tips-heading">Quick tuning tips</h2>
+-          <ul class="tip-list">
+-            <li><strong>Find a quiet spot.</strong> Background noise can confuse the microphone.</li>
+-            <li><strong>Tune one string at a time.</strong> Tap a string on the headstock, then pluck just that string.</li>
+-            <li><strong>Tune up to the note.</strong> If a string is flat, tighten it slowly until it reads in tune. Strings hold their tuning better this way.</li>
+-            <li><strong>Pluck gently</strong> and let the note ring for a second or two.</li>
+-          </ul>
+-        </section>
+-
+-        <section class="footer-section" aria-labelledby="guitar-tuning-heading">
+-          <h2 id="guitar-tuning-heading">Standard guitar tuning</h2>
+-          <ol class="tuning-notes" aria-label="Standard tuning from the thickest string to the thinnest">
+-            <li><span class="tuning-note">E</span><span class="tuning-string">6 · Thick</span></li>
+-            <li><span class="tuning-note">A</span><span class="tuning-string">5</span></li>
+-            <li><span class="tuning-note">D</span><span class="tuning-string">4</span></li>
+-            <li><span class="tuning-note">G</span><span class="tuning-string">3</span></li>
+-            <li><span class="tuning-note">B</span><span class="tuning-string">2</span></li>
+-            <li><span class="tuning-note">E</span><span class="tuning-string">1 · Thin</span></li>
+-          </ol>
+-          <p>An easy way to remember it: <strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie.</p>
+-        </section>
+-
+-        <section class="footer-section footer-faq" aria-labelledby="guitar-faq-heading">
+-          <h2 id="guitar-faq-heading">Guitar tuner questions</h2>
+-          <h3>Is this guitar tuner free?</h3>
+-          <p>Yes. It's completely free, with no ads, ever.</p>
+-          <h3>Do I need an account or an app?</h3>
+-          <p>No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning.</p>
+-          <h3>Does it work offline?</h3>
+-          <p>Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush.</p>
+-          <h3>Why is tuning less accurate on my computer?</h3>
+-          <p>Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help.</p>
+-          <h3>What is standard guitar tuning?</h3>
+-          <p>Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string.</p>
+-        </section>
+-
+-        <p class="donate-note">
+-          Enjoy using the tuner?
+-          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+-        </p>
+-          <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+-      </footer>
+-    </div>
+-    <script type="module" src="/src/main.ts"></script>
++  <body>
++    <p>The guitar tuner has moved. <a href="%BASE_URL%guitar/">Open the guitar tuner</a>.</p>
+   </body>
+ </html>
+diff -ruN -x node_modules -x dist -x .git update7/baritoneukulele/index.html update8/baritoneukulele/index.html
+--- update7/baritoneukulele/index.html	2026-12-29 22:44:58.456561227 +0800
++++ update8/baritoneukulele/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -174,17 +174,8 @@
+         <p>A standard soprano, concert or tenor ukulele is tuned G4, C4, E4, A4, often with a high re-entrant G string. A baritone ukulele is tuned lower, to D3, G3, B3, E4. A tuner set up for G C E A compares your strings against the wrong target notes, so use this baritone ukulele tuner instead.</p>
+         <h3>Is baritone ukulele tuning the same as a guitar?</h3>
+         <p>Yes, the four baritone ukulele strings match the 4th, 3rd, 2nd and 1st strings of a standard guitar (D, G, B, E). Guitar chord shapes played on those four strings work on a baritone ukulele.</p>
+-
+-
+-        <footer class="footer">
+-          <h3>Support Ad-Free Tuner</h3>
+-          <p class="donate-note">
+-            Enjoy using the tuner?
+-            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+-          </p>
+-            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+-        </footer>
+       </section>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update7/chromatic/index.html update8/chromatic/index.html
+--- update7/chromatic/index.html	2026-12-29 22:44:58.456561227 +0800
++++ update8/chromatic/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -143,12 +143,8 @@
+           <p>Tap Start, allow microphone access if your browser asks, then play or sing any note.</p>
+         </section>
+ 
+-        <p class="donate-note">
+-          Enjoy using the tuner?
+-          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+-        </p>
+-        <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+       </footer>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/chromatic.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update7/guitalele/index.html update8/guitalele/index.html
+--- update7/guitalele/index.html	2026-12-29 22:44:58.456561227 +0800
++++ update8/guitalele/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -192,17 +192,8 @@
+         <p>Yes. Guilele, guitarlele, and 6-string ukulele are other names for the guitalele, so this tuner works for all of them with standard A-D-G-C-E-A tuning.</p>
+         <h3>Is a guitalele tuned like a ukulele?</h3>
+         <p>Not quite. A guitalele has six strings. Its 4th, 3rd, 2nd and 1st strings are G, C, E and A, the same notes as a standard ukulele.</p>
+-
+-
+-        <footer class="footer">
+-          <h3>Support Ad-Free Tuner</h3>
+-          <p class="donate-note">
+-            Enjoy using the tuner?
+-            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+-          </p>
+-            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+-        </footer>
+       </section>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update7/guitar/index.html update8/guitar/index.html
+--- update7/guitar/index.html	1970-01-01 08:00:00.000000000 +0800
++++ update8/guitar/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -0,0 +1,244 @@
++<!DOCTYPE html>
++<html lang="en">
++  <head>
++    <meta charset="UTF-8" />
++    <meta
++      name="viewport"
++      content="width=device-width, initial-scale=1, viewport-fit=cover"
++    />
++    <meta name="theme-color" content="#f4f6f5" />
++    <meta name="color-scheme" content="light" />
++    <meta name="mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
++    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
++    <meta
++      name="description"
++      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
++    />
++    <meta property="og:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
++    <meta
++      property="og:description"
++      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
++    />
++    <meta property="og:type" content="website" />
++    <meta property="og:url" content="https://adfreetuner.com/guitar/" />
++    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
++    <meta property="og:image:width" content="1200" />
++    <meta property="og:image:height" content="630" />
++    <meta property="og:image:alt" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
++    <meta name="twitter:card" content="summary_large_image" />
++    <meta name="twitter:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
++    <meta
++      name="twitter:description"
++      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
++    />
++    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "WebApplication",
++        "name": "Guitar Tuner",
++        "url": "https://adfreetuner.com/guitar/",
++        "applicationCategory": "MusicApplication",
++        "operatingSystem": "Any",
++        "isAccessibleForFree": true,
++        "offers": {
++          "@type": "Offer",
++          "price": "0",
++          "priceCurrency": "USD"
++        },
++        "description": "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
++      }
++    </script>
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "Is this guitar tuner free?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Yes. It's completely free, with no ads, ever."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Do I need an account or an app?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Does it work offline?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Why is tuning less accurate on my computer?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "What is standard guitar tuning?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string."
++            }
++          }
++        ]
++      }
++    </script>
++    <link rel="canonical" href="https://adfreetuner.com/guitar/" />
++    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
++    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
++    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
++    <title>Free Online Guitar Tuner – No Ads | Ad-Free Tuner</title>
++  </head>
++  <body data-instrument="acoustic-guitar">
++    <div id="app">
++      <header class="top">
++        <a class="back-link" href="../">← All instruments</a>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Guitar <span class="brand-tuner">Tuner</span></h1>
++        <p class="instrument-aliases">Acoustic, classical, electric · E A D G B E</p>
++        <div class="head-meta">
++          <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
++          <div class="hs-style" id="headstock-style" role="group" aria-label="Headstock picture">
++            <button class="hs-style-btn" type="button" data-headstock="acoustic" aria-pressed="true">Acoustic</button>
++            <button class="hs-style-btn" type="button" data-headstock="electric" aria-pressed="false">Electric</button>
++          </div>
++        </div>
++      </header>
 +
-+const spectrum = new SpectrumView({
-+  canvas: gauge,
-+  instrument: "chromatic",
-+  getTap: () => engine.getSpectrumTap(),
-+  getState: () => ({
-+    // Chromatic: the target line is the nearest note to the detected pitch.
-+    targetHz: displayCents === null ? null : displayTargetHz,
-+    detectedHz: displayFrequency,
-+    cents: displayCents,
-+    inTune: inTuneLatched,
-+    micOn: engine.isRunning,
-+  }),
-+});
++      <div class="picker" aria-label="Guitar strings">
++        <div class="peg-col peg-col-left">
++          <button class="string-btn" data-index="2" type="button">
++            <span class="string-casual">4 · D</span>
++            <span class="string-check" aria-hidden="true">✓</span>
++          </button>
++          <button class="string-btn" data-index="1" type="button">
++            <span class="string-casual">5 · A</span>
++            <span class="string-check" aria-hidden="true">✓</span>
++          </button>
++          <button class="string-btn" data-index="0" type="button">
++            <span class="string-casual">6 · Thick E</span>
++            <span class="string-check" aria-hidden="true">✓</span>
++          </button>
++        </div>
 +
-+function syncSpectrum(): void {
-+  spectrum.setActive(getDisplayMode() === "resonance" && engine.isRunning);
++        <div id="headstock" class="headstock"></div>
++
++        <div class="peg-col peg-col-right">
++          <button class="string-btn" data-index="3" type="button">
++            <span class="string-casual">3 · G</span>
++            <span class="string-check" aria-hidden="true">✓</span>
++          </button>
++          <button class="string-btn" data-index="4" type="button">
++            <span class="string-casual">2 · B</span>
++            <span class="string-check" aria-hidden="true">✓</span>
++          </button>
++          <button class="string-btn" data-index="5" type="button">
++            <span class="string-casual">1 · Thin e</span>
++            <span class="string-check" aria-hidden="true">✓</span>
++          </button>
++        </div>
++      </div>
++
++      <div class="note-block" id="note-block" aria-live="polite">
++        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
++        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
++        </button>
++        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
++          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
++        </button>
++      </div>
++        <div class="note-row">
++          <span id="note-name" class="note-name idle">—</span>
++        </div>
++        <p id="string-label" class="string-label"></p>
++      </div>
++
++      <div class="meter-wrap">
++        <p id="meter-prompt" class="meter-prompt">Select a string above, then pluck it on your guitar</p>
++        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
++        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
++      </div>
++
++      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
++      <label id="mic-picker" class="mic-picker" hidden>
++        <span>Mic</span>
++        <select id="mic-select" aria-label="Microphone"></select>
++      </label>
++      <p id="error" class="error" hidden></p>
++
++      <footer class="footer footer-guide">
++        <section class="footer-section" aria-labelledby="guitar-tips-heading">
++          <h2 id="guitar-tips-heading">Quick tuning tips</h2>
++          <ul class="tip-list">
++            <li><strong>Find a quiet spot.</strong> Background noise can confuse the microphone.</li>
++            <li><strong>Tune one string at a time.</strong> Tap a string on the headstock, then pluck just that string.</li>
++            <li><strong>Tune up to the note.</strong> If a string is flat, tighten it slowly until it reads in tune. Strings hold their tuning better this way.</li>
++            <li><strong>Pluck gently</strong> and let the note ring for a second or two.</li>
++          </ul>
++        </section>
++
++        <section class="footer-section" aria-labelledby="guitar-tuning-heading">
++          <h2 id="guitar-tuning-heading">Standard guitar tuning</h2>
++          <ol class="tuning-notes" aria-label="Standard tuning from the thickest string to the thinnest">
++            <li><span class="tuning-note">E</span><span class="tuning-string">6 · Thick</span></li>
++            <li><span class="tuning-note">A</span><span class="tuning-string">5</span></li>
++            <li><span class="tuning-note">D</span><span class="tuning-string">4</span></li>
++            <li><span class="tuning-note">G</span><span class="tuning-string">3</span></li>
++            <li><span class="tuning-note">B</span><span class="tuning-string">2</span></li>
++            <li><span class="tuning-note">E</span><span class="tuning-string">1 · Thin</span></li>
++          </ol>
++          <p>An easy way to remember it: <strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie.</p>
++        </section>
++
++        <section class="footer-section footer-faq" aria-labelledby="guitar-faq-heading">
++          <h2 id="guitar-faq-heading">Guitar tuner questions</h2>
++          <h3>Is this guitar tuner free?</h3>
++          <p>Yes. It's completely free, with no ads, ever.</p>
++          <h3>Do I need an account or an app?</h3>
++          <p>No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning.</p>
++          <h3>Does it work offline?</h3>
++          <p>Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush.</p>
++          <h3>Why is tuning less accurate on my computer?</h3>
++          <p>Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help.</p>
++          <h3>What is standard guitar tuning?</h3>
++          <p>Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string.</p>
++        </section>
++
++      </footer>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++    </div>
++    <script type="module" src="/src/main.ts"></script>
++  </body>
++</html>
+diff -ruN -x node_modules -x dist -x .git update7/index.html update8/index.html
+--- update7/index.html	2026-12-29 22:44:58.456561227 +0800
++++ update8/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -82,7 +82,7 @@
+       </header>
+ 
+       <nav class="instrument-grid" aria-label="Instruments">
+-          <a class="instrument-card" href="./acousticguitar/">
++          <a class="instrument-card" href="./guitar/">
+             <span class="instrument-icon" aria-hidden="true">
+               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+               <path d="M17.2 1.5h5.6v6.3h-5.6z"/>
+@@ -205,7 +205,7 @@
+         </div>
+       </div>
+ 
+-      <p class="home-links"><a href="./privacy/">Privacy</a></p>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="./privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/home.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update7/privacy/index.html update8/privacy/index.html
+--- update7/privacy/index.html	2026-12-29 22:24:46.335665408 +0800
++++ update8/privacy/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -90,6 +90,7 @@
+ 
+         <p class="privacy-updated">Last updated 29 December 2026.</p>
+       </main>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/privacy.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update7/public/sitemap.xml update8/public/sitemap.xml
+--- update7/public/sitemap.xml	2026-12-29 22:15:34.398417442 +0800
++++ update8/public/sitemap.xml	2026-12-30 07:24:15.193816617 +0800
+@@ -5,8 +5,8 @@
+     <lastmod>2026-12-29</lastmod>
+   </url>
+   <url>
+-    <loc>https://adfreetuner.com/acousticguitar/</loc>
+-    <lastmod>2026-12-29</lastmod>
++    <loc>https://adfreetuner.com/guitar/</loc>
++    <lastmod>2026-12-30</lastmod>
+   </url>
+   <url>
+     <loc>https://adfreetuner.com/ukulele/</loc>
+diff -ruN -x node_modules -x dist -x .git update7/public/sw.js update8/public/sw.js
+--- update7/public/sw.js	2026-12-29 15:09:49.732843331 +0800
++++ update8/public/sw.js	2026-12-30 07:27:12.233125994 +0800
+@@ -1,5 +1,34 @@
+ function cacheName() {
+-  return `guitar-tuner-v2:${self.registration.scope}`;
++  return `guitar-tuner-v3:${self.registration.scope}`;
 +}
- 
- const engine = new TunerEngine({
-   onReading: (reading) => {
-@@ -64,16 +84,17 @@
- });
- 
- window.addEventListener("resize", () => {
--  drawDisplay(performance.now());
-+  drawDisplay();
- });
- 
- setupDisplayToggle(() => {
--  drawDisplay(performance.now());
-+  syncSpectrum();
-+  drawDisplay();
- });
- 
--function drawDisplay(timeMs: number): void {
-+function drawDisplay(): void {
-   if (getDisplayMode() === "resonance") {
--    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
-+    spectrum.redraw();
-   } else {
-     drawGauge(gauge, needleCents, inTuneLatched);
-   }
-@@ -84,7 +105,7 @@
- engine.setInstrument(instrument);
- engine.setA4(DEFAULT_A4);
- engine.setLockedIndex(0);
--drawDisplay(performance.now());
-+drawDisplay();
- renderIdle();
- animateNeedle();
- 
-@@ -102,6 +123,7 @@
-     await wakeLock.request();
-     session.start(performance.now());
-     setListeningUi(true);
-+    syncSpectrum();
-     windowsTip.started(engine.micProcessingState.processingEnabled);
-     await refreshMicPicker();
-   } catch (error) {
-@@ -119,6 +141,7 @@
-     return;
-   }
-   engine.stop();
-+  syncSpectrum();
-   windowsTip.stopped();
-   session.stop();
-   await wakeLock.release();
-@@ -207,6 +230,8 @@
-     const inTune = status === "in-tune";
-     inTuneLatched = inTune;
-     displayCents = cents;
-+    displayFrequency = reading.frequency;
-+    displayTargetHz = reading.match.targetFrequency;
-     heldInTune = session.updateInTune(inTune, now);
- 
-     noteName.classList.remove("idle");
-@@ -221,6 +246,7 @@
-   if (reading.cents !== null && displayCents !== null) {
-     session.noteHeard(now);
-     displayCents = reading.cents;
-+    displayFrequency = reading.frequency ?? displayFrequency;
-     const status = tuneStatus(reading.cents, lastTuneStatus);
-     lastTuneStatus = status;
-     inTuneLatched = status === "in-tune";
-@@ -234,6 +260,8 @@
-   inTuneLatched = false;
-   lastTuneStatus = "idle";
-   displayCents = null;
-+  displayFrequency = null;
-+  displayTargetHz = null;
-   heldInTune = false;
-   showListeningIdle();
- }
-@@ -242,6 +270,8 @@
-   inTuneLatched = false;
-   lastTuneStatus = "idle";
-   displayCents = null;
-+  displayFrequency = null;
-+  displayTargetHz = null;
-   needleCents = null;
-   heldInTune = false;
-   noteName.textContent = "—";
-@@ -250,7 +280,7 @@
-   noteBlock.classList.remove("is-held");
-   meterPrompt.hidden = false;
-   setTuneVisuals("idle");
--  drawDisplay(performance.now());
-+  drawDisplay();
- }
- 
- function showListeningIdle(): void {
-@@ -290,7 +320,9 @@
-     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
-     needleCents += delta * alpha;
-   }
--  drawDisplay(performance.now());
-+  if (getDisplayMode() === "dial") {
-+    drawDisplay();
-+  }
-   requestAnimationFrame(animateNeedle);
- }
- 
-diff -ruN -x node_modules -x dist -x .git base6/src/main.ts work/src/main.ts
---- base6/src/main.ts	2026-12-29 22:14:05.558206535 +0800
-+++ work/src/main.ts	2026-12-29 22:44:49.516554714 +0800
-@@ -3,14 +3,15 @@
- import { ScreenWakeLock } from "./audio/wakelock";
- import { instrumentFromId } from "./instruments";
- import { drawGauge } from "./ui/gauge";
--import { drawResonance } from "./ui/resonance";
--import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
-+import { SpectrumView } from "./ui/spectrum";
-+import { getDisplayMode, setupDisplayToggle } from "./ui/display-mode";
- import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./ui/headstock";
- import { TuneSession } from "./ui/session";
- import { createWindowsTip } from "./ui/windows-tip";
- import { registerAppWorker } from "./pwa";
- import {
-   DEFAULT_A4,
-+  stringFrequency,
-   tuneCallout,
-   tuneStatus,
-   type TuneStatus,
-@@ -42,6 +43,35 @@
- let inTuneLatched = false;
- let lastTuneStatus: TuneStatus = "idle";
- let starting = false;
-+let displayFrequency: number | null = null;
 +
-+const spectrum = new SpectrumView({
-+  canvas: gauge,
-+  instrument: instrument.id,
-+  getTap: () => engine.getSpectrumTap(),
-+  getState: () => ({
-+    targetHz: selectedIndex === null ? null : stringFrequency(strings[selectedIndex]!),
-+    detectedHz: fundamentalNear(displayFrequency, selectedIndex === null ? null : stringFrequency(strings[selectedIndex]!)),
-+    cents: displayCents,
-+    inTune: inTuneLatched,
-+    micOn: engine.isRunning,
-+  }),
-+});
-+
-+/** If the tuner folded a 2nd-harmonic reading back to the fundamental, look near the fundamental. */
-+function fundamentalNear(detected: number | null, target: number | null): number | null {
-+  if (detected === null) {
-+    return null;
++function isLegacyGuitar(requestUrl) {
++  const url = new URL(requestUrl);
++  const scope = new URL(self.registration.scope);
++  if (url.origin !== scope.origin) {
++    return false;
 +  }
-+  if (target !== null && detected > target * 1.8 && detected < target * 2.2) {
-+    return detected / 2;
-+  }
-+  return detected;
++  const legacy = new URL("acousticguitar/", scope).pathname;
++  return (
++    url.pathname === legacy ||
++    url.pathname === legacy.slice(0, -1) ||
++    url.pathname === legacy + "index.html"
++  );
 +}
 +
-+function syncSpectrum(): void {
-+  spectrum.setActive(getDisplayMode() === "resonance" && engine.isRunning);
-+}
- 
- const engine = new TunerEngine({
-   onReading: (reading) => {
-@@ -95,16 +125,17 @@
- });
- 
- window.addEventListener("resize", () => {
--  drawDisplay(performance.now());
-+  drawDisplay();
- });
- 
- setupDisplayToggle(() => {
--  drawDisplay(performance.now());
-+  syncSpectrum();
-+  drawDisplay();
- });
- 
--function drawDisplay(timeMs: number): void {
-+function drawDisplay(): void {
-   if (getDisplayMode() === "resonance") {
--    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
-+    spectrum.redraw();
-   } else {
-     drawGauge(gauge, needleCents, inTuneLatched);
-   }
-@@ -121,7 +152,7 @@
- 
- engine.setInstrument(instrument);
- engine.setA4(DEFAULT_A4);
--drawDisplay(performance.now());
-+drawDisplay();
- renderIdle();
- animateNeedle();
- 
-@@ -130,6 +161,7 @@
-   selectedIndex = index;
-   engine.setLockedIndex(selectedIndex);
-   displayCents = null;
-+  displayFrequency = null;
-   needleCents = null;
-   inTuneLatched = false;
-   lastTuneStatus = "idle";
-@@ -157,6 +189,7 @@
-     await wakeLock.request();
-     session.start(performance.now());
-     setListeningUi(true);
-+    syncSpectrum();
-     windowsTip.started(engine.micProcessingState.processingEnabled);
-     await refreshMicPicker();
-     if (selectedIndex !== null) {
-@@ -177,6 +210,7 @@
-     return;
-   }
-   engine.stop();
-+  syncSpectrum();
-   windowsTip.stopped();
-   session.stop();
-   await wakeLock.release();
-@@ -279,6 +313,7 @@
-     const inTune = status === "in-tune";
-     inTuneLatched = inTune;
-     displayCents = cents;
-+    displayFrequency = reading.frequency;
- 
-     if (session.updateInTune(inTune, now)) {
-       tunedStrings.add(selectedIndex);
-@@ -296,6 +331,7 @@
-   if (reading.cents !== null && displayCents !== null) {
-     session.noteHeard(now);
-     displayCents = reading.cents;
-+    displayFrequency = reading.frequency ?? displayFrequency;
-     const status = tuneStatus(reading.cents, lastTuneStatus);
-     lastTuneStatus = status;
-     inTuneLatched = status === "in-tune";
-@@ -311,6 +347,7 @@
-   inTuneLatched = false;
-   lastTuneStatus = "idle";
-   displayCents = null;
-+  displayFrequency = null;
-   showSelectedString();
++function offlineGuitarRedirect() {
++  const target = new URL("guitar/", self.registration.scope).pathname;
++  const html = [
++    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">',
++    '<meta name="robots" content="noindex">',
++    '<link rel="canonical" href="https://adfreetuner.com/guitar/">',
++    '<title>Guitar Tuner has moved | Ad-Free Tuner</title>',
++    '<script>location.replace(' + JSON.stringify(target) + ' + location.search + location.hash);<' + '/script>',
++    '</head><body><p>The guitar tuner has moved. <a href="' + target + '">Open the guitar tuner</a>.</p></body></html>',
++  ].join("");
++  return new Response(html, {
++    headers: { "Content-Type": "text/html; charset=utf-8" },
++  });
  }
  
-@@ -318,6 +355,7 @@
-   inTuneLatched = false;
-   lastTuneStatus = "idle";
-   displayCents = null;
-+  displayFrequency = null;
-   needleCents = null;
-   noteName.textContent = "—";
-   noteName.classList.add("idle");
-@@ -325,7 +363,7 @@
-   meterPrompt.hidden = false;
-   setTuneVisuals("idle");
-   updateStringButtons(false);
--  drawDisplay(performance.now());
-+  drawDisplay();
- }
+ self.addEventListener("install", (event) => {
+@@ -12,16 +41,34 @@
+   event.waitUntil(
+     (async () => {
+       const keys = await caches.keys();
+-      await Promise.all(
+-        keys
+-          .filter(
+-            (key) =>
+-              key.startsWith("guitar-tuner-") &&
+-              key.endsWith(`:${scope}`) &&
+-              key !== current,
+-          )
+-          .map((key) => caches.delete(key)),
++      const outdated = keys.filter(
++        (key) =>
++          key.startsWith("guitar-tuner-") &&
++          key.endsWith(`:${scope}`) &&
++          key !== current,
+       );
++      if (outdated.length > 0) {
++        const cache = await caches.open(current);
++        for (const key of outdated) {
++          const old = await caches.open(key);
++          const requests = await old.keys();
++          for (const request of requests) {
++            // Never carry the old guitar page, which was a full tuner, into the new cache.
++            if (isLegacyGuitar(request.url)) {
++              continue;
++            }
++            try {
++              const response = await old.match(request);
++              if (response && !(await cache.match(request))) {
++                await cache.put(request, response);
++              }
++            } catch {
++              // Keep activating even if one offline copy cannot be moved.
++            }
++          }
++          await caches.delete(key);
++        }
++      }
+       await self.clients.claim();
+     })(),
+   );
+@@ -41,6 +88,9 @@
+         }
+         return fresh;
+       } catch (error) {
++        if (event.request.mode === "navigate" && isLegacyGuitar(event.request.url)) {
++          return offlineGuitarRedirect();
++        }
+         const cached = await cache.match(event.request);
+         if (cached) {
+           return cached;
+diff -ruN -x node_modules -x dist -x .git update7/src/style.css update8/src/style.css
+--- update7/src/style.css	2026-12-29 22:45:06.368567124 +0800
++++ update8/src/style.css	2026-12-30 07:25:10.876728985 +0800
+@@ -2582,6 +2582,7 @@
  
- function setTuneVisuals(status: TuneStatus): void {
-@@ -378,7 +416,9 @@
-     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
-     needleCents += delta * alpha;
-   }
--  drawDisplay(performance.now());
-+  if (getDisplayMode() === "dial") {
-+    drawDisplay();
-+  }
-   requestAnimationFrame(animateNeedle);
- }
- 
-diff -ruN -x node_modules -x dist -x .git base6/src/style.css work/src/style.css
---- base6/src/style.css	2026-12-29 22:26:13.167859982 +0800
-+++ work/src/style.css	2026-12-29 22:45:06.368567124 +0800
-@@ -2600,3 +2600,39 @@
-   color: var(--muted);
+ .home-links {
+   margin: 2px 0 0;
++  color: var(--muted);
+   text-align: center;
    font-size: 13px;
- }
-+
-+/* ---------- Resonance (spectrum) view ---------- */
-+
-+/* Same height as the dial, but the full width, so no vertical space is added. */
-+html[data-display="resonance"] #gauge {
-+  width: 100%;
-+  height: 96px;
-+}
-+
-+/* ---------- Guitar header on very narrow phones ---------- */
-+
-+/* Keep "Guitar Tuner" clear of the Acoustic/Electric switch at 320–350px. */
-+@media (max-width: 350px) {
-+  #app > .top:has(> .head-meta) {
-+    column-gap: 6px;
-+    padding-left: 8px;
-+    padding-right: 8px;
-+  }
-+
-+  #app > .top:has(> .head-meta) > .brand {
-+    font-size: 17px;
-+    gap: 5px;
-+  }
-+
-+  #app > .top:has(> .head-meta) .brand-lockup .brand-mark,
-+  #app > .top:has(> .head-meta) .brand-lockup .brand-mark svg {
-+    width: 24px;
-+    height: 22px;
-+    flex-basis: 24px;
-+  }
-+
-+  #app > .top:has(> .head-meta) .hs-style-btn {
-+    padding-left: 8px;
-+    padding-right: 8px;
-+  }
-+}
-diff -ruN -x node_modules -x dist -x .git base6/src/ui/display-mode.ts work/src/ui/display-mode.ts
---- base6/src/ui/display-mode.ts	2026-12-29 22:13:52.238174084 +0800
-+++ work/src/ui/display-mode.ts	2026-12-29 22:48:17.512742659 +0800
-@@ -1,5 +1,5 @@
- /**
-- * Display switch: needle-and-dial (default) or resonance bars.
-+ * Display switch: needle-and-dial (default) or resonance (live spectrum).
-  * The choice is remembered in localStorage on this device only.
-  */
- 
-diff -ruN -x node_modules -x dist -x .git base6/src/ui/resonance.ts work/src/ui/resonance.ts
---- base6/src/ui/resonance.ts	2026-12-29 22:13:58.990190569 +0800
-+++ work/src/ui/resonance.ts	1970-01-01 08:00:00.000000000 +0800
-@@ -1,147 +0,0 @@
--/**
-- * Resonance display: an alternative to the needle-and-dial gauge.
-- *
-- * It only draws. It reads the same smoothed cents value and in-tune flag that
-- * the dial uses, so pitch detection and the in-tune thresholds are untouched.
-- *
-- * The picture is a row of upright bars, like a soft equaliser. Far from the
-- * note the bars ripple; as the pitch gets closer they settle into a smooth,
-- * even shape, and when the string is in tune they turn green with a tick in
-- * the middle. Flat leans the shape to the left (blue), sharp to the right
-- * (orange), matching the dial's colours.
-- */
--
--export interface ResonanceColours {
--  idle: string;
--  flat: string;
--  sharp: string;
--  inTune: string;
--  track: string;
--}
--
--const COLOURS: ResonanceColours = {
--  idle: "#b8c2bd",
--  flat: "#1d4ed8",
--  sharp: "#c2410c",
--  inTune: "#15803d",
--  track: "#dfe5e2",
--};
--
--const BAR_COUNT = 21;
--
--function clamp(value: number, min: number, max: number): number {
--  return Math.max(min, Math.min(max, value));
--}
--
--/**
-- * How settled the bars are: 0 = far from the note (lively ripple),
-- * 1 = in tune (calm, even shape).
-- */
--export function resonanceSettled(cents: number | null, inTune: boolean): number {
--  if (cents === null) {
--    return 0;
--  }
--  if (inTune) {
--    return 1;
--  }
--  return clamp(1 - Math.abs(cents) / 50, 0, 0.92);
--}
--
--/** Height (0..1) of one bar at a moment in time. Exported for tests. */
--export function resonanceBarHeight(
--  index: number,
--  count: number,
--  cents: number | null,
--  inTune: boolean,
--  timeMs: number,
--): number {
--  const x = count <= 1 ? 0.5 : index / (count - 1); // 0..1 across the row
--  const centre = Math.sin(Math.PI * x); // 0 at the edges, 1 in the middle
--  const settled = resonanceSettled(cents, inTune);
--
--  // Calm shape: a smooth hill centred in the middle.
--  const calm = 0.22 + 0.78 * Math.pow(centre, 1.4);
--
--  if (cents === null) {
--    // Idle: low, quiet bars with a very gentle breathing motion.
--    const breath = 0.5 + 0.5 * Math.sin(timeMs / 900 + x * Math.PI * 2);
--    return 0.08 + 0.1 * centre + 0.03 * breath;
--  }
--
--  // Lively shape: a ripple that travels, leaning towards the flat or sharp side.
--  const lean = clamp(cents / 50, -1, 1);
--  const direction = lean < 0 ? 1 : -1;
--  const phase = (timeMs / 1000) * (2.2 + 3 * Math.abs(lean)) * direction;
--  const ripple = 0.5 + 0.5 * Math.sin(x * Math.PI * 5 + phase * Math.PI * 2);
--  const leanShape = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(Math.PI * (x - (0.5 + lean * 0.3))));
--  const lively = (0.18 + 0.82 * ripple) * leanShape;
--
--  const mix = lively * (1 - settled) + calm * settled;
--  return clamp(mix, 0.06, 1);
--}
--
--export function resonanceColour(cents: number | null, inTune: boolean): string {
--  if (cents === null) {
--    return COLOURS.idle;
--  }
--  if (inTune) {
--    return COLOURS.inTune;
--  }
--  return cents < 0 ? COLOURS.flat : COLOURS.sharp;
--}
--
--export function drawResonance(
--  canvas: HTMLCanvasElement,
--  cents: number | null,
--  inTune: boolean,
--  timeMs: number,
--): void {
--  const ctx = canvas.getContext("2d");
--  if (!ctx) {
--    return;
--  }
--
--  const dpr = Math.min(window.devicePixelRatio || 1, 2);
--  const cssWidth = canvas.clientWidth || 360;
--  const cssHeight = canvas.clientHeight || 120;
--  if (canvas.width !== Math.round(cssWidth * dpr) || canvas.height !== Math.round(cssHeight * dpr)) {
--    canvas.width = Math.round(cssWidth * dpr);
--    canvas.height = Math.round(cssHeight * dpr);
--  }
--
--  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
--  ctx.clearRect(0, 0, cssWidth, cssHeight);
--
--  const labelSpace = 16;
--  const top = 6;
--  const bottom = cssHeight - labelSpace;
--  const height = Math.max(10, bottom - top);
--  const side = Math.max(18, cssWidth * 0.06);
--  const width = cssWidth - side * 2;
--  const slot = width / BAR_COUNT;
--  const barWidth = Math.max(3, slot * 0.56);
--  const colour = resonanceColour(cents, inTune);
--
--  // Baseline track.
--  ctx.fillStyle = COLOURS.track;
--  ctx.beginPath();
--  ctx.roundRect(side, bottom + 3, width, 3, 1.5);
--  ctx.fill();
--
--  ctx.fillStyle = colour;
--  for (let i = 0; i < BAR_COUNT; i++) {
--    const h = resonanceBarHeight(i, BAR_COUNT, cents, inTune, timeMs) * height;
--    const x = side + slot * i + (slot - barWidth) / 2;
--    ctx.beginPath();
--    ctx.roundRect(x, bottom - h, barWidth, h, barWidth / 2);
--    ctx.fill();
--  }
--
--  // Flat and sharp labels, same as the dial.
--  ctx.fillStyle = "#55616e";
--  ctx.font = "12px system-ui, sans-serif";
--  ctx.textAlign = "center";
--  ctx.textBaseline = "alphabetic";
--  ctx.fillText("♭", side - 9, bottom + 2);
--  ctx.fillText("♯", cssWidth - side + 9, bottom + 2);
--}
-diff -ruN -x node_modules -x dist -x .git base6/src/ui/spectrum.ts work/src/ui/spectrum.ts
---- base6/src/ui/spectrum.ts	1970-01-01 08:00:00.000000000 +0800
-+++ work/src/ui/spectrum.ts	2026-12-29 22:47:25.416689098 +0800
-@@ -0,0 +1,593 @@
-+/**
-+ * True resonance (spectrum) view.
-+ *
-+ * Unlike the old bars display, this analyses the live microphone audio. A
-+ * second AnalyserNode is connected to the tuner's existing microphone source
-+ * node (a read-only tap: nothing is added to the pitch-detection chain), and
-+ * its frequency data is drawn on a logarithmic frequency axis.
-+ *
-+ * On string pages a target line marks the selected string's exact frequency,
-+ * with faint lines at its 2nd and 3rd harmonics. The peak nearest the pitch
-+ * the tuner detected is highlighted, using the tuner's own cents and in-tune
-+ * result, so the colours always agree with the dial.
-+ *
-+ * The pure functions at the top are exported for unit tests.
-+ */
-+
-+export interface SpectrumRange {
-+  minHz: number;
-+  maxHz: number;
-+}
-+
-+export type SpectrumInstrument =
-+  | "acoustic-guitar"
-+  | "ukulele"
-+  | "baritone-ukulele"
-+  | "guitalele"
-+  | "chromatic";
-+
-+/** Log-frequency window for each page. */
-+export function spectrumRange(instrument: string | undefined): SpectrumRange {
-+  switch (instrument) {
-+    case "ukulele":
-+      // C4 (262 Hz) to A4 (440 Hz); room below C4 and above the 3rd harmonic of A4.
-+      return { minHz: 150, maxHz: 2500 };
-+    case "baritone-ukulele":
-+      // D3 (147 Hz) to E4 (330 Hz).
-+      return { minHz: 80, maxHz: 1800 };
-+    case "chromatic":
-+      // Any note, roughly C1 to B6, plus some harmonics.
-+      return { minHz: 30, maxHz: 5000 };
-+    case "guitalele":
-+    case "acoustic-guitar":
-+    default:
-+      // Guitar E2 (82 Hz) to E4 (330 Hz); guitalele A2 (110 Hz) to A4 (440 Hz).
-+      return { minHz: 60, maxHz: 1500 };
-+  }
-+}
-+
-+export interface SpectrumTick {
-+  hz: number;
-+  label: string;
-+}
-+
-+const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-+
-+export function noteLabel(midi: number): string {
-+  const name = NOTE_NAMES[((midi % 12) + 12) % 12]!;
-+  const octave = Math.floor(midi / 12) - 1;
-+  return `${name}${octave}`;
-+}
-+
-+export function midiToHz(midi: number, a4 = 440): number {
-+  return a4 * 2 ** ((midi - 69) / 12);
-+}
-+
-+/** Light axis labels: a few note names inside the range. */
-+export function spectrumTicks(instrument: string | undefined, range: SpectrumRange): SpectrumTick[] {
-+  const midis: Record<string, number[]> = {
-+    "acoustic-guitar": [40, 45, 50, 55, 59, 64, 69, 76], // E2 A2 D3 G3 B3 E4 A4 E5
-+    guitalele: [45, 50, 55, 60, 64, 69, 76], // A2 D3 G3 C4 E4 A4 E5
-+    "baritone-ukulele": [45, 50, 55, 59, 64, 69, 76],
-+    ukulele: [55, 60, 64, 67, 69, 76, 81], // G3 C4 E4 G4 A4 E5 A5
-+    chromatic: [36, 48, 60, 72, 84], // C2 C3 C4 C5 C6
-+  };
-+  const list = midis[instrument ?? ""] ?? midis["acoustic-guitar"]!;
-+  return list
-+    .map((midi) => ({ hz: midiToHz(midi), label: noteLabel(midi) }))
-+    .filter((tick) => tick.hz >= range.minHz && tick.hz <= range.maxHz);
-+}
-+
-+/** Horizontal position (0..1) of a frequency on the log axis. */
-+export function frequencyToX(hz: number, range: SpectrumRange): number {
-+  if (!(hz > 0)) {
-+    return 0;
-+  }
-+  const x = Math.log(hz / range.minHz) / Math.log(range.maxHz / range.minHz);
-+  return Math.max(0, Math.min(1, x));
-+}
-+
-+/** Frequency at a horizontal position (0..1) on the log axis. */
-+export function xToFrequency(x: number, range: SpectrumRange): number {
-+  return range.minHz * (range.maxHz / range.minHz) ** x;
-+}
-+
-+/** Centre frequency of an FFT bin. */
-+export function binToFrequency(bin: number, sampleRate: number, fftSize: number): number {
-+  return (bin * sampleRate) / fftSize;
-+}
-+
-+export interface TargetLine {
-+  hz: number;
-+  harmonic: 1 | 2 | 3;
-+  /** Position on the axis, or null if outside the visible range. */
-+  x: number | null;
-+}
-+
-+/** Target line at the string's frequency plus faint 2nd and 3rd harmonic lines. */
-+export function targetLines(targetHz: number | null, range: SpectrumRange): TargetLine[] {
-+  if (targetHz === null || !(targetHz > 0)) {
-+    return [];
-+  }
-+  return ([1, 2, 3] as const).map((harmonic) => {
-+    const hz = targetHz * harmonic;
-+    const inside = hz >= range.minHz && hz <= range.maxHz;
-+    return { hz, harmonic, x: inside ? frequencyToX(hz, range) : null };
-+  });
-+}
-+
-+/**
-+ * Picks the spectrum peak nearest a frequency (usually the pitch the tuner
-+ * detected). Returns the bin index, or null if nothing stands out.
-+ * Uses parabolic interpolation later for a smoother position.
-+ */
-+export function pickPeakNear(
-+  db: ArrayLike<number>,
-+  sampleRate: number,
-+  fftSize: number,
-+  nearHz: number,
-+  toleranceCents = 120,
-+  floorDb = -Infinity,
-+): number | null {
-+  if (!(nearHz > 0) || db.length < 3) {
-+    return null;
-+  }
-+  const lowHz = nearHz * 2 ** (-toleranceCents / 1200);
-+  const highHz = nearHz * 2 ** (toleranceCents / 1200);
-+  const binHz = sampleRate / fftSize;
-+  const first = Math.max(1, Math.floor(lowHz / binHz));
-+  const last = Math.min(db.length - 2, Math.ceil(highHz / binHz));
-+  let best = -1;
-+  let bestValue = -Infinity;
-+  for (let i = first; i <= last; i++) {
-+    const value = db[i]!;
-+    if (value >= db[i - 1]! && value >= db[i + 1]! && value > bestValue) {
-+      best = i;
-+      bestValue = value;
-+    }
-+  }
-+  if (best < 0) {
-+    // No local maximum (for example a very low note spread over few bins):
-+    // fall back to the loudest bin in the window.
-+    for (let i = first; i <= last; i++) {
-+      if (db[i]! > bestValue) {
-+        best = i;
-+        bestValue = db[i]!;
-+      }
-+    }
-+  }
-+  if (best < 0 || bestValue < floorDb) {
-+    return null;
-+  }
-+  return best;
-+}
-+
-+/** Sub-bin peak position by parabolic interpolation (in bins). */
-+export function interpolatePeakBin(db: ArrayLike<number>, bin: number): number {
-+  if (bin <= 0 || bin >= db.length - 1) {
-+    return bin;
-+  }
-+  const a = db[bin - 1]!;
-+  const b = db[bin]!;
-+  const c = db[bin + 1]!;
-+  const denom = a - 2 * b + c;
-+  if (!Number.isFinite(denom) || denom === 0) {
-+    return bin;
-+  }
-+  const offset = (0.5 * (a - c)) / denom;
-+  return Math.abs(offset) <= 1 ? bin + offset : bin;
-+}
-+
-+/** Level (0..1) for drawing, relative to a floor and ceiling in dB. */
-+export function normaliseDb(value: number, floorDb: number, ceilDb: number): number {
-+  if (!Number.isFinite(value)) {
-+    return 0;
-+  }
-+  const span = Math.max(1, ceilDb - floorDb);
-+  return Math.max(0, Math.min(1, (value - floorDb) / span));
-+}
-+
-+/** Quiet level of the spectrum: the given percentile of the visible bins. */
-+export function percentile(values: number[], p: number): number {
-+  if (values.length === 0) {
-+    return -100;
-+  }
-+  const sorted = [...values].sort((a, b) => a - b);
-+  const index = Math.max(0, Math.min(sorted.length - 1, Math.round((sorted.length - 1) * p)));
-+  return sorted[index]!;
-+}
-+
-+export type PeakTone = "idle" | "flat" | "sharp" | "in-tune";
-+
-+export const PEAK_COLOURS: Record<PeakTone, string> = {
-+  idle: "#6b7785",
-+  flat: "#1d4ed8",
-+  sharp: "#c2410c",
-+  "in-tune": "#15803d",
-+};
-+
-+export function peakTone(cents: number | null, inTune: boolean): PeakTone {
-+  if (cents === null) {
-+    return "idle";
-+  }
-+  if (inTune) {
-+    return "in-tune";
-+  }
-+  return cents < 0 ? "flat" : "sharp";
-+}
-+
-+export function formatCentsLabel(cents: number): string {
-+  const rounded = Math.round(cents);
-+  const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "";
-+  return `${sign}${Math.abs(rounded)} cents`;
-+}
-+
-+export interface SpectrumState {
-+  /** Selected string target (string pages) or nearest note (chromatic). */
-+  targetHz: number | null;
-+  /** Pitch detected by the tuner, if a reading is showing. */
-+  detectedHz: number | null;
-+  cents: number | null;
-+  inTune: boolean;
-+  micOn: boolean;
-+}
-+
-+export interface SpectrumTapSource {
-+  context: AudioContext;
-+  source: AudioNode;
-+}
-+
-+const FFT_SIZE = 16384;
-+const FRAME_INTERVAL_MS = 1000 / 30;
-+
-+export class SpectrumView {
-+  private analyser: AnalyserNode | null = null;
-+  private tappedSource: AudioNode | null = null;
-+  private data: Float32Array<ArrayBuffer> | null = null;
-+  private raf = 0;
-+  private lastFrame = 0;
-+  private floorDb = -100;
-+  private ceilDb = -40;
-+  private readonly canvas: HTMLCanvasElement;
-+  private readonly instrumentId: string | undefined;
-+  private readonly range: SpectrumRange;
-+  private readonly ticks: SpectrumTick[];
-+  private readonly getTap: () => SpectrumTapSource | null;
-+  private readonly getState: () => SpectrumState;
-+  private active = false;
-+
-+  constructor(options: {
-+    canvas: HTMLCanvasElement;
-+    instrument: string | undefined;
-+    getTap: () => SpectrumTapSource | null;
-+    getState: () => SpectrumState;
-+  }) {
-+    this.canvas = options.canvas;
-+    this.instrumentId = options.instrument;
-+    this.range = spectrumRange(options.instrument);
-+    this.ticks = spectrumTicks(options.instrument, this.range);
-+    this.getTap = options.getTap;
-+    this.getState = options.getState;
-+  }
-+
-+  /** Starts or stops the live loop. The loop only runs while active. */
-+  setActive(active: boolean): void {
-+    if (active === this.active) {
-+      if (!active) {
-+        this.draw();
-+      }
-+      return;
-+    }
-+    this.active = active;
-+    if (active) {
-+      this.lastFrame = 0;
-+      this.raf = requestAnimationFrame(this.loop);
-+    } else {
-+      this.stopLoop();
-+      this.disconnect();
-+      this.draw();
-+    }
-+  }
-+
-+  redraw(): void {
-+    this.draw();
-+  }
-+
-+  private stopLoop(): void {
-+    if (this.raf) {
-+      cancelAnimationFrame(this.raf);
-+      this.raf = 0;
-+    }
-+  }
-+
-+  private disconnect(): void {
-+    if (this.analyser && this.tappedSource) {
-+      try {
-+        this.tappedSource.disconnect(this.analyser);
-+      } catch {
-+        // The source may already have been disconnected by the engine.
-+      }
-+    }
-+    this.analyser?.disconnect();
-+    this.analyser = null;
-+    this.tappedSource = null;
-+    this.data = null;
-+  }
-+
-+  private ensureTap(): boolean {
-+    const tap = this.getTap();
-+    if (!tap) {
-+      this.disconnect();
-+      return false;
-+    }
-+    if (this.analyser && this.tappedSource === tap.source) {
-+      return true;
-+    }
-+    this.disconnect();
-+    try {
-+      const analyser = tap.context.createAnalyser();
-+      analyser.fftSize = FFT_SIZE;
-+      analyser.smoothingTimeConstant = 0.5;
-+      analyser.minDecibels = -120;
-+      analyser.maxDecibels = -10;
-+      tap.source.connect(analyser);
-+      this.analyser = analyser;
-+      this.tappedSource = tap.source;
-+      this.data = new Float32Array(analyser.frequencyBinCount);
-+      return true;
-+    } catch {
-+      this.disconnect();
-+      return false;
-+    }
-+  }
-+
-+  private loop = (now: number): void => {
-+    if (!this.active) {
-+      return;
-+    }
-+    this.raf = requestAnimationFrame(this.loop);
-+    if (document.hidden || now - this.lastFrame < FRAME_INTERVAL_MS) {
-+      return;
-+    }
-+    this.lastFrame = now;
-+    this.draw();
-+  };
-+
-+  private draw(): void {
-+    const canvas = this.canvas;
-+    const ctx = canvas.getContext("2d");
-+    if (!ctx) {
-+      return;
-+    }
-+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-+    const cssWidth = canvas.clientWidth || 360;
-+    const cssHeight = canvas.clientHeight || 96;
-+    if (canvas.width !== Math.round(cssWidth * dpr) || canvas.height !== Math.round(cssHeight * dpr)) {
-+      canvas.width = Math.round(cssWidth * dpr);
-+      canvas.height = Math.round(cssHeight * dpr);
-+    }
-+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-+    ctx.clearRect(0, 0, cssWidth, cssHeight);
-+
-+    const state = this.getState();
-+    const live = this.active && state.micOn && this.ensureTap();
-+
-+    const labelSpace = 15;
-+    const topPad = 16; // room for the cents label
-+    const left = 4;
-+    const right = cssWidth - 4;
-+    const plotWidth = right - left;
-+    const bottom = cssHeight - labelSpace;
-+    const plotHeight = Math.max(10, bottom - topPad);
-+    const xOf = (x: number): number => left + x * plotWidth;
-+
-+    // Background panel.
-+    ctx.fillStyle = "#ffffff";
-+    ctx.strokeStyle = "#dfe5e2";
-+    ctx.lineWidth = 1;
-+    ctx.beginPath();
-+    ctx.roundRect(0.5, 0.5, cssWidth - 1, cssHeight - 1, 10);
-+    ctx.fill();
-+    ctx.stroke();
-+
-+    // Axis labels and faint grid lines.
-+    ctx.font = "10px system-ui, sans-serif";
-+    ctx.textAlign = "center";
-+    ctx.textBaseline = "alphabetic";
-+    for (const tick of this.ticks) {
-+      const x = Math.round(xOf(frequencyToX(tick.hz, this.range))) + 0.5;
-+      ctx.strokeStyle = "#eef2f0";
-+      ctx.beginPath();
-+      ctx.moveTo(x, topPad - 4);
-+      ctx.lineTo(x, bottom);
-+      ctx.stroke();
-+      ctx.fillStyle = "#8a95a1";
-+      ctx.fillText(tick.label, Math.max(12, Math.min(cssWidth - 12, x)), cssHeight - 4);
-+    }
-+    ctx.strokeStyle = "#dfe5e2";
-+    ctx.beginPath();
-+    ctx.moveTo(left, bottom + 0.5);
-+    ctx.lineTo(right, bottom + 0.5);
-+    ctx.stroke();
-+
-+    // Target and harmonic lines.
-+    const lines = targetLines(state.targetHz, this.range);
-+    for (const line of lines) {
-+      if (line.x === null) {
-+        continue;
-+      }
-+      const x = Math.round(xOf(line.x)) + 0.5;
-+      if (line.harmonic === 1) {
-+        ctx.strokeStyle = "#047857";
-+        ctx.lineWidth = 1.6;
-+        ctx.setLineDash([]);
-+      } else {
-+        ctx.strokeStyle = "#9fd3bb";
-+        ctx.lineWidth = 1;
-+        ctx.setLineDash([3, 3]);
-+      }
-+      ctx.beginPath();
-+      ctx.moveTo(x, topPad - 6);
-+      ctx.lineTo(x, bottom);
-+      ctx.stroke();
-+      ctx.setLineDash([]);
-+      if (line.harmonic === 1 && state.targetHz !== null) {
-+        ctx.fillStyle = "#047857";
-+        ctx.font = "600 10px system-ui, sans-serif";
-+        const label = "target";
-+        const width = ctx.measureText(label).width;
-+        const lx = x + 4 + width > cssWidth - 4 ? x - 4 - width : x + 4;
-+        ctx.textAlign = "left";
-+        ctx.fillText(label, lx, topPad - 6);
-+      }
-+    }
-+
-+    // Spectrum curve.
-+    let peakX: number | null = null;
-+    let peakY = 0;
-+    if (live && this.analyser && this.data) {
-+      this.analyser.getFloatFrequencyData(this.data);
-+      const bins = this.data.length;
-+      const sampleRate = this.analyser.context.sampleRate;
-+      const fftSize = this.analyser.fftSize;
-+
-+      const columns = Math.max(40, Math.round(plotWidth));
-+      const values = new Float32Array(columns);
-+      const visible: number[] = [];
-+      for (let c = 0; c < columns; c++) {
-+        const hz = xToFrequency((c + 0.5) / columns, this.range);
-+        const bin = hz / (sampleRate / fftSize);
-+        const i = Math.floor(bin);
-+        const frac = bin - i;
-+        const v0 = this.data[Math.min(bins - 1, i)]!;
-+        const v1 = this.data[Math.min(bins - 1, i + 1)]!;
-+        let value = v0 + (v1 - v0) * frac;
-+        // At high frequencies each column spans several bins: take the loudest.
-+        const nextHz = xToFrequency((c + 1.5) / columns, this.range);
-+        const nextBin = Math.floor(nextHz / (sampleRate / fftSize));
-+        for (let k = i + 2; k <= Math.min(bins - 1, nextBin); k++) {
-+          value = Math.max(value, this.data[k]!);
-+        }
-+        if (!Number.isFinite(value)) {
-+          value = -140;
-+        }
-+        values[c] = value;
-+        visible.push(value);
-+      }
-+
-+      // Smooth across neighbouring columns.
-+      const blurred = new Float32Array(columns);
-+      for (let c = 0; c < columns; c++) {
-+        const a = values[Math.max(0, c - 1)]!;
-+        const b = values[c]!;
-+        const d = values[Math.min(columns - 1, c + 1)]!;
-+        blurred[c] = a * 0.25 + b * 0.5 + d * 0.25;
-+      }
-+
-+      // Temporal smoothing of the scale, so the noise floor doesn't jump.
-+      const floor = percentile(visible, 0.3);
-+      const peak = Math.max(...visible);
-+      const targetFloor = Math.min(floor, peak - 12);
-+      const targetCeil = Math.max(peak + 3, targetFloor + 30);
-+      this.floorDb += (targetFloor - this.floorDb) * 0.15;
-+      this.ceilDb += (targetCeil - this.ceilDb) * 0.15;
-+
-+      const ys = new Float32Array(columns);
-+      for (let c = 0; c < columns; c++) {
-+        ys[c] = normaliseDb(blurred[c]!, this.floorDb - 2, this.ceilDb);
-+      }
-+
-+      const tone = peakTone(state.cents, state.inTune);
-+      const colour = state.cents === null ? "#047857" : PEAK_COLOURS[tone];
-+
-+      ctx.beginPath();
-+      ctx.moveTo(xOf(0.5 / columns), bottom);
-+      for (let c = 0; c < columns; c++) {
-+        const x = xOf((c + 0.5) / columns);
-+        const y = bottom - ys[c]! * plotHeight;
-+        if (c === 0) {
-+          ctx.lineTo(x, y);
-+        } else {
-+          const px = xOf((c - 0.5) / columns);
-+          const py = bottom - ys[c - 1]! * plotHeight;
-+          ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
-+          if (c === columns - 1) {
-+            ctx.lineTo(x, y);
-+          }
-+        }
-+      }
-+      ctx.lineTo(xOf((columns - 0.5) / columns), bottom);
-+      ctx.closePath();
-+      ctx.fillStyle = state.cents === null ? "rgba(4, 120, 87, 0.12)" : hexToRgba(colour, 0.14);
-+      ctx.fill();
-+
-+      ctx.beginPath();
-+      for (let c = 0; c < columns; c++) {
-+        const x = xOf((c + 0.5) / columns);
-+        const y = bottom - ys[c]! * plotHeight;
-+        if (c === 0) {
-+          ctx.moveTo(x, y);
-+        } else {
-+          const px = xOf((c - 0.5) / columns);
-+          const py = bottom - ys[c - 1]! * plotHeight;
-+          ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
-+          if (c === columns - 1) {
-+            ctx.lineTo(x, y);
-+          }
-+        }
-+      }
-+      ctx.strokeStyle = colour;
-+      ctx.lineWidth = 1.8;
-+      ctx.lineJoin = "round";
-+      ctx.stroke();
-+
-+      // Highlight the peak nearest the pitch the tuner detected.
-+      if (state.detectedHz !== null && state.cents !== null) {
-+        const bin = pickPeakNear(this.data, sampleRate, fftSize, state.detectedHz, 90, this.floorDb + 6);
-+        if (bin !== null) {
-+          const hz = binToFrequency(interpolatePeakBin(this.data, bin), sampleRate, fftSize);
-+          if (hz >= this.range.minHz && hz <= this.range.maxHz) {
-+            peakX = xOf(frequencyToX(hz, this.range));
-+            const level = normaliseDb(this.data[bin]!, this.floorDb - 2, this.ceilDb);
-+            peakY = bottom - level * plotHeight;
-+          }
-+        }
-+      }
-+    } else {
-+      ctx.fillStyle = "#8a95a1";
-+      ctx.font = "12px system-ui, sans-serif";
-+      ctx.textAlign = "center";
-+      const message = state.micOn
-+        ? "Listening…"
-+        : this.instrumentId === "chromatic"
-+          ? "Tap Start to see the live spectrum"
-+          : "Select a string to see the live spectrum";
-+      ctx.fillText(message, cssWidth / 2, topPad + plotHeight / 2 + 4);
-+    }
-+
-+    if (peakX !== null) {
-+      const tone = peakTone(state.cents, state.inTune);
-+      ctx.fillStyle = PEAK_COLOURS[tone];
-+      ctx.strokeStyle = "#ffffff";
-+      ctx.lineWidth = 2;
-+      ctx.beginPath();
-+      ctx.arc(peakX, peakY, 4.5, 0, Math.PI * 2);
-+      ctx.fill();
-+      ctx.stroke();
-+    }
-+
-+    // Cents readout, top left, so the user still knows tighten or loosen.
-+    if (state.cents !== null) {
-+      const tone = peakTone(state.cents, state.inTune);
-+      ctx.fillStyle = PEAK_COLOURS[tone];
-+      ctx.font = "600 11px system-ui, sans-serif";
-+      ctx.textAlign = "left";
-+      ctx.fillText(formatCentsLabel(state.cents), 8, 12);
-+    }
-+  }
-+}
-+
-+function hexToRgba(hex: string, alpha: number): string {
-+  const n = Number.parseInt(hex.slice(1), 16);
-+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
-+}
-diff -ruN -x node_modules -x dist -x .git base6/tests/display-privacy.test.ts work/tests/display-privacy.test.ts
---- base6/tests/display-privacy.test.ts	2026-12-29 22:24:46.335665408 +0800
-+++ work/tests/display-privacy.test.ts	2026-12-29 22:45:39.396593035 +0800
-@@ -7,7 +7,6 @@
- import chromatic from "../chromatic/index.html?raw";
- import privacy from "../privacy/index.html?raw";
- import { parseDisplayMode, DISPLAY_MODE_STORAGE_KEY } from "../src/ui/display-mode";
--import { resonanceBarHeight, resonanceColour, resonanceSettled } from "../src/ui/resonance";
- 
- const instrumentPages = [guitar, ukulele, baritone, guitalele, chromatic];
- 
-@@ -82,20 +81,12 @@
-     expect(parseDisplayMode("resonance")).toBe("resonance");
+   line-height: 1.4;
+diff -ruN -x node_modules -x dist -x .git update7/tests/base-path.test.ts update8/tests/base-path.test.ts
+--- update7/tests/base-path.test.ts	2026-12-29 22:16:05.914490626 +0800
++++ update8/tests/base-path.test.ts	2026-12-30 07:24:15.193816617 +0800
+@@ -19,13 +19,14 @@
+     expect(normalizeBasePath("/dev")).toBe("/dev/");
    });
  
--  it("settles the resonance bars as the pitch gets closer and turns green in tune", () => {
--    expect(resonanceSettled(null, false)).toBe(0);
--    expect(resonanceSettled(40, false)).toBeLessThan(resonanceSettled(15, false));
--    expect(resonanceSettled(2, true)).toBe(1);
--    expect(resonanceColour(null, false)).toBe("#b8c2bd");
--    expect(resonanceColour(-20, false)).toBe("#1d4ed8");
--    expect(resonanceColour(20, false)).toBe("#c2410c");
--    expect(resonanceColour(1, true)).toBe("#15803d");
--    for (let i = 0; i < 21; i++) {
--      const h = resonanceBarHeight(i, 21, 0, true, 1234);
--      expect(h).toBeGreaterThan(0);
--      expect(h).toBeLessThanOrEqual(1);
--    }
--    // In tune, the shape is steady over time.
--    expect(resonanceBarHeight(5, 21, 0, true, 0)).toBeCloseTo(resonanceBarHeight(5, 21, 0, true, 700), 6);
-+  it("treats the old resonance setting as the new resonance view", () => {
-+    expect(parseDisplayMode("resonance")).toBe("resonance");
-+    expect(parseDisplayMode("bars")).toBe("dial");
-+  });
-+
-+  it("adds the chromatic card subtitle on the homepage", () => {
-+    expect(home).toContain('<span class="instrument-name">Chromatic</span>\n              <span class="instrument-aliases">Any note · Dial or resonance view</span>');
+-  it("builds the homepage, the five kept instrument pages and privacy", async () => {
++  it("builds the homepage, the five kept instrument pages, privacy and the old guitar redirect", async () => {
+     const config = (await import("../vite.config")).default;
+     expect(config.build?.rollupOptions?.input).toEqual({
+       main: "index.html",
+       baritoneukulele: "baritoneukulele/index.html",
+       ukulele: "ukulele/index.html",
+       guitalele: "guitalele/index.html",
++      guitar: "guitar/index.html",
+       acousticguitar: "acousticguitar/index.html",
+       chromatic: "chromatic/index.html",
+       privacy: "privacy/index.html",
+diff -ruN -x node_modules -x dist -x .git update7/tests/display-privacy.test.ts update8/tests/display-privacy.test.ts
+--- update7/tests/display-privacy.test.ts	2026-12-29 22:45:39.396593035 +0800
++++ update8/tests/display-privacy.test.ts	2026-12-30 07:24:15.193816617 +0800
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from "vitest";
+ import home from "../index.html?raw";
+-import guitar from "../acousticguitar/index.html?raw";
++import guitar from "../guitar/index.html?raw";
+ import ukulele from "../ukulele/index.html?raw";
+ import baritone from "../baritoneukulele/index.html?raw";
+ import guitalele from "../guitalele/index.html?raw";
+diff -ruN -x node_modules -x dist -x .git update7/tests/footer.test.ts update8/tests/footer.test.ts
+--- update7/tests/footer.test.ts	2026-12-29 22:24:46.335665408 +0800
++++ update8/tests/footer.test.ts	2026-12-30 07:34:30.714916362 +0800
+@@ -1,12 +1,13 @@
+ import { describe, expect, it } from "vitest";
+ import home from "../index.html?raw";
+-import guitar from "../acousticguitar/index.html?raw";
++import guitar from "../guitar/index.html?raw";
+ import ukulele from "../ukulele/index.html?raw";
+ import baritone from "../baritoneukulele/index.html?raw";
+ import guitalele from "../guitalele/index.html?raw";
+ import chromatic from "../chromatic/index.html?raw";
+ import styles from "../src/style.css?raw";
+ import homeSource from "../src/home.ts?raw";
++import privacy from "../privacy/index.html?raw";
+ 
+ const TAGLINE = "Zero Ads · No Sign-Ups · Just Tune";
+ const instrumentPages = [guitar, ukulele, baritone, guitalele, chromatic];
+@@ -28,7 +29,7 @@
+     expect(home.match(/<nav class="instrument-grid"/g)?.length).toBe(1);
+ 
+     const order = [
+-      "./acousticguitar/",
++      "./guitar/",
+       "./ukulele/",
+       "./baritoneukulele/",
+       "./guitalele/",
+@@ -59,7 +60,6 @@
+   it("has no footer and no removed instruments", () => {
+     expect(home).not.toContain("<footer");
+     expect(home).not.toContain("footnote-list");
+-    expect(home).not.toContain("ko-fi.com");
+     expect(home).not.toContain("instrument-group");
+     for (const removed of [
+       "kalimba",
+@@ -103,13 +103,13 @@
+     }
+   });
+ 
+-  it("labels the standard guitar page as Guitar for acoustic, classical and electric, keeping /acousticguitar/", () => {
++  it("labels the standard guitar page as Guitar for acoustic, classical and electric, using /guitar/", () => {
+     expect(guitar).toContain('Guitar <span class="brand-tuner">Tuner</span>');
+     expect(guitar).not.toContain("Acoustic Guitar <span");
+     expect(guitar).toContain("Acoustic, classical, electric · E A D G B E");
+     expect(guitar).toContain("acoustic, classical and electric guitars");
+     expect(guitar).toContain('data-instrument="acoustic-guitar"');
+-    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
++    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
+     expect(guitar).toContain('href="../"');
+     expect(guitar).toContain("← All instruments");
+     expect(guitar).toContain("Select a string above, then pluck it on your guitar");
+@@ -126,7 +126,7 @@
+       expect(html).not.toContain("home screen");
+       expect(html).not.toContain("footnote-list");
+       expect(html).toContain(
+-        '<a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>',
++        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a>',
+       );
+     }
+   });
+@@ -145,7 +145,7 @@
+   });
+ 
+   it("only links to pages that still exist", () => {
+-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/", "../privacy/"]);
++    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/"]);
+     for (const html of instrumentPages) {
+       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
+         expect(kept.has(match[1]!)).toBe(true);
+@@ -184,7 +184,7 @@
+ });
+ 
+ describe("light theme with emerald accents", () => {
+-  const pages = ["index.html", "acousticguitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
++  const pages = ["index.html", "guitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
+   const { readFileSync } = (globalThis as unknown as {
+     process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
+   }).process.getBuiltinModule("fs");
+@@ -255,3 +255,48 @@
+     expect(css).toMatch(/#app > \.top :focus-visible\s*\{[^}]*outline: 2px solid #ffffff;/);
    });
  });
-diff -ruN -x node_modules -x dist -x .git base6/tests/spectrum.test.ts work/tests/spectrum.test.ts
---- base6/tests/spectrum.test.ts	1970-01-01 08:00:00.000000000 +0800
-+++ work/tests/spectrum.test.ts	2026-12-29 22:45:44.596597300 +0800
-@@ -0,0 +1,168 @@
-+import { describe, expect, it } from "vitest";
-+import {
-+  binToFrequency,
-+  formatCentsLabel,
-+  frequencyToX,
-+  interpolatePeakBin,
-+  normaliseDb,
-+  noteLabel,
-+  peakTone,
-+  percentile,
-+  pickPeakNear,
-+  spectrumRange,
-+  spectrumTicks,
-+  targetLines,
-+  xToFrequency,
-+} from "../src/ui/spectrum";
 +
-+describe("spectrum axis mapping", () => {
-+  const guitar = spectrumRange("acoustic-guitar");
++describe("donate and privacy links", () => {
++  const pages = [
++    { name: "home", html: home, prefix: "./" },
++    { name: "guitar", html: guitar, prefix: "../" },
++    { name: "ukulele", html: ukulele, prefix: "../" },
++    { name: "baritone ukulele", html: baritone, prefix: "../" },
++    { name: "guitalele", html: guitalele, prefix: "../" },
++    { name: "chromatic", html: chromatic, prefix: "../" },
++    { name: "privacy", html: privacy, prefix: "../" },
++  ];
 +
-+  it("uses ranges suited to each instrument", () => {
-+    expect(guitar).toEqual({ minHz: 60, maxHz: 1500 });
-+    expect(spectrumRange("ukulele").minHz).toBeGreaterThan(guitar.minHz);
-+    expect(spectrumRange("chromatic").minHz).toBeLessThan(guitar.minHz);
-+    expect(spectrumRange("chromatic").maxHz).toBeGreaterThan(guitar.maxHz);
-+    expect(spectrumRange(undefined)).toEqual(guitar);
-+  });
-+
-+  it("maps the range ends to 0 and 1 and is logarithmic", () => {
-+    expect(frequencyToX(60, guitar)).toBeCloseTo(0, 6);
-+    expect(frequencyToX(1500, guitar)).toBeCloseTo(1, 6);
-+    // Equal musical intervals get equal spacing: one octave anywhere.
-+    const octaveLow = frequencyToX(220, guitar) - frequencyToX(110, guitar);
-+    const octaveHigh = frequencyToX(880, guitar) - frequencyToX(440, guitar);
-+    expect(octaveLow).toBeCloseTo(octaveHigh, 6);
-+    expect(frequencyToX(Math.sqrt(60 * 1500), guitar)).toBeCloseTo(0.5, 6);
-+  });
-+
-+  it("clamps frequencies outside the range and round-trips inside it", () => {
-+    expect(frequencyToX(20, guitar)).toBe(0);
-+    expect(frequencyToX(9000, guitar)).toBe(1);
-+    expect(frequencyToX(0, guitar)).toBe(0);
-+    for (const hz of [82.41, 110, 329.63, 440]) {
-+      expect(xToFrequency(frequencyToX(hz, guitar), guitar)).toBeCloseTo(hz, 6);
-+    }
-+  });
-+
-+  it("labels a few notes inside the range", () => {
-+    expect(noteLabel(40)).toBe("E2");
-+    expect(noteLabel(69)).toBe("A4");
-+    expect(noteLabel(60)).toBe("C4");
-+    for (const id of ["acoustic-guitar", "ukulele", "baritone-ukulele", "guitalele", "chromatic"]) {
-+      const range = spectrumRange(id);
-+      const ticks = spectrumTicks(id, range);
-+      expect(ticks.length).toBeGreaterThanOrEqual(4);
-+      for (const tick of ticks) {
-+        expect(tick.hz).toBeGreaterThanOrEqual(range.minHz);
-+        expect(tick.hz).toBeLessThanOrEqual(range.maxHz);
++  it("shows one shared line below the content on every page", () => {
++    for (const page of pages) {
++      const expected =
++        '<p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="' +
++        page.prefix +
++        'privacy/">Privacy</a></p>';
++      expect(page.html, page.name).toContain(expected + "\n    </div>");
++      expect(page.html.match(/class="home-links"/g), page.name).toHaveLength(1);
++      expect(page.html.match(/https:\/\/ko-fi\.com\/csisl29/g), page.name).toHaveLength(1);
++      for (const footer of page.html.match(/<footer[\s\S]*?<\/footer>/g) ?? []) {
++        expect(footer, page.name).not.toContain("ko-fi.com");
++        expect(footer, page.name).not.toContain("privacy/");
 +      }
++      expect(page.html, page.name).not.toContain("donate-note");
++      expect(page.html, page.name).not.toContain("privacy-note");
 +    }
++    for (const html of [ukulele, baritone, guitalele]) {
++      expect(html).not.toContain("<footer");
++      expect(html).not.toContain("Support Ad-Free Tuner");
++    }
++    expect(guitar).toContain("<footer");
++    expect(chromatic).toContain("<footer");
++  });
++
++  it("styles both links as small grey underlined centred text", () => {
++    const { readFileSync } = (globalThis as unknown as {
++      process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
++    }).process.getBuiltinModule("fs");
++    const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
++    expect(styles).toMatch(/\.home-links \{\s*margin: 2px 0 0;\s*color: var\(--muted\);\s*text-align: center;\s*font-size: 13px;\s*line-height: 1\.4;\s*\}/);
++    expect(styles).toMatch(/\.home-links a \{\s*color: var\(--muted\);\s*text-decoration: underline;/);
++  });
++});
+diff -ruN -x node_modules -x dist -x .git update7/tests/guitalele.test.ts update8/tests/guitalele.test.ts
+--- update7/tests/guitalele.test.ts	2026-12-29 15:09:49.736843370 +0800
++++ update8/tests/guitalele.test.ts	2026-12-30 07:25:20.229016348 +0800
+@@ -69,7 +69,7 @@
+     }
+     expect(guitalele).toContain('<section class="tuning-guide"');
+     expect(guitalele).not.toContain("Use it like an app");
+-    expect(guitalele).toContain("<h3>Support Ad-Free Tuner</h3>");
++    expect(guitalele).toContain("<p class=\"home-links\">");
+     expect(guitalele).not.toContain("Getting the best results");
+     expect(guitalele).not.toContain("Works best on phones and tablets");
+     expect(guitalele).not.toContain("footnote-list");
+diff -ruN -x node_modules -x dist -x .git update7/tests/guitar-url.test.ts update8/tests/guitar-url.test.ts
+--- update7/tests/guitar-url.test.ts	1970-01-01 08:00:00.000000000 +0800
++++ update8/tests/guitar-url.test.ts	2026-12-30 07:27:19.569022571 +0800
+@@ -0,0 +1,148 @@
++import { beforeAll, describe, expect, it } from "vitest";
++import { build, type Rollup } from "vite";
++import { createConfig } from "../vite.config";
++import sitemap from "../public/sitemap.xml?raw";
++import serviceWorker from "../public/sw.js?raw";
++
++const sourcePages = import.meta.glob(
++  ["../index.html", "../*/index.html"],
++  { query: "?raw", import: "default", eager: true },
++) as Record<string, string>;
++
++function text(value: string | Uint8Array | undefined): string {
++  if (value === undefined) return "";
++  return typeof value === "string" ? value : new TextDecoder().decode(value);
++}
++
++describe("source links to the guitar tuner", () => {
++  it("links only to /guitar/ and leaves no links to the old address", () => {
++    expect(Object.keys(sourcePages)).toContain("../guitar/index.html");
++    for (const [path, html] of Object.entries(sourcePages)) {
++      expect(html.toLowerCase(), path).not.toContain("acousticguitar");
++    }
++    expect(sourcePages["../index.html"]).toContain('<a class="instrument-card" href="./guitar/">');
 +  });
 +});
 +
-+describe("bin to frequency", () => {
-+  it("converts FFT bin indexes to hertz", () => {
-+    expect(binToFrequency(0, 48000, 16384)).toBe(0);
-+    expect(binToFrequency(1, 48000, 16384)).toBeCloseTo(2.9297, 3);
-+    expect(binToFrequency(100, 48000, 8192)).toBeCloseTo(585.9375, 3);
-+    expect(binToFrequency(38, 44100, 16384)).toBeCloseTo(102.28, 1);
++describe.each(["/", "/dev/"])("guitar URL build at %s", (base) => {
++  let files: Map<string, string>;
++
++  beforeAll(async () => {
++    const config = createConfig(base);
++    const result = (await build({
++      ...config,
++      configFile: false,
++      root: new URL("..", import.meta.url).pathname,
++      logLevel: "silent",
++      build: { ...config.build, write: false },
++    })) as Rollup.RolldownOutput;
++    files = new Map(
++      result.output.map((item) => [
++        item.fileName,
++        item.type === "asset" ? text(item.source) : item.code,
++      ]),
++    );
++  }, 60000);
++
++  it("builds the full guitar tuner at /guitar/", () => {
++    const guitar = files.get("guitar/index.html") ?? "";
++    expect(guitar).toContain('data-instrument="acoustic-guitar"');
++    expect(guitar).toContain('id="display-toggle"');
++    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
++    expect(guitar).toContain('property="og:url" content="https://adfreetuner.com/guitar/"');
++    expect(guitar).toContain('"url": "https://adfreetuner.com/guitar/"');
++    expect(guitar).toContain('type="module"');
 +  });
-+});
 +
-+describe("target and harmonic lines", () => {
-+  const guitar = spectrumRange("acoustic-guitar");
++  it("builds a standalone redirect from the old address", () => {
++    const redirect = files.get("acousticguitar/index.html") ?? "";
++    expect(redirect).toContain('<link rel="canonical" href="https://adfreetuner.com/guitar/" />');
++    expect(redirect).toContain('<meta name="robots" content="noindex" />');
++    expect(redirect).toContain('<meta http-equiv="refresh" content="0; url=' + base + 'guitar/" />');
++    expect(redirect).toContain('<a href="' + base + 'guitar/">Open the guitar tuner</a>');
++    expect(redirect).not.toContain("cloudflareinsights");
++    expect(redirect).not.toMatch(/<script[^>]+src=/i);
++    expect(redirect.match(/<script\b/g)).toHaveLength(1);
 +
-+  it("places the target at the string frequency and harmonics at 2x and 3x", () => {
-+    const lines = targetLines(110, guitar);
-+    expect(lines.map((l) => l.hz)).toEqual([110, 220, 330]);
-+    expect(lines.map((l) => l.harmonic)).toEqual([1, 2, 3]);
-+    expect(lines[0]!.x).toBeCloseTo(frequencyToX(110, guitar), 9);
-+    expect(lines[1]!.x).toBeCloseTo(frequencyToX(220, guitar), 9);
-+    expect(lines[2]!.x).toBeCloseTo(frequencyToX(330, guitar), 9);
-+  });
++    const script = redirect.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
++    const replaced: string[] = [];
++    const location = { search: "?x=1&z=two", hash: "#y", replace: (url: string) => replaced.push(url) };
++    new Function("location", script)(location);
++    expect(replaced).toEqual([base + "guitar/?x=1&z=two#y"]);
 +
-+  it("hides harmonic lines that fall outside the visible range", () => {
-+    const lines = targetLines(600, guitar);
-+    expect(lines[0]!.x).not.toBeNull();
-+    expect(lines[1]!.x).not.toBeNull();
-+    expect(lines[2]!.x).toBeNull();
-+  });
-+
-+  it("draws nothing when there is no target", () => {
-+    expect(targetLines(null, guitar)).toEqual([]);
-+  });
-+});
-+
-+describe("peak picking", () => {
-+  const sampleRate = 48000;
-+  const fftSize = 16384;
-+  const binHz = sampleRate / fftSize;
-+
-+  function spectrumWithPeaks(peaks: { hz: number; db: number }[]): Float32Array {
-+    const db = new Float32Array(fftSize / 2).fill(-110);
-+    for (const peak of peaks) {
-+      const centre = peak.hz / binHz;
-+      for (let i = 0; i < db.length; i++) {
-+        const d = i - centre;
-+        db[i] = Math.max(db[i]!, peak.db - 3 * d * d);
++    if (base === "/dev/") {
++      for (const [path, content] of files) {
++        if (path.endsWith(".html")) {
++          expect(content, path).toContain('<meta name="robots" content="noindex, nofollow" />');
++        }
 +      }
++    } else {
++      expect(redirect).not.toContain("nofollow");
++      expect(files.get("guitar/index.html")).not.toContain('name="robots"');
++      expect(files.get("guitar/index.html")).toContain("cloudflareinsights.com");
 +    }
-+    return db;
-+  }
-+
-+  it("finds the peak nearest the detected pitch, not the loudest peak overall", () => {
-+    const db = spectrumWithPeaks([
-+      { hz: 110, db: -40 },
-+      { hz: 220, db: -25 },
-+    ]);
-+    const bin = pickPeakNear(db, sampleRate, fftSize, 110);
-+    expect(bin).not.toBeNull();
-+    expect(binToFrequency(bin!, sampleRate, fftSize)).toBeGreaterThan(105);
-+    expect(binToFrequency(bin!, sampleRate, fftSize)).toBeLessThan(115);
 +  });
 +
-+  it("refines the peak position between bins", () => {
-+    const trueHz = 110.8;
-+    const db = spectrumWithPeaks([{ hz: trueHz, db: -30 }]);
-+    const bin = pickPeakNear(db, sampleRate, fftSize, 110)!;
-+    const refined = binToFrequency(interpolatePeakBin(db, bin), sampleRate, fftSize);
-+    expect(Math.abs(refined - trueHz)).toBeLessThan(0.3);
-+  });
-+
-+  it("returns nothing when the peak is below the noise floor or out of range", () => {
-+    const db = spectrumWithPeaks([{ hz: 110, db: -90 }]);
-+    expect(pickPeakNear(db, sampleRate, fftSize, 110, 120, -60)).toBeNull();
-+    expect(pickPeakNear(db, sampleRate, fftSize, 0)).toBeNull();
-+    const quiet = spectrumWithPeaks([{ hz: 440, db: -30 }]);
-+    // Nothing near 110 Hz stands out as a peak of its own, but the loudest bin is still returned;
-+    // the floor check is what hides it.
-+    expect(pickPeakNear(quiet, sampleRate, fftSize, 110, 120, -60)).toBeNull();
++  it("has no remaining built links to the old address", () => {
++    for (const [path, content] of files) {
++      expect(content.toLowerCase(), path).not.toContain("acousticguitar");
++    }
++    expect(files.get("index.html")).toContain('href="./guitar/"');
++    const manifest = files.get("manifest.webmanifest") ?? "";
++    expect(JSON.parse(manifest).start_url).toBe(base);
 +  });
 +});
 +
-+describe("levels and colours", () => {
-+  it("normalises dB values between the floor and ceiling", () => {
-+    expect(normaliseDb(-100, -100, -40)).toBe(0);
-+    expect(normaliseDb(-40, -100, -40)).toBe(1);
-+    expect(normaliseDb(-70, -100, -40)).toBeCloseTo(0.5, 6);
-+    expect(normaliseDb(-10, -100, -40)).toBe(1);
-+    expect(normaliseDb(-Infinity, -100, -40)).toBe(0);
++describe("sitemap and offline cache after the guitar move", () => {
++  it("lists the new guitar URL with its update date and omits the old one", () => {
++    const entries = [...sitemap.matchAll(/<url>\s*<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>\s*<\/url>/g)]
++      .map((match) => ({ url: match[1], lastmod: match[2] }));
++    expect(entries).toContainEqual({ url: "https://adfreetuner.com/guitar/", lastmod: "2026-12-30" });
++    expect(sitemap).not.toContain("acousticguitar");
 +  });
 +
-+  it("finds a percentile", () => {
-+    expect(percentile([5, 1, 3, 2, 4], 0)).toBe(1);
-+    expect(percentile([5, 1, 3, 2, 4], 1)).toBe(5);
-+    expect(percentile([5, 1, 3, 2, 4], 0.5)).toBe(3);
-+  });
-+
-+  it("colours the peak like the dial and formats cents", () => {
-+    expect(peakTone(null, false)).toBe("idle");
-+    expect(peakTone(-20, false)).toBe("flat");
-+    expect(peakTone(20, false)).toBe("sharp");
-+    expect(peakTone(1, true)).toBe("in-tune");
-+    expect(formatCentsLabel(-18.4)).toBe("−18 cents");
-+    expect(formatCentsLabel(6.2)).toBe("+6 cents");
-+    expect(formatCentsLabel(0.3)).toBe("0 cents");
++  it("deletes the previous cache for its own scope and keeps other caches", async () => {
++    const handlers = new Map<string, (event: Record<string, unknown>) => void>();
++    const deleted: string[] = [];
++    const keys = [
++      "guitar-tuner-v2:https://adfreetuner.com/",
++      "guitar-tuner-v3:https://adfreetuner.com/",
++      "guitar-tuner-v2:https://adfreetuner.com/dev/",
++      "unrelated-cache",
++    ];
++    const self = {
++      registration: { scope: "https://adfreetuner.com/" },
++      clients: { claim: async () => undefined },
++      addEventListener: (name: string, handler: (event: Record<string, unknown>) => void) => handlers.set(name, handler),
++    };
++    const oldUrl = "https://adfreetuner.com/acousticguitar/";
++    const otherUrl = "https://adfreetuner.com/ukulele/";
++    const store = new Map<string, Map<string, string>>();
++    for (const key of keys) {
++      store.set(key, new Map([[oldUrl, "old guitar"], [otherUrl, "ukulele"]]));
++    }
++    store.set("guitar-tuner-v3:https://adfreetuner.com/", new Map());
++    const caches = {
++      keys: async () => keys,
++      open: async (key: string) => {
++        if (!store.has(key)) store.set(key, new Map());
++        const cache = store.get(key)!;
++        return {
++          keys: async () => [...cache.keys()].map((url) => new Request(url)),
++          match: async (request: Request) => cache.get(request.url),
++          put: async (request: Request, response: string) => { cache.set(request.url, response); },
++        };
++      },
++      delete: async (key: string) => {
++        deleted.push(key);
++        return true;
++      },
++    };
++    new Function("self", "caches", serviceWorker)(self, caches);
++    let pending: Promise<unknown> = Promise.resolve();
++    handlers.get("activate")?.({ waitUntil: (promise: Promise<unknown>) => { pending = promise; } });
++    await pending;
++    expect(deleted).toEqual(["guitar-tuner-v2:https://adfreetuner.com/"]);
++    expect([...store.get("guitar-tuner-v3:https://adfreetuner.com/")!.entries()]).toEqual([[otherUrl, "ukulele"]]);
 +  });
 +});
-diff -ruN -x node_modules -x dist -x .git base6/ukulele/index.html work/ukulele/index.html
---- base6/ukulele/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ work/ukulele/index.html	2026-12-29 22:44:58.456561227 +0800
-@@ -138,7 +138,7 @@
-           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
-         </button>
-         <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 19V5M16 17V7M20 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-         </button>
-       </div>
-         <div class="note-row">
+diff -ruN -x node_modules -x dist -x .git update7/tests/install-footer-headstock.test.ts update8/tests/install-footer-headstock.test.ts
+--- update7/tests/install-footer-headstock.test.ts	2026-12-29 15:09:49.736843370 +0800
++++ update8/tests/install-footer-headstock.test.ts	2026-12-30 07:34:30.714916362 +0800
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from "vitest";
+ import home from "../index.html?raw";
+-import guitar from "../acousticguitar/index.html?raw";
++import guitar from "../guitar/index.html?raw";
+ import homeSource from "../src/home.ts?raw";
+ import mainSource from "../src/main.ts?raw";
+ import headstockSource from "../src/ui/headstock.ts?raw";
+@@ -68,7 +68,7 @@
+     ]) {
+       expect(guitar).toContain("<h3>" + question + "</h3>");
+     }
+-    expect(guitar).toContain("Help cover the running cost.");
++    expect(guitar).toContain(">Donate</a> · ");
+   });
+ 
+   it("publishes matching FAQ structured data", () => {
+diff -ruN -x node_modules -x dist -x .git update7/tests/seo.test.ts update8/tests/seo.test.ts
+--- update7/tests/seo.test.ts	2026-12-29 22:15:50.686455344 +0800
++++ update8/tests/seo.test.ts	2026-12-30 07:24:15.193816617 +0800
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from "vitest";
+ import home from "../index.html?raw";
+-import guitar from "../acousticguitar/index.html?raw";
++import guitar from "../guitar/index.html?raw";
+ import ukulele from "../ukulele/index.html?raw";
+ import baritone from "../baritoneukulele/index.html?raw";
+ import guitalele from "../guitalele/index.html?raw";
+@@ -32,7 +32,7 @@
+ 
+ const PAGES = [
+   { html: home, title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://adfreetuner.com/", name: "Ad-Free Guitar & Ukulele Tuner" },
+-  { html: guitar, title: "Free Online Guitar Tuner – No Ads | Ad-Free Tuner", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/acousticguitar/", name: "Guitar Tuner" },
++  { html: guitar, title: "Free Online Guitar Tuner – No Ads | Ad-Free Tuner", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/guitar/", name: "Guitar Tuner" },
+   { html: ukulele, title: "Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
+   { html: baritone, title: "Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner", description: BARITONE_UKULELE_DESCRIPTION, url: "https://adfreetuner.com/baritoneukulele/", name: "Baritone Ukulele Tuner" },
+   { html: guitalele, title: "Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
+@@ -52,7 +52,9 @@
+     expect(sitemap).not.toContain("/dev/");
+     expect(sitemap).toContain("<loc>https://adfreetuner.com/privacy/</loc>");
+     expect(sitemap.match(/<loc>/g)?.length).toBe(7);
+-    expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(7);
++    expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(6);
++    expect(sitemap).toMatch(/<loc>https:\/\/adfreetuner\.com\/guitar\/<\/loc>\s*<lastmod>2026-12-30<\/lastmod>/);
++    expect(sitemap).not.toContain("acousticguitar");
+     for (const removed of ["kalimba", "lyreharp", "guzheng"]) {
+       expect(sitemap).not.toContain(removed);
+     }
+diff -ruN -x node_modules -x dist -x .git update7/tests/specialty.test.ts update8/tests/specialty.test.ts
+--- update7/tests/specialty.test.ts	2026-12-29 22:19:58.111018468 +0800
++++ update8/tests/specialty.test.ts	2026-12-30 07:25:20.229016348 +0800
+@@ -52,7 +52,7 @@
+     expect(baritone).toContain('class="picker picker-baritone-ukulele"');
+     expect(baritone).toContain("Why does a standard G C E A ukulele tuner not work for a baritone ukulele?");
+     expect(baritone).not.toContain("Use it like an app");
+-    expect(baritone).toContain("<h3>Support Ad-Free Tuner</h3>");
++    expect(baritone).toContain("<p class=\"home-links\">");
+     expect(baritone).not.toContain("Getting the best results");
+     expect(baritone).not.toContain("footnote-list");
+     expect(baritone.toLowerCase()).not.toContain("acoustic guitar");
+diff -ruN -x node_modules -x dist -x .git update7/tests/ukulele.test.ts update8/tests/ukulele.test.ts
+--- update7/tests/ukulele.test.ts	2026-12-29 15:09:49.736843370 +0800
++++ update8/tests/ukulele.test.ts	2026-12-30 07:25:38.753395068 +0800
+@@ -50,8 +50,7 @@
+   it("uses the clean guide and footer style", () => {
+     expect(ukulele).toContain('<section class="tuning-guide"');
+     expect(ukulele).not.toContain("Use it like an app");
+-    expect(ukulele).toContain("<h3>Support Ad-Free Tuner</h3>");
+-    expect(ukulele).toContain("<h3>Support Ad-Free Tuner</h3>");
++    expect(ukulele).toContain("<p class=\"home-links\">");
+     expect(ukulele).not.toContain("Related tuners");
+     expect(ukulele).not.toContain("go out of tune");
+     expect(ukulele).not.toContain("Getting the best results");
+diff -ruN -x node_modules -x dist -x .git update7/ukulele/index.html update8/ukulele/index.html
+--- update7/ukulele/index.html	2026-12-29 22:44:58.456561227 +0800
++++ update8/ukulele/index.html	2026-12-30 07:34:30.714916362 +0800
+@@ -174,17 +174,8 @@
+         <p>Standard ukulele tuning is G-C-E-A, usually with a high, re-entrant G as the 4th string.</p>
+         <h3>Can I use this tuner for a baritone ukulele?</h3>
+         <p>A baritone ukulele is tuned lower, to D3, G3, B3, E4, so use the baritone ukulele tuner for that instrument.</p>
+-
+-
+-        <footer class="footer">
+-          <h3>Support Ad-Free Tuner</h3>
+-          <p class="donate-note">
+-            Enjoy using the tuner?
+-            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
+-          </p>
+-            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
+-        </footer>
+       </section>
++      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+     </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update7/vite.config.ts update8/vite.config.ts
+--- update7/vite.config.ts	2026-12-29 22:15:34.398417442 +0800
++++ update8/vite.config.ts	2026-12-30 07:28:37.299645887 +0800
+@@ -1,4 +1,5 @@
+ import { defineConfig, type Plugin } from "vitest/config";
++import type { UserConfig } from "vite";
+ 
+ const DEFAULT_BASE_PATH = "/";
+ 
+@@ -97,8 +98,9 @@
+ function cloudflareAnalyticsPlugin(base: string): Plugin {
+   return {
+     name: "cloudflare-web-analytics",
+-    transformIndexHtml(html) {
+-      if (!shouldIncludeCloudflareAnalytics(base)) {
++    transformIndexHtml(html, context) {
++      const filename = context.filename.replace(/\\/g, "/");
++      if (!shouldIncludeCloudflareAnalytics(base) || filename.endsWith("/acousticguitar/index.html")) {
+         return html;
+       }
+       return html.replace("</body>", `    ${CLOUDFLARE_ANALYTICS_SNIPPET}\n  </body>`);
+@@ -114,7 +116,8 @@
+ 
+ const base = normalizeBasePath(readBasePathEnv());
+ 
+-export default defineConfig({
++export function createConfig(base: string): UserConfig {
++  return defineConfig({
+   base,
+   plugins: [pwaManifestPlugin(base), previewRobotsPlugin(base), cloudflareAnalyticsPlugin(base)],
+   build: {
+@@ -126,6 +129,7 @@
+         baritoneukulele: "baritoneukulele/index.html",
+         ukulele: "ukulele/index.html",
+         guitalele: "guitalele/index.html",
++        guitar: "guitar/index.html",
+         acousticguitar: "acousticguitar/index.html",
+         chromatic: "chromatic/index.html",
+         privacy: "privacy/index.html",
+@@ -137,3 +141,6 @@
+     include: ["tests/**/*.test.ts"],
+   },
+ });
++}
++
++export default createConfig(base);

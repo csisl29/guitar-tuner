@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
-import guitar from "../acousticguitar/index.html?raw";
+import guitar from "../guitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 import baritone from "../baritoneukulele/index.html?raw";
 import guitalele from "../guitalele/index.html?raw";

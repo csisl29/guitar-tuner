@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from "vitest/config";
+import type { UserConfig } from "vite";
 
 const DEFAULT_BASE_PATH = "/";
 
@@ -97,8 +98,9 @@ function previewRobotsPlugin(base: string): Plugin {
 function cloudflareAnalyticsPlugin(base: string): Plugin {
   return {
     name: "cloudflare-web-analytics",
-    transformIndexHtml(html) {
-      if (!shouldIncludeCloudflareAnalytics(base)) {
+    transformIndexHtml(html, context) {
+      const filename = context.filename.replace(/\\/g, "/");
+      if (!shouldIncludeCloudflareAnalytics(base) || filename.endsWith("/acousticguitar/index.html")) {
         return html;
       }
       return html.replace("</body>", `    ${CLOUDFLARE_ANALYTICS_SNIPPET}\n  </body>`);
@@ -114,7 +116,8 @@ function readBasePathEnv(): string | undefined {
 
 const base = normalizeBasePath(readBasePathEnv());
 
-export default defineConfig({
+export function createConfig(base: string): UserConfig {
+  return defineConfig({
   base,
   plugins: [pwaManifestPlugin(base), previewRobotsPlugin(base), cloudflareAnalyticsPlugin(base)],
   build: {
@@ -126,6 +129,7 @@ export default defineConfig({
         baritoneukulele: "baritoneukulele/index.html",
         ukulele: "ukulele/index.html",
         guitalele: "guitalele/index.html",
+        guitar: "guitar/index.html",
         acousticguitar: "acousticguitar/index.html",
         chromatic: "chromatic/index.html",
         privacy: "privacy/index.html",
@@ -137,3 +141,6 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
   },
 });
+}
+
+export default createConfig(base);

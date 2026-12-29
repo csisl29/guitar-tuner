@@ -50,8 +50,7 @@ describe("ukulele tuning", () => {
   it("uses the clean guide and footer style", () => {
     expect(ukulele).toContain('<section class="tuning-guide"');
     expect(ukulele).not.toContain("Use it like an app");
-    expect(ukulele).toContain("<h3>Support Ad-Free Tuner</h3>");
-    expect(ukulele).toContain("<h3>Support Ad-Free Tuner</h3>");
+    expect(ukulele).toContain("<p class=\"home-links\">");
     expect(ukulele).not.toContain("Related tuners");
     expect(ukulele).not.toContain("go out of tune");
     expect(ukulele).not.toContain("Getting the best results");

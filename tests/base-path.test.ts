@@ -19,13 +19,14 @@ describe("Vite base path", () => {
     expect(normalizeBasePath("/dev")).toBe("/dev/");
   });
 
-  it("builds the homepage, the five kept instrument pages and privacy", async () => {
+  it("builds the homepage, the five kept instrument pages, privacy and the old guitar redirect", async () => {
     const config = (await import("../vite.config")).default;
     expect(config.build?.rollupOptions?.input).toEqual({
       main: "index.html",
       baritoneukulele: "baritoneukulele/index.html",
       ukulele: "ukulele/index.html",
       guitalele: "guitalele/index.html",
+      guitar: "guitar/index.html",
       acousticguitar: "acousticguitar/index.html",
       chromatic: "chromatic/index.html",
       privacy: "privacy/index.html",
