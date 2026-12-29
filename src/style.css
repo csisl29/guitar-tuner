@@ -7,11 +7,10 @@
   --line-strong: #cfd8d3;
   --text: #1b2430;
   --muted: #55616e;
-  /* Accent: modern emerald. Used for selection, glow, icons, logo and focus. */
+  /* Accent: modern emerald. Used for selection, icons, logo and focus. */
   --accent: #047857;
   --accent-strong: #065f46;
   --accent-soft: #6ee7b7;
-  --accent-glow: rgba(16, 185, 129, 0.28);
   /* Success: a brighter, yellower green reserved for "in tune" and finished strings. */
   --green: #04703a;
   --green-bright: #22c55e;
@@ -633,15 +632,12 @@ button {
 @keyframes in-tune-flash {
   0% {
     transform: scale(0.96);
-    text-shadow: 0 0 0 rgba(62, 224, 138, 0);
   }
   35% {
     transform: scale(1.04);
-    text-shadow: 0 0 18px rgba(62, 224, 138, 0.55);
   }
   100% {
     transform: scale(1);
-    text-shadow: 0 0 0 rgba(62, 224, 138, 0);
   }
 }
 
@@ -958,7 +954,7 @@ button {
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .install-btn:hover,
@@ -1211,12 +1207,6 @@ body.sheet-open {
   stroke-linejoin: round;
 }
 
-.hs-halo {
-  fill: url(#hsGlow);
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
 .hs-part-shadow {
   fill: rgba(0, 0, 0, 0.45);
 }
@@ -1279,20 +1269,12 @@ body.sheet-open {
   outline: none;
 }
 
-.hs-string:focus-visible .hs-halo {
-  opacity: 0.7;
-}
-
 .hs-string.is-dim {
   opacity: 0.38;
 }
 
 .hs-string.is-active .hs-glow-line {
   stroke: rgba(255, 206, 110, 0.38);
-}
-
-.hs-string.is-active .hs-halo {
-  opacity: 1;
 }
 
 .hs-string.is-active .hs-sheen {
@@ -1345,23 +1327,12 @@ body.sheet-open {
   animation: hs-shimmer 1.4s ease-in-out infinite;
 }
 
-.hs-string.is-in-tune .hs-halo {
-  opacity: 1;
-  fill: rgba(62, 224, 138, 0.28);
-  animation: hs-halo-pulse 1.4s ease-in-out infinite;
-}
-
 .hs-string.is-in-tune .hs-line {
   stroke: #7df0b0;
 }
 
 @keyframes hs-shimmer {
   0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
-
-@keyframes hs-halo-pulse {
-  0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
 
@@ -1374,7 +1345,6 @@ body.sheet-open {
   .hs-string.is-flat .hs-knob,
   .hs-string.is-sharp .hs-knob,
   .hs-string.is-in-tune .hs-glow-line,
-  .hs-string.is-in-tune .hs-halo,
   .install-sheet-card {
     animation: none;
   }
@@ -1531,12 +1501,7 @@ body.sheet-open {
   stroke-width: 2;
 }
 
-.hs-halo-green {
-  fill: url(#hsGlowGreen);
-  opacity: 0;
-}
-
-/* Selected string: warm glow along the string and around its tuner. */
+/* Selected string: glow along the string. */
 .hs-string.is-active .hs-glow-line {
   stroke: rgba(255, 206, 110, 0.42);
 }
@@ -1571,15 +1536,6 @@ body.sheet-open {
 }
 
 /* In tune: green shimmer plus two small sparkles. */
-.hs-string.is-in-tune .hs-halo {
-  opacity: 0;
-  animation: none;
-}
-
-.hs-string.is-in-tune .hs-halo-green {
-  opacity: 1;
-  animation: hs-halo-pulse 1.4s ease-in-out infinite;
-}
 
 .hs-string.is-in-tune .hs-sparkle {
   animation: hs-sparkle 1.6s ease-in-out infinite;
@@ -1600,7 +1556,6 @@ body.sheet-open {
 
 @media (prefers-reduced-motion: reduce) {
   .hs-string.is-hearing.is-active .hs-glow-line,
-  .hs-string.is-in-tune .hs-halo-green,
   .hs-string.is-in-tune .hs-sparkle {
     animation: none;
   }
@@ -1724,14 +1679,6 @@ body.sheet-open {
   fill: var(--accent);
 }
 
-.hs-halo {
-  fill: url(#hsGlow);
-}
-
-.hs-string.is-active .hs-halo {
-  opacity: 0.9;
-}
-
 .hs-string.is-in-tune.is-active .hs-line {
   stroke: #6fe9a6;
 }
@@ -1807,50 +1754,23 @@ body.sheet-open {
   display: none;
 }
 
-/* Sleek pass: in-tune glow stays a soft halo, finished pegs are outlined rather than filled. */
-.hs-string.is-in-tune .hs-halo-green {
-  opacity: 0.55;
-}
+/* Sleek pass: finished pegs. */
 
 .hs-string.is-done .hs-key {
   fill: #12261b;
   stroke: var(--green);
 }
 
-.hs-string.is-in-tune .hs-halo.hs-halo-green,
-.hs-string .hs-halo.hs-halo-green {
-  fill: none;
-  stroke: rgba(62, 224, 138, 0.45);
-  stroke-width: 1.2;
-}
+/* ---------- Homepage polish: guitar logo and distinct icons ---------- */
 
-.hs-string.is-in-tune .hs-halo:not(.hs-halo-green) {
-  opacity: 0;
-}
-
-.hs-string .hs-halo.hs-halo-green {
-  opacity: 0;
-}
-
-.hs-string.is-in-tune .hs-halo.hs-halo-green {
-  opacity: 0.7;
-}
-
-/* ---------- Homepage polish: guitar logo, distinct icons, soft amber glow ---------- */
-
-/* Very subtle warm glow behind the top of every page. */
 body {
-  background:
-    radial-gradient(130% 320px at 50% -60px, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 45%, rgba(7, 9, 12, 0) 100%),
-    var(--bg);
-  background-repeat: no-repeat;
+  background: var(--bg);
 }
 
 .brand-mark {
   width: 26px;
   height: 26px;
   flex: 0 0 26px;
-  filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.38));
 }
 
 .brand-mark svg {
@@ -1866,17 +1786,12 @@ body {
 .home .instrument-card {
   border-color: #2a3140;
   background:
-    radial-gradient(120% 90% at 0% 0%, rgba(16, 185, 129, 0.055) 0%, rgba(16, 185, 129, 0) 55%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(180deg, #11161e 0%, #0b0f14 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.045),
     0 6px 16px -10px rgba(0, 0, 0, 0.8);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
-.home .instrument-icon {
-  filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.45));
 }
 
 .home .instrument-icon svg {
@@ -1888,12 +1803,7 @@ body {
 .home .instrument-card:focus-visible,
 .home .instrument-card:active {
   border-color: rgba(16, 185, 129, 0.62);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 226, 170, 0.08),
-    inset 0 0 18px rgba(16, 185, 129, 0.05),
-    0 0 0 1px rgba(16, 185, 129, 0.14),
-    0 0 20px rgba(16, 185, 129, 0.16),
-    0 8px 20px -10px rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 170, 0.08), 0 8px 20px -10px rgba(0, 0, 0, 0.8);
 }
 
 @media (hover: hover) {
@@ -1903,49 +1813,35 @@ body {
 }
 
 .home .instrument-card:focus-visible {
-  outline: 2px solid rgba(243, 208, 138, 0.9);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Install button: gentle amber glow, not neon. */
+/* Install button. */
 .install-btn {
   border-color: rgba(16, 185, 129, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 226, 170, 0.08),
-    0 0 18px rgba(16, 185, 129, 0.16),
-    0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 170, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
-}
-
-.install-btn .install-icon {
-  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.4));
 }
 
 .install-btn:hover,
 .install-btn:focus-visible {
   border-color: var(--accent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 226, 170, 0.12),
-    0 0 0 1px rgba(16, 185, 129, 0.18),
-    0 0 24px rgba(16, 185, 129, 0.26),
-    0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 170, 0.12), 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .install-btn:focus-visible,
 .install-close:focus-visible {
-  outline: 2px solid rgba(243, 208, 138, 0.9);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .install-sheet-card {
   border-color: #26313f;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 30px rgba(16, 185, 129, 0.08),
-    0 18px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 50px rgba(0, 0, 0, 0.6);
 }
 
-/* Instrument pages: string buttons and the style switch share the soft glow. */
+/* Instrument pages: string button transitions. */
 .string-btn {
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
@@ -1954,33 +1850,24 @@ body {
 .string-btn.on {
   border-color: rgba(241, 199, 122, 0.85);
   background: linear-gradient(180deg, #221c12 0%, #15110b 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(16, 185, 129, 0.28),
-    inset 0 0 14px rgba(16, 185, 129, 0.07),
-    0 0 16px rgba(16, 185, 129, 0.22);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .string-btn:focus-visible {
-  outline: 2px solid rgba(243, 208, 138, 0.9);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .string-btn.in-tune {
-  box-shadow:
-    inset 0 0 0 1px rgba(62, 224, 138, 0.6),
-    0 0 14px rgba(62, 224, 138, 0.18);
+  box-shadow: inset 0 0 0 1px var(--green);
 }
 
 .hs-style-btn[aria-pressed="true"] {
-  box-shadow:
-    inset 0 0 0 1px rgba(16, 185, 129, 0.55),
-    0 0 10px rgba(16, 185, 129, 0.18);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .start-btn.listening {
-  box-shadow:
-    inset 0 0 0 1px rgba(16, 185, 129, 0.35),
-    0 0 16px rgba(16, 185, 129, 0.18);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1995,20 +1882,15 @@ body {
   }
 }
 
-
-
 /* ==========================================================================
-   Light theme with a soft emerald glow (December 2026)
-   Accent = emerald (selection, glow, icons, logo, focus).
+   Light theme with emerald accents (December 2026)
+   Accent = emerald (selection, icons, logo, focus).
    In tune / finished = brighter leaf green, always with a tick and a solid fill,
    so it never looks like a merely selected string.
    ========================================================================== */
 
 body {
-  background:
-    radial-gradient(130% 340px at 50% -70px, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.05) 48%, rgba(244, 246, 245, 0) 100%),
-    var(--bg);
-  background-repeat: no-repeat;
+  background: var(--bg);
 }
 
 ::selection {
@@ -2036,7 +1918,6 @@ body {
 
 .brand-mark {
   color: var(--accent);
-  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.35));
 }
 
 .back-link:hover,
@@ -2054,9 +1935,7 @@ body {
 
 .home .instrument-card {
   border-color: #e1e7e4;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0) 55%),
-    linear-gradient(180deg, #ffffff 0%, #fbfcfb 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfb 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     var(--shadow-card);
@@ -2064,7 +1943,6 @@ body {
 
 .home .instrument-icon {
   color: var(--accent);
-  filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.32));
 }
 
 .instrument-icon {
@@ -2074,13 +1952,13 @@ body {
 .home .instrument-card:hover,
 .home .instrument-card:focus-visible,
 .home .instrument-card:active {
-  border-color: rgba(4, 120, 87, 0.45);
-  box-shadow:
-    inset 0 0 0 1px rgba(16, 185, 129, 0.12),
-    inset 0 0 20px rgba(16, 185, 129, 0.05),
-    0 0 0 3px rgba(16, 185, 129, 0.10),
-    0 0 22px rgba(16, 185, 129, 0.20),
-    0 8px 20px -10px rgba(16, 40, 30, 0.2);
+  border-color: var(--accent);
+  background: #f1faf5;
+  box-shadow: inset 0 0 0 1px var(--accent), var(--shadow-card);
+}
+
+.home .instrument-card:active {
+  background: #e5f4ec;
 }
 
 .home .instrument-card:focus-visible {
@@ -2103,25 +1981,16 @@ body {
   border-color: rgba(4, 120, 87, 0.38);
   background: linear-gradient(180deg, #ffffff 0%, #f3faf6 100%);
   color: var(--accent-strong);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 3px rgba(16, 185, 129, 0.07),
-    0 0 18px rgba(16, 185, 129, 0.18),
-    0 6px 16px -10px rgba(16, 40, 30, 0.25);
-}
-
-.install-btn .install-icon {
-  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.35));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px -10px rgba(16, 40, 30, 0.25);
 }
 
 .install-btn:hover,
-.install-btn:focus-visible {
+.install-btn:focus-visible,
+.install-btn:active {
+  background: #e5f4ec;
   border-color: var(--accent);
   color: var(--accent-strong);
-  box-shadow:
-    0 0 0 3px rgba(16, 185, 129, 0.12),
-    0 0 24px rgba(16, 185, 129, 0.28),
-    0 6px 16px -10px rgba(16, 40, 30, 0.25);
+  box-shadow: 0 6px 16px -10px rgba(16, 40, 30, 0.25);
 }
 
 .install-btn:focus-visible,
@@ -2137,9 +2006,7 @@ body {
 .install-sheet-card {
   border-color: #e1e7e4;
   background: #ffffff;
-  box-shadow:
-    0 0 30px rgba(16, 185, 129, 0.10),
-    0 18px 50px rgba(16, 40, 30, 0.22);
+  box-shadow: 0 18px 50px rgba(16, 40, 30, 0.22);
 }
 
 .install-steps li::marker {
@@ -2168,16 +2035,13 @@ body {
   box-shadow: 0 1px 2px rgba(16, 40, 30, 0.05), 0 4px 12px -8px rgba(16, 40, 30, 0.18);
 }
 
-/* Selected: white button, emerald edge and a soft emerald glow. */
+/* Selected: light green tint and a crisp emerald edge. */
 .string-btn.active,
 .string-btn.on {
-  border-color: rgba(4, 120, 87, 0.7);
-  background: linear-gradient(180deg, #ffffff 0%, #f1faf5 100%);
+  border-color: var(--accent);
+  background: #f1faf5;
   color: var(--accent-strong);
-  box-shadow:
-    inset 0 0 0 1px rgba(4, 120, 87, 0.35),
-    0 0 0 3px rgba(16, 185, 129, 0.12),
-    0 0 18px rgba(16, 185, 129, 0.30);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .string-btn:focus-visible {
@@ -2207,9 +2071,7 @@ body {
   border-color: #16a34a;
   background: linear-gradient(180deg, #15803d 0%, #116b33 100%);
   color: #ffffff;
-  box-shadow:
-    0 0 0 3px rgba(34, 197, 94, 0.18),
-    0 0 18px rgba(34, 197, 94, 0.38);
+  box-shadow: none;
 }
 
 .string-btn.in-tune .string-casual,
@@ -2233,15 +2095,12 @@ body {
 @keyframes in-tune-flash {
   0% {
     transform: scale(0.96);
-    text-shadow: 0 0 0 rgba(34, 197, 94, 0);
   }
   35% {
     transform: scale(1.04);
-    text-shadow: 0 0 18px rgba(34, 197, 94, 0.5);
   }
   100% {
     transform: scale(1);
-    text-shadow: 0 0 0 rgba(34, 197, 94, 0);
   }
 }
 
@@ -2262,13 +2121,10 @@ body {
 }
 
 .start-btn.listening {
-  border-color: rgba(4, 120, 87, 0.7);
+  border-color: var(--accent);
   background: linear-gradient(180deg, #ffffff 0%, #f1faf5 100%);
   color: var(--accent-strong);
-  box-shadow:
-    inset 0 0 0 1px rgba(4, 120, 87, 0.3),
-    0 0 0 3px rgba(16, 185, 129, 0.10),
-    0 0 16px rgba(16, 185, 129, 0.25);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .mic-picker select {
@@ -2287,10 +2143,7 @@ body {
 .hs-style-btn[aria-pressed="true"] {
   background: #ffffff;
   color: var(--accent-strong);
-  box-shadow:
-    inset 0 0 0 1px rgba(4, 120, 87, 0.35),
-    0 0 10px rgba(16, 185, 129, 0.22),
-    0 1px 2px rgba(16, 40, 30, 0.10);
+  box-shadow: inset 0 0 0 1px var(--accent), 0 1px 2px rgba(16, 40, 30, 0.10);
 }
 
 .hs-style-btn:focus-visible {
@@ -2378,6 +2231,7 @@ body {
 
 .hs-string.is-active .hs-key {
   stroke: #6ee7b7;
+  stroke-width: 1.5;
   fill: #17302a;
 }
 
@@ -2456,7 +2310,174 @@ body {
   opacity: 0.9;
 }
 
-.hs-string .hs-halo.hs-halo-green,
-.hs-string.is-in-tune .hs-halo.hs-halo-green {
-  stroke: rgba(74, 222, 128, 0.55);
+/* ---------- Clean hover and keyboard focus ---------- */
+
+.instrument-toggle[aria-expanded="true"] {
+  background: #f1faf5;
+}
+
+@media (hover: hover) {
+  .instrument-subcard:hover,
+  .string-btn:not(.active):not(.on):not(.in-tune):not(.done):hover {
+    border-color: var(--accent);
+    background: #f1faf5;
+  }
+
+  .start-btn:not(.listening):hover {
+    border-color: var(--accent);
+    background: #f1faf5;
+  }
+
+  .hs-style-btn:not([aria-pressed="true"]):hover {
+    color: var(--accent-strong);
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hs-focus-ring {
+  display: none;
+  fill: none;
+  stroke: #1b2430;
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+  pointer-events: none;
+}
+
+
+.hs-string:focus-visible .hs-focus-ring {
+  display: block;
+}
+
+.hs-string.is-dim:focus-visible {
+  opacity: 1;
+}
+
+/* ---------- Header panel ---------- */
+
+#app > .top {
+  padding: 8px 12px;
+  gap: 3px;
+  border-radius: 14px;
+  background: #065f46;
+  color: #ffffff;
+}
+
+#app > .top .brand,
+#app > .top .brand-adfree {
+  color: #ffffff;
+}
+
+#app > .top .brand-mark,
+#app > .top .brand-tuner {
+  color: #a7f3d0;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  #app > .top .brand-tuner {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #a7f3d0;
+  }
+}
+
+.home .brand-lockup {
+  align-items: center;
+}
+
+.home .brand-mark {
+  margin-top: 0;
+}
+
+#app > .top .tagline,
+#app > .top .instrument-aliases,
+#app > .top .back-link {
+  color: #ecfdf5;
+}
+
+#app > .top .back-link:hover,
+#app > .top .back-link:focus-visible {
+  color: #ffffff;
+}
+
+#app > .top .hs-style {
+  background: #044b38;
+  border-color: #8bd8b8;
+}
+
+#app > .top .hs-style-btn {
+  color: #ecfdf5;
+}
+
+#app > .top .hs-style-btn[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--accent-strong);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  #app > .top .hs-style-btn:not([aria-pressed="true"]):hover {
+    color: #ffffff;
+    background: #047857;
+  }
+}
+
+#app > .top :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Give the title enough room on narrow phones. */
+@media (max-width: 360px) {
+  .home > .top {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* Guitar: put the headstock switch beside the back link and title,
+   leaving the full width for the tagline. */
+#app > .top:has(> .head-meta) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  row-gap: 3px;
+}
+
+#app > .top > .head-meta {
+  display: contents;
+}
+
+#app > .top:has(> .head-meta) > .back-link {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#app > .top:has(> .head-meta) > .brand {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+#app > .top:has(> .head-meta) > .instrument-aliases {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+#app > .top .head-meta > .tagline {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+#app > .top .head-meta > .hs-style {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
 }
