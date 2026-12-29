@@ -3,14 +3,15 @@ import { TunerEngine, type TunerReading } from "./audio/engine";
 import { ScreenWakeLock } from "./audio/wakelock";
 import { instrumentFromId } from "./instruments";
 import { drawGauge } from "./ui/gauge";
-import { drawResonance } from "./ui/resonance";
-import { getDisplayMode, prefersReducedMotion, setupDisplayToggle } from "./ui/display-mode";
+import { SpectrumView } from "./ui/spectrum";
+import { getDisplayMode, setupDisplayToggle } from "./ui/display-mode";
 import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./ui/headstock";
 import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
 import {
   DEFAULT_A4,
+  stringFrequency,
   tuneCallout,
   tuneStatus,
   type TuneStatus,
@@ -42,6 +43,35 @@ let needleCents: number | null = null;
 let inTuneLatched = false;
 let lastTuneStatus: TuneStatus = "idle";
 let starting = false;
+let displayFrequency: number | null = null;
+
+const spectrum = new SpectrumView({
+  canvas: gauge,
+  instrument: instrument.id,
+  getTap: () => engine.getSpectrumTap(),
+  getState: () => ({
+    targetHz: selectedIndex === null ? null : stringFrequency(strings[selectedIndex]!),
+    detectedHz: fundamentalNear(displayFrequency, selectedIndex === null ? null : stringFrequency(strings[selectedIndex]!)),
+    cents: displayCents,
+    inTune: inTuneLatched,
+    micOn: engine.isRunning,
+  }),
+});
+
+/** If the tuner folded a 2nd-harmonic reading back to the fundamental, look near the fundamental. */
+function fundamentalNear(detected: number | null, target: number | null): number | null {
+  if (detected === null) {
+    return null;
+  }
+  if (target !== null && detected > target * 1.8 && detected < target * 2.2) {
+    return detected / 2;
+  }
+  return detected;
+}
+
+function syncSpectrum(): void {
+  spectrum.setActive(getDisplayMode() === "resonance" && engine.isRunning);
+}
 
 const engine = new TunerEngine({
   onReading: (reading) => {
@@ -95,16 +125,17 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("resize", () => {
-  drawDisplay(performance.now());
+  drawDisplay();
 });
 
 setupDisplayToggle(() => {
-  drawDisplay(performance.now());
+  syncSpectrum();
+  drawDisplay();
 });
 
-function drawDisplay(timeMs: number): void {
+function drawDisplay(): void {
   if (getDisplayMode() === "resonance") {
-    drawResonance(gauge, needleCents, inTuneLatched, prefersReducedMotion() ? 0 : timeMs);
+    spectrum.redraw();
   } else {
     drawGauge(gauge, needleCents, inTuneLatched);
   }
@@ -121,7 +152,7 @@ if (instrument.id === "acoustic-guitar") {
 
 engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);
-drawDisplay(performance.now());
+drawDisplay();
 renderIdle();
 animateNeedle();
 
@@ -130,6 +161,7 @@ async function selectString(index: number): Promise<void> {
   selectedIndex = index;
   engine.setLockedIndex(selectedIndex);
   displayCents = null;
+  displayFrequency = null;
   needleCents = null;
   inTuneLatched = false;
   lastTuneStatus = "idle";
@@ -157,6 +189,7 @@ async function startTuning(): Promise<void> {
     await wakeLock.request();
     session.start(performance.now());
     setListeningUi(true);
+    syncSpectrum();
     windowsTip.started(engine.micProcessingState.processingEnabled);
     await refreshMicPicker();
     if (selectedIndex !== null) {
@@ -177,6 +210,7 @@ async function stopTuning(): Promise<void> {
     return;
   }
   engine.stop();
+  syncSpectrum();
   windowsTip.stopped();
   session.stop();
   await wakeLock.release();
@@ -279,6 +313,7 @@ function renderReading(reading: TunerReading): void {
     const inTune = status === "in-tune";
     inTuneLatched = inTune;
     displayCents = cents;
+    displayFrequency = reading.frequency;
 
     if (session.updateInTune(inTune, now)) {
       tunedStrings.add(selectedIndex);
@@ -296,6 +331,7 @@ function renderReading(reading: TunerReading): void {
   if (reading.cents !== null && displayCents !== null) {
     session.noteHeard(now);
     displayCents = reading.cents;
+    displayFrequency = reading.frequency ?? displayFrequency;
     const status = tuneStatus(reading.cents, lastTuneStatus);
     lastTuneStatus = status;
     inTuneLatched = status === "in-tune";
@@ -311,6 +347,7 @@ function renderReading(reading: TunerReading): void {
   inTuneLatched = false;
   lastTuneStatus = "idle";
   displayCents = null;
+  displayFrequency = null;
   showSelectedString();
 }
 
@@ -318,6 +355,7 @@ function renderIdle(): void {
   inTuneLatched = false;
   lastTuneStatus = "idle";
   displayCents = null;
+  displayFrequency = null;
   needleCents = null;
   noteName.textContent = "—";
   noteName.classList.add("idle");
@@ -325,7 +363,7 @@ function renderIdle(): void {
   meterPrompt.hidden = false;
   setTuneVisuals("idle");
   updateStringButtons(false);
-  drawDisplay(performance.now());
+  drawDisplay();
 }
 
 function setTuneVisuals(status: TuneStatus): void {
@@ -378,7 +416,9 @@ function animateNeedle(): void {
     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
     needleCents += delta * alpha;
   }
-  drawDisplay(performance.now());
+  if (getDisplayMode() === "dial") {
+    drawDisplay();
+  }
   requestAnimationFrame(animateNeedle);
 }
 

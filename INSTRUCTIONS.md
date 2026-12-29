@@ -1,20 +1,28 @@
-# adfreetuner.com update 6: SEO titles, olive logo, card icons, display switch and privacy page
+# adfreetuner update 7: true resonance (spectrum) view
 
-Apply this **on top of** update 5 (`adfreetuner-no-glow.zip`). If you have already applied update 5, this is the only zip you need.
+This update goes **on top of update 6** (`adfreetuner-seo-olive.zip`). Apply update 6 first if you haven't already.
 
-This zip contains the complete update 6, including the chosen logo and the updated privacy page. If you already applied the earlier version of update 6, extract this zip over it and replace the files.
+It replaces the old bars display with a real spectrum view that analyses the microphone sound, adds the Chromatic card subtitle "Any note · Dial or resonance view", and fixes the guitar title overlapping the Acoustic/Electric switch on very narrow phones. The dial stays the default. See `SCOPE.md` for how it works and its limits.
 
-## What changed
+## Files in this zip
 
-- **Search titles and descriptions:** every page now has a search-friendly title, such as "Free Online Guitar Tuner – No Ads | Ad-Free Tuner". The old "No Ads Forever" wording is gone. The share preview titles and descriptions match. `sitemap.xml` now includes the privacy page and a last-modified date of 2026-12-29.
-- **Share image:** `og-image.png` uses the new light emerald look and the olive logo.
-- **FAQ data:** the ukulele, baritone ukulele, guitalele and chromatic pages now include FAQ structured data that matches the questions shown on each page. The chromatic page has a short visible FAQ in its footer.
-- **Privacy page:** there is a new page at `/privacy/`, linked from every page.
-- **Logo:** the top-left logo on every page is now an olive branch used as the needle of a tuner dial. The browser tab icon and the installed app icons use the same logo.
-- **Homepage card icons:** all five icons are the same size, and each instrument has its own shape.
-- **Display switch:** each tuner page has a small switch beside the note name. It changes between the dial and a new resonance view, which shows bars that settle and turn green when the string is in tune. Your choice is remembered on your device.
+Changed:
+- `acousticguitar/index.html`, `ukulele/index.html`, `baritoneukulele/index.html`, `guitalele/index.html`, `chromatic/index.html` (new icon on the resonance switch)
+- `index.html` (Chromatic card subtitle)
+- `src/main.ts`, `src/chromatic.ts`
+- `src/style.css`
+- `src/ui/display-mode.ts` (comment only)
+- `src/audio/engine.ts` (adds one read-only getter, `getSpectrumTap()`; nothing else changed)
+- `tests/display-privacy.test.ts`
 
-Tuning behaviour is unchanged. No files need deleting, and nothing new needs installing.
+New:
+- `src/ui/spectrum.ts`
+- `tests/spectrum.test.ts`
+
+Delete (no longer used):
+- `src/ui/resonance.ts` (the old bars display)
+
+Nothing new needs installing.
 
 ## Steps (Windows, Command Prompt)
 
@@ -36,50 +44,56 @@ git checkout dev
 git pull
 ```
 
-4. Extract `adfreetuner-seo-olive.zip` into your `guitar-tuner` folder. In File Explorer, right-click the zip, choose **Extract All...**, set the destination to your `guitar-tuner` folder, and choose **Replace the files in the destination** when asked. The zip keeps the folder structure, so each file lands in the right place, including the new `privacy` folder.
+4. Extract `adfreetuner-resonance.zip` into your `guitar-tuner` folder. In File Explorer, right-click the zip, choose **Extract All...**, set the destination to your `guitar-tuner` folder, and choose **Replace the files in the destination** when asked. The zip keeps the folder structure, so each file lands in the right place.
 
-5. Check which files changed:
+5. Delete the old bars display file:
+
+```bat
+del src\ui\resonance.ts
+```
+
+6. Check which files changed. You should see `src/ui/resonance.ts` marked as deleted:
 
 ```bat
 git status
 ```
 
-6. Run the tests:
+7. Run the tests:
 
 ```bat
 npm test
 ```
 
-You should see **16 passed** test files and **204 passed** tests.
+You should see **17 passed** test files and **219 passed** tests.
 
-7. Build the site:
+8. Build the site:
 
 ```bat
 npm run build
 ```
 
-8. Stage all the changes:
+9. Stage all the changes, including the deleted file:
 
 ```bat
 git add -A
 ```
 
-9. Commit them:
+10. Commit them:
 
 ```bat
-git commit -m "Update SEO titles, add olive logo, new card icons, display switch and privacy page"
+git commit -m "Replace bars display with true resonance spectrum view"
 ```
 
-10. Push to dev:
+11. Push to dev:
 
 ```bat
 git push
 ```
 
-11. Wait a minute or two for the deploy, then check https://adfreetuner.com/dev/ on your phone, including https://adfreetuner.com/dev/privacy/. If you still see the old look, close the tab and open it again, because the app keeps a saved copy of the page. When you're happy, merge dev into main to publish it on https://adfreetuner.com/. After publishing, resubmit the sitemap in Google Search Console.
+12. Wait a minute or two for the deploy, then check https://adfreetuner.com/dev/acousticguitar/ on your phone. Tap the small wave icon next to the note name to switch to the resonance view, select a string and pluck it. If you still see the old look, close the tab and open it again, because the app keeps a saved copy of the page. When you're happy, merge dev into main to publish it on https://adfreetuner.com/.
 
 ## Notes
 
-- `changes.diff` shows the exact differences against update 5. You don't need to do anything with this file.
-- `screenshots/` shows the pages at phone size, both display modes, the logo variants and the new share image.
-- `scripts/og-image.html` is the source of the share image. The old Python scripts now stop without changing anything, so they can't overwrite the new images with the old designs.
+- `changes.diff` shows the exact differences against update 6. You don't need to do anything with this file.
+- `screenshots/` shows the guitar page in resonance view (in tune and flat), chromatic in resonance view, the guitar dial view (unchanged apart from the new switch icon), the homepage, and the guitar header at 320 and 340 px wide.
+- The screenshots use a synthetic plucked tone (110 Hz for the A string, and 107 Hz for the flat example) played into a fake microphone in desktop Chrome.

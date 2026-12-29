@@ -2600,3 +2600,39 @@ summary:focus-visible {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* ---------- Resonance (spectrum) view ---------- */
+
+/* Same height as the dial, but the full width, so no vertical space is added. */
+html[data-display="resonance"] #gauge {
+  width: 100%;
+  height: 96px;
+}
+
+/* ---------- Guitar header on very narrow phones ---------- */
+
+/* Keep "Guitar Tuner" clear of the Acoustic/Electric switch at 320–350px. */
+@media (max-width: 350px) {
+  #app > .top:has(> .head-meta) {
+    column-gap: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  #app > .top:has(> .head-meta) > .brand {
+    font-size: 17px;
+    gap: 5px;
+  }
+
+  #app > .top:has(> .head-meta) .brand-lockup .brand-mark,
+  #app > .top:has(> .head-meta) .brand-lockup .brand-mark svg {
+    width: 24px;
+    height: 22px;
+    flex-basis: 24px;
+  }
+
+  #app > .top:has(> .head-meta) .hs-style-btn {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
