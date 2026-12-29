@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
-import guitar from "../acousticguitar/index.html?raw";
+import guitar from "../guitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 import baritone from "../baritoneukulele/index.html?raw";
 import guitalele from "../guitalele/index.html?raw";
 import chromatic from "../chromatic/index.html?raw";
 import privacy from "../privacy/index.html?raw";
 import { parseDisplayMode, DISPLAY_MODE_STORAGE_KEY } from "../src/ui/display-mode";
-import { resonanceBarHeight, resonanceColour, resonanceSettled } from "../src/ui/resonance";
 
 const instrumentPages = [guitar, ukulele, baritone, guitalele, chromatic];
 
@@ -82,20 +81,12 @@ describe("dial and resonance display switch", () => {
     expect(parseDisplayMode("resonance")).toBe("resonance");
   });
 
-  it("settles the resonance bars as the pitch gets closer and turns green in tune", () => {
-    expect(resonanceSettled(null, false)).toBe(0);
-    expect(resonanceSettled(40, false)).toBeLessThan(resonanceSettled(15, false));
-    expect(resonanceSettled(2, true)).toBe(1);
-    expect(resonanceColour(null, false)).toBe("#b8c2bd");
-    expect(resonanceColour(-20, false)).toBe("#1d4ed8");
-    expect(resonanceColour(20, false)).toBe("#c2410c");
-    expect(resonanceColour(1, true)).toBe("#15803d");
-    for (let i = 0; i < 21; i++) {
-      const h = resonanceBarHeight(i, 21, 0, true, 1234);
-      expect(h).toBeGreaterThan(0);
-      expect(h).toBeLessThanOrEqual(1);
-    }
-    // In tune, the shape is steady over time.
-    expect(resonanceBarHeight(5, 21, 0, true, 0)).toBeCloseTo(resonanceBarHeight(5, 21, 0, true, 700), 6);
+  it("treats the old resonance setting as the new resonance view", () => {
+    expect(parseDisplayMode("resonance")).toBe("resonance");
+    expect(parseDisplayMode("bars")).toBe("dial");
+  });
+
+  it("adds the chromatic card subtitle on the homepage", () => {
+    expect(home).toContain('<span class="instrument-name">Chromatic</span>\n              <span class="instrument-aliases">Any note · Dial or resonance view</span>');
   });
 });

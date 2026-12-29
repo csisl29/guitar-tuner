@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
-import guitar from "../acousticguitar/index.html?raw";
+import guitar from "../guitar/index.html?raw";
 import ukulele from "../ukulele/index.html?raw";
 import baritone from "../baritoneukulele/index.html?raw";
 import guitalele from "../guitalele/index.html?raw";
 import chromatic from "../chromatic/index.html?raw";
 import styles from "../src/style.css?raw";
 import homeSource from "../src/home.ts?raw";
+import privacy from "../privacy/index.html?raw";
 
 const TAGLINE = "Zero Ads · No Sign-Ups · Just Tune";
 const instrumentPages = [guitar, ukulele, baritone, guitalele, chromatic];
@@ -28,7 +29,7 @@ describe("homepage lineup and copy", () => {
     expect(home.match(/<nav class="instrument-grid"/g)?.length).toBe(1);
 
     const order = [
-      "./acousticguitar/",
+      "./guitar/",
       "./ukulele/",
       "./baritoneukulele/",
       "./guitalele/",
@@ -59,7 +60,6 @@ describe("homepage lineup and copy", () => {
   it("has no footer and no removed instruments", () => {
     expect(home).not.toContain("<footer");
     expect(home).not.toContain("footnote-list");
-    expect(home).not.toContain("ko-fi.com");
     expect(home).not.toContain("instrument-group");
     for (const removed of [
       "kalimba",
@@ -103,13 +103,13 @@ describe("instrument pages", () => {
     }
   });
 
-  it("labels the standard guitar page as Guitar for acoustic, classical and electric, keeping /acousticguitar/", () => {
+  it("labels the standard guitar page as Guitar for acoustic, classical and electric, using /guitar/", () => {
     expect(guitar).toContain('Guitar <span class="brand-tuner">Tuner</span>');
     expect(guitar).not.toContain("Acoustic Guitar <span");
     expect(guitar).toContain("Acoustic, classical, electric · E A D G B E");
     expect(guitar).toContain("acoustic, classical and electric guitars");
     expect(guitar).toContain('data-instrument="acoustic-guitar"');
-    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
+    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
     expect(guitar).toContain('href="../"');
     expect(guitar).toContain("← All instruments");
     expect(guitar).toContain("Select a string above, then pluck it on your guitar");
@@ -126,7 +126,7 @@ describe("instrument pages", () => {
       expect(html).not.toContain("home screen");
       expect(html).not.toContain("footnote-list");
       expect(html).toContain(
-        '<a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>',
+        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a>',
       );
     }
   });
@@ -145,7 +145,7 @@ describe("instrument pages", () => {
   });
 
   it("only links to pages that still exist", () => {
-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/", "../privacy/"]);
+    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/"]);
     for (const html of instrumentPages) {
       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
         expect(kept.has(match[1]!)).toBe(true);
@@ -184,7 +184,7 @@ describe("homepage header: olive branch logo and distinct card icons", () => {
 });
 
 describe("light theme with emerald accents", () => {
-  const pages = ["index.html", "acousticguitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
+  const pages = ["index.html", "guitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
   const { readFileSync } = (globalThis as unknown as {
     process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
   }).process.getBuiltinModule("fs");
@@ -253,5 +253,50 @@ describe("light theme with emerald accents", () => {
     }
     expect(css).toMatch(/#app > \.top\s*\{[^}]*background: #065f46;/);
     expect(css).toMatch(/#app > \.top :focus-visible\s*\{[^}]*outline: 2px solid #ffffff;/);
+  });
+});
+
+describe("donate and privacy links", () => {
+  const pages = [
+    { name: "home", html: home, prefix: "./" },
+    { name: "guitar", html: guitar, prefix: "../" },
+    { name: "ukulele", html: ukulele, prefix: "../" },
+    { name: "baritone ukulele", html: baritone, prefix: "../" },
+    { name: "guitalele", html: guitalele, prefix: "../" },
+    { name: "chromatic", html: chromatic, prefix: "../" },
+    { name: "privacy", html: privacy, prefix: "../" },
+  ];
+
+  it("shows one shared line below the content on every page", () => {
+    for (const page of pages) {
+      const expected =
+        '<p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="' +
+        page.prefix +
+        'privacy/">Privacy</a></p>';
+      expect(page.html, page.name).toContain(expected + "\n    </div>");
+      expect(page.html.match(/class="home-links"/g), page.name).toHaveLength(1);
+      expect(page.html.match(/https:\/\/ko-fi\.com\/csisl29/g), page.name).toHaveLength(1);
+      for (const footer of page.html.match(/<footer[\s\S]*?<\/footer>/g) ?? []) {
+        expect(footer, page.name).not.toContain("ko-fi.com");
+        expect(footer, page.name).not.toContain("privacy/");
+      }
+      expect(page.html, page.name).not.toContain("donate-note");
+      expect(page.html, page.name).not.toContain("privacy-note");
+    }
+    for (const html of [ukulele, baritone, guitalele]) {
+      expect(html).not.toContain("<footer");
+      expect(html).not.toContain("Support Ad-Free Tuner");
+    }
+    expect(guitar).toContain("<footer");
+    expect(chromatic).toContain("<footer");
+  });
+
+  it("styles both links as small grey underlined centred text", () => {
+    const { readFileSync } = (globalThis as unknown as {
+      process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
+    }).process.getBuiltinModule("fs");
+    const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+    expect(styles).toMatch(/\.home-links \{\s*margin: 2px 0 0;\s*color: var\(--muted\);\s*text-align: center;\s*font-size: 13px;\s*line-height: 1\.4;\s*\}/);
+    expect(styles).toMatch(/\.home-links a \{\s*color: var\(--muted\);\s*text-decoration: underline;/);
   });
 });

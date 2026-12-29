@@ -134,6 +134,19 @@ export class TunerEngine {
     this.onset.reset();
   }
 
+  /**
+   * Read-only tap for the resonance (spectrum) view: the existing audio
+   * context and microphone source node, or null while the mic is off.
+   * The caller may connect its own analyser to the source; the pitch
+   * detection chain is not changed.
+   */
+  getSpectrumTap(): { context: AudioContext; source: AudioNode } | null {
+    if (!this.running || !this.audioContext || !this.source) {
+      return null;
+    }
+    return { context: this.audioContext, source: this.source };
+  }
+
   get activeDeviceId(): string | undefined {
     return this.deviceId;
   }

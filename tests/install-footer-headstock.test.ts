@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import home from "../index.html?raw";
-import guitar from "../acousticguitar/index.html?raw";
+import guitar from "../guitar/index.html?raw";
 import homeSource from "../src/home.ts?raw";
 import mainSource from "../src/main.ts?raw";
 import headstockSource from "../src/ui/headstock.ts?raw";
@@ -68,7 +68,7 @@ describe("guitar footer guide", () => {
     ]) {
       expect(guitar).toContain("<h3>" + question + "</h3>");
     }
-    expect(guitar).toContain("Help cover the running cost.");
+    expect(guitar).toContain(">Donate</a> · ");
   });
 
   it("publishes matching FAQ structured data", () => {

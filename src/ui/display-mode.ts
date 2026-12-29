@@ -1,5 +1,5 @@
 /**
- * Display switch: needle-and-dial (default) or resonance bars.
+ * Display switch: needle-and-dial (default) or resonance (live spectrum).
  * The choice is remembered in localStorage on this device only.
  */
 

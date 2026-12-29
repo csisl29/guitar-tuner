@@ -1,20 +1,10 @@
-# adfreetuner.com update 6: SEO titles, olive logo, card icons, display switch and privacy page
+# adfreetuner update 8: move the guitar tuner to /guitar/
 
-Apply this **on top of** update 5 (`adfreetuner-no-glow.zip`). If you have already applied update 5, this is the only zip you need.
+This update goes **on top of update 7** (`adfreetuner-resonance.zip`). Apply update 7 first if you haven't already.
 
-This zip contains the complete update 6, including the chosen logo and the updated privacy page. If you already applied the earlier version of update 6, extract this zip over it and replace the files.
+The guitar tuner moves from `/acousticguitar/` to `/guitar/`. The old address stays as a small redirect page, so bookmarks, shared links, Google results and installed apps still reach the guitar tuner. The dev site redirects within `/dev/`. Tuning behaviour is unchanged.
 
-## What changed
-
-- **Search titles and descriptions:** every page now has a search-friendly title, such as "Free Online Guitar Tuner – No Ads | Ad-Free Tuner". The old "No Ads Forever" wording is gone. The share preview titles and descriptions match. `sitemap.xml` now includes the privacy page and a last-modified date of 2026-12-29.
-- **Share image:** `og-image.png` uses the new light emerald look and the olive logo.
-- **FAQ data:** the ukulele, baritone ukulele, guitalele and chromatic pages now include FAQ structured data that matches the questions shown on each page. The chromatic page has a short visible FAQ in its footer.
-- **Privacy page:** there is a new page at `/privacy/`, linked from every page.
-- **Logo:** the top-left logo on every page is now an olive branch used as the needle of a tuner dial. The browser tab icon and the installed app icons use the same logo.
-- **Homepage card icons:** all five icons are the same size, and each instrument has its own shape.
-- **Display switch:** each tuner page has a small switch beside the note name. It changes between the dial and a new resonance view, which shows bars that settle and turn green when the string is in tune. Your choice is remembered on your device.
-
-Tuning behaviour is unchanged. No files need deleting, and nothing new needs installing.
+Every page (homepage, guitar, ukulele, baritone ukulele, guitalele, chromatic and privacy) now ends with one centred line, **Donate · Privacy**, in the homepage's small grey underlined style. Donate opens your existing Ko-fi page. The ukulele, baritone ukulele and guitalele footers contained only these links and their support heading, so those footers were removed rather than leaving empty boxes. The guitar and chromatic tuning tips remain.
 
 ## Steps (Windows, Command Prompt)
 
@@ -36,50 +26,111 @@ git checkout dev
 git pull
 ```
 
-4. Extract `adfreetuner-seo-olive.zip` into your `guitar-tuner` folder. In File Explorer, right-click the zip, choose **Extract All...**, set the destination to your `guitar-tuner` folder, and choose **Replace the files in the destination** when asked. The zip keeps the folder structure, so each file lands in the right place, including the new `privacy` folder.
+4. **Before extracting**, rename the old guitar folder to `guitar`. This keeps the file's history in Git:
 
-5. Check which files changed:
+```bat
+git mv acousticguitar guitar
+```
+
+Don't delete the old folder instead. If this command reports an error, stop and check `git status`. If you already extracted the zip first and both `guitar` and `acousticguitar` exist, skip this rename and extract the zip again; the extracted files already put both pages in the right place.
+
+5. Extract `adfreetuner-guitar-url.zip` into your `guitar-tuner` folder. In File Explorer, right-click the zip, choose **Extract All...**, set the destination to your `guitar-tuner` folder, and choose **Replace the files in the destination** when asked. This creates `guitar\index.html` and recreates `acousticguitar\index.html` as the new redirect page.
+
+**Keep both folders.** Don't delete `acousticguitar` afterwards: it is the redirect that keeps old links working. This update doesn't require deleting any files.
+
+6. Check which files changed:
 
 ```bat
 git status
 ```
 
-6. Run the tests:
+7. Run the tests:
 
 ```bat
 npm test
 ```
 
-You should see **16 passed** test files and **204 passed** tests.
+You should see **18 passed** test files and **230 passed** tests.
 
-7. Build the site:
+8. Build the site:
 
 ```bat
 npm run build
 ```
 
-8. Stage all the changes:
+9. Stage only the website changes. This leaves out the instructions, diff and screenshots from the zip:
 
 ```bat
-git add -A
+git add README.md acousticguitar/index.html baritoneukulele/index.html chromatic/index.html guitalele/index.html guitar/index.html index.html privacy/index.html public/sitemap.xml public/sw.js src/style.css tests/base-path.test.ts tests/display-privacy.test.ts tests/footer.test.ts tests/guitalele.test.ts tests/guitar-url.test.ts tests/install-footer-headstock.test.ts tests/seo.test.ts tests/specialty.test.ts tests/ukulele.test.ts ukulele/index.html vite.config.ts
 ```
 
-9. Commit them:
+10. Commit them:
 
 ```bat
-git commit -m "Update SEO titles, add olive logo, new card icons, display switch and privacy page"
+git commit -m "Move guitar tuner to /guitar/ and unify donate and privacy links"
 ```
 
-10. Push to dev:
+11. Push to dev:
 
 ```bat
 git push
 ```
 
-11. Wait a minute or two for the deploy, then check https://adfreetuner.com/dev/ on your phone, including https://adfreetuner.com/dev/privacy/. If you still see the old look, close the tab and open it again, because the app keeps a saved copy of the page. When you're happy, merge dev into main to publish it on https://adfreetuner.com/. After publishing, resubmit the sitemap in Google Search Console.
+12. Wait a minute or two for the deploy, then check https://adfreetuner.com/dev/acousticguitar/ on your phone. It should open https://adfreetuner.com/dev/guitar/. When you're happy, merge dev into main to publish it on https://adfreetuner.com/.
+
+## Optional cleanup
+
+You can delete the helper files that came with this zip:
+
+```bat
+del INSTRUCTIONS.md changes.diff
+```
+
+```bat
+del screenshots\guitar-bottom-390x844.png screenshots\home-bottom-390x844.png
+```
+
+```bat
+rmdir screenshots
+```
+
+
+## After publishing to main
+
+In Google Search Console, submit `https://adfreetuner.com/sitemap.xml` again, then use URL Inspection on `https://adfreetuner.com/guitar/` and click **Request indexing**. Optionally inspect the old `https://adfreetuner.com/acousticguitar/` URL later to confirm Google lists `/guitar/` as canonical. You don't need the Change of Address tool or a removal request. Leave the old redirect in place permanently. Bing Webmaster Tools is optional; you can resubmit the same sitemap there.
+
+## Installed apps
+
+The service worker cache changes from v2 to v3. Online visits already load the latest page from the network, so an old bookmark reaches the redirect even before the service worker updates. When the new service worker starts, it removes the old cached guitar page, keeps other saved pages for offline use, and sends offline visits to the old address on to `/guitar/`. Production and dev caches remain separate. The app manifest still opens the homepage.
+
+## Files in this zip
+
+- `README.md`
+- `acousticguitar/index.html`
+- `baritoneukulele/index.html`
+- `chromatic/index.html`
+- `guitalele/index.html`
+- `guitar/index.html` (new)
+- `index.html`
+- `privacy/index.html`
+- `public/sitemap.xml`
+- `public/sw.js`
+- `src/style.css`
+- `tests/base-path.test.ts`
+- `tests/display-privacy.test.ts`
+- `tests/footer.test.ts`
+- `tests/guitalele.test.ts`
+- `tests/guitar-url.test.ts` (new)
+- `tests/install-footer-headstock.test.ts`
+- `tests/seo.test.ts`
+- `tests/specialty.test.ts`
+- `tests/ukulele.test.ts`
+- `ukulele/index.html`
+- `vite.config.ts`
+
+Nothing new needs installing.
 
 ## Notes
 
-- `changes.diff` shows the exact differences against update 5. You don't need to do anything with this file.
-- `screenshots/` shows the pages at phone size, both display modes, the logo variants and the new share image.
-- `scripts/og-image.html` is the source of the share image. The old Python scripts now stop without changing anything, so they can't overwrite the new images with the old designs.
+- `changes.diff` shows the exact differences against update 7. You don't need to do anything with this file.
+- `screenshots/` shows the bottom of the guitar page and the homepage at 390×844.
