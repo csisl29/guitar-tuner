@@ -1,1193 +1,805 @@
-diff -ruN -x node_modules -x dist -x .git update7/README.md update8/README.md
---- update7/README.md	2026-12-29 15:09:49.728843292 +0800
-+++ update8/README.md	2026-12-30 07:24:15.193816617 +0800
-@@ -34,3 +34,5 @@
- The production site is [https://adfreetuner.com/](https://adfreetuner.com/). The `dev` branch preview is [https://adfreetuner.com/dev/](https://adfreetuner.com/dev/). Vite `base` reads `VITE_BASE_PATH` (default `/`) so assets, the PWA manifest, and the service worker stay under the matching path. Each scope uses its own service-worker cache.
- 
- Pushes to `main` or `dev` run `.github/workflows/deploy-pages.yml`, which builds `main` at `/` and `dev` at `/dev/`, writes `adfreetuner.com` into the Pages `CNAME` file, then deploys the combined site. In the repository settings, set **Pages** to **GitHub Actions** and set the custom domain to `adfreetuner.com`. Point the apex domain at GitHub Pages with the registrar DNS records GitHub documents for custom domains. GitHub Pages for a private repository requires GitHub Pro, Team, or Enterprise; a public repository can use Pages on GitHub Free.
-+
-+The guitar tuner is at [https://adfreetuner.com/guitar/](https://adfreetuner.com/guitar/). Keep `acousticguitar/index.html` in place: it redirects the old `/acousticguitar/` address to the new one, preserving query strings and fragments. It loads neither the app nor analytics.
-diff -ruN -x node_modules -x dist -x .git update7/acousticguitar/index.html update8/acousticguitar/index.html
---- update7/acousticguitar/index.html	2026-12-29 22:44:58.456561227 +0800
-+++ update8/acousticguitar/index.html	2026-12-30 07:24:25.145555885 +0800
-@@ -2,247 +2,16 @@
- <html lang="en">
-   <head>
-     <meta charset="UTF-8" />
--    <meta
--      name="viewport"
--      content="width=device-width, initial-scale=1, viewport-fit=cover"
--    />
--    <meta name="theme-color" content="#f4f6f5" />
--    <meta name="color-scheme" content="light" />
--    <meta name="mobile-web-app-capable" content="yes" />
--    <meta name="apple-mobile-web-app-capable" content="yes" />
--    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
--    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
--    <meta
--      name="description"
--      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
--    />
--    <meta property="og:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
--    <meta
--      property="og:description"
--      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
--    />
--    <meta property="og:type" content="website" />
--    <meta property="og:url" content="https://adfreetuner.com/acousticguitar/" />
--    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
--    <meta property="og:image:width" content="1200" />
--    <meta property="og:image:height" content="630" />
--    <meta property="og:image:alt" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
--    <meta name="twitter:card" content="summary_large_image" />
--    <meta name="twitter:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
--    <meta
--      name="twitter:description"
--      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
--    />
--    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
--    <script type="application/ld+json">
--      {
--        "@context": "https://schema.org",
--        "@type": "WebApplication",
--        "name": "Guitar Tuner",
--        "url": "https://adfreetuner.com/acousticguitar/",
--        "applicationCategory": "MusicApplication",
--        "operatingSystem": "Any",
--        "isAccessibleForFree": true,
--        "offers": {
--          "@type": "Offer",
--          "price": "0",
--          "priceCurrency": "USD"
--        },
--        "description": "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
--      }
-+    <meta name="viewport" content="width=device-width, initial-scale=1" />
-+    <title>Guitar Tuner has moved | Ad-Free Tuner</title>
-+    <link rel="canonical" href="https://adfreetuner.com/guitar/" />
-+    <meta name="robots" content="noindex" />
-+    <script>
-+      location.replace("%BASE_URL%guitar/" + location.search + location.hash);
-     </script>
--    <script type="application/ld+json">
--      {
--        "@context": "https://schema.org",
--        "@type": "FAQPage",
--        "mainEntity": [
--          {
--            "@type": "Question",
--            "name": "Is this guitar tuner free?",
--            "acceptedAnswer": {
--              "@type": "Answer",
--              "text": "Yes. It's completely free, with no ads, ever."
--            }
--          },
--          {
--            "@type": "Question",
--            "name": "Do I need an account or an app?",
--            "acceptedAnswer": {
--              "@type": "Answer",
--              "text": "No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning."
--            }
--          },
--          {
--            "@type": "Question",
--            "name": "Does it work offline?",
--            "acceptedAnswer": {
--              "@type": "Answer",
--              "text": "Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush."
--            }
--          },
--          {
--            "@type": "Question",
--            "name": "Why is tuning less accurate on my computer?",
--            "acceptedAnswer": {
--              "@type": "Answer",
--              "text": "Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help."
--            }
--          },
--          {
--            "@type": "Question",
--            "name": "What is standard guitar tuning?",
--            "acceptedAnswer": {
--              "@type": "Answer",
--              "text": "Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string."
--            }
--          }
--        ]
--      }
--    </script>
--    <link rel="canonical" href="https://adfreetuner.com/acousticguitar/" />
--    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
--    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
--    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
--    <title>Free Online Guitar Tuner – No Ads | Ad-Free Tuner</title>
-+    <meta http-equiv="refresh" content="0; url=%BASE_URL%guitar/" />
-   </head>
--  <body data-instrument="acoustic-guitar">
--    <div id="app">
--      <header class="top">
--        <a class="back-link" href="../">← All instruments</a>
--        <h1 class="brand brand-lockup">
--          <span class="brand-mark" aria-hidden="true">
--            <svg viewBox="6 17.5 52 33.5" fill="none">
--              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
--              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
--              <g fill="currentColor">
--                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
--                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
--                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
--                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
--              </g>
--              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
--              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
--              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
--            </svg>
--          </span>
--          Guitar <span class="brand-tuner">Tuner</span></h1>
--        <p class="instrument-aliases">Acoustic, classical, electric · E A D G B E</p>
--        <div class="head-meta">
--          <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
--          <div class="hs-style" id="headstock-style" role="group" aria-label="Headstock picture">
--            <button class="hs-style-btn" type="button" data-headstock="acoustic" aria-pressed="true">Acoustic</button>
--            <button class="hs-style-btn" type="button" data-headstock="electric" aria-pressed="false">Electric</button>
--          </div>
--        </div>
--      </header>
--
--      <div class="picker" aria-label="Guitar strings">
--        <div class="peg-col peg-col-left">
--          <button class="string-btn" data-index="2" type="button">
--            <span class="string-casual">4 · D</span>
--            <span class="string-check" aria-hidden="true">✓</span>
--          </button>
--          <button class="string-btn" data-index="1" type="button">
--            <span class="string-casual">5 · A</span>
--            <span class="string-check" aria-hidden="true">✓</span>
--          </button>
--          <button class="string-btn" data-index="0" type="button">
--            <span class="string-casual">6 · Thick E</span>
--            <span class="string-check" aria-hidden="true">✓</span>
--          </button>
--        </div>
--
--        <div id="headstock" class="headstock"></div>
--
--        <div class="peg-col peg-col-right">
--          <button class="string-btn" data-index="3" type="button">
--            <span class="string-casual">3 · G</span>
--            <span class="string-check" aria-hidden="true">✓</span>
--          </button>
--          <button class="string-btn" data-index="4" type="button">
--            <span class="string-casual">2 · B</span>
--            <span class="string-check" aria-hidden="true">✓</span>
--          </button>
--          <button class="string-btn" data-index="5" type="button">
--            <span class="string-casual">1 · Thin e</span>
--            <span class="string-check" aria-hidden="true">✓</span>
--          </button>
--        </div>
--      </div>
--
--      <div class="note-block" id="note-block" aria-live="polite">
--        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
--        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
--        </button>
--        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
--          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
--        </button>
--      </div>
--        <div class="note-row">
--          <span id="note-name" class="note-name idle">—</span>
--        </div>
--        <p id="string-label" class="string-label"></p>
--      </div>
--
--      <div class="meter-wrap">
--        <p id="meter-prompt" class="meter-prompt">Select a string above, then pluck it on your guitar</p>
--        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
--        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
--      </div>
--
--      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
--      <label id="mic-picker" class="mic-picker" hidden>
--        <span>Mic</span>
--        <select id="mic-select" aria-label="Microphone"></select>
--      </label>
--      <p id="error" class="error" hidden></p>
--
--      <footer class="footer footer-guide">
--        <section class="footer-section" aria-labelledby="guitar-tips-heading">
--          <h2 id="guitar-tips-heading">Quick tuning tips</h2>
--          <ul class="tip-list">
--            <li><strong>Find a quiet spot.</strong> Background noise can confuse the microphone.</li>
--            <li><strong>Tune one string at a time.</strong> Tap a string on the headstock, then pluck just that string.</li>
--            <li><strong>Tune up to the note.</strong> If a string is flat, tighten it slowly until it reads in tune. Strings hold their tuning better this way.</li>
--            <li><strong>Pluck gently</strong> and let the note ring for a second or two.</li>
--          </ul>
--        </section>
--
--        <section class="footer-section" aria-labelledby="guitar-tuning-heading">
--          <h2 id="guitar-tuning-heading">Standard guitar tuning</h2>
--          <ol class="tuning-notes" aria-label="Standard tuning from the thickest string to the thinnest">
--            <li><span class="tuning-note">E</span><span class="tuning-string">6 · Thick</span></li>
--            <li><span class="tuning-note">A</span><span class="tuning-string">5</span></li>
--            <li><span class="tuning-note">D</span><span class="tuning-string">4</span></li>
--            <li><span class="tuning-note">G</span><span class="tuning-string">3</span></li>
--            <li><span class="tuning-note">B</span><span class="tuning-string">2</span></li>
--            <li><span class="tuning-note">E</span><span class="tuning-string">1 · Thin</span></li>
--          </ol>
--          <p>An easy way to remember it: <strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie.</p>
--        </section>
--
--        <section class="footer-section footer-faq" aria-labelledby="guitar-faq-heading">
--          <h2 id="guitar-faq-heading">Guitar tuner questions</h2>
--          <h3>Is this guitar tuner free?</h3>
--          <p>Yes. It's completely free, with no ads, ever.</p>
--          <h3>Do I need an account or an app?</h3>
--          <p>No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning.</p>
--          <h3>Does it work offline?</h3>
--          <p>Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush.</p>
--          <h3>Why is tuning less accurate on my computer?</h3>
--          <p>Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help.</p>
--          <h3>What is standard guitar tuning?</h3>
--          <p>Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string.</p>
--        </section>
--
--        <p class="donate-note">
--          Enjoy using the tuner?
--          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
--        </p>
--          <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
--      </footer>
--    </div>
--    <script type="module" src="/src/main.ts"></script>
-+  <body>
-+    <p>The guitar tuner has moved. <a href="%BASE_URL%guitar/">Open the guitar tuner</a>.</p>
-   </body>
- </html>
-diff -ruN -x node_modules -x dist -x .git update7/baritoneukulele/index.html update8/baritoneukulele/index.html
---- update7/baritoneukulele/index.html	2026-12-29 22:44:58.456561227 +0800
-+++ update8/baritoneukulele/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -174,17 +174,8 @@
-         <p>A standard soprano, concert or tenor ukulele is tuned G4, C4, E4, A4, often with a high re-entrant G string. A baritone ukulele is tuned lower, to D3, G3, B3, E4. A tuner set up for G C E A compares your strings against the wrong target notes, so use this baritone ukulele tuner instead.</p>
+diff -ruN -x node_modules -x dist -x .git update8/baritoneukulele/index.html update9/baritoneukulele/index.html
+--- update8/baritoneukulele/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/baritoneukulele/index.html	2026-12-30 08:29:02.644671401 +0800
+@@ -175,7 +175,7 @@
          <h3>Is baritone ukulele tuning the same as a guitar?</h3>
          <p>Yes, the four baritone ukulele strings match the 4th, 3rd, 2nd and 1st strings of a standard guitar (D, G, B, E). Guitar chord shapes played on those four strings work on a baritone ukulele.</p>
--
--
--        <footer class="footer">
--          <h3>Support Ad-Free Tuner</h3>
--          <p class="donate-note">
--            Enjoy using the tuner?
--            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
--          </p>
--            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
--        </footer>
        </section>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
      </div>
      <script type="module" src="/src/main.ts"></script>
    </body>
-diff -ruN -x node_modules -x dist -x .git update7/chromatic/index.html update8/chromatic/index.html
---- update7/chromatic/index.html	2026-12-29 22:44:58.456561227 +0800
-+++ update8/chromatic/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -143,12 +143,8 @@
-           <p>Tap Start, allow microphone access if your browser asks, then play or sing any note.</p>
+diff -ruN -x node_modules -x dist -x .git update8/chromatic/index.html update9/chromatic/index.html
+--- update8/chromatic/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/chromatic/index.html	2026-12-30 08:29:02.644671401 +0800
+@@ -144,7 +144,7 @@
          </section>
  
--        <p class="donate-note">
--          Enjoy using the tuner?
--          <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
--        </p>
--        <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
        </footer>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
      </div>
      <script type="module" src="/src/chromatic.ts"></script>
    </body>
-diff -ruN -x node_modules -x dist -x .git update7/guitalele/index.html update8/guitalele/index.html
---- update7/guitalele/index.html	2026-12-29 22:44:58.456561227 +0800
-+++ update8/guitalele/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -192,17 +192,8 @@
-         <p>Yes. Guilele, guitarlele, and 6-string ukulele are other names for the guitalele, so this tuner works for all of them with standard A-D-G-C-E-A tuning.</p>
+diff -ruN -x node_modules -x dist -x .git update8/guitalele/index.html update9/guitalele/index.html
+--- update8/guitalele/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/guitalele/index.html	2026-12-30 08:29:02.644671401 +0800
+@@ -193,7 +193,7 @@
          <h3>Is a guitalele tuned like a ukulele?</h3>
          <p>Not quite. A guitalele has six strings. Its 4th, 3rd, 2nd and 1st strings are G, C, E and A, the same notes as a standard ukulele.</p>
--
--
--        <footer class="footer">
--          <h3>Support Ad-Free Tuner</h3>
--          <p class="donate-note">
--            Enjoy using the tuner?
--            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
--          </p>
--            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
--        </footer>
        </section>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
      </div>
      <script type="module" src="/src/main.ts"></script>
    </body>
-diff -ruN -x node_modules -x dist -x .git update7/guitar/index.html update8/guitar/index.html
---- update7/guitar/index.html	1970-01-01 08:00:00.000000000 +0800
-+++ update8/guitar/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -0,0 +1,244 @@
-+<!DOCTYPE html>
-+<html lang="en">
-+  <head>
-+    <meta charset="UTF-8" />
-+    <meta
-+      name="viewport"
-+      content="width=device-width, initial-scale=1, viewport-fit=cover"
-+    />
-+    <meta name="theme-color" content="#f4f6f5" />
-+    <meta name="color-scheme" content="light" />
-+    <meta name="mobile-web-app-capable" content="yes" />
-+    <meta name="apple-mobile-web-app-capable" content="yes" />
-+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-+    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
-+    <meta
-+      name="description"
-+      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
-+    />
-+    <meta property="og:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
-+    <meta
-+      property="og:description"
-+      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
-+    />
-+    <meta property="og:type" content="website" />
-+    <meta property="og:url" content="https://adfreetuner.com/guitar/" />
-+    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
-+    <meta property="og:image:width" content="1200" />
-+    <meta property="og:image:height" content="630" />
-+    <meta property="og:image:alt" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
-+    <meta name="twitter:card" content="summary_large_image" />
-+    <meta name="twitter:title" content="Free Online Guitar Tuner – No Ads | Ad-Free Tuner" />
-+    <meta
-+      name="twitter:description"
-+      content="Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
-+    />
-+    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
-+    <script type="application/ld+json">
-+      {
-+        "@context": "https://schema.org",
-+        "@type": "WebApplication",
-+        "name": "Guitar Tuner",
-+        "url": "https://adfreetuner.com/guitar/",
-+        "applicationCategory": "MusicApplication",
-+        "operatingSystem": "Any",
-+        "isAccessibleForFree": true,
-+        "offers": {
-+          "@type": "Offer",
-+          "price": "0",
-+          "priceCurrency": "USD"
-+        },
-+        "description": "Free online guitar tuner for standard E A D G B E tuning on acoustic, classical and electric guitars. No ads, no sign-ups, no app. Select a string, then pluck it."
-+      }
-+    </script>
-+    <script type="application/ld+json">
-+      {
-+        "@context": "https://schema.org",
-+        "@type": "FAQPage",
-+        "mainEntity": [
-+          {
-+            "@type": "Question",
-+            "name": "Is this guitar tuner free?",
-+            "acceptedAnswer": {
-+              "@type": "Answer",
-+              "text": "Yes. It's completely free, with no ads, ever."
-+            }
-+          },
-+          {
-+            "@type": "Question",
-+            "name": "Do I need an account or an app?",
-+            "acceptedAnswer": {
-+              "@type": "Answer",
-+              "text": "No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning."
-+            }
-+          },
-+          {
-+            "@type": "Question",
-+            "name": "Does it work offline?",
-+            "acceptedAnswer": {
-+              "@type": "Answer",
-+              "text": "Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush."
-+            }
-+          },
-+          {
-+            "@type": "Question",
-+            "name": "Why is tuning less accurate on my computer?",
-+            "acceptedAnswer": {
-+              "@type": "Answer",
-+              "text": "Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help."
-+            }
-+          },
-+          {
-+            "@type": "Question",
-+            "name": "What is standard guitar tuning?",
-+            "acceptedAnswer": {
-+              "@type": "Answer",
-+              "text": "Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string."
-+            }
-+          }
-+        ]
-+      }
-+    </script>
-+    <link rel="canonical" href="https://adfreetuner.com/guitar/" />
-+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
-+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
-+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-+    <title>Free Online Guitar Tuner – No Ads | Ad-Free Tuner</title>
-+  </head>
-+  <body data-instrument="acoustic-guitar">
-+    <div id="app">
-+      <header class="top">
-+        <a class="back-link" href="../">← All instruments</a>
-+        <h1 class="brand brand-lockup">
-+          <span class="brand-mark" aria-hidden="true">
-+            <svg viewBox="6 17.5 52 33.5" fill="none">
-+              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-+              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-+              <g fill="currentColor">
-+                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
-+                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
-+                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
-+                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
-+              </g>
-+              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
-+              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
-+              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-+            </svg>
-+          </span>
-+          Guitar <span class="brand-tuner">Tuner</span></h1>
-+        <p class="instrument-aliases">Acoustic, classical, electric · E A D G B E</p>
-+        <div class="head-meta">
-+          <p class="tagline">Zero Ads · No Sign-Ups · Just Tune</p>
-+          <div class="hs-style" id="headstock-style" role="group" aria-label="Headstock picture">
-+            <button class="hs-style-btn" type="button" data-headstock="acoustic" aria-pressed="true">Acoustic</button>
-+            <button class="hs-style-btn" type="button" data-headstock="electric" aria-pressed="false">Electric</button>
-+          </div>
-+        </div>
-+      </header>
-+
-+      <div class="picker" aria-label="Guitar strings">
-+        <div class="peg-col peg-col-left">
-+          <button class="string-btn" data-index="2" type="button">
-+            <span class="string-casual">4 · D</span>
-+            <span class="string-check" aria-hidden="true">✓</span>
-+          </button>
-+          <button class="string-btn" data-index="1" type="button">
-+            <span class="string-casual">5 · A</span>
-+            <span class="string-check" aria-hidden="true">✓</span>
-+          </button>
-+          <button class="string-btn" data-index="0" type="button">
-+            <span class="string-casual">6 · Thick E</span>
-+            <span class="string-check" aria-hidden="true">✓</span>
-+          </button>
-+        </div>
-+
-+        <div id="headstock" class="headstock"></div>
-+
-+        <div class="peg-col peg-col-right">
-+          <button class="string-btn" data-index="3" type="button">
-+            <span class="string-casual">3 · G</span>
-+            <span class="string-check" aria-hidden="true">✓</span>
-+          </button>
-+          <button class="string-btn" data-index="4" type="button">
-+            <span class="string-casual">2 · B</span>
-+            <span class="string-check" aria-hidden="true">✓</span>
-+          </button>
-+          <button class="string-btn" data-index="5" type="button">
-+            <span class="string-casual">1 · Thin e</span>
-+            <span class="string-check" aria-hidden="true">✓</span>
-+          </button>
-+        </div>
-+      </div>
-+
-+      <div class="note-block" id="note-block" aria-live="polite">
-+        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
-+        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
-+        </button>
-+        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
-+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-+        </button>
-+      </div>
-+        <div class="note-row">
-+          <span id="note-name" class="note-name idle">—</span>
-+        </div>
-+        <p id="string-label" class="string-label"></p>
-+      </div>
-+
-+      <div class="meter-wrap">
-+        <p id="meter-prompt" class="meter-prompt">Select a string above, then pluck it on your guitar</p>
-+        <canvas id="gauge" width="360" height="120" aria-hidden="true"></canvas>
-+        <p id="tune-callout" class="tune-callout idle" aria-live="assertive"></p>
-+      </div>
-+
-+      <button id="stop-btn" class="stop-btn" type="button" hidden>Stop</button>
-+      <label id="mic-picker" class="mic-picker" hidden>
-+        <span>Mic</span>
-+        <select id="mic-select" aria-label="Microphone"></select>
-+      </label>
-+      <p id="error" class="error" hidden></p>
-+
-+      <footer class="footer footer-guide">
-+        <section class="footer-section" aria-labelledby="guitar-tips-heading">
-+          <h2 id="guitar-tips-heading">Quick tuning tips</h2>
-+          <ul class="tip-list">
-+            <li><strong>Find a quiet spot.</strong> Background noise can confuse the microphone.</li>
-+            <li><strong>Tune one string at a time.</strong> Tap a string on the headstock, then pluck just that string.</li>
-+            <li><strong>Tune up to the note.</strong> If a string is flat, tighten it slowly until it reads in tune. Strings hold their tuning better this way.</li>
-+            <li><strong>Pluck gently</strong> and let the note ring for a second or two.</li>
-+          </ul>
-+        </section>
-+
-+        <section class="footer-section" aria-labelledby="guitar-tuning-heading">
-+          <h2 id="guitar-tuning-heading">Standard guitar tuning</h2>
-+          <ol class="tuning-notes" aria-label="Standard tuning from the thickest string to the thinnest">
-+            <li><span class="tuning-note">E</span><span class="tuning-string">6 · Thick</span></li>
-+            <li><span class="tuning-note">A</span><span class="tuning-string">5</span></li>
-+            <li><span class="tuning-note">D</span><span class="tuning-string">4</span></li>
-+            <li><span class="tuning-note">G</span><span class="tuning-string">3</span></li>
-+            <li><span class="tuning-note">B</span><span class="tuning-string">2</span></li>
-+            <li><span class="tuning-note">E</span><span class="tuning-string">1 · Thin</span></li>
-+          </ol>
-+          <p>An easy way to remember it: <strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie.</p>
-+        </section>
-+
-+        <section class="footer-section footer-faq" aria-labelledby="guitar-faq-heading">
-+          <h2 id="guitar-faq-heading">Guitar tuner questions</h2>
-+          <h3>Is this guitar tuner free?</h3>
-+          <p>Yes. It's completely free, with no ads, ever.</p>
-+          <h3>Do I need an account or an app?</h3>
-+          <p>No. There's nothing to sign up for and nothing to download. Just open the page, allow microphone access and start tuning.</p>
-+          <h3>Does it work offline?</h3>
-+          <p>Once the page has loaded, it can keep working without an internet connection, which is handy at a gig or out bush.</p>
-+          <h3>Why is tuning less accurate on my computer?</h3>
-+          <p>Some desktop and laptop microphones, especially on Windows, use audio enhancements that change the sound before the tuner hears it. Phones and tablets usually give the most reliable readings. On Windows, turning off microphone audio enhancements can help.</p>
-+          <h3>What is standard guitar tuning?</h3>
-+          <p>Standard tuning is E A D G B E, from the thickest (6th) string to the thinnest (1st) string.</p>
-+        </section>
-+
-+      </footer>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+    </div>
-+    <script type="module" src="/src/main.ts"></script>
-+  </body>
-+</html>
-diff -ruN -x node_modules -x dist -x .git update7/index.html update8/index.html
---- update7/index.html	2026-12-29 22:44:58.456561227 +0800
-+++ update8/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -82,7 +82,7 @@
-       </header>
+diff -ruN -x node_modules -x dist -x .git update8/guitar/index.html update9/guitar/index.html
+--- update8/guitar/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/guitar/index.html	2026-12-30 08:29:02.644671401 +0800
+@@ -237,7 +237,7 @@
+         </section>
  
-       <nav class="instrument-grid" aria-label="Instruments">
--          <a class="instrument-card" href="./acousticguitar/">
-+          <a class="instrument-card" href="./guitar/">
-             <span class="instrument-icon" aria-hidden="true">
-               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-               <path d="M17.2 1.5h5.6v6.3h-5.6z"/>
+       </footer>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
+     </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff -ruN -x node_modules -x dist -x .git update8/index.html update9/index.html
+--- update8/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/index.html	2026-12-30 08:29:02.644671401 +0800
 @@ -205,7 +205,7 @@
          </div>
        </div>
  
--      <p class="home-links"><a href="./privacy/">Privacy</a></p>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="./privacy/">Privacy</a></p>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="./privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="./privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
      </div>
      <script type="module" src="/src/home.ts"></script>
    </body>
-diff -ruN -x node_modules -x dist -x .git update7/privacy/index.html update8/privacy/index.html
---- update7/privacy/index.html	2026-12-29 22:24:46.335665408 +0800
-+++ update8/privacy/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -90,6 +90,7 @@
+diff -ruN -x node_modules -x dist -x .git update8/privacy/index.html update9/privacy/index.html
+--- update8/privacy/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/privacy/index.html	2026-12-30 08:29:02.644671401 +0800
+@@ -90,7 +90,7 @@
  
          <p class="privacy-updated">Last updated 29 December 2026.</p>
        </main>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
      </div>
      <script type="module" src="/src/privacy.ts"></script>
    </body>
-diff -ruN -x node_modules -x dist -x .git update7/public/sitemap.xml update8/public/sitemap.xml
---- update7/public/sitemap.xml	2026-12-29 22:15:34.398417442 +0800
-+++ update8/public/sitemap.xml	2026-12-30 07:24:15.193816617 +0800
-@@ -5,8 +5,8 @@
-     <lastmod>2026-12-29</lastmod>
-   </url>
-   <url>
--    <loc>https://adfreetuner.com/acousticguitar/</loc>
--    <lastmod>2026-12-29</lastmod>
-+    <loc>https://adfreetuner.com/guitar/</loc>
-+    <lastmod>2026-12-30</lastmod>
-   </url>
-   <url>
-     <loc>https://adfreetuner.com/ukulele/</loc>
-diff -ruN -x node_modules -x dist -x .git update7/public/sw.js update8/public/sw.js
---- update7/public/sw.js	2026-12-29 15:09:49.732843331 +0800
-+++ update8/public/sw.js	2026-12-30 07:27:12.233125994 +0800
-@@ -1,5 +1,34 @@
- function cacheName() {
--  return `guitar-tuner-v2:${self.registration.scope}`;
-+  return `guitar-tuner-v3:${self.registration.scope}`;
+diff -ruN -x node_modules -x dist -x .git update8/src/chromatic.ts update9/src/chromatic.ts
+--- update8/src/chromatic.ts	2026-12-29 22:44:49.516554714 +0800
++++ update9/src/chromatic.ts	2026-12-30 08:29:02.644671401 +0800
+@@ -8,6 +8,7 @@
+ import { TuneSession } from "./ui/session";
+ import { createWindowsTip } from "./ui/windows-tip";
+ import { registerAppWorker } from "./pwa";
++import { setupShare } from "./ui/share";
+ import { DEFAULT_A4, tuneCallout, tuneStatus, type TuneStatus } from "./pitch/notes";
+ 
+ const instrument = INSTRUMENTS.chromatic;
+@@ -101,6 +102,7 @@
+ }
+ 
+ registerAppWorker();
++setupShare();
+ 
+ engine.setInstrument(instrument);
+ engine.setA4(DEFAULT_A4);
+diff -ruN -x node_modules -x dist -x .git update8/src/home.ts update9/src/home.ts
+--- update8/src/home.ts	2026-12-29 15:09:49.732843331 +0800
++++ update9/src/home.ts	2026-12-30 08:29:02.644671401 +0800
+@@ -1,6 +1,8 @@
+ import "./style.css";
+ import { registerAppWorker } from "./pwa";
++import { setupShare } from "./ui/share";
+ import { setupInstallButton } from "./install";
+ 
+ registerAppWorker();
++setupShare();
+ setupInstallButton();
+diff -ruN -x node_modules -x dist -x .git update8/src/main.ts update9/src/main.ts
+--- update8/src/main.ts	2026-12-29 22:44:49.516554714 +0800
++++ update9/src/main.ts	2026-12-30 08:29:02.644671401 +0800
+@@ -9,6 +9,7 @@
+ import { TuneSession } from "./ui/session";
+ import { createWindowsTip } from "./ui/windows-tip";
+ import { registerAppWorker } from "./pwa";
++import { setupShare } from "./ui/share";
+ import {
+   DEFAULT_A4,
+   stringFrequency,
+@@ -142,6 +143,7 @@
+ }
+ 
+ registerAppWorker();
++setupShare();
+ 
+ renderHeadstock(headstock, instrument.id);
+ if (instrument.id === "acoustic-guitar") {
+diff -ruN -x node_modules -x dist -x .git update8/src/privacy.ts update9/src/privacy.ts
+--- update8/src/privacy.ts	2026-12-29 22:15:24.658394686 +0800
++++ update9/src/privacy.ts	2026-12-30 08:29:02.644671401 +0800
+@@ -1,4 +1,6 @@
+ import "./style.css";
+ import { registerAppWorker } from "./pwa";
++import { setupShare } from "./ui/share";
+ 
+ registerAppWorker();
++setupShare();
+diff -ruN -x node_modules -x dist -x .git update8/src/style.css update9/src/style.css
+--- update8/src/style.css	2026-12-30 07:25:10.876728985 +0800
++++ update9/src/style.css	2026-12-30 08:31:59.532988753 +0800
+@@ -2566,26 +2566,168 @@
+   line-height: 1.4;
+ }
+ 
+-.privacy-note a,
+-.home-links a {
++.privacy-note a {
+   color: var(--muted);
+   text-decoration: underline;
+   text-underline-offset: 2px;
+ }
+ 
+ .privacy-note a:hover,
+-.privacy-note a:focus-visible,
+-.home-links a:hover,
+-.home-links a:focus-visible {
++.privacy-note a:focus-visible {
+   color: var(--accent-strong);
+ }
+ 
+ .home-links {
+-  margin: 2px 0 0;
++  position: relative;
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: center;
++  align-items: center;
++  gap: 0 8px;
++  /* 44px tap targets, with negative margins so the row takes little extra space. */
++  margin: -8px 0 -10px;
+   color: var(--muted);
+   text-align: center;
++  font-size: 15px;
++  font-weight: 500;
++  line-height: 1.4;
 +}
 +
-+function isLegacyGuitar(requestUrl) {
-+  const url = new URL(requestUrl);
-+  const scope = new URL(self.registration.scope);
-+  if (url.origin !== scope.origin) {
-+    return false;
++.home-links a,
++.home-links button.share-link {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 5px;
++  min-height: 44px;
++  margin: 0;
++  padding: 0 3px;
++  border: 0;
++  background: none;
++  box-shadow: none;
++  color: var(--accent);
++  font: inherit;
++  text-decoration: none;
++  white-space: nowrap;
++  cursor: pointer;
++  touch-action: manipulation;
++}
++
++.home-links svg {
++  flex: 0 0 16px;
++  width: 16px;
++  height: 16px;
++}
++
++.home-links a > span,
++.home-links button.share-link > span {
++  text-decoration: underline;
++  text-decoration-color: rgba(4, 120, 87, 0.4);
++  text-decoration-thickness: 1px;
++  text-underline-offset: 3px;
++}
++
++.home-links a:hover,
++.home-links a:focus-visible,
++.home-links button.share-link:hover,
++.home-links button.share-link:focus-visible {
++  color: var(--accent-strong);
++}
++
++.home-links a:hover > span,
++.home-links a:focus-visible > span,
++.home-links button.share-link:hover > span,
++.home-links button.share-link:focus-visible > span {
++  text-decoration-color: currentColor;
++  text-decoration-thickness: 2px;
++}
++
++.home-links a:focus-visible,
++.home-links button.share-link:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: -2px;
++  border-radius: 3px;
++}
++
++.share-status {
++  position: absolute;
++  bottom: calc(100% - 2px);
++  left: 50%;
++  z-index: 5;
++  transform: translateX(-50%);
++  width: max-content;
++  max-width: 100%;
++  color: var(--accent-strong);
++  background: #ffffff;
++  border-radius: 4px;
+   font-size: 13px;
++  font-weight: 500;
+   line-height: 1.4;
++  pointer-events: none;
++  padding: 4px 10px;
++}
++
++.share-status:empty {
++  padding: 0;
++}
++
++.share-status.share-status-hidden {
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  overflow: hidden;
++  clip-path: inset(50%);
++  white-space: nowrap;
++}
++
++/* On the rare occasion copying fails, let the visitor copy the link themselves. */
++.share-manual {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++  width: 100%;
++  max-width: 320px;
++  margin: 14px auto 0;
++  text-align: center;
++  font-size: 14px;
++}
++
++.share-manual input {
++  width: 100%;
++  min-width: 0;
++  padding: 8px;
++  border: 1px solid var(--line-strong);
++  border-radius: 4px;
++  background: #ffffff;
++  color: var(--text);
++  /* 16px prevents iPhones from zooming in when the field is focused. */
++  font: inherit;
++  font-size: 16px;
++}
++
++.share-manual-close {
++  align-self: center;
++  min-height: 36px;
++  padding: 0;
++  border: 0;
++  background: none;
++  color: var(--accent);
++  cursor: pointer;
++  text-decoration: underline;
++  text-underline-offset: 3px;
++}
++
++@media (max-width: 350px) {
++  .home-links {
++    gap: 0 4px;
++    font-size: 14px;
 +  }
-+  const legacy = new URL("acousticguitar/", scope).pathname;
++
++  .home-links a,
++  .home-links button.share-link {
++    gap: 4px;
++    padding: 0 1px;
++  }
+ }
+ 
+ .privacy-content {
+diff -ruN -x node_modules -x dist -x .git update8/src/ui/share.ts update9/src/ui/share.ts
+--- update8/src/ui/share.ts	1970-01-01 08:00:00.000000000 +0800
++++ update9/src/ui/share.ts	2026-12-30 08:31:58.268986886 +0800
+@@ -0,0 +1,164 @@
++/**
++ * Share link at the bottom of every page.
++ * Opens the device's share sheet, or copies the link when sharing isn't available.
++ */
++
++export const SHARE_TITLE = "Ad-Free Guitar & Ukulele Tuner";
++export const SHARE_TEXT = "Free tuner with zero ads and no sign-ups";
++export const SHARE_CONFIRMATION_MS = 2000;
++
++const PRODUCTION_ORIGIN = "https://adfreetuner.com";
++
++export type ShareResult = "shared" | "cancelled" | "copied" | "manual";
++
++export interface ShareNavigator {
++  share?: (data: ShareData) => Promise<void>;
++  clipboard?: {
++    writeText?: (text: string) => Promise<void>;
++  };
++}
++
++/** The current page's public address, even when opened on /dev/ or with a query string. */
++export function canonicalShareUrl(doc: Document = document): string {
++  const href = doc.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.getAttribute("href");
++  // Every page declares its canonical production address.
++  const url = new URL(href ?? "/", PRODUCTION_ORIGIN + "/");
++  return PRODUCTION_ORIGIN + url.pathname;
++}
++
++function isAbortError(error: unknown): boolean {
 +  return (
-+    url.pathname === legacy ||
-+    url.pathname === legacy.slice(0, -1) ||
-+    url.pathname === legacy + "index.html"
++    typeof error === "object" &&
++    error !== null &&
++    "name" in error &&
++    (error as { name: unknown }).name === "AbortError"
 +  );
 +}
 +
-+function offlineGuitarRedirect() {
-+  const target = new URL("guitar/", self.registration.scope).pathname;
-+  const html = [
-+    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">',
-+    '<meta name="robots" content="noindex">',
-+    '<link rel="canonical" href="https://adfreetuner.com/guitar/">',
-+    '<title>Guitar Tuner has moved | Ad-Free Tuner</title>',
-+    '<script>location.replace(' + JSON.stringify(target) + ' + location.search + location.hash);<' + '/script>',
-+    '</head><body><p>The guitar tuner has moved. <a href="' + target + '">Open the guitar tuner</a>.</p></body></html>',
-+  ].join("");
-+  return new Response(html, {
-+    headers: { "Content-Type": "text/html; charset=utf-8" },
-+  });
- }
- 
- self.addEventListener("install", (event) => {
-@@ -12,16 +41,34 @@
-   event.waitUntil(
-     (async () => {
-       const keys = await caches.keys();
--      await Promise.all(
--        keys
--          .filter(
--            (key) =>
--              key.startsWith("guitar-tuner-") &&
--              key.endsWith(`:${scope}`) &&
--              key !== current,
--          )
--          .map((key) => caches.delete(key)),
-+      const outdated = keys.filter(
-+        (key) =>
-+          key.startsWith("guitar-tuner-") &&
-+          key.endsWith(`:${scope}`) &&
-+          key !== current,
-       );
-+      if (outdated.length > 0) {
-+        const cache = await caches.open(current);
-+        for (const key of outdated) {
-+          const old = await caches.open(key);
-+          const requests = await old.keys();
-+          for (const request of requests) {
-+            // Never carry the old guitar page, which was a full tuner, into the new cache.
-+            if (isLegacyGuitar(request.url)) {
-+              continue;
-+            }
-+            try {
-+              const response = await old.match(request);
-+              if (response && !(await cache.match(request))) {
-+                await cache.put(request, response);
-+              }
-+            } catch {
-+              // Keep activating even if one offline copy cannot be moved.
-+            }
-+          }
-+          await caches.delete(key);
-+        }
++/** navigator.share is called before the first await, so the browser still sees the user's tap. */
++export async function sharePage(
++  url: string,
++  nav: ShareNavigator = navigator,
++): Promise<ShareResult> {
++  try {
++    if (typeof nav.share === "function") {
++      await nav.share({ title: SHARE_TITLE, text: SHARE_TEXT, url });
++      return "shared";
++    }
++  } catch (error) {
++    if (isAbortError(error)) {
++      return "cancelled";
++    }
++    // Sharing failed for another reason: try copying the link instead.
++  }
++
++  try {
++    const clipboard = nav.clipboard;
++    if (!clipboard || typeof clipboard.writeText !== "function") {
++      return "manual";
++    }
++    await clipboard.writeText(url);
++    return "copied";
++  } catch {
++    return "manual";
++  }
++}
++
++export function setupShare(
++  doc: Document = document,
++  nav: ShareNavigator = navigator,
++): void {
++  const line = doc.querySelector<HTMLElement>(".home-links");
++  const button = line?.querySelector<HTMLButtonElement>(".share-link");
++  if (!line || !button) {
++    return;
++  }
++
++  // Keep the live region on the page from the start so screen readers notice changes.
++  const status = doc.createElement("span");
++  status.className = "share-status";
++  status.setAttribute("role", "status");
++  status.setAttribute("aria-live", "polite");
++  status.setAttribute("aria-atomic", "true");
++  line.append(status);
++
++  let timer: ReturnType<typeof setTimeout> | undefined;
++  let manual: HTMLDivElement | undefined;
++  let busy = false;
++
++  const clearFeedback = (): void => {
++    if (timer !== undefined) {
++      clearTimeout(timer);
++      timer = undefined;
++    }
++    status.textContent = "";
++    status.className = "share-status";
++    manual?.remove();
++    manual = undefined;
++  };
++
++  const showManual = (url: string): void => {
++    const panel = doc.createElement("div");
++    panel.className = "share-manual";
++
++    const label = doc.createElement("label");
++    label.htmlFor = "share-manual-url";
++    label.textContent = "Couldn't copy automatically. Copy this link:";
++
++    const input = doc.createElement("input");
++    input.id = "share-manual-url";
++    input.type = "text";
++    input.readOnly = true;
++    input.value = url;
++
++    const close = doc.createElement("button");
++    close.type = "button";
++    close.className = "share-manual-close";
++    close.textContent = "Close";
++
++    const dismiss = (): void => {
++      clearFeedback();
++      button.focus();
++    };
++    close.addEventListener("click", dismiss);
++    panel.addEventListener("keydown", (event) => {
++      if (event.key === "Escape") {
++        dismiss();
 +      }
-       await self.clients.claim();
-     })(),
-   );
-@@ -41,6 +88,9 @@
-         }
-         return fresh;
-       } catch (error) {
-+        if (event.request.mode === "navigate" && isLegacyGuitar(event.request.url)) {
-+          return offlineGuitarRedirect();
-+        }
-         const cached = await cache.match(event.request);
-         if (cached) {
-           return cached;
-diff -ruN -x node_modules -x dist -x .git update7/src/style.css update8/src/style.css
---- update7/src/style.css	2026-12-29 22:45:06.368567124 +0800
-+++ update8/src/style.css	2026-12-30 07:25:10.876728985 +0800
-@@ -2582,6 +2582,7 @@
- 
- .home-links {
-   margin: 2px 0 0;
-+  color: var(--muted);
-   text-align: center;
-   font-size: 13px;
-   line-height: 1.4;
-diff -ruN -x node_modules -x dist -x .git update7/tests/base-path.test.ts update8/tests/base-path.test.ts
---- update7/tests/base-path.test.ts	2026-12-29 22:16:05.914490626 +0800
-+++ update8/tests/base-path.test.ts	2026-12-30 07:24:15.193816617 +0800
-@@ -19,13 +19,14 @@
-     expect(normalizeBasePath("/dev")).toBe("/dev/");
-   });
- 
--  it("builds the homepage, the five kept instrument pages and privacy", async () => {
-+  it("builds the homepage, the five kept instrument pages, privacy and the old guitar redirect", async () => {
-     const config = (await import("../vite.config")).default;
-     expect(config.build?.rollupOptions?.input).toEqual({
-       main: "index.html",
-       baritoneukulele: "baritoneukulele/index.html",
-       ukulele: "ukulele/index.html",
-       guitalele: "guitalele/index.html",
-+      guitar: "guitar/index.html",
-       acousticguitar: "acousticguitar/index.html",
-       chromatic: "chromatic/index.html",
-       privacy: "privacy/index.html",
-diff -ruN -x node_modules -x dist -x .git update7/tests/display-privacy.test.ts update8/tests/display-privacy.test.ts
---- update7/tests/display-privacy.test.ts	2026-12-29 22:45:39.396593035 +0800
-+++ update8/tests/display-privacy.test.ts	2026-12-30 07:24:15.193816617 +0800
-@@ -1,6 +1,6 @@
- import { describe, expect, it } from "vitest";
- import home from "../index.html?raw";
--import guitar from "../acousticguitar/index.html?raw";
-+import guitar from "../guitar/index.html?raw";
- import ukulele from "../ukulele/index.html?raw";
- import baritone from "../baritoneukulele/index.html?raw";
- import guitalele from "../guitalele/index.html?raw";
-diff -ruN -x node_modules -x dist -x .git update7/tests/footer.test.ts update8/tests/footer.test.ts
---- update7/tests/footer.test.ts	2026-12-29 22:24:46.335665408 +0800
-+++ update8/tests/footer.test.ts	2026-12-30 07:34:30.714916362 +0800
-@@ -1,12 +1,13 @@
- import { describe, expect, it } from "vitest";
- import home from "../index.html?raw";
--import guitar from "../acousticguitar/index.html?raw";
-+import guitar from "../guitar/index.html?raw";
- import ukulele from "../ukulele/index.html?raw";
- import baritone from "../baritoneukulele/index.html?raw";
- import guitalele from "../guitalele/index.html?raw";
- import chromatic from "../chromatic/index.html?raw";
- import styles from "../src/style.css?raw";
- import homeSource from "../src/home.ts?raw";
-+import privacy from "../privacy/index.html?raw";
- 
- const TAGLINE = "Zero Ads · No Sign-Ups · Just Tune";
- const instrumentPages = [guitar, ukulele, baritone, guitalele, chromatic];
-@@ -28,7 +29,7 @@
-     expect(home.match(/<nav class="instrument-grid"/g)?.length).toBe(1);
- 
-     const order = [
--      "./acousticguitar/",
-+      "./guitar/",
-       "./ukulele/",
-       "./baritoneukulele/",
-       "./guitalele/",
-@@ -59,7 +60,6 @@
-   it("has no footer and no removed instruments", () => {
-     expect(home).not.toContain("<footer");
-     expect(home).not.toContain("footnote-list");
--    expect(home).not.toContain("ko-fi.com");
-     expect(home).not.toContain("instrument-group");
-     for (const removed of [
-       "kalimba",
-@@ -103,13 +103,13 @@
-     }
-   });
- 
--  it("labels the standard guitar page as Guitar for acoustic, classical and electric, keeping /acousticguitar/", () => {
-+  it("labels the standard guitar page as Guitar for acoustic, classical and electric, using /guitar/", () => {
-     expect(guitar).toContain('Guitar <span class="brand-tuner">Tuner</span>');
-     expect(guitar).not.toContain("Acoustic Guitar <span");
-     expect(guitar).toContain("Acoustic, classical, electric · E A D G B E");
-     expect(guitar).toContain("acoustic, classical and electric guitars");
-     expect(guitar).toContain('data-instrument="acoustic-guitar"');
--    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/acousticguitar/"');
-+    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
-     expect(guitar).toContain('href="../"');
-     expect(guitar).toContain("← All instruments");
-     expect(guitar).toContain("Select a string above, then pluck it on your guitar");
-@@ -126,7 +126,7 @@
++    });
++    input.addEventListener("click", () => input.select());
++
++    panel.append(label, input, close);
++    // A <p> can't contain a <div>, so put the panel right after the line.
++    line.after(panel);
++    manual = panel;
++    status.className = "share-status share-status-hidden";
++    status.textContent = "Couldn't copy the link. Copy it from the text field.";
++    input.focus({ preventScroll: true });
++    input.select();
++    panel.scrollIntoView({ block: "nearest" });
++  };
++
++  button.addEventListener("click", async () => {
++    if (busy) {
++      return;
++    }
++    busy = true;
++    clearFeedback();
++    try {
++      const url = canonicalShareUrl(doc);
++      const result = await sharePage(url, nav);
++      if (result === "copied") {
++        status.textContent = "Link copied";
++        timer = setTimeout(() => {
++          status.textContent = "";
++          timer = undefined;
++        }, SHARE_CONFIRMATION_MS);
++      } else if (result === "manual") {
++        showManual(url);
++      }
++    } finally {
++      busy = false;
++    }
++  });
++}
+diff -ruN -x node_modules -x dist -x .git update8/tests/footer.test.ts update9/tests/footer.test.ts
+--- update8/tests/footer.test.ts	2026-12-30 07:34:30.714916362 +0800
++++ update9/tests/footer.test.ts	2026-12-30 08:30:11.844810927 +0800
+@@ -126,8 +126,9 @@
        expect(html).not.toContain("home screen");
        expect(html).not.toContain("footnote-list");
        expect(html).toContain(
--        '<a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>',
-+        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a>',
+-        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a>',
++        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">',
        );
++      expect(html).toContain("<span>Donate</span></a>");
      }
    });
-@@ -145,7 +145,7 @@
+ 
+@@ -269,11 +270,13 @@
+ 
+   it("shows one shared line below the content on every page", () => {
+     for (const page of pages) {
+-      const expected =
+-        '<p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="' +
+-        page.prefix +
+-        'privacy/">Privacy</a></p>';
+-      expect(page.html, page.name).toContain(expected + "\n    </div>");
++      const line = page.html.match(/<p class="home-links">(.*?)<\/p>\n {4}<\/div>/)?.[1] ?? "";
++      const text = line
++        .replace(/<span class="home-links-sep" aria-hidden="true">·<\/span>/g, " · ")
++        .replace(/<[^>]+>/g, "");
++      expect(text, page.name).toBe("Share · Donate · Privacy");
++      expect(line, page.name).toContain('<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">');
++      expect(line, page.name).toContain('<a href="' + page.prefix + 'privacy/">');
+       expect(page.html.match(/class="home-links"/g), page.name).toHaveLength(1);
+       expect(page.html.match(/https:\/\/ko-fi\.com\/csisl29/g), page.name).toHaveLength(1);
+       for (const footer of page.html.match(/<footer[\s\S]*?<\/footer>/g) ?? []) {
+@@ -291,12 +294,23 @@
+     expect(chromatic).toContain("<footer");
    });
  
-   it("only links to pages that still exist", () => {
--    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../acousticguitar/", "../chromatic/", "../privacy/"]);
-+    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/"]);
-     for (const html of instrumentPages) {
-       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
-         expect(kept.has(match[1]!)).toBe(true);
-@@ -184,7 +184,7 @@
- });
- 
- describe("light theme with emerald accents", () => {
--  const pages = ["index.html", "acousticguitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
-+  const pages = ["index.html", "guitar/index.html", "ukulele/index.html", "baritoneukulele/index.html", "guitalele/index.html", "chromatic/index.html"];
-   const { readFileSync } = (globalThis as unknown as {
-     process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
-   }).process.getBuiltinModule("fs");
-@@ -255,3 +255,48 @@
-     expect(css).toMatch(/#app > \.top :focus-visible\s*\{[^}]*outline: 2px solid #ffffff;/);
+-  it("styles both links as small grey underlined centred text", () => {
++  it("styles the bottom links as noticeable emerald underlined centred text", () => {
+     const { readFileSync } = (globalThis as unknown as {
+       process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
+     }).process.getBuiltinModule("fs");
+-    const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+-    expect(styles).toMatch(/\.home-links \{\s*margin: 2px 0 0;\s*color: var\(--muted\);\s*text-align: center;\s*font-size: 13px;\s*line-height: 1\.4;\s*\}/);
+-    expect(styles).toMatch(/\.home-links a \{\s*color: var\(--muted\);\s*text-decoration: underline;/);
++    const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
++    const line = css.match(/\.home-links \{([^}]*)\}/)?.[1] ?? "";
++    expect(line).toContain("justify-content: center;");
++    expect(line).toContain("text-align: center;");
++    expect(line).toContain("font-size: 15px;");
++    expect(line).toContain("font-weight: 500;");
++    expect(line).toContain("flex-wrap: wrap;");
++    const links = css.match(/\.home-links a,\n\.home-links button\.share-link \{([^}]*)\}/)?.[1] ?? "";
++    expect(links).toContain("color: var(--accent);");
++    expect(links).toContain("border: 0;");
++    expect(links).toContain("background: none;");
++    expect(links).toContain("box-shadow: none;");
++    expect(links).toContain("min-height: 44px;");
++    expect(css).toMatch(/\.home-links a > span,\n\.home-links button\.share-link > span \{[^}]*text-decoration: underline;/);
    });
  });
-+
-+describe("donate and privacy links", () => {
-+  const pages = [
-+    { name: "home", html: home, prefix: "./" },
-+    { name: "guitar", html: guitar, prefix: "../" },
-+    { name: "ukulele", html: ukulele, prefix: "../" },
-+    { name: "baritone ukulele", html: baritone, prefix: "../" },
-+    { name: "guitalele", html: guitalele, prefix: "../" },
-+    { name: "chromatic", html: chromatic, prefix: "../" },
-+    { name: "privacy", html: privacy, prefix: "../" },
-+  ];
-+
-+  it("shows one shared line below the content on every page", () => {
-+    for (const page of pages) {
-+      const expected =
-+        '<p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="' +
-+        page.prefix +
-+        'privacy/">Privacy</a></p>';
-+      expect(page.html, page.name).toContain(expected + "\n    </div>");
-+      expect(page.html.match(/class="home-links"/g), page.name).toHaveLength(1);
-+      expect(page.html.match(/https:\/\/ko-fi\.com\/csisl29/g), page.name).toHaveLength(1);
-+      for (const footer of page.html.match(/<footer[\s\S]*?<\/footer>/g) ?? []) {
-+        expect(footer, page.name).not.toContain("ko-fi.com");
-+        expect(footer, page.name).not.toContain("privacy/");
-+      }
-+      expect(page.html, page.name).not.toContain("donate-note");
-+      expect(page.html, page.name).not.toContain("privacy-note");
-+    }
-+    for (const html of [ukulele, baritone, guitalele]) {
-+      expect(html).not.toContain("<footer");
-+      expect(html).not.toContain("Support Ad-Free Tuner");
-+    }
-+    expect(guitar).toContain("<footer");
-+    expect(chromatic).toContain("<footer");
-+  });
-+
-+  it("styles both links as small grey underlined centred text", () => {
-+    const { readFileSync } = (globalThis as unknown as {
-+      process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
-+    }).process.getBuiltinModule("fs");
-+    const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
-+    expect(styles).toMatch(/\.home-links \{\s*margin: 2px 0 0;\s*color: var\(--muted\);\s*text-align: center;\s*font-size: 13px;\s*line-height: 1\.4;\s*\}/);
-+    expect(styles).toMatch(/\.home-links a \{\s*color: var\(--muted\);\s*text-decoration: underline;/);
-+  });
-+});
-diff -ruN -x node_modules -x dist -x .git update7/tests/guitalele.test.ts update8/tests/guitalele.test.ts
---- update7/tests/guitalele.test.ts	2026-12-29 15:09:49.736843370 +0800
-+++ update8/tests/guitalele.test.ts	2026-12-30 07:25:20.229016348 +0800
-@@ -69,7 +69,7 @@
-     }
-     expect(guitalele).toContain('<section class="tuning-guide"');
-     expect(guitalele).not.toContain("Use it like an app");
--    expect(guitalele).toContain("<h3>Support Ad-Free Tuner</h3>");
-+    expect(guitalele).toContain("<p class=\"home-links\">");
-     expect(guitalele).not.toContain("Getting the best results");
-     expect(guitalele).not.toContain("Works best on phones and tablets");
-     expect(guitalele).not.toContain("footnote-list");
-diff -ruN -x node_modules -x dist -x .git update7/tests/guitar-url.test.ts update8/tests/guitar-url.test.ts
---- update7/tests/guitar-url.test.ts	1970-01-01 08:00:00.000000000 +0800
-+++ update8/tests/guitar-url.test.ts	2026-12-30 07:27:19.569022571 +0800
-@@ -0,0 +1,148 @@
-+import { beforeAll, describe, expect, it } from "vitest";
-+import { build, type Rollup } from "vite";
-+import { createConfig } from "../vite.config";
-+import sitemap from "../public/sitemap.xml?raw";
-+import serviceWorker from "../public/sw.js?raw";
-+
-+const sourcePages = import.meta.glob(
-+  ["../index.html", "../*/index.html"],
-+  { query: "?raw", import: "default", eager: true },
-+) as Record<string, string>;
-+
-+function text(value: string | Uint8Array | undefined): string {
-+  if (value === undefined) return "";
-+  return typeof value === "string" ? value : new TextDecoder().decode(value);
-+}
-+
-+describe("source links to the guitar tuner", () => {
-+  it("links only to /guitar/ and leaves no links to the old address", () => {
-+    expect(Object.keys(sourcePages)).toContain("../guitar/index.html");
-+    for (const [path, html] of Object.entries(sourcePages)) {
-+      expect(html.toLowerCase(), path).not.toContain("acousticguitar");
-+    }
-+    expect(sourcePages["../index.html"]).toContain('<a class="instrument-card" href="./guitar/">');
-+  });
-+});
-+
-+describe.each(["/", "/dev/"])("guitar URL build at %s", (base) => {
-+  let files: Map<string, string>;
-+
-+  beforeAll(async () => {
-+    const config = createConfig(base);
-+    const result = (await build({
-+      ...config,
-+      configFile: false,
-+      root: new URL("..", import.meta.url).pathname,
-+      logLevel: "silent",
-+      build: { ...config.build, write: false },
-+    })) as Rollup.RolldownOutput;
-+    files = new Map(
-+      result.output.map((item) => [
-+        item.fileName,
-+        item.type === "asset" ? text(item.source) : item.code,
-+      ]),
-+    );
-+  }, 60000);
-+
-+  it("builds the full guitar tuner at /guitar/", () => {
-+    const guitar = files.get("guitar/index.html") ?? "";
-+    expect(guitar).toContain('data-instrument="acoustic-guitar"');
-+    expect(guitar).toContain('id="display-toggle"');
-+    expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
-+    expect(guitar).toContain('property="og:url" content="https://adfreetuner.com/guitar/"');
-+    expect(guitar).toContain('"url": "https://adfreetuner.com/guitar/"');
-+    expect(guitar).toContain('type="module"');
-+  });
-+
-+  it("builds a standalone redirect from the old address", () => {
-+    const redirect = files.get("acousticguitar/index.html") ?? "";
-+    expect(redirect).toContain('<link rel="canonical" href="https://adfreetuner.com/guitar/" />');
-+    expect(redirect).toContain('<meta name="robots" content="noindex" />');
-+    expect(redirect).toContain('<meta http-equiv="refresh" content="0; url=' + base + 'guitar/" />');
-+    expect(redirect).toContain('<a href="' + base + 'guitar/">Open the guitar tuner</a>');
-+    expect(redirect).not.toContain("cloudflareinsights");
-+    expect(redirect).not.toMatch(/<script[^>]+src=/i);
-+    expect(redirect.match(/<script\b/g)).toHaveLength(1);
-+
-+    const script = redirect.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
-+    const replaced: string[] = [];
-+    const location = { search: "?x=1&z=two", hash: "#y", replace: (url: string) => replaced.push(url) };
-+    new Function("location", script)(location);
-+    expect(replaced).toEqual([base + "guitar/?x=1&z=two#y"]);
-+
-+    if (base === "/dev/") {
-+      for (const [path, content] of files) {
-+        if (path.endsWith(".html")) {
-+          expect(content, path).toContain('<meta name="robots" content="noindex, nofollow" />');
-+        }
-+      }
-+    } else {
-+      expect(redirect).not.toContain("nofollow");
-+      expect(files.get("guitar/index.html")).not.toContain('name="robots"');
-+      expect(files.get("guitar/index.html")).toContain("cloudflareinsights.com");
-+    }
-+  });
-+
-+  it("has no remaining built links to the old address", () => {
-+    for (const [path, content] of files) {
-+      expect(content.toLowerCase(), path).not.toContain("acousticguitar");
-+    }
-+    expect(files.get("index.html")).toContain('href="./guitar/"');
-+    const manifest = files.get("manifest.webmanifest") ?? "";
-+    expect(JSON.parse(manifest).start_url).toBe(base);
-+  });
-+});
-+
-+describe("sitemap and offline cache after the guitar move", () => {
-+  it("lists the new guitar URL with its update date and omits the old one", () => {
-+    const entries = [...sitemap.matchAll(/<url>\s*<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>\s*<\/url>/g)]
-+      .map((match) => ({ url: match[1], lastmod: match[2] }));
-+    expect(entries).toContainEqual({ url: "https://adfreetuner.com/guitar/", lastmod: "2026-12-30" });
-+    expect(sitemap).not.toContain("acousticguitar");
-+  });
-+
-+  it("deletes the previous cache for its own scope and keeps other caches", async () => {
-+    const handlers = new Map<string, (event: Record<string, unknown>) => void>();
-+    const deleted: string[] = [];
-+    const keys = [
-+      "guitar-tuner-v2:https://adfreetuner.com/",
-+      "guitar-tuner-v3:https://adfreetuner.com/",
-+      "guitar-tuner-v2:https://adfreetuner.com/dev/",
-+      "unrelated-cache",
-+    ];
-+    const self = {
-+      registration: { scope: "https://adfreetuner.com/" },
-+      clients: { claim: async () => undefined },
-+      addEventListener: (name: string, handler: (event: Record<string, unknown>) => void) => handlers.set(name, handler),
-+    };
-+    const oldUrl = "https://adfreetuner.com/acousticguitar/";
-+    const otherUrl = "https://adfreetuner.com/ukulele/";
-+    const store = new Map<string, Map<string, string>>();
-+    for (const key of keys) {
-+      store.set(key, new Map([[oldUrl, "old guitar"], [otherUrl, "ukulele"]]));
-+    }
-+    store.set("guitar-tuner-v3:https://adfreetuner.com/", new Map());
-+    const caches = {
-+      keys: async () => keys,
-+      open: async (key: string) => {
-+        if (!store.has(key)) store.set(key, new Map());
-+        const cache = store.get(key)!;
-+        return {
-+          keys: async () => [...cache.keys()].map((url) => new Request(url)),
-+          match: async (request: Request) => cache.get(request.url),
-+          put: async (request: Request, response: string) => { cache.set(request.url, response); },
-+        };
-+      },
-+      delete: async (key: string) => {
-+        deleted.push(key);
-+        return true;
-+      },
-+    };
-+    new Function("self", "caches", serviceWorker)(self, caches);
-+    let pending: Promise<unknown> = Promise.resolve();
-+    handlers.get("activate")?.({ waitUntil: (promise: Promise<unknown>) => { pending = promise; } });
-+    await pending;
-+    expect(deleted).toEqual(["guitar-tuner-v2:https://adfreetuner.com/"]);
-+    expect([...store.get("guitar-tuner-v3:https://adfreetuner.com/")!.entries()]).toEqual([[otherUrl, "ukulele"]]);
-+  });
-+});
-diff -ruN -x node_modules -x dist -x .git update7/tests/install-footer-headstock.test.ts update8/tests/install-footer-headstock.test.ts
---- update7/tests/install-footer-headstock.test.ts	2026-12-29 15:09:49.736843370 +0800
-+++ update8/tests/install-footer-headstock.test.ts	2026-12-30 07:34:30.714916362 +0800
-@@ -1,6 +1,6 @@
- import { describe, expect, it } from "vitest";
- import home from "../index.html?raw";
--import guitar from "../acousticguitar/index.html?raw";
-+import guitar from "../guitar/index.html?raw";
- import homeSource from "../src/home.ts?raw";
- import mainSource from "../src/main.ts?raw";
- import headstockSource from "../src/ui/headstock.ts?raw";
+diff -ruN -x node_modules -x dist -x .git update8/tests/install-footer-headstock.test.ts update9/tests/install-footer-headstock.test.ts
+--- update8/tests/install-footer-headstock.test.ts	2026-12-30 07:34:30.714916362 +0800
++++ update9/tests/install-footer-headstock.test.ts	2026-12-30 08:29:23.980716980 +0800
 @@ -68,7 +68,7 @@
      ]) {
        expect(guitar).toContain("<h3>" + question + "</h3>");
      }
--    expect(guitar).toContain("Help cover the running cost.");
-+    expect(guitar).toContain(">Donate</a> · ");
+-    expect(guitar).toContain(">Donate</a> · ");
++    expect(guitar).toContain("<span>Donate</span></a>");
    });
  
    it("publishes matching FAQ structured data", () => {
-diff -ruN -x node_modules -x dist -x .git update7/tests/seo.test.ts update8/tests/seo.test.ts
---- update7/tests/seo.test.ts	2026-12-29 22:15:50.686455344 +0800
-+++ update8/tests/seo.test.ts	2026-12-30 07:24:15.193816617 +0800
-@@ -1,6 +1,6 @@
- import { describe, expect, it } from "vitest";
- import home from "../index.html?raw";
--import guitar from "../acousticguitar/index.html?raw";
+diff -ruN -x node_modules -x dist -x .git update8/tests/share.test.ts update9/tests/share.test.ts
+--- update8/tests/share.test.ts	1970-01-01 08:00:00.000000000 +0800
++++ update9/tests/share.test.ts	2026-12-30 08:29:43.356756321 +0800
+@@ -0,0 +1,238 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import home from "../index.html?raw";
 +import guitar from "../guitar/index.html?raw";
- import ukulele from "../ukulele/index.html?raw";
- import baritone from "../baritoneukulele/index.html?raw";
- import guitalele from "../guitalele/index.html?raw";
-@@ -32,7 +32,7 @@
- 
- const PAGES = [
-   { html: home, title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://adfreetuner.com/", name: "Ad-Free Guitar & Ukulele Tuner" },
--  { html: guitar, title: "Free Online Guitar Tuner – No Ads | Ad-Free Tuner", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/acousticguitar/", name: "Guitar Tuner" },
-+  { html: guitar, title: "Free Online Guitar Tuner – No Ads | Ad-Free Tuner", description: GUITAR_DESCRIPTION, url: "https://adfreetuner.com/guitar/", name: "Guitar Tuner" },
-   { html: ukulele, title: "Free Ukulele Tuner (GCEA) – No Ads | Ad-Free Tuner", description: UKULELE_DESCRIPTION, url: "https://adfreetuner.com/ukulele/", name: "Ukulele Tuner" },
-   { html: baritone, title: "Baritone Ukulele Tuner (DGBE) – No Ads | Ad-Free Tuner", description: BARITONE_UKULELE_DESCRIPTION, url: "https://adfreetuner.com/baritoneukulele/", name: "Baritone Ukulele Tuner" },
-   { html: guitalele, title: "Guitalele Tuner (ADGCEA) – No Ads | Ad-Free Tuner", description: GUITALELE_DESCRIPTION, url: "https://adfreetuner.com/guitalele/", name: "Guitalele Tuner" },
-@@ -52,7 +52,9 @@
-     expect(sitemap).not.toContain("/dev/");
-     expect(sitemap).toContain("<loc>https://adfreetuner.com/privacy/</loc>");
-     expect(sitemap.match(/<loc>/g)?.length).toBe(7);
--    expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(7);
-+    expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(6);
-+    expect(sitemap).toMatch(/<loc>https:\/\/adfreetuner\.com\/guitar\/<\/loc>\s*<lastmod>2026-12-30<\/lastmod>/);
-+    expect(sitemap).not.toContain("acousticguitar");
-     for (const removed of ["kalimba", "lyreharp", "guzheng"]) {
-       expect(sitemap).not.toContain(removed);
-     }
-diff -ruN -x node_modules -x dist -x .git update7/tests/specialty.test.ts update8/tests/specialty.test.ts
---- update7/tests/specialty.test.ts	2026-12-29 22:19:58.111018468 +0800
-+++ update8/tests/specialty.test.ts	2026-12-30 07:25:20.229016348 +0800
-@@ -52,7 +52,7 @@
-     expect(baritone).toContain('class="picker picker-baritone-ukulele"');
-     expect(baritone).toContain("Why does a standard G C E A ukulele tuner not work for a baritone ukulele?");
-     expect(baritone).not.toContain("Use it like an app");
--    expect(baritone).toContain("<h3>Support Ad-Free Tuner</h3>");
-+    expect(baritone).toContain("<p class=\"home-links\">");
-     expect(baritone).not.toContain("Getting the best results");
-     expect(baritone).not.toContain("footnote-list");
-     expect(baritone.toLowerCase()).not.toContain("acoustic guitar");
-diff -ruN -x node_modules -x dist -x .git update7/tests/ukulele.test.ts update8/tests/ukulele.test.ts
---- update7/tests/ukulele.test.ts	2026-12-29 15:09:49.736843370 +0800
-+++ update8/tests/ukulele.test.ts	2026-12-30 07:25:38.753395068 +0800
-@@ -50,8 +50,7 @@
-   it("uses the clean guide and footer style", () => {
-     expect(ukulele).toContain('<section class="tuning-guide"');
-     expect(ukulele).not.toContain("Use it like an app");
--    expect(ukulele).toContain("<h3>Support Ad-Free Tuner</h3>");
--    expect(ukulele).toContain("<h3>Support Ad-Free Tuner</h3>");
-+    expect(ukulele).toContain("<p class=\"home-links\">");
-     expect(ukulele).not.toContain("Related tuners");
-     expect(ukulele).not.toContain("go out of tune");
-     expect(ukulele).not.toContain("Getting the best results");
-diff -ruN -x node_modules -x dist -x .git update7/ukulele/index.html update8/ukulele/index.html
---- update7/ukulele/index.html	2026-12-29 22:44:58.456561227 +0800
-+++ update8/ukulele/index.html	2026-12-30 07:34:30.714916362 +0800
-@@ -174,17 +174,8 @@
-         <p>Standard ukulele tuning is G-C-E-A, usually with a high, re-entrant G as the 4th string.</p>
++import ukulele from "../ukulele/index.html?raw";
++import baritone from "../baritoneukulele/index.html?raw";
++import guitalele from "../guitalele/index.html?raw";
++import chromatic from "../chromatic/index.html?raw";
++import privacy from "../privacy/index.html?raw";
++import mainSource from "../src/main.ts?raw";
++import chromaticSource from "../src/chromatic.ts?raw";
++import homeSource from "../src/home.ts?raw";
++import privacySource from "../src/privacy.ts?raw";
++import {
++  canonicalShareUrl,
++  setupShare,
++  sharePage,
++  type ShareNavigator,
++} from "../src/ui/share";
++
++const pages = [
++  { name: "home", html: home, path: "", source: homeSource },
++  { name: "guitar", html: guitar, path: "guitar/", source: mainSource },
++  { name: "ukulele", html: ukulele, path: "ukulele/", source: mainSource },
++  { name: "baritone ukulele", html: baritone, path: "baritoneukulele/", source: mainSource },
++  { name: "guitalele", html: guitalele, path: "guitalele/", source: mainSource },
++  { name: "chromatic", html: chromatic, path: "chromatic/", source: chromaticSource },
++  { name: "privacy", html: privacy, path: "privacy/", source: privacySource },
++];
++
++/** A minimal page for testing the share button; the project tests run without a browser. */
++class FakeElement {
++  className = "";
++  textContent = "";
++  id = "";
++  type = "";
++  htmlFor = "";
++  value = "";
++  readOnly = false;
++  children: FakeElement[] = [];
++  siblings: FakeElement[] = [];
++  attributes = new Map<string, string>();
++  listeners = new Map<string, (event: { key?: string }) => unknown>();
++  focus = vi.fn();
++  select = vi.fn();
++  scrollIntoView = vi.fn();
++  removed = false;
++
++  constructor(readonly tag: string) {}
++  setAttribute(name: string, value: string): void {
++    this.attributes.set(name, value);
++  }
++  append(...elements: FakeElement[]): void {
++    this.children.push(...elements);
++  }
++  after(element: FakeElement): void {
++    this.siblings.push(element);
++  }
++  remove(): void {
++    this.removed = true;
++  }
++  addEventListener(name: string, listener: (event: { key?: string }) => unknown): void {
++    this.listeners.set(name, listener);
++  }
++}
++
++function fakePage(html: string, path = "") {
++  const line = new FakeElement("p");
++  const button = new FakeElement("button");
++  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
++  const hasLine = html.includes('<p class="home-links">');
++  const hasButton = html.includes('<button type="button" class="share-link">');
++  const lineWithQuery = Object.assign(line, {
++    querySelector: (selector: string) =>
++      selector === ".share-link" && hasButton ? button : null,
++  });
++  const doc = {
++    location: {
++      href: "https://adfreetuner.com/dev/" + path + "?utm_source=test#top",
++      pathname: "/dev/" + path,
++      search: "?utm_source=test",
++      hash: "#top",
++    },
++    querySelector: (selector: string) => {
++      if (selector === 'link[rel="canonical"]') {
++        return canonical ? { getAttribute: () => canonical } : null;
++      }
++      if (selector === ".home-links" && hasLine) {
++        return lineWithQuery;
++      }
++      return null;
++    },
++    createElement: (tag: string) => new FakeElement(tag),
++  } as unknown as Document;
++
++  const flush = async (): Promise<void> => {
++    for (let i = 0; i < 10; i++) {
++      await Promise.resolve();
++    }
++  };
++  return {
++    doc,
++    line,
++    button,
++    status: () => line.children[0]!,
++    click: async () => {
++      await button.listeners.get("click")!({});
++      await flush();
++    },
++  };
++}
++
++beforeEach(() => {
++  vi.useFakeTimers();
++});
++afterEach(() => {
++  vi.useRealTimers();
++});
++
++describe("sharing a page", () => {
++  it("adds Share, Donate and Privacy in that order on all seven pages", () => {
++    expect(pages).toHaveLength(7);
++    for (const page of pages) {
++      const lines = [...page.html.matchAll(/<p class="home-links">([\s\S]*?)<\/p>/g)];
++      expect(lines, page.name).toHaveLength(1);
++      const line = lines[0]![1]!;
++      const labels = [...line.matchAll(/<span>(Share|Donate|Privacy)<\/span>/g)].map((m) => m[1]);
++      expect(labels, page.name).toEqual(["Share", "Donate", "Privacy"]);
++      expect(line.match(/<span class="home-links-sep" aria-hidden="true">·<\/span>/g), page.name).toHaveLength(2);
++      expect(line, page.name).toMatch(/^<button type="button" class="share-link">/);
++      expect(line.match(/<svg [^>]*aria-hidden="true"/g), page.name).toHaveLength(3);
++      expect(page.html.slice(0, lines[0]!.index).lastIndexOf("</footer>"), page.name).toBe(
++        page.html.lastIndexOf("</footer>"),
++      );
++      expect(page.source, page.name).toContain('import { setupShare } from "./ui/share";');
++      expect(page.source, page.name).toMatch(/^setupShare\(\);$/m);
++    }
++  });
++
++  it.each(pages)("shares the canonical production URL of $name", async (page) => {
++    const fake = fakePage(page.html, page.path);
++    const share = vi.fn(async (_data: ShareData) => {});
++    const writeText = vi.fn(async (_text: string) => {});
++    setupShare(fake.doc, { share, clipboard: { writeText } });
++    await fake.click();
++
++    expect(share).toHaveBeenCalledTimes(1);
++    expect(share).toHaveBeenCalledWith({
++      title: "Ad-Free Guitar & Ukulele Tuner",
++      text: "Free tuner with zero ads and no sign-ups",
++      url: "https://adfreetuner.com/" + page.path,
++    });
++    expect(writeText).not.toHaveBeenCalled();
++    expect(fake.status().textContent).toBe("");
++  });
++
++  it("removes query strings and fragments from the shared address", () => {
++    const html = '<link rel="canonical" href="https://adfreetuner.com/guitar/?utm_source=x#top" />';
++    expect(canonicalShareUrl(fakePage(html, "guitar/").doc)).toBe("https://adfreetuner.com/guitar/");
++  });
++
++  it.each(pages)("copies the $name link and clears the confirmation after two seconds", async (page) => {
++    const fake = fakePage(page.html, page.path);
++    const writeText = vi.fn(async (_text: string) => {});
++    setupShare(fake.doc, { clipboard: { writeText } });
++    expect(fake.status().attributes.get("aria-live")).toBe("polite");
++
++    await fake.click();
++    expect(writeText).toHaveBeenCalledWith("https://adfreetuner.com/" + page.path);
++    expect(fake.status().textContent).toBe("Link copied");
++
++    vi.advanceTimersByTime(1999);
++    expect(fake.status().textContent).toBe("Link copied");
++    vi.advanceTimersByTime(1);
++    expect(fake.status().textContent).toBe("");
++  });
++
++  it("does nothing when the user cancels the share sheet", async () => {
++    const fake = fakePage(guitar, "guitar/");
++    const share = vi.fn(async () => {
++      throw new DOMException("Share cancelled", "AbortError");
++    });
++    const writeText = vi.fn(async () => {});
++    setupShare(fake.doc, { share, clipboard: { writeText } });
++
++    await fake.click();
++    expect(share).toHaveBeenCalledTimes(1);
++    expect(writeText).not.toHaveBeenCalled();
++    expect(fake.status().textContent).toBe("");
++    expect(fake.line.siblings).toHaveLength(0);
++
++    // The button still works after cancelling.
++    await fake.click();
++    expect(share).toHaveBeenCalledTimes(2);
++  });
++
++  it("shows a selected text field when the clipboard fails or is missing", async () => {
++    const variants: ShareNavigator[] = [
++      {
++        clipboard: {
++          writeText: async () => {
++            throw new Error("Permission denied");
++          },
++        },
++      },
++      {},
++    ];
++    for (const nav of variants) {
++      const fake = fakePage(ukulele, "ukulele/");
++      setupShare(fake.doc, nav);
++      await fake.click();
++
++      const panel = fake.line.siblings[0]!;
++      const input = panel.children.find((child) => child.tag === "input")!;
++      expect(input.value).toBe("https://adfreetuner.com/ukulele/");
++      expect(input.readOnly).toBe(true);
++      expect(input.focus).toHaveBeenCalled();
++      expect(input.select).toHaveBeenCalled();
++      expect(fake.status().textContent).not.toBe("Link copied");
++
++      vi.advanceTimersByTime(5000);
++      expect(panel.removed).toBe(false);
++      panel.listeners.get("keydown")!({ key: "Escape" });
++      expect(panel.removed).toBe(true);
++      expect(fake.button.focus).toHaveBeenCalled();
++    }
++  });
++
++  it("falls back to copying if the share sheet fails for another reason", async () => {
++    const writeText = vi.fn(async () => {});
++    const share = vi.fn(async () => {
++      throw new DOMException("Not allowed", "NotAllowedError");
++    });
++    await expect(
++      sharePage("https://adfreetuner.com/", { share, clipboard: { writeText } }),
++    ).resolves.toBe("copied");
++    expect(writeText).toHaveBeenCalledWith("https://adfreetuner.com/");
++  });
++});
+diff -ruN -x node_modules -x dist -x .git update8/ukulele/index.html update9/ukulele/index.html
+--- update8/ukulele/index.html	2026-12-30 07:34:30.714916362 +0800
++++ update9/ukulele/index.html	2026-12-30 08:29:02.644671401 +0800
+@@ -175,7 +175,7 @@
          <h3>Can I use this tuner for a baritone ukulele?</h3>
          <p>A baritone ukulele is tuned lower, to D3, G3, B3, E4, so use the baritone ukulele tuner for that instrument.</p>
--
--
--        <footer class="footer">
--          <h3>Support Ad-Free Tuner</h3>
--          <p class="donate-note">
--            Enjoy using the tuner?
--            <a class="donate-link" href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Help cover the running cost.</a>
--          </p>
--            <p class="privacy-note"><a href="../privacy/">Privacy</a></p>
--        </footer>
        </section>
-+      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
+-      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
      </div>
      <script type="module" src="/src/main.ts"></script>
    </body>
-diff -ruN -x node_modules -x dist -x .git update7/vite.config.ts update8/vite.config.ts
---- update7/vite.config.ts	2026-12-29 22:15:34.398417442 +0800
-+++ update8/vite.config.ts	2026-12-30 07:28:37.299645887 +0800
-@@ -1,4 +1,5 @@
- import { defineConfig, type Plugin } from "vitest/config";
-+import type { UserConfig } from "vite";
- 
- const DEFAULT_BASE_PATH = "/";
- 
-@@ -97,8 +98,9 @@
- function cloudflareAnalyticsPlugin(base: string): Plugin {
-   return {
-     name: "cloudflare-web-analytics",
--    transformIndexHtml(html) {
--      if (!shouldIncludeCloudflareAnalytics(base)) {
-+    transformIndexHtml(html, context) {
-+      const filename = context.filename.replace(/\\/g, "/");
-+      if (!shouldIncludeCloudflareAnalytics(base) || filename.endsWith("/acousticguitar/index.html")) {
-         return html;
-       }
-       return html.replace("</body>", `    ${CLOUDFLARE_ANALYTICS_SNIPPET}\n  </body>`);
-@@ -114,7 +116,8 @@
- 
- const base = normalizeBasePath(readBasePathEnv());
- 
--export default defineConfig({
-+export function createConfig(base: string): UserConfig {
-+  return defineConfig({
-   base,
-   plugins: [pwaManifestPlugin(base), previewRobotsPlugin(base), cloudflareAnalyticsPlugin(base)],
-   build: {
-@@ -126,6 +129,7 @@
-         baritoneukulele: "baritoneukulele/index.html",
-         ukulele: "ukulele/index.html",
-         guitalele: "guitalele/index.html",
-+        guitar: "guitar/index.html",
-         acousticguitar: "acousticguitar/index.html",
-         chromatic: "chromatic/index.html",
-         privacy: "privacy/index.html",
-@@ -137,3 +141,6 @@
-     include: ["tests/**/*.test.ts"],
-   },
- });
-+}
-+
-+export default createConfig(base);

@@ -2566,26 +2566,168 @@ summary:focus-visible {
   line-height: 1.4;
 }
 
-.privacy-note a,
-.home-links a {
+.privacy-note a {
   color: var(--muted);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .privacy-note a:hover,
-.privacy-note a:focus-visible,
-.home-links a:hover,
-.home-links a:focus-visible {
+.privacy-note a:focus-visible {
   color: var(--accent-strong);
 }
 
 .home-links {
-  margin: 2px 0 0;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 8px;
+  /* 44px tap targets, with negative margins so the row takes little extra space. */
+  margin: -8px 0 -10px;
   color: var(--muted);
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.4;
+}
+
+.home-links a,
+.home-links button.share-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.home-links svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.home-links a > span,
+.home-links button.share-link > span {
+  text-decoration: underline;
+  text-decoration-color: rgba(4, 120, 87, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.home-links a:hover,
+.home-links a:focus-visible,
+.home-links button.share-link:hover,
+.home-links button.share-link:focus-visible {
+  color: var(--accent-strong);
+}
+
+.home-links a:hover > span,
+.home-links a:focus-visible > span,
+.home-links button.share-link:hover > span,
+.home-links button.share-link:focus-visible > span {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.home-links a:focus-visible,
+.home-links button.share-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+
+.share-status {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  color: var(--accent-strong);
+  background: #ffffff;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  pointer-events: none;
+  padding: 4px 10px;
+}
+
+.share-status:empty {
+  padding: 0;
+}
+
+.share-status.share-status-hidden {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On the rare occasion copying fails, let the visitor copy the link themselves. */
+.share-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 320px;
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.share-manual input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--text);
+  /* 16px prevents iPhones from zooming in when the field is focused. */
+  font: inherit;
+  font-size: 16px;
+}
+
+.share-manual-close {
+  align-self: center;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 350px) {
+  .home-links {
+    gap: 0 4px;
+    font-size: 14px;
+  }
+
+  .home-links a,
+  .home-links button.share-link {
+    gap: 4px;
+    padding: 0 1px;
+  }
 }
 
 .privacy-content {

@@ -68,7 +68,7 @@ describe("guitar footer guide", () => {
     ]) {
       expect(guitar).toContain("<h3>" + question + "</h3>");
     }
-    expect(guitar).toContain(">Donate</a> · ");
+    expect(guitar).toContain("<span>Donate</span></a>");
   });
 
   it("publishes matching FAQ structured data", () => {

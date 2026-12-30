@@ -8,6 +8,7 @@ import { getDisplayMode, setupDisplayToggle } from "./ui/display-mode";
 import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
+import { setupShare } from "./ui/share";
 import { DEFAULT_A4, tuneCallout, tuneStatus, type TuneStatus } from "./pitch/notes";
 
 const instrument = INSTRUMENTS.chromatic;
@@ -101,6 +102,7 @@ function drawDisplay(): void {
 }
 
 registerAppWorker();
+setupShare();
 
 engine.setInstrument(instrument);
 engine.setA4(DEFAULT_A4);

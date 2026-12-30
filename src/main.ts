@@ -9,6 +9,7 @@ import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./
 import { TuneSession } from "./ui/session";
 import { createWindowsTip } from "./ui/windows-tip";
 import { registerAppWorker } from "./pwa";
+import { setupShare } from "./ui/share";
 import {
   DEFAULT_A4,
   stringFrequency,
@@ -142,6 +143,7 @@ function drawDisplay(): void {
 }
 
 registerAppWorker();
+setupShare();
 
 renderHeadstock(headstock, instrument.id);
 if (instrument.id === "acoustic-guitar") {
