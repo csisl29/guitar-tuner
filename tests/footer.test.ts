@@ -126,8 +126,9 @@ describe("instrument pages", () => {
       expect(html).not.toContain("home screen");
       expect(html).not.toContain("footnote-list");
       expect(html).toContain(
-        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a>',
+        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">',
       );
+      expect(html).toContain("<span>Donate</span></a>");
     }
   });
 
@@ -269,11 +270,13 @@ describe("donate and privacy links", () => {
 
   it("shows one shared line below the content on every page", () => {
     for (const page of pages) {
-      const expected =
-        '<p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="' +
-        page.prefix +
-        'privacy/">Privacy</a></p>';
-      expect(page.html, page.name).toContain(expected + "\n    </div>");
+      const line = page.html.match(/<p class="home-links">(.*?)<\/p>\n {4}<\/div>/)?.[1] ?? "";
+      const text = line
+        .replace(/<span class="home-links-sep" aria-hidden="true">·<\/span>/g, " · ")
+        .replace(/<[^>]+>/g, "");
+      expect(text, page.name).toBe("Share · Donate · Privacy");
+      expect(line, page.name).toContain('<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">');
+      expect(line, page.name).toContain('<a href="' + page.prefix + 'privacy/">');
       expect(page.html.match(/class="home-links"/g), page.name).toHaveLength(1);
       expect(page.html.match(/https:\/\/ko-fi\.com\/csisl29/g), page.name).toHaveLength(1);
       for (const footer of page.html.match(/<footer[\s\S]*?<\/footer>/g) ?? []) {
@@ -291,12 +294,23 @@ describe("donate and privacy links", () => {
     expect(chromatic).toContain("<footer");
   });
 
-  it("styles both links as small grey underlined centred text", () => {
+  it("styles the bottom links as noticeable emerald underlined centred text", () => {
     const { readFileSync } = (globalThis as unknown as {
       process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
     }).process.getBuiltinModule("fs");
-    const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
-    expect(styles).toMatch(/\.home-links \{\s*margin: 2px 0 0;\s*color: var\(--muted\);\s*text-align: center;\s*font-size: 13px;\s*line-height: 1\.4;\s*\}/);
-    expect(styles).toMatch(/\.home-links a \{\s*color: var\(--muted\);\s*text-decoration: underline;/);
+    const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+    const line = css.match(/\.home-links \{([^}]*)\}/)?.[1] ?? "";
+    expect(line).toContain("justify-content: center;");
+    expect(line).toContain("text-align: center;");
+    expect(line).toContain("font-size: 15px;");
+    expect(line).toContain("font-weight: 500;");
+    expect(line).toContain("flex-wrap: wrap;");
+    const links = css.match(/\.home-links a,\n\.home-links button\.share-link \{([^}]*)\}/)?.[1] ?? "";
+    expect(links).toContain("color: var(--accent);");
+    expect(links).toContain("border: 0;");
+    expect(links).toContain("background: none;");
+    expect(links).toContain("box-shadow: none;");
+    expect(links).toContain("min-height: 44px;");
+    expect(css).toMatch(/\.home-links a > span,\n\.home-links button\.share-link > span \{[^}]*text-decoration: underline;/);
   });
 });
