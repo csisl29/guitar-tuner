@@ -1,116 +1,67 @@
-# adfreetuner update 9: add a Share link
+# Update 10: Chord Checker (Guitar & Ukulele)
 
-This update goes **on top of update 8** (`adfreetuner-guitar-url.zip`). Apply update 8 first if you haven't already.
+Apply this zip **on top of Update 9** (`adfreetuner-share.zip`) on your `dev` branch.
 
-All seven pages (homepage, guitar, ukulele, baritone ukulele, guitalele, chromatic and privacy) now end with a centred line, **Share · Donate · Privacy**, below the footer. The three links are emerald, slightly larger, medium weight and have small line icons. They still look like links, with no filled backgrounds or borders.
+- **No files need to be deleted or moved.** This complete zip replaces the earlier version of Update 10, so you can apply it directly on top of Update 9 or on top of the earlier Update 10.
+- The guitar, ukulele, baritone ukulele and guitalele tuner pages now show only the simple dial. The Chromatic tuner keeps the Dial / Resonance switch.
+- This update adds the new `/guitar/chords/` and `/ukulele/chords/` pages, the Chord Checker homepage card, subtle "Check your chords →" links on the Guitar and Ukulele tuner pages, the `src/chords/` analysis module, and unit tests.
+- `src/audio/engine.ts` and all pitch-tuning files (`src/pitch/`) are untouched.
 
-Share opens the device's share sheet with the public address of the current page on https://adfreetuner.com/, even when you're testing on `/dev/`. If the device can't share, it copies the link and shows **Link copied** for two seconds. If copying also fails, it shows the link in a selected text field so you can copy it yourself. Donate still opens Ko-fi. Tuning behaviour is unchanged.
+## Step-by-step (Windows Command Prompt)
 
-The sharing code is in the new file `src/ui/share.ts`. The colours and spacing are under `.home-links` in `src/style.css`.
+1. Open Command Prompt and go to your repo folder:
 
-## Steps (Windows, Command Prompt)
-
-1. Open Command Prompt and go to your repo folder. Change the path if yours is somewhere else:
-
-```bat
+```cmd
 cd C:\GitHub\guitar-tuner
 ```
 
-2. Switch to the dev branch:
+2. Make sure you are on the `dev` branch:
 
-```bat
+```cmd
 git checkout dev
 ```
 
-3. If you have already committed and pushed update 8, get the latest version. If update 8 is applied but not committed yet, skip this step:
+3. Extract `adfreetuner-chord-checker.zip` into `C:\GitHub\guitar-tuner` and choose **Replace all** when Windows asks about existing files.
+   *(Tip: you can delete `INSTRUCTIONS.md`, `SCOPE.md`, `changes.diff`, and the `screenshots` folder from your repo folder after reading them so they aren't committed to git, or keep them somewhere outside the repo.)*
 
-```bat
-git pull
-```
+4. Run the test suite (should pass 21 test files / 274 tests):
 
-4. Extract `adfreetuner-share.zip` into your `guitar-tuner` folder. In File Explorer, right-click the zip, choose **Extract All...**, set the destination to your `guitar-tuner` folder, and choose **Replace the files in the destination** when asked.
-
-You don't need to delete or rename any website files for this update.
-
-5. Check which files changed:
-
-```bat
-git status
-```
-
-6. Run the tests:
-
-```bat
+```cmd
 npm test
 ```
 
-You should see **19 passed** test files and **249 passed** tests.
+5. Run the production build to confirm TypeScript and Vite succeed:
 
-7. Build the site:
-
-```bat
+```cmd
 npm run build
 ```
 
-8. Stage only the website changes. This leaves out the instructions, diff and screenshots from the zip:
+6. (Optional) Preview the site locally in your browser:
 
-```bat
-git add baritoneukulele/index.html chromatic/index.html guitalele/index.html guitar/index.html index.html privacy/index.html src/chromatic.ts src/home.ts src/main.ts src/privacy.ts src/style.css src/ui/share.ts tests/footer.test.ts tests/install-footer-headstock.test.ts tests/share.test.ts ukulele/index.html
+```cmd
+npm run preview
 ```
 
-9. Commit them:
+7. Check which files changed:
 
-```bat
-git commit -m "Add Share link and make bottom links more noticeable"
+```cmd
+git status
 ```
 
-10. Push to dev:
+8. Stage the repo files (if you removed `INSTRUCTIONS.md`, `SCOPE.md`, `changes.diff`, and `screenshots` first, `git add -A` is clean):
 
-```bat
-git push
+```cmd
+git add README.md index.html guitar ukulele baritoneukulele guitalele privacy public/sitemap.xml src vite.config.ts tests
 ```
 
-11. Wait a minute or two for the deploy, then check https://adfreetuner.com/dev/ and https://adfreetuner.com/dev/guitar/ on your phone and computer. Tap Share at the bottom. The shared address should be the public https://adfreetuner.com/ one. When you're happy, merge dev into main to publish it on https://adfreetuner.com/.
+9. Commit your changes:
 
-## Optional cleanup
-
-You can delete the helper files that came with this zip:
-
-```bat
-del INSTRUCTIONS.md changes.diff
+```cmd
+git commit -m "Add Guitar and Ukulele Chord Checker"
 ```
 
-```bat
-del screenshots\guitar-bottom-320x844.png screenshots\guitar-bottom-390x844.png screenshots\guitar-link-copied-390x844.png screenshots\guitar-manual-copy-390x844.png screenshots\home-bottom-320x844.png screenshots\home-bottom-390x844.png
+10. Push to your `dev` branch so the `/dev/` preview updates:
+
+```cmd
+git push origin dev
 ```
-
-```bat
-rmdir screenshots
-```
-
-
-## Files in this zip
-
-- `baritoneukulele/index.html`
-- `chromatic/index.html`
-- `guitalele/index.html`
-- `guitar/index.html`
-- `index.html`
-- `privacy/index.html`
-- `src/chromatic.ts`
-- `src/home.ts`
-- `src/main.ts`
-- `src/privacy.ts`
-- `src/style.css`
-- `src/ui/share.ts` (new)
-- `tests/footer.test.ts`
-- `tests/install-footer-headstock.test.ts`
-- `tests/share.test.ts` (new)
-- `ukulele/index.html`
-
-Nothing new needs installing. This change doesn't need anything in Google Search Console or Bing Webmaster Tools.
-
-## Notes
-
-- `changes.diff` shows the exact differences against update 8. You don't need to do anything with this file.
-- `screenshots/` shows the bottom of the homepage and guitar page at 390px and 320px wide, plus the copied-link confirmation and the manual copy fallback.

@@ -34,12 +34,13 @@ describe("homepage lineup and copy", () => {
       "./baritoneukulele/",
       "./guitalele/",
       "./chromatic/",
+      "./guitar/chords/",
     ].map((href) => home.indexOf(`href="${href}"`));
     for (const index of order) {
       expect(index).toBeGreaterThan(-1);
     }
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(home.match(/class="instrument-card"/g)?.length).toBe(5);
+    expect(home.match(/class="instrument-card"/g)?.length).toBe(6);
 
     expect(home).toContain(">Guitar</span>");
     expect(home).toContain("Standard · E A D G B E");
@@ -146,7 +147,7 @@ describe("instrument pages", () => {
   });
 
   it("only links to pages that still exist", () => {
-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/"]);
+    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/", "../guitar/chords/", "../ukulele/chords/", "../baritoneukulele/chords/", "../guitalele/chords/"]);
     for (const html of instrumentPages) {
       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
         expect(kept.has(match[1]!)).toBe(true);
@@ -164,8 +165,8 @@ describe("homepage header: olive branch logo and distinct card icons", () => {
   );
 
   it("gives every homepage card its own icon", () => {
-    expect(cardIcons).toHaveLength(5);
-    expect(new Set(cardIcons).size).toBe(5);
+    expect(cardIcons).toHaveLength(6);
+    expect(new Set(cardIcons).size).toBe(6);
   });
 
   it("uses the olive branch and tuner dial logo in the homepage header", () => {

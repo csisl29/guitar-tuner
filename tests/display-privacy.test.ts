@@ -65,12 +65,26 @@ describe("privacy page and links", () => {
 });
 
 describe("dial and resonance display switch", () => {
-  it("puts the switch on every tuner page", () => {
-    for (const html of instrumentPages) {
-      expect(html).toContain('id="display-toggle"');
-      expect(html).toContain('data-display="dial"');
-      expect(html).toContain('data-display="resonance"');
+  it("shows only the dial, with no switch, on the four instrument pages", () => {
+    for (const html of [guitar, ukulele, baritone, guitalele]) {
+      expect(html).not.toContain("display-toggle");
+      expect(html).not.toContain("display-btn");
+      expect(html).not.toContain("data-display");
+      expect(html).not.toMatch(/resonance/i);
+      expect(html).toContain('<script type="module" src="/src/main.ts"></script>');
+      expect(html).toContain('id="gauge"');
     }
+  });
+
+  it("keeps the dial and resonance switch on the chromatic page", () => {
+    expect(chromatic).toContain('id="display-toggle"');
+    expect(chromatic).toContain('data-display="dial"');
+    expect(chromatic).toContain('data-display="resonance"');
+    expect(chromatic).toContain('<script type="module" src="/src/chromatic.ts"></script>');
+  });
+
+  it("limits the saved resonance choice to the Chromatic tuner in the privacy wording", () => {
+    expect(privacy).toContain("the Dial or Resonance display on the Chromatic tuner");
   });
 
   it("defaults to the dial and remembers only known modes", () => {

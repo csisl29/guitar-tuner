@@ -1,805 +1,2852 @@
-diff -ruN -x node_modules -x dist -x .git update8/baritoneukulele/index.html update9/baritoneukulele/index.html
---- update8/baritoneukulele/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/baritoneukulele/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -175,7 +175,7 @@
-         <h3>Is baritone ukulele tuning the same as a guitar?</h3>
-         <p>Yes, the four baritone ukulele strings match the 4th, 3rd, 2nd and 1st strings of a standard guitar (D, G, B, E). Guitar chord shapes played on those four strings work on a baritone ukulele.</p>
-       </section>
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/main.ts"></script>
-   </body>
-diff -ruN -x node_modules -x dist -x .git update8/chromatic/index.html update9/chromatic/index.html
---- update8/chromatic/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/chromatic/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -144,7 +144,7 @@
-         </section>
- 
-       </footer>
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/chromatic.ts"></script>
-   </body>
-diff -ruN -x node_modules -x dist -x .git update8/guitalele/index.html update9/guitalele/index.html
---- update8/guitalele/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/guitalele/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -193,7 +193,7 @@
-         <h3>Is a guitalele tuned like a ukulele?</h3>
-         <p>Not quite. A guitalele has six strings. Its 4th, 3rd, 2nd and 1st strings are G, C, E and A, the same notes as a standard ukulele.</p>
-       </section>
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/main.ts"></script>
-   </body>
-diff -ruN -x node_modules -x dist -x .git update8/guitar/index.html update9/guitar/index.html
---- update8/guitar/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/guitar/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -237,7 +237,7 @@
-         </section>
- 
-       </footer>
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/main.ts"></script>
-   </body>
-diff -ruN -x node_modules -x dist -x .git update8/index.html update9/index.html
---- update8/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -205,7 +205,7 @@
-         </div>
+--- a/README.md
++++ b/README.md
+@@ -11,6 +11,8 @@
+ - McLeod Pitch Method detection via `pitchy`
+ - One-tap flow on instrument pages: select a string to start listening, then Stop or wait for 60 seconds of silence
+ - Chromatic tuning for any instrument, winds, brass, and voice
++- Simple dial display on the guitar, ukulele, baritone ukulele and guitalele pages; the Chromatic tuner also offers an optional resonance view
++- Chord Checker for beginner guitar and ukulele chords
+ - Wide selected-string matching, even when a string is badly flat or sharp
+ - Fast pluck lock and a short hold after the note decays
+ - Screen wake lock while tuning
+--- a/baritoneukulele/index.html
++++ b/baritoneukulele/index.html
+@@ -133,14 +133,6 @@
        </div>
  
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="./privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="./privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/home.ts"></script>
-   </body>
-diff -ruN -x node_modules -x dist -x .git update8/privacy/index.html update9/privacy/index.html
---- update8/privacy/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/privacy/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -90,7 +90,7 @@
+       <div class="note-block" id="note-block" aria-live="polite">
+-        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
+-        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+-        </button>
+-        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+-        </button>
+-      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+--- a/guitalele/index.html
++++ b/guitalele/index.html
+@@ -149,14 +149,6 @@
+       </div>
  
-         <p class="privacy-updated">Last updated 29 December 2026.</p>
-       </main>
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/privacy.ts"></script>
-   </body>
-diff -ruN -x node_modules -x dist -x .git update8/src/chromatic.ts update9/src/chromatic.ts
---- update8/src/chromatic.ts	2026-12-29 22:44:49.516554714 +0800
-+++ update9/src/chromatic.ts	2026-12-30 08:29:02.644671401 +0800
-@@ -8,6 +8,7 @@
- import { TuneSession } from "./ui/session";
- import { createWindowsTip } from "./ui/windows-tip";
- import { registerAppWorker } from "./pwa";
+       <div class="note-block" id="note-block" aria-live="polite">
+-        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
+-        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+-        </button>
+-        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+-        </button>
+-      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+--- /dev/null
++++ b/guitar/chords/index.html
+@@ -0,0 +1,136 @@
++<!DOCTYPE html>
++<html lang="en">
++  <head>
++    <meta charset="UTF-8" />
++    <meta
++      name="viewport"
++      content="width=device-width, initial-scale=1, viewport-fit=cover"
++    />
++    <meta name="theme-color" content="#f4f6f5" />
++    <meta name="color-scheme" content="light" />
++    <meta name="mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
++    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
++    <meta name="description" content="Free guitar chord checker with zero ads and no sign-ups. Pick a beginner chord, strum once, and see which strings are ringing and which need adjusting." />
++    <meta property="og:title" content="Guitar Chord Checker – Free, No Ads | Ad-Free Tuner" />
++    <meta property="og:description" content="Free guitar chord checker with zero ads and no sign-ups. Pick a beginner chord, strum once, and see which strings are ringing and which need adjusting." />
++    <meta property="og:type" content="website" />
++    <meta property="og:url" content="https://adfreetuner.com/guitar/chords/" />
++    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
++    <meta property="og:image:width" content="1200" />
++    <meta property="og:image:height" content="630" />
++    <meta property="og:image:alt" content="Guitar Chord Checker – Free, No Ads | Ad-Free Tuner" />
++    <meta name="twitter:card" content="summary_large_image" />
++    <meta name="twitter:title" content="Guitar Chord Checker – Free, No Ads | Ad-Free Tuner" />
++    <meta name="twitter:description" content="Free guitar chord checker with zero ads and no sign-ups. Pick a beginner chord, strum once, and see which strings are ringing and which need adjusting." />
++    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "How does the guitar chord checker work?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Pick a chord, tap Start, and strum once. Your browser listens through the microphone on your device and checks whether each string's note is ringing clearly."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Is any audio uploaded or recorded?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "No. All audio analysis happens locally in your browser and nothing is recorded or sent anywhere."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Why does a string show as missing?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Common causes are a finger lightly touching an open string, not pressing hard enough close to the fret wire, or background noise. Make sure your guitar is in tune first."
++            }
++          }
++        ]
++      }
++    </script>
++    <link rel="canonical" href="https://adfreetuner.com/guitar/chords/" />
++    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
++    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
++    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
++    <title>Guitar Chord Checker – Free, No Ads | Ad-Free Tuner</title>
++  </head>
++  <body data-chord-instrument="guitar">
++    <div id="app" class="chords-app">
++      <header class="top">
++        <a class="back-link" href="../../">← All instruments</a>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Guitar <span class="brand-tuner">Chords</span></h1>
++        <p class="instrument-aliases">Standard tuning · E A D G B E</p>
++        <div class="head-meta">
++          <p class="tagline">Zero Ads · No Sign-Ups · Check Your Chords</p>
++          <nav class="hs-style" aria-label="Chord instrument">
++            <a class="hs-style-btn" href="./" aria-current="page">Guitar</a>
++            <a class="hs-style-btn" href="../../ukulele/chords/">Ukulele</a>
++          </nav>
++        </div>
++      </header>
++
++      <div id="chord-chips" class="chord-chips" role="group" aria-label="Choose a chord"></div>
++
++      <section class="chord-stage" aria-label="Chord diagram and feedback">
++        <div id="chord-diagram" class="chord-diagram"></div>
++
++        <div id="chord-result" class="chord-result" data-state="idle" aria-live="polite">
++          <p id="chord-verdict" class="chord-verdict"></p>
++          <p id="chord-tip" class="chord-tip"></p>
++          <p id="chord-tune-hint" class="chord-tune-hint" hidden>
++            Your strings sound out of tune. <a href="../">Tune first →</a>
++          </p>
++        </div>
++      </section>
++
++      <button id="listen-btn" class="start-btn chord-listen-btn" type="button" aria-pressed="false">Start</button>
++      <p class="chord-guide-note">Works best in a quiet room, one strum at a time.</p>
++
++      <label id="mic-picker" class="mic-picker" hidden>
++        <span>Mic</span>
++        <select id="mic-select" aria-label="Microphone"></select>
++      </label>
++      <p id="error" class="error" hidden></p>
++
++      <footer class="footer footer-guide">
++        <section class="footer-section footer-faq" aria-labelledby="chord-faq-heading">
++          <h2 id="chord-faq-heading">Guitar chord checker questions</h2>
++          <h3>How does the guitar chord checker work?</h3>
++          <p>Pick a chord, tap Start, and strum once. Your browser listens through the microphone on your device and checks whether each string's note is ringing clearly.</p>
++          <h3>Is any audio uploaded or recorded?</h3>
++          <p>No. All audio analysis happens locally in your browser and nothing is recorded or sent anywhere.</p>
++          <h3>Why does a string show as missing?</h3>
++          <p>Common causes are a finger lightly touching an open string, not pressing hard enough close to the fret wire, or background noise. Make sure your guitar is in tune first.</p>
++        </section>
++      </footer>
++
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
++    </div>
++    <script type="module" src="/src/chords-page.ts"></script>
++  </body>
++</html>
+--- a/guitar/index.html
++++ b/guitar/index.html
+@@ -171,14 +171,6 @@
+       </div>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
+-        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
+-        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+-        </button>
+-        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+-        </button>
+-      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+@@ -197,6 +189,7 @@
+         <select id="mic-select" aria-label="Microphone"></select>
+       </label>
+       <p id="error" class="error" hidden></p>
++      <p class="chords-nudge"><a href="./chords/">Check your chords →</a></p>
+ 
+       <footer class="footer footer-guide">
+         <section class="footer-section" aria-labelledby="guitar-tips-heading">
+--- a/index.html
++++ b/index.html
+@@ -172,6 +172,24 @@
+               <span class="instrument-aliases">Any note · Dial or resonance view</span>
+             </span>
+           </a>
++          <a class="instrument-card" href="./guitar/chords/">
++            <span class="instrument-icon" aria-hidden="true">
++              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++              <path d="M9 10.5h22" stroke-width="3"/>
++              <path d="M10 10.5v22M15 10.5v22M20 10.5v22M25 10.5v22M30 10.5v22" stroke-width="1.4"/>
++              <path d="M10 17.5h20M10 24.5h20M10 31.5h20" stroke-width="1.3"/>
++              <circle cx="15" cy="28" r="2.6" fill="currentColor" stroke="none"/>
++              <circle cx="20" cy="21" r="2.6" fill="currentColor" stroke="none"/>
++              <circle cx="25" cy="14" r="2.6" fill="currentColor" stroke="none"/>
++              <circle cx="30" cy="6.2" r="2.1" stroke-width="1.5"/>
++              <path d="M8.4 4.6l3.2 3.2M11.6 4.6l-3.2 3.2" stroke-width="1.5"/>
++              </svg>
++            </span>
++            <span class="instrument-copy">
++              <span class="instrument-name">Chord Checker</span>
++              <span class="instrument-aliases">Strum a chord, see what's ringing</span>
++            </span>
++          </a>
+       </nav>
+ 
+       <div class="install-wrap" id="install-wrap" hidden>
+--- a/privacy/index.html
++++ b/privacy/index.html
+@@ -74,7 +74,7 @@
+         <section class="footer-section">
+           <h2>No accounts, cookies or ads</h2>
+           <p>There are no accounts and nothing to sign up for. This site does not use cookies and does not show ads.</p>
+-          <p>Your browser may save a copy of the site so it can keep working offline, and it remembers two display choices on your device: the Acoustic or Electric headstock picture, and the Dial or Resonance display. These stay on your device and are not sent anywhere.</p>
++          <p>Your browser may save a copy of the site so it can keep working offline, and it remembers your display choices on your device: the Acoustic or Electric headstock picture, the Dial or Resonance display on the Chromatic tuner, and the last chord you chose in the Chord Checker. These stay on your device and are not sent anywhere.</p>
+         </section>
+ 
+         <section class="footer-section">
+--- a/public/sitemap.xml
++++ b/public/sitemap.xml
+@@ -28,4 +28,12 @@
+     <loc>https://adfreetuner.com/privacy/</loc>
+     <lastmod>2026-12-29</lastmod>
+   </url>
++  <url>
++    <loc>https://adfreetuner.com/guitar/chords/</loc>
++    <lastmod>2026-12-31</lastmod>
++  </url>
++  <url>
++    <loc>https://adfreetuner.com/ukulele/chords/</loc>
++    <lastmod>2026-12-31</lastmod>
++  </url>
+ </urlset>
+--- /dev/null
++++ b/src/chords-page.ts
+@@ -0,0 +1,235 @@
++import "./style.css";
++import { TunerEngine } from "./audio/engine";
++import { ScreenWakeLock } from "./audio/wakelock";
++import { INSTRUMENTS } from "./instruments";
++import { registerAppWorker } from "./pwa";
 +import { setupShare } from "./ui/share";
- import { DEFAULT_A4, tuneCallout, tuneStatus, type TuneStatus } from "./pitch/notes";
- 
- const instrument = INSTRUMENTS.chromatic;
-@@ -101,6 +102,7 @@
- }
- 
- registerAppWorker();
-+setupShare();
- 
- engine.setInstrument(instrument);
- engine.setA4(DEFAULT_A4);
-diff -ruN -x node_modules -x dist -x .git update8/src/home.ts update9/src/home.ts
---- update8/src/home.ts	2026-12-29 15:09:49.732843331 +0800
-+++ update9/src/home.ts	2026-12-30 08:29:02.644671401 +0800
-@@ -1,6 +1,8 @@
- import "./style.css";
- import { registerAppWorker } from "./pwa";
-+import { setupShare } from "./ui/share";
- import { setupInstallButton } from "./install";
- 
- registerAppWorker();
-+setupShare();
- setupInstallButton();
-diff -ruN -x node_modules -x dist -x .git update8/src/main.ts update9/src/main.ts
---- update8/src/main.ts	2026-12-29 22:44:49.516554714 +0800
-+++ update9/src/main.ts	2026-12-30 08:29:02.644671401 +0800
-@@ -9,6 +9,7 @@
- import { TuneSession } from "./ui/session";
- import { createWindowsTip } from "./ui/windows-tip";
- import { registerAppWorker } from "./pwa";
-+import { setupShare } from "./ui/share";
- import {
-   DEFAULT_A4,
-   stringFrequency,
-@@ -142,6 +143,7 @@
- }
- 
- registerAppWorker();
-+setupShare();
- 
- renderHeadstock(headstock, instrument.id);
- if (instrument.id === "acoustic-guitar") {
-diff -ruN -x node_modules -x dist -x .git update8/src/privacy.ts update9/src/privacy.ts
---- update8/src/privacy.ts	2026-12-29 22:15:24.658394686 +0800
-+++ update9/src/privacy.ts	2026-12-30 08:29:02.644671401 +0800
-@@ -1,4 +1,6 @@
- import "./style.css";
- import { registerAppWorker } from "./pwa";
-+import { setupShare } from "./ui/share";
- 
- registerAppWorker();
-+setupShare();
-diff -ruN -x node_modules -x dist -x .git update8/src/style.css update9/src/style.css
---- update8/src/style.css	2026-12-30 07:25:10.876728985 +0800
-+++ update9/src/style.css	2026-12-30 08:31:59.532988753 +0800
-@@ -2566,26 +2566,168 @@
-   line-height: 1.4;
- }
- 
--.privacy-note a,
--.home-links a {
-+.privacy-note a {
-   color: var(--muted);
-   text-decoration: underline;
-   text-underline-offset: 2px;
- }
- 
- .privacy-note a:hover,
--.privacy-note a:focus-visible,
--.home-links a:hover,
--.home-links a:focus-visible {
-+.privacy-note a:focus-visible {
-   color: var(--accent-strong);
- }
- 
- .home-links {
--  margin: 2px 0 0;
-+  position: relative;
-+  display: flex;
-+  flex-wrap: wrap;
-+  justify-content: center;
-+  align-items: center;
-+  gap: 0 8px;
-+  /* 44px tap targets, with negative margins so the row takes little extra space. */
-+  margin: -8px 0 -10px;
-   color: var(--muted);
-   text-align: center;
-+  font-size: 15px;
-+  font-weight: 500;
-+  line-height: 1.4;
++import { CHORDS_BY_INSTRUMENT, getChord, type ChordInstrument, type ChordVoicing } from "./chords/catalog";
++import { type ChordAnalysis } from "./chords/analyze";
++import { renderChordDiagramSvg } from "./chords/diagram";
++import { ChordListener, type ListenPhase } from "./chords/session";
++import { loadSavedChordId, saveChordId } from "./chords/storage";
++
++function required<T extends Element>(selector: string): T {
++  const el = document.querySelector<T>(selector);
++  if (!el) {
++    throw new Error("Missing required element: " + selector);
++  }
++  return el;
 +}
 +
-+.home-links a,
-+.home-links button.share-link {
++const instrumentAttr = document.body.dataset.chordInstrument === "ukulele" ? "ukulele" : "guitar";
++const instrument: ChordInstrument = instrumentAttr;
++const chords = CHORDS_BY_INSTRUMENT[instrument];
++
++const chipRow = required<HTMLElement>("#chord-chips");
++const diagramWrap = required<HTMLElement>("#chord-diagram");
++const verdictBox = required<HTMLElement>("#chord-result");
++const verdictHeadline = required<HTMLElement>("#chord-verdict");
++const verdictTip = required<HTMLElement>("#chord-tip");
++const tuneHint = required<HTMLElement>("#chord-tune-hint");
++const listenBtn = required<HTMLButtonElement>("#listen-btn");
++const micPicker = required<HTMLLabelElement>("#mic-picker");
++const micSelect = required<HTMLSelectElement>("#mic-select");
++const errorEl = required<HTMLElement>("#error");
++
++const wakeLock = new ScreenWakeLock();
++const defaultChord = chords[0]!;
++let selectedChord: ChordVoicing =
++  getChord(instrument, loadSavedChordId(instrument) ?? defaultChord.id) ?? defaultChord;
++let starting = false;
++let lastAnalysis: ChordAnalysis | null = null;
++
++const engine = new TunerEngine({
++  onReading: () => {
++    // ChordChecker reads the raw microphone stream via getSpectrumTap().
++  },
++  onError: (message) => showError(message),
++});
++engine.setInstrument(instrument === "ukulele" ? INSTRUMENTS.ukulele : INSTRUMENTS["acoustic-guitar"]);
++
++const listener = new ChordListener({
++  getTap: () => engine.getSpectrumTap(),
++  getTarget: () => selectedChord,
++  onPhase: (phase) => renderPhase(phase),
++  onResult: (analysis) => {
++    lastAnalysis = analysis;
++    renderAnalysis(analysis);
++  },
++});
++
++function renderChips(): void {
++  chipRow.innerHTML = "";
++  for (const chord of chords) {
++    const btn = document.createElement("button");
++    btn.type = "button";
++    btn.className = "chord-chip";
++    btn.dataset.chord = chord.id;
++    btn.textContent = chord.name;
++    btn.setAttribute("aria-pressed", String(chord.id === selectedChord.id));
++    btn.addEventListener("click", () => selectChord(chord.id));
++    chipRow.append(btn);
++  }
++}
++
++function selectChord(id: string): void {
++  const next = getChord(instrument, id);
++  if (!next) return;
++  selectedChord = next;
++  saveChordId(instrument, next.id);
++  lastAnalysis = null;
++  for (const btn of chipRow.querySelectorAll<HTMLButtonElement>('.chord-chip')) {
++    btn.setAttribute("aria-pressed", String(btn.dataset.chord === next.id));
++  }
++  renderIdleDiagram();
++  if (engine.isRunning) {
++    listener.resetForStrum();
++    renderPhase("waiting");
++  } else {
++    renderIdleCopy();
++  }
++}
++
++function renderIdleDiagram(): void {
++  diagramWrap.innerHTML = renderChordDiagramSvg(selectedChord);
++}
++
++function renderIdleCopy(): void {
++  verdictBox.dataset.state = "idle";
++  verdictHeadline.textContent = selectedChord.name + " chord";
++  verdictTip.textContent = "Tap Start, then strum once.";
++  tuneHint.hidden = true;
++}
++
++function renderPhase(phase: ListenPhase): void {
++  if (phase === "waiting") {
++    if (!lastAnalysis) {
++      verdictBox.dataset.state = "listening";
++      verdictHeadline.textContent = "Strum now…";
++      verdictTip.textContent = "Play " + selectedChord.name + " once and let it ring.";
++      tuneHint.hidden = true;
++    }
++  } else if (phase === "capturing") {
++    verdictBox.dataset.state = "listening";
++    verdictHeadline.textContent = "Listening…";
++    verdictTip.textContent = "Let the strings ring out.";
++  }
++}
++
++function renderAnalysis(analysis: ChordAnalysis): void {
++  const states = analysis.strings.map((s) => s.status);
++  diagramWrap.innerHTML = renderChordDiagramSvg(analysis.target, states);
++  verdictBox.dataset.state = analysis.verdict;
++  verdictHeadline.textContent = analysis.headline;
++  verdictTip.textContent = analysis.tip;
++  tuneHint.hidden = !analysis.outOfTune || analysis.verdict === "wrong-chord";
++}
++
++function showError(message: string): void {
++  errorEl.textContent = message;
++  errorEl.hidden = false;
++}
++
++function hideError(): void {
++  errorEl.textContent = "";
++  errorEl.hidden = true;
++}
++
++async function refreshMicPicker(): Promise<void> {
++  if (!engine.isRunning || !navigator.mediaDevices?.enumerateDevices) {
++    micPicker.hidden = true;
++    return;
++  }
++  try {
++    const devices = (await navigator.mediaDevices.enumerateDevices()).filter(
++      (d) => d.kind === "audioinput" && d.deviceId,
++    );
++    if (devices.length < 2) {
++      micPicker.hidden = true;
++      return;
++    }
++    const current = engine.activeDeviceId ?? devices[0]!.deviceId;
++    micSelect.replaceChildren(
++      ...devices.map((d, idx) => {
++        const opt = document.createElement("option");
++        opt.value = d.deviceId;
++        opt.textContent = d.label.trim() || "Microphone " + (idx + 1);
++        opt.selected = d.deviceId === current;
++        return opt;
++      }),
++    );
++    micPicker.hidden = false;
++  } catch {
++    micPicker.hidden = true;
++  }
++}
++
++async function startListening(deviceId?: string): Promise<void> {
++  if (starting || engine.isRunning) return;
++  starting = true;
++  hideError();
++  try {
++    await engine.start(deviceId);
++    void wakeLock.request();
++    lastAnalysis = null;
++    renderIdleDiagram();
++    listener.start();
++    listenBtn.textContent = "Stop";
++    listenBtn.classList.add("listening");
++    listenBtn.setAttribute("aria-pressed", "true");
++    void refreshMicPicker();
++  } catch (err) {
++    showError(err instanceof Error ? err.message : "Could not start the microphone.");
++    await stopListening();
++  } finally {
++    starting = false;
++  }
++}
++
++async function stopListening(): Promise<void> {
++  listener.stop();
++  await engine.stop();
++  void wakeLock.release();
++  listenBtn.textContent = "Start";
++  listenBtn.classList.remove("listening");
++  listenBtn.setAttribute("aria-pressed", "false");
++  micPicker.hidden = true;
++  if (!lastAnalysis) {
++    renderIdleCopy();
++  }
++}
++
++listenBtn.addEventListener("click", () => {
++  if (engine.isRunning) {
++    void stopListening();
++  } else {
++    void startListening();
++  }
++});
++
++micSelect.addEventListener("change", () => {
++  const id = micSelect.value;
++  void (async () => {
++    await stopListening();
++    await startListening(id);
++  })();
++});
++
++document.addEventListener("visibilitychange", () => {
++  void wakeLock.reacquireIfNeeded();
++});
++
++registerAppWorker();
++setupShare();
++renderChips();
++renderIdleDiagram();
++renderIdleCopy();
++
++// Expose a read-only test hook for deterministic headless verification.
++(window as unknown as { __chordChecker?: { showAnalysis: (a: ChordAnalysis) => void; selectChord: (id: string) => void } }).__chordChecker = {
++  showAnalysis: (a: ChordAnalysis) => {
++    lastAnalysis = a;
++    renderAnalysis(a);
++  },
++  selectChord,
++};
+--- /dev/null
++++ b/src/chords/analyze.ts
+@@ -0,0 +1,484 @@
++import {
++  CHORDS_BY_INSTRUMENT,
++  type ChordVoicing,
++  type StringNoteSpec,
++} from "./catalog";
++
++export type StringVerdict = "ringing" | "missing" | "muted";
++export type OverallVerdict = "clean" | "almost" | "wrong-chord" | "unclear";
++
++export interface StringResult {
++  spec: StringNoteSpec;
++  status: StringVerdict;
++  /** Signal-to-noise ratio of the expected pitch after harmonic subtraction. */
++  snr: number;
++  /** Linear magnitude relative to the strongest chord note (0..1). */
++  relativeLevel: number;
++  /** Peak cents offset from equal temperament, or null if not detected. */
++  cents: number | null;
++}
++
++export interface WrongChordMatch {
++  chord: ChordVoicing;
++  score: number;
++  targetScore: number;
++}
++
++export interface ChordAnalysis {
++  target: ChordVoicing;
++  verdict: OverallVerdict;
++  headline: string;
++  tip: string;
++  ringingCount: number;
++  expectedCount: number;
++  strings: readonly StringResult[];
++  outOfTune: boolean;
++  medianAbsCents: number | null;
++  wrongChord: WrongChordMatch | null;
++  chroma: readonly number[];
++}
++
++/** Tunable thresholds for chord spectrum analysis. */
++export const CHORD_THRESHOLDS = {
++  fftSize: 16384,
++  /** Peak search half-width in cents around each expected frequency. */
++  peakSearchCents: 70,
++  /** Minimum SNR above local noise floor for a note to count as ringing. */
++  minNoteSnr: 6.0,
++  /** Minimum level relative to the strongest detected note in the chord. */
++  minRelativeLevel: 0.04,
++  /** Low-frequency cutoff (Hz) below which phone mics weaken fundamentals. */
++  lowNoteCutoffHz: 155,
++  /** Minimum fundamental SNR on low strings before 2nd-harmonic assist applies. */
++  lowFundMinSnr: 2.6,
++  /** Conservative harmonic amplitude bleed fractions from a lower sounding string. */
++  harmonicBleed: { 2: 0.26, 3: 0.15, 4: 0.10 } as Record<number, number>,
++  /** Cents tolerance for considering an upper note to overlap a lower harmonic. */
++  harmonicMatchCents: 45,
++  /** Cents deviation threshold above which a detected note is flagged out of tune. */
++  outOfTuneCents: 25,
++  /** Minimum detected notes needed to call the instrument out of tune. */
++  outOfTuneMinNotes: 2,
++  /** Minimum chroma cosine similarity to suggest a wrong chord. */
++  wrongChordMinScore: 0.78,
++  /** Minimum cosine margin over the target chord to suggest a wrong chord. */
++  wrongChordMinMargin: 0.14,
++  /** Minimum overall peak magnitude to accept a spectrum as a real strum. */
++  minSpectrumPeak: 1e-4,
++} as const;
++
++export function dbToLinearMagnitudes(db: Float32Array): Float32Array {
++  const out = new Float32Array(db.length);
++  for (let i = 0; i < db.length; i++) {
++    const v = db[i] ?? -Infinity;
++    out[i] = Number.isFinite(v) && v > -135 ? 10 ** (v / 20) : 0;
++  }
++  return out;
++}
++
++interface PeakMeasurement {
++  mag: number;
++  freqHz: number;
++  cents: number;
++  bin: number;
++}
++
++/**
++ * Finds the strongest spectral peak within +/- windowCents of targetHz,
++ * using parabolic interpolation on log-magnitude for sub-bin accuracy.
++ */
++export function findPeakAround(
++  mags: Float32Array,
++  targetHz: number,
++  sampleRate: number,
++  fftSize: number,
++  windowCents: number = CHORD_THRESHOLDS.peakSearchCents,
++): PeakMeasurement {
++  const binHz = sampleRate / fftSize;
++  const loHz = targetHz * 2 ** (-windowCents / 1200);
++  const hiHz = targetHz * 2 ** (windowCents / 1200);
++  const loBin = Math.max(1, Math.floor(loHz / binHz));
++  const hiBin = Math.min(mags.length - 2, Math.ceil(hiHz / binHz));
++
++  let bestBin = loBin;
++  let bestMag = 0;
++  for (let b = loBin; b <= hiBin; b++) {
++    const m = mags[b] ?? 0;
++    const prev = mags[b - 1] ?? 0;
++    const next = mags[b + 1] ?? 0;
++    if (m >= prev && m >= next && m > bestMag) {
++      bestMag = m;
++      bestBin = b;
++    }
++  }
++
++  let interpBin = bestBin;
++  if (bestMag > 0 && bestBin > 0 && bestBin < mags.length - 1) {
++    const y0 = Math.log((mags[bestBin - 1] ?? 0) + 1e-12);
++    const y1 = Math.log((mags[bestBin] ?? 0) + 1e-12);
++    const y2 = Math.log((mags[bestBin + 1] ?? 0) + 1e-12);
++    const denom = y0 - 2 * y1 + y2;
++    if (Math.abs(denom) > 1e-9) {
++      const delta = Math.max(-0.5, Math.min(0.5, (0.5 * (y0 - y2)) / denom));
++      interpBin = bestBin + delta;
++    }
++  }
++
++  const freqHz = interpBin * binHz;
++  const cents = freqHz > 0 ? 1200 * Math.log2(freqHz / targetHz) : 0;
++  return { mag: bestMag, freqHz, cents, bin: bestBin };
++}
++
++/**
++ * Estimates the local noise floor around targetHz using the median magnitude
++ * in surrounding sidebands (excluding the +/-75 cent peak band).
++ */
++export function localNoiseFloor(
++  mags: Float32Array,
++  targetHz: number,
++  sampleRate: number,
++  fftSize: number,
++): number {
++  const binHz = sampleRate / fftSize;
++  const outerLo = Math.max(1, Math.floor((targetHz * 0.78) / binHz));
++  const innerLo = Math.max(1, Math.floor((targetHz * 0.955) / binHz));
++  const innerHi = Math.min(mags.length - 1, Math.ceil((targetHz * 1.045) / binHz));
++  const outerHi = Math.min(mags.length - 1, Math.ceil((targetHz * 1.28) / binHz));
++
++  const samples: number[] = [];
++  for (let b = outerLo; b < innerLo; b++) {
++    samples.push(mags[b] ?? 0);
++  }
++  for (let b = innerHi + 1; b <= outerHi; b++) {
++    samples.push(mags[b] ?? 0);
++  }
++  if (samples.length === 0) {
++    return 1e-7;
++  }
++  samples.sort((a, b) => a - b);
++  const median = samples[Math.floor(samples.length * 0.5)] ?? 0;
++  return Math.max(median, 1e-7);
++}
++
++/**
++ * Computes a normalised 12-bin pitch-class chroma vector (0 = C .. 11 = B)
++ * over the musical chord band (70 Hz to 1250 Hz).
++ */
++export function computeChroma(
++  mags: Float32Array,
++  sampleRate: number,
++  fftSize: number,
++  a4 = 440,
++): number[] {
++  const chroma = new Array<number>(12).fill(0);
++  for (let midi = 38; midi <= 84; midi++) {
++    const hz = a4 * 2 ** ((midi - 69) / 12);
++    const peak = findPeakAround(mags, hz, sampleRate, fftSize, 45);
++    const b = peak.bin;
++    const isLocalMax =
++      b > 0 &&
++      b < mags.length - 1 &&
++      (mags[b] ?? 0) >= (mags[b - 1] ?? 0) &&
++      (mags[b] ?? 0) >= (mags[b + 1] ?? 0);
++    if (!isLocalMax) continue;
++    const noise = localNoiseFloor(mags, hz, sampleRate, fftSize);
++    const snr = peak.mag / noise;
++    if (snr >= 6.0) {
++      const pc = ((midi % 12) + 12) % 12;
++      const weight = midi <= 74 ? 1.0 : 0.45;
++      const contrib = Math.max(0, peak.mag - noise) * weight;
++      if (contrib > (chroma[pc] ?? 0)) {
++        chroma[pc] = contrib;
++      }
++    }
++  }
++  let peakChroma = 0;
++  for (const v of chroma) if (v > peakChroma) peakChroma = v;
++  const gate = peakChroma * 0.18;
++  for (let i = 0; i < 12; i++) {
++    if ((chroma[i] ?? 0) < gate) chroma[i] = 0;
++  }
++  let norm = 0;
++  for (const v of chroma) norm += v * v;
++  norm = Math.sqrt(norm);
++  if (norm > 0) {
++    for (let i = 0; i < 12; i++) chroma[i] = (chroma[i] ?? 0) / norm;
++  }
++  return chroma;
++}
++
++export function cosineSimilarity(a: readonly number[], b: readonly number[]): number {
++  let dot = 0;
++  let na = 0;
++  let nb = 0;
++  for (let i = 0; i < a.length; i++) {
++    const ai = a[i] ?? 0;
++    const bi = b[i] ?? 0;
++    dot += ai * bi;
++    na += ai * ai;
++    nb += bi * bi;
++  }
++  if (na === 0 || nb === 0) return 0;
++  return dot / (Math.sqrt(na) * Math.sqrt(nb));
++}
++
++function chordTemplate(chord: ChordVoicing): number[] {
++  const vec = new Array<number>(12).fill(0);
++  for (const pc of chord.pitchClasses) {
++    vec[pc] = 1;
++  }
++  return vec;
++}
++
++function ordinal(n: number): string {
++  if (n === 1) return "1st";
++  if (n === 2) return "2nd";
++  if (n === 3) return "3rd";
++  return String(n) + "th";
++}
++
++function buildTip(
++  verdict: OverallVerdict,
++  target: ChordVoicing,
++  results: readonly StringResult[],
++  outOfTune: boolean,
++  wrongChord: WrongChordMatch | null,
++): string {
++  if (verdict === "wrong-chord" && wrongChord) {
++    return "Sounds more like " + wrongChord.chord.name + ". Check your finger positions for " + target.name + ".";
++  }
++  if (verdict === "unclear") {
++    return "Couldn't hear a clear strum. Strum firmly in a quiet room, closer to the mic.";
++  }
++  if (verdict === "clean") {
++    if (outOfTune) {
++      return "All notes are ringing, though your strings sound out of tune.";
++    }
++    return "Every note in " + target.name + " is ringing cleanly.";
++  }
++
++  const missing = results.filter((r) => r.status === "missing");
++  const focus = missing.find((r) => (r.spec.fret ?? 0) > 0) ?? missing[0];
++  if (!focus || !focus.spec.noteName) {
++    return "Strum again and let all strings ring out.";
++  }
++  const strOrd = ordinal(focus.spec.stringNumber);
++  const note = focus.spec.noteName;
++  if (focus.spec.fret === 0) {
++    return "The " + strOrd + " string (" + note + ") isn't ringing. Check your finger isn't touching it.";
++  }
++  const fretOrd = ordinal(focus.spec.fret ?? 1);
++  return "The " + strOrd + " string (" + note + ") isn't ringing. Press the " + fretOrd + " fret a bit harder, close to the fret wire.";
++}
++
++/**
++ * Analyses a linear magnitude spectrum against a target chord voicing.
++ */
++export function analyzeChordSpectrum(
++  mags: Float32Array,
++  sampleRate: number,
++  fftSize: number,
++  target: ChordVoicing,
++  catalog: readonly ChordVoicing[] = CHORDS_BY_INSTRUMENT[target.instrument],
++): ChordAnalysis {
++  const activeSpecs = target.strings.filter(
++    (s): s is StringNoteSpec & { midi: number; frequencyHz: number; noteName: string } =>
++      s.midi !== null && s.frequencyHz !== null && s.noteName !== null,
++  );
++
++  const uniqueByMidi = new Map<number, { midi: number; freqHz: number }>();
++  for (const s of activeSpecs) {
++    if (!uniqueByMidi.has(s.midi)) {
++      uniqueByMidi.set(s.midi, { midi: s.midi, freqHz: s.frequencyHz });
++    }
++  }
++  const sortedUnique = [...uniqueByMidi.values()].sort((a, b) => a.freqHz - b.freqHz);
++  const expectedMidiSet = new Set(sortedUnique.map((u) => u.midi));
++
++  const rawByMidi = new Map<
++    number,
++    { peak: PeakMeasurement; noise: number; rawSnr: number }
++  >();
++  let strongestRawMag = 0;
++  for (const item of sortedUnique) {
++    const peak = findPeakAround(mags, item.freqHz, sampleRate, fftSize);
++    const noise = localNoiseFloor(mags, item.freqHz, sampleRate, fftSize);
++    const rawSnr = peak.mag / noise;
++    rawByMidi.set(item.midi, { peak, noise, rawSnr });
++    if (peak.mag > strongestRawMag) {
++      strongestRawMag = peak.mag;
++    }
++  }
++
++  const detectedLower: Array<{ freqHz: number; mag: number }> = [];
++  const evalByMidi = new Map<
++    number,
++    { ringing: boolean; snr: number; effectiveMag: number; cents: number | null }
++  >();
++
++  let maxEffectiveMag = 0;
++  const prelim = new Map<
++    number,
++    { effectiveMag: number; snr: number; cents: number; rawSnr: number; lowAssisted: boolean }
++  >();
++
++  for (const item of sortedUnique) {
++    const raw = rawByMidi.get(item.midi)!;
++    let bleed = 0;
++    for (const lower of detectedLower) {
++      for (const h of [2, 3, 4]) {
++        const harmHz = lower.freqHz * h;
++        const diffCents = Math.abs(1200 * Math.log2(item.freqHz / harmHz));
++        if (diffCents <= CHORD_THRESHOLDS.harmonicMatchCents) {
++          bleed += lower.mag * (CHORD_THRESHOLDS.harmonicBleed[h] ?? 0);
++        }
++      }
++    }
++
++    const residualMag = Math.max(0, raw.peak.mag - bleed);
++    let effectiveMag = residualMag;
++    let snr = residualMag / raw.noise;
++    let lowAssisted = false;
++
++    if (
++      item.freqHz < CHORD_THRESHOLDS.lowNoteCutoffHz &&
++      snr < CHORD_THRESHOLDS.minNoteSnr &&
++      raw.rawSnr >= CHORD_THRESHOLDS.lowFundMinSnr &&
++      !expectedMidiSet.has(item.midi + 12)
++    ) {
++      const h2 = findPeakAround(mags, item.freqHz * 2, sampleRate, fftSize);
++      const h2Noise = localNoiseFloor(mags, item.freqHz * 2, sampleRate, fftSize);
++      const h2Snr = h2.mag / h2Noise;
++      if (h2Snr >= CHORD_THRESHOLDS.minNoteSnr) {
++        snr = Math.max(snr, h2Snr * 0.85);
++        effectiveMag = Math.max(effectiveMag, h2.mag * 0.6);
++        lowAssisted = true;
++      }
++    }
++
++    prelim.set(item.midi, {
++      effectiveMag,
++      snr,
++      cents: raw.peak.cents,
++      rawSnr: raw.rawSnr,
++      lowAssisted,
++    });
++
++    if (effectiveMag > maxEffectiveMag) {
++      maxEffectiveMag = effectiveMag;
++    }
++
++    if (
++      strongestRawMag >= CHORD_THRESHOLDS.minSpectrumPeak &&
++      snr >= CHORD_THRESHOLDS.minNoteSnr
++    ) {
++      detectedLower.push({ freqHz: raw.peak.freqHz, mag: raw.peak.mag });
++    }
++  }
++
++  for (const item of sortedUnique) {
++    const p = prelim.get(item.midi)!;
++    const rel = maxEffectiveMag > 0 ? p.effectiveMag / maxEffectiveMag : 0;
++    const ringing =
++      strongestRawMag >= CHORD_THRESHOLDS.minSpectrumPeak &&
++      p.snr >= CHORD_THRESHOLDS.minNoteSnr &&
++      (rel >= CHORD_THRESHOLDS.minRelativeLevel || p.lowAssisted);
++    evalByMidi.set(item.midi, {
++      ringing,
++      snr: p.snr,
++      effectiveMag: p.effectiveMag,
++      cents: ringing ? p.cents : null,
++    });
++  }
++
++  const strings: StringResult[] = target.strings.map((spec) => {
++    if (spec.midi === null) {
++      return { spec, status: "muted", snr: 0, relativeLevel: 0, cents: null };
++    }
++    const ev = evalByMidi.get(spec.midi)!;
++    const rel = maxEffectiveMag > 0 ? ev.effectiveMag / maxEffectiveMag : 0;
++    return {
++      spec,
++      status: ev.ringing ? "ringing" : "missing",
++      snr: ev.snr,
++      relativeLevel: rel,
++      cents: ev.cents,
++    };
++  });
++
++  const expectedCount = activeSpecs.length;
++  const ringingCount = strings.filter((s) => s.status === "ringing").length;
++
++  const detectedAbsCents: number[] = [];
++  for (const ev of evalByMidi.values()) {
++    if (ev.ringing && ev.cents !== null) {
++      detectedAbsCents.push(Math.abs(ev.cents));
++    }
++  }
++  detectedAbsCents.sort((a, b) => a - b);
++  const medianAbsCents: number | null =
++    detectedAbsCents.length > 0
++      ? (detectedAbsCents[Math.floor(detectedAbsCents.length / 2)] ?? null)
++      : null;
++  const outOfTune =
++    detectedAbsCents.length >= CHORD_THRESHOLDS.outOfTuneMinNotes &&
++    medianAbsCents !== null &&
++    medianAbsCents > CHORD_THRESHOLDS.outOfTuneCents;
++
++  const chroma = computeChroma(mags, sampleRate, fftSize);
++  const targetScore = cosineSimilarity(chroma, chordTemplate(target));
++  let bestOther: { chord: ChordVoicing; score: number } | null = null;
++  for (const candidate of catalog) {
++    if (candidate.id === target.id) continue;
++    const score = cosineSimilarity(chroma, chordTemplate(candidate));
++    if (!bestOther || score > bestOther.score) {
++      bestOther = { chord: candidate, score };
++    }
++  }
++
++  let wrongChord: WrongChordMatch | null = null;
++  if (
++    bestOther &&
++    ringingCount < expectedCount &&
++    bestOther.score >= CHORD_THRESHOLDS.wrongChordMinScore &&
++    bestOther.score - targetScore >= CHORD_THRESHOLDS.wrongChordMinMargin
++  ) {
++    wrongChord = {
++      chord: bestOther.chord,
++      score: bestOther.score,
++      targetScore,
++    };
++  }
++
++  let verdict: OverallVerdict;
++  let headline: string;
++  if (wrongChord) {
++    verdict = "wrong-chord";
++    headline = "Wrong chord? Sounds like " + wrongChord.chord.name;
++  } else if (ringingCount === expectedCount) {
++    verdict = "clean";
++    headline = "Clean " + target.name + " ✓";
++  } else if (ringingCount === 0 || (ringingCount === 1 && expectedCount >= 4)) {
++    verdict = "unclear";
++    headline = "Try again – " + ringingCount + " of " + expectedCount + " notes heard";
++  } else {
++    verdict = "almost";
++    headline = "Almost – " + ringingCount + " of " + expectedCount + " notes ringing";
++  }
++
++  const tip = buildTip(verdict, target, strings, outOfTune, wrongChord);
++
++  return {
++    target,
++    verdict,
++    headline,
++    tip,
++    ringingCount,
++    expectedCount,
++    strings,
++    outOfTune,
++    medianAbsCents,
++    wrongChord,
++    chroma,
++  };
++}
+--- /dev/null
++++ b/src/chords/catalog.ts
+@@ -0,0 +1,139 @@
++import { DEFAULT_A4, NOTE_NAMES, midiToFrequency } from "../pitch/notes";
++
++export type ChordInstrument = "guitar" | "ukulele";
++
++export interface StringNoteSpec {
++  /** 1-indexed from thinnest string (1) to thickest/top string (6 or 4). */
++  stringNumber: number;
++  /** Fret number: 0 = open, >0 = fretted, null = muted (x). */
++  fret: number | null;
++  /** Suggested left-hand finger (1-4), or null for open/muted. */
++  finger: number | null;
++  /** Expected MIDI note number, or null when muted. */
++  midi: number | null;
++  /** Pitch class name such as "C" or "F#", or null when muted. */
++  noteName: string | null;
++  /** Scientific octave number, or null when muted. */
++  octave: number | null;
++  /** Equal-temperament frequency in Hz at A4 = 440 Hz, or null when muted. */
++  frequencyHz: number | null;
++}
++
++export interface ChordVoicing {
++  id: string;
++  name: string;
++  instrument: ChordInstrument;
++  /** Compact fingering string such as "x32010" or "0003". */
++  shape: string;
++  /** Ordered from lowest/leftmost string on the diagram (string 6 or 4) to string 1. */
++  strings: readonly StringNoteSpec[];
++  /** Distinct pitch classes (0 = C .. 11 = B) belonging to this chord. */
++  pitchClasses: readonly number[];
++}
++
++/** Standard guitar open strings (strings 6 to 1): E2, A2, D3, G3, B3, E4. */
++export const GUITAR_OPEN_MIDI = [40, 45, 50, 55, 59, 64] as const;
++
++/** Standard re-entrant high-G ukulele open strings (strings 4 to 1): G4, C4, E4, A4. */
++export const UKULELE_OPEN_MIDI = [67, 60, 64, 69] as const;
++
++interface RawVoicing {
++  id: string;
++  name: string;
++  frets: readonly (number | null)[];
++  fingers: readonly (number | null)[];
++}
++
++function buildVoicing(
++  instrument: ChordInstrument,
++  openMidi: readonly number[],
++  raw: RawVoicing,
++  a4 = DEFAULT_A4,
++): ChordVoicing {
++  const totalStrings = openMidi.length;
++  const strings: StringNoteSpec[] = raw.frets.map((fret, idx) => {
++    const stringNumber = totalStrings - idx;
++    const finger = raw.fingers[idx] ?? null;
++    if (fret === null) {
++      return {
++        stringNumber,
++        fret: null,
++        finger: null,
++        midi: null,
++        noteName: null,
++        octave: null,
++        frequencyHz: null,
++      };
++    }
++    const midi = openMidi[idx]! + fret;
++    const pitchClass = ((midi % 12) + 12) % 12;
++    const noteName = NOTE_NAMES[pitchClass]!;
++    const octave = Math.floor(midi / 12) - 1;
++    const frequencyHz = midiToFrequency(midi, a4);
++    return {
++      stringNumber,
++      fret,
++      finger,
++      midi,
++      noteName,
++      octave,
++      frequencyHz,
++    };
++  });
++
++  const shape = raw.frets.map((f) => (f === null ? "x" : String(f))).join("");
++  const pcSet = new Set<number>();
++  for (const s of strings) {
++    if (s.midi !== null) {
++      pcSet.add(((s.midi % 12) + 12) % 12);
++    }
++  }
++
++  return {
++    id: raw.id,
++    name: raw.name,
++    instrument,
++    shape,
++    strings,
++    pitchClasses: [...pcSet].sort((a, b) => a - b),
++  };
++}
++
++const RAW_GUITAR_CHORDS: readonly RawVoicing[] = [
++  { id: "C", name: "C", frets: [null, 3, 2, 0, 1, 0], fingers: [null, 3, 2, null, 1, null] },
++  { id: "G", name: "G", frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, null, null, null, 3] },
++  { id: "D", name: "D", frets: [null, null, 0, 2, 3, 2], fingers: [null, null, null, 1, 3, 2] },
++  { id: "A", name: "A", frets: [null, 0, 2, 2, 2, 0], fingers: [null, null, 1, 2, 3, null] },
++  { id: "E", name: "E", frets: [0, 2, 2, 1, 0, 0], fingers: [null, 2, 3, 1, null, null] },
++  { id: "Am", name: "Am", frets: [null, 0, 2, 2, 1, 0], fingers: [null, null, 2, 3, 1, null] },
++  { id: "Em", name: "Em", frets: [0, 2, 2, 0, 0, 0], fingers: [null, 2, 3, null, null, null] },
++  { id: "Dm", name: "Dm", frets: [null, null, 0, 2, 3, 1], fingers: [null, null, null, 2, 3, 1] },
++];
++
++const RAW_UKULELE_CHORDS: readonly RawVoicing[] = [
++  { id: "C", name: "C", frets: [0, 0, 0, 3], fingers: [null, null, null, 3] },
++  { id: "G", name: "G", frets: [0, 2, 3, 2], fingers: [null, 1, 3, 2] },
++  { id: "Am", name: "Am", frets: [2, 0, 0, 0], fingers: [2, null, null, null] },
++  { id: "F", name: "F", frets: [2, 0, 1, 0], fingers: [2, null, 1, null] },
++  { id: "D", name: "D", frets: [2, 2, 2, 0], fingers: [1, 2, 3, null] },
++  { id: "A", name: "A", frets: [2, 1, 0, 0], fingers: [2, 1, null, null] },
++  { id: "Em", name: "Em", frets: [0, 4, 3, 2], fingers: [null, 3, 2, 1] },
++  { id: "Dm", name: "Dm", frets: [2, 2, 1, 0], fingers: [2, 3, 1, null] },
++];
++
++export const GUITAR_CHORDS: readonly ChordVoicing[] = RAW_GUITAR_CHORDS.map((raw) =>
++  buildVoicing("guitar", GUITAR_OPEN_MIDI, raw),
++);
++
++export const UKULELE_CHORDS: readonly ChordVoicing[] = RAW_UKULELE_CHORDS.map((raw) =>
++  buildVoicing("ukulele", UKULELE_OPEN_MIDI, raw),
++);
++
++export const CHORDS_BY_INSTRUMENT: Record<ChordInstrument, readonly ChordVoicing[]> = {
++  guitar: GUITAR_CHORDS,
++  ukulele: UKULELE_CHORDS,
++};
++
++export function getChord(instrument: ChordInstrument, id: string): ChordVoicing | undefined {
++  return CHORDS_BY_INSTRUMENT[instrument].find((c) => c.id === id);
++}
+--- /dev/null
++++ b/src/chords/diagram.ts
+@@ -0,0 +1,88 @@
++import { type ChordVoicing } from "./catalog";
++import { type StringVerdict } from "./analyze";
++
++export type DiagramStringState = "idle" | StringVerdict;
++
++const FRET_ROWS = 4;
++
++/**
++ * Renders a crisp, accessible SVG chord diagram matching the site's light
++ * emerald theme. Strings run left-to-right from thickest/top to thinnest (1st).
++ */
++export function renderChordDiagramSvg(
++  chord: ChordVoicing,
++  states?: readonly DiagramStringState[],
++): string {
++  const count = chord.strings.length;
++  const width = count === 6 ? 260 : 210;
++  const height = 204;
++
++  const padX = count === 6 ? 32 : 38;
++  const gridLeft = padX;
++  const gridRight = width - padX;
++  const gridWidth = gridRight - gridLeft;
++  const stepX = gridWidth / (count - 1);
++
++  const nutY = 34;
++  const gridHeight = 124;
++  const stepY = gridHeight / FRET_ROWS;
++  const noteY = nutY + gridHeight + 28;
++
++  const stringX = (idx: number) => gridLeft + idx * stepX;
++
++  const parts: string[] = [];
++  parts.push(
++    '<svg class="chord-svg" viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="' + chord.name + " chord diagram (" + chord.shape + ')">',
++  );
++
++  for (let f = 1; f <= FRET_ROWS; f++) {
++    const y = nutY + f * stepY;
++    parts.push(
++      '<line class="chord-fret" x1="' + gridLeft + '" y1="' + y + '" x2="' + gridRight + '" y2="' + y + '" />',
++    );
++  }
++
++  parts.push(
++    '<rect class="chord-nut" x="' + (gridLeft - 2) + '" y="' + (nutY - 4) + '" width="' + (gridWidth + 4) + '" height="6" rx="2" />',
++  );
++
++  chord.strings.forEach((s, idx) => {
++    const x = stringX(idx);
++    const state: DiagramStringState = states?.[idx] ?? (s.fret === null ? "muted" : "idle");
++    const thickness = count === 6 ? (2.3 - idx * 0.24).toFixed(2) : "1.6";
++
++    parts.push(
++      '<line class="chord-string state-' + state + '" x1="' + x + '" y1="' + nutY + '" x2="' + x + '" y2="' + (nutY + gridHeight) + '" stroke-width="' + thickness + '" />',
++    );
++
++    if (s.fret === null) {
++      const r = 5.5;
++      const cy = 16;
++      parts.push(
++        '<path class="chord-marker-x state-' + state + '" d="M' + (x - r) + " " + (cy - r) + " L" + (x + r) + " " + (cy + r) + " M" + (x + r) + " " + (cy - r) + " L" + (x - r) + " " + (cy + r) + '" />',
++      );
++    } else if (s.fret === 0) {
++      parts.push(
++        '<circle class="chord-marker-o state-' + state + '" cx="' + x + '" cy="16" r="6" />',
++      );
++    } else if (s.fret >= 1 && s.fret <= FRET_ROWS) {
++      const cy = nutY + (s.fret - 0.5) * stepY;
++      parts.push(
++        '<circle class="chord-dot state-' + state + '" cx="' + x + '" cy="' + cy + '" r="11" />',
++      );
++      if (s.finger !== null) {
++        parts.push(
++          '<text class="chord-finger" x="' + x + '" y="' + (cy + 0.5) + '" text-anchor="middle" dominant-baseline="central">' + s.finger + "</text>",
++        );
++      }
++    }
++
++    const label = s.noteName ?? "x";
++    parts.push(
++      '<text class="chord-note state-' + state + '" x="' + x + '" y="' + noteY + '" text-anchor="middle">' + label + "</text>",
++    );
++  });
++
++  parts.push("</svg>");
++  return parts.join("");
++}
+--- /dev/null
++++ b/src/chords/session.ts
+@@ -0,0 +1,180 @@
++import { CHORD_THRESHOLDS, analyzeChordSpectrum, dbToLinearMagnitudes, type ChordAnalysis } from "./analyze";
++import { type ChordVoicing } from "./catalog";
++
++export type ListenPhase = "idle" | "waiting" | "capturing" | "cooldown";
++
++export interface ChordSessionOptions {
++  getTap: () => { context: AudioContext; source: AudioNode } | null;
++  getTarget: () => ChordVoicing;
++  onPhase: (phase: ListenPhase) => void;
++  onResult: (analysis: ChordAnalysis) => void;
++}
++
++const ONSET_MIN_RMS = 0.014;
++const ONSET_RATIO = 2.0;
++const RETRIGGER_MIN_RMS = 0.018;
++const SETTLE_MS = 130;
++const CAPTURE_FRAMES = 6;
++const COOLDOWN_MS = 650;
++
++/**
++ * Attaches a read-only 16384-point AnalyserNode to the existing microphone
++ * source tap, detects each strum onset, averages a short post-attack FFT
++ * window, and emits a ChordAnalysis result.
++ */
++export class ChordListener {
++  private readonly options: ChordSessionOptions;
++  private analyser: AnalyserNode | null = null;
++  private connectedSource: AudioNode | null = null;
++  private timeBuf: Float32Array<ArrayBuffer> | null = null;
++  private freqDbBuf: Float32Array<ArrayBuffer> | null = null;
++  private accumMags: Float32Array | null = null;
++  private frameCount = 0;
++  private phase: ListenPhase = "idle";
++  private onsetAt = 0;
++  private resultAt = 0;
++  private noiseFloorRms = 0.004;
++  private prevRms = 0;
++  private raf = 0;
++  private active = false;
++
++  constructor(options: ChordSessionOptions) {
++    this.options = options;
++  }
++
++  start(): boolean {
++    if (this.active) return true;
++    const tap = this.options.getTap();
++    if (!tap) return false;
++
++    const analyser = tap.context.createAnalyser();
++    analyser.fftSize = CHORD_THRESHOLDS.fftSize;
++    analyser.smoothingTimeConstant = 0;
++    tap.source.connect(analyser);
++
++    this.analyser = analyser;
++    this.connectedSource = tap.source;
++    this.timeBuf = new Float32Array(new ArrayBuffer(2048 * 4));
++    this.freqDbBuf = new Float32Array(new ArrayBuffer(analyser.frequencyBinCount * 4));
++    this.accumMags = new Float32Array(analyser.frequencyBinCount);
++    this.frameCount = 0;
++    this.noiseFloorRms = 0.004;
++    this.prevRms = 0;
++    this.active = true;
++    this.setPhase("waiting");
++    this.tick();
++    return true;
++  }
++
++  stop(): void {
++    this.active = false;
++    if (this.raf) {
++      cancelAnimationFrame(this.raf);
++      this.raf = 0;
++    }
++    if (this.connectedSource && this.analyser) {
++      try {
++        this.connectedSource.disconnect(this.analyser);
++      } catch {
++        // Already disconnected.
++      }
++    }
++    this.analyser = null;
++    this.connectedSource = null;
++    this.timeBuf = null;
++    this.freqDbBuf = null;
++    this.accumMags = null;
++    this.setPhase("idle");
++  }
++
++  resetForStrum(): void {
++    if (!this.active) return;
++    this.frameCount = 0;
++    this.accumMags?.fill(0);
++    this.setPhase("waiting");
++  }
++
++  private setPhase(phase: ListenPhase): void {
++    if (this.phase !== phase) {
++      this.phase = phase;
++      this.options.onPhase(phase);
++    }
++  }
++
++  private computeRms(): number {
++    if (!this.analyser || !this.timeBuf) return 0;
++    this.analyser.getFloatTimeDomainData(this.timeBuf);
++    let sum = 0;
++    for (let i = 0; i < this.timeBuf.length; i++) {
++      const v = this.timeBuf[i] ?? 0;
++      sum += v * v;
++    }
++    return Math.sqrt(sum / this.timeBuf.length);
++  }
++
++  private tick = (): void => {
++    if (!this.active || !this.analyser || !this.freqDbBuf || !this.accumMags) {
++      return;
++    }
++
++    const now = performance.now();
++    const rms = this.computeRms();
++
++    if (this.phase === "waiting") {
++      const isJump =
++        rms >= ONSET_MIN_RMS &&
++        (rms >= this.noiseFloorRms * ONSET_RATIO || rms >= this.prevRms * 1.7);
++      if (isJump) {
++        this.onsetAt = now;
++        this.frameCount = 0;
++        this.accumMags.fill(0);
++        this.setPhase("capturing");
++      } else {
++        this.noiseFloorRms = this.noiseFloorRms * 0.92 + Math.min(rms, 0.02) * 0.08;
++      }
++    } else if (this.phase === "capturing") {
++      if (now - this.onsetAt >= SETTLE_MS) {
++        this.analyser.getFloatFrequencyData(this.freqDbBuf);
++        const lin = dbToLinearMagnitudes(this.freqDbBuf);
++        for (let i = 0; i < lin.length; i++) {
++          this.accumMags[i] = (this.accumMags[i] ?? 0) + (lin[i] ?? 0);
++        }
++        this.frameCount++;
++
++        if (this.frameCount >= CAPTURE_FRAMES) {
++          const avg = new Float32Array(this.accumMags.length);
++          const inv = 1 / this.frameCount;
++          for (let i = 0; i < avg.length; i++) {
++            avg[i] = (this.accumMags[i] ?? 0) * inv;
++          }
++          const sampleRate = this.analyser.context.sampleRate;
++          const analysis = analyzeChordSpectrum(
++            avg,
++            sampleRate,
++            this.analyser.fftSize,
++            this.options.getTarget(),
++          );
++          this.resultAt = now;
++          this.setPhase("cooldown");
++          this.options.onResult(analysis);
++        }
++      }
++    } else if (this.phase === "cooldown") {
++      const elapsed = now - this.resultAt;
++      if (elapsed >= COOLDOWN_MS) {
++        if (rms < ONSET_MIN_RMS * 0.75) {
++          this.noiseFloorRms = Math.max(0.002, rms);
++          this.setPhase("waiting");
++        } else if (rms >= RETRIGGER_MIN_RMS && rms >= this.prevRms * 1.85) {
++          this.onsetAt = now;
++          this.frameCount = 0;
++          this.accumMags.fill(0);
++          this.setPhase("capturing");
++        }
++      }
++    }
++
++    this.prevRms = rms;
++    this.raf = requestAnimationFrame(this.tick);
++  };
++}
+--- /dev/null
++++ b/src/chords/storage.ts
+@@ -0,0 +1,44 @@
++import { type ChordInstrument, getChord } from "./catalog";
++
++const PREFIX = "adfreetuner:chord:";
++
++export function chordStorageKey(instrument: ChordInstrument): string {
++  return PREFIX + instrument;
++}
++
++export function loadSavedChordId(
++  instrument: ChordInstrument,
++  storage: Pick<Storage, "getItem"> | undefined = defaultStorage(),
++): string | null {
++  if (!storage) return null;
++  try {
++    const value = storage.getItem(chordStorageKey(instrument));
++    if (value && getChord(instrument, value)) {
++      return value;
++    }
++    return null;
++  } catch {
++    return null;
++  }
++}
++
++export function saveChordId(
++  instrument: ChordInstrument,
++  chordId: string,
++  storage: Pick<Storage, "setItem"> | undefined = defaultStorage(),
++): void {
++  if (!storage) return;
++  try {
++    storage.setItem(chordStorageKey(instrument), chordId);
++  } catch {
++    // Private browsing or disabled storage: ignore quietly.
++  }
++}
++
++function defaultStorage(): Storage | undefined {
++  try {
++    return typeof localStorage !== "undefined" ? localStorage : undefined;
++  } catch {
++    return undefined;
++  }
++}
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -3,8 +3,6 @@
+ import { ScreenWakeLock } from "./audio/wakelock";
+ import { instrumentFromId } from "./instruments";
+ import { drawGauge } from "./ui/gauge";
+-import { SpectrumView } from "./ui/spectrum";
+-import { getDisplayMode, setupDisplayToggle } from "./ui/display-mode";
+ import { renderHeadstock, setupGuitarHeadstockSwitch, updateHeadstock } from "./ui/headstock";
+ import { TuneSession } from "./ui/session";
+ import { createWindowsTip } from "./ui/windows-tip";
+@@ -12,7 +10,6 @@
+ import { setupShare } from "./ui/share";
+ import {
+   DEFAULT_A4,
+-  stringFrequency,
+   tuneCallout,
+   tuneStatus,
+   type TuneStatus,
+@@ -44,36 +41,6 @@
+ let inTuneLatched = false;
+ let lastTuneStatus: TuneStatus = "idle";
+ let starting = false;
+-let displayFrequency: number | null = null;
+-
+-const spectrum = new SpectrumView({
+-  canvas: gauge,
+-  instrument: instrument.id,
+-  getTap: () => engine.getSpectrumTap(),
+-  getState: () => ({
+-    targetHz: selectedIndex === null ? null : stringFrequency(strings[selectedIndex]!),
+-    detectedHz: fundamentalNear(displayFrequency, selectedIndex === null ? null : stringFrequency(strings[selectedIndex]!)),
+-    cents: displayCents,
+-    inTune: inTuneLatched,
+-    micOn: engine.isRunning,
+-  }),
+-});
+-
+-/** If the tuner folded a 2nd-harmonic reading back to the fundamental, look near the fundamental. */
+-function fundamentalNear(detected: number | null, target: number | null): number | null {
+-  if (detected === null) {
+-    return null;
+-  }
+-  if (target !== null && detected > target * 1.8 && detected < target * 2.2) {
+-    return detected / 2;
+-  }
+-  return detected;
+-}
+-
+-function syncSpectrum(): void {
+-  spectrum.setActive(getDisplayMode() === "resonance" && engine.isRunning);
+-}
+-
+ const engine = new TunerEngine({
+   onReading: (reading) => {
+     renderReading(reading);
+@@ -129,17 +96,8 @@
+   drawDisplay();
+ });
+ 
+-setupDisplayToggle(() => {
+-  syncSpectrum();
+-  drawDisplay();
+-});
+-
+ function drawDisplay(): void {
+-  if (getDisplayMode() === "resonance") {
+-    spectrum.redraw();
+-  } else {
+-    drawGauge(gauge, needleCents, inTuneLatched);
+-  }
++  drawGauge(gauge, needleCents, inTuneLatched);
+ }
+ 
+ registerAppWorker();
+@@ -163,7 +121,6 @@
+   selectedIndex = index;
+   engine.setLockedIndex(selectedIndex);
+   displayCents = null;
+-  displayFrequency = null;
+   needleCents = null;
+   inTuneLatched = false;
+   lastTuneStatus = "idle";
+@@ -191,7 +148,6 @@
+     await wakeLock.request();
+     session.start(performance.now());
+     setListeningUi(true);
+-    syncSpectrum();
+     windowsTip.started(engine.micProcessingState.processingEnabled);
+     await refreshMicPicker();
+     if (selectedIndex !== null) {
+@@ -212,7 +168,6 @@
+     return;
+   }
+   engine.stop();
+-  syncSpectrum();
+   windowsTip.stopped();
+   session.stop();
+   await wakeLock.release();
+@@ -315,7 +270,6 @@
+     const inTune = status === "in-tune";
+     inTuneLatched = inTune;
+     displayCents = cents;
+-    displayFrequency = reading.frequency;
+ 
+     if (session.updateInTune(inTune, now)) {
+       tunedStrings.add(selectedIndex);
+@@ -333,7 +287,6 @@
+   if (reading.cents !== null && displayCents !== null) {
+     session.noteHeard(now);
+     displayCents = reading.cents;
+-    displayFrequency = reading.frequency ?? displayFrequency;
+     const status = tuneStatus(reading.cents, lastTuneStatus);
+     lastTuneStatus = status;
+     inTuneLatched = status === "in-tune";
+@@ -349,7 +302,6 @@
+   inTuneLatched = false;
+   lastTuneStatus = "idle";
+   displayCents = null;
+-  displayFrequency = null;
+   showSelectedString();
+ }
+ 
+@@ -357,7 +309,6 @@
+   inTuneLatched = false;
+   lastTuneStatus = "idle";
+   displayCents = null;
+-  displayFrequency = null;
+   needleCents = null;
+   noteName.textContent = "—";
+   noteName.classList.add("idle");
+@@ -418,9 +369,7 @@
+     const alpha = Math.abs(delta) > 18 ? 0.42 : 0.22;
+     needleCents += delta * alpha;
+   }
+-  if (getDisplayMode() === "dial") {
+-    drawDisplay();
+-  }
++  drawDisplay();
+   requestAnimationFrame(animateNeedle);
+ }
+ 
+--- a/src/style.css
++++ b/src/style.css
+@@ -2779,3 +2779,299 @@
+     padding-right: 8px;
+   }
+ }
++
++/* ---------- Subtle "Check your chords" link on tuner pages ---------- */
++
++.chords-nudge {
++  margin: -2px 0 0;
++  text-align: center;
++  font-size: 13.5px;
++  font-weight: 500;
++  line-height: 1.3;
++}
++
++.chords-nudge a {
++  display: inline-flex;
++  align-items: center;
++  min-height: 32px;
++  padding: 2px 4px;
++  color: var(--accent);
++  text-decoration: underline;
++  text-decoration-color: rgba(4, 120, 87, 0.4);
++  text-underline-offset: 3px;
++}
++
++.chords-nudge a:hover,
++.chords-nudge a:focus-visible {
++  color: var(--accent-strong);
++  text-decoration-color: currentColor;
++}
++
++/* ---------- Chord Checker pages ---------- */
++
++a.hs-style-btn {
 +  display: inline-flex;
 +  align-items: center;
 +  justify-content: center;
-+  gap: 5px;
-+  min-height: 44px;
-+  margin: 0;
-+  padding: 0 3px;
-+  border: 0;
-+  background: none;
-+  box-shadow: none;
-+  color: var(--accent);
-+  font: inherit;
 +  text-decoration: none;
-+  white-space: nowrap;
++}
++
++#app > .top .hs-style-btn[aria-current="page"],
++.hs-style-btn[aria-current="page"] {
++  background: #ffffff;
++  color: #064e3b;
++  box-shadow: inset 0 0 0 1px var(--accent-strong);
++}
++
++.chord-chips {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 6px;
++}
++
++.chord-chip {
++  min-height: 40px;
++  padding: 6px 4px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--surface);
++  color: var(--text);
++  font-size: 15px;
++  font-weight: 700;
 +  cursor: pointer;
 +  touch-action: manipulation;
++  box-shadow: 0 1px 2px rgba(16, 40, 30, 0.04);
 +}
 +
-+.home-links svg {
-+  flex: 0 0 16px;
-+  width: 16px;
-+  height: 16px;
-+}
-+
-+.home-links a > span,
-+.home-links button.share-link > span {
-+  text-decoration: underline;
-+  text-decoration-color: rgba(4, 120, 87, 0.4);
-+  text-decoration-thickness: 1px;
-+  text-underline-offset: 3px;
-+}
-+
-+.home-links a:hover,
-+.home-links a:focus-visible,
-+.home-links button.share-link:hover,
-+.home-links button.share-link:focus-visible {
++.chord-chip[aria-pressed="true"] {
++  border-color: var(--accent);
++  background: #e6f4ec;
 +  color: var(--accent-strong);
++  box-shadow: inset 0 0 0 1px var(--accent);
 +}
 +
-+.home-links a:hover > span,
-+.home-links a:focus-visible > span,
-+.home-links button.share-link:hover > span,
-+.home-links button.share-link:focus-visible > span {
-+  text-decoration-color: currentColor;
-+  text-decoration-thickness: 2px;
-+}
-+
-+.home-links a:focus-visible,
-+.home-links button.share-link:focus-visible {
++.chord-chip:focus-visible {
 +  outline: 2px solid var(--accent);
-+  outline-offset: -2px;
-+  border-radius: 3px;
++  outline-offset: 1px;
 +}
 +
-+.share-status {
-+  position: absolute;
-+  bottom: calc(100% - 2px);
-+  left: 50%;
-+  z-index: 5;
-+  transform: translateX(-50%);
-+  width: max-content;
-+  max-width: 100%;
-+  color: var(--accent-strong);
-+  background: #ffffff;
-+  border-radius: 4px;
-   font-size: 13px;
-+  font-weight: 500;
-   line-height: 1.4;
-+  pointer-events: none;
-+  padding: 4px 10px;
-+}
-+
-+.share-status:empty {
-+  padding: 0;
-+}
-+
-+.share-status.share-status-hidden {
-+  width: 1px;
-+  height: 1px;
-+  padding: 0;
-+  overflow: hidden;
-+  clip-path: inset(50%);
-+  white-space: nowrap;
-+}
-+
-+/* On the rare occasion copying fails, let the visitor copy the link themselves. */
-+.share-manual {
++.chord-stage {
 +  display: flex;
 +  flex-direction: column;
-+  gap: 4px;
++  align-items: center;
++  gap: 8px;
++  padding: 12px 12px 10px;
++  border: 1px solid var(--line);
++  border-radius: 16px;
++  background: var(--surface);
++  box-shadow: var(--shadow-card);
++}
++
++.chord-diagram {
 +  width: 100%;
-+  max-width: 320px;
-+  margin: 14px auto 0;
-+  text-align: center;
++  display: flex;
++  justify-content: center;
++}
++
++.chord-svg {
++  width: 100%;
++  max-width: 248px;
++  height: auto;
++  display: block;
++}
++
++.chord-nut {
++  fill: var(--text);
++}
++
++.chord-fret {
++  stroke: var(--line-strong);
++  stroke-width: 1.5;
++}
++
++.chord-string {
++  stroke: #94a3b8;
++  stroke-linecap: round;
++}
++
++.chord-string.state-ringing {
++  stroke: var(--green-bright);
++}
++
++.chord-string.state-missing {
++  stroke: #ea580c;
++}
++
++.chord-string.state-muted {
++  stroke: #cbd5e1;
++  stroke-dasharray: 3 3;
++}
++
++.chord-marker-x {
++  stroke: #94a3b8;
++  stroke-width: 2;
++  stroke-linecap: round;
++}
++
++.chord-marker-o {
++  fill: none;
++  stroke: var(--text);
++  stroke-width: 2.1;
++}
++
++.chord-marker-o.state-ringing {
++  stroke: var(--green);
++  fill: #dcfce7;
++}
++
++.chord-marker-o.state-missing {
++  stroke: #c2410c;
++  fill: #ffedd5;
++}
++
++.chord-dot {
++  fill: var(--accent);
++}
++
++.chord-dot.state-ringing {
++  fill: var(--green);
++}
++
++.chord-dot.state-missing {
++  fill: #ea580c;
++}
++
++.chord-finger {
++  fill: #ffffff;
++  font-size: 12px;
++  font-weight: 700;
++  font-family: inherit;
++}
++
++.chord-note {
++  fill: var(--muted);
 +  font-size: 14px;
++  font-weight: 700;
++  font-family: inherit;
 +}
 +
-+.share-manual input {
++.chord-note.state-ringing {
++  fill: var(--green);
++}
++
++.chord-note.state-missing {
++  fill: #c2410c;
++}
++
++.chord-note.state-muted {
++  fill: #94a3b8;
++}
++
++.chord-result {
 +  width: 100%;
-+  min-width: 0;
-+  padding: 8px;
-+  border: 1px solid var(--line-strong);
-+  border-radius: 4px;
-+  background: #ffffff;
-+  color: var(--text);
-+  /* 16px prevents iPhones from zooming in when the field is focused. */
-+  font: inherit;
-+  font-size: 16px;
++  min-height: 68px;
++  padding: 8px 10px;
++  border-radius: 12px;
++  background: #f8faf9;
++  border: 1px solid var(--line);
++  text-align: center;
++  display: flex;
++  flex-direction: column;
++  justify-content: center;
++  gap: 3px;
 +}
 +
-+.share-manual-close {
-+  align-self: center;
-+  min-height: 36px;
-+  padding: 0;
-+  border: 0;
-+  background: none;
-+  color: var(--accent);
-+  cursor: pointer;
++.chord-result[data-state="clean"] {
++  background: #ecfdf3;
++  border-color: #86efac;
++}
++
++.chord-result[data-state="almost"],
++.chord-result[data-state="wrong-chord"] {
++  background: #fff7ed;
++  border-color: #fdba74;
++}
++
++.chord-result[data-state="listening"] {
++  background: #f1faf5;
++  border-color: var(--accent-soft);
++}
++
++.chord-verdict {
++  margin: 0;
++  font-size: 19px;
++  font-weight: 750;
++  line-height: 1.2;
++  color: var(--text);
++}
++
++.chord-result[data-state="clean"] .chord-verdict {
++  color: var(--green);
++}
++
++.chord-result[data-state="almost"] .chord-verdict,
++.chord-result[data-state="wrong-chord"] .chord-verdict {
++  color: #c2410c;
++}
++
++.chord-result[data-state="listening"] .chord-verdict {
++  color: var(--accent-strong);
++}
++
++.chord-tip {
++  margin: 0;
++  font-size: 13.5px;
++  line-height: 1.35;
++  color: var(--muted);
++}
++
++.chord-tune-hint {
++  margin: 4px 0 0;
++  font-size: 13.5px;
++  font-weight: 600;
++  color: #9a3412;
++}
++
++.chord-tune-hint a {
++  color: var(--accent-strong);
 +  text-decoration: underline;
-+  text-underline-offset: 3px;
++  text-underline-offset: 2px;
++}
++
++.chord-listen-btn {
++  background: var(--accent);
++  color: #ffffff;
++  border-color: var(--accent-strong);
++}
++
++.chord-listen-btn.listening {
++  background: #ffffff;
++  color: var(--accent-strong);
++  border-color: var(--accent);
++}
++
++.chord-guide-note {
++  margin: -2px 0 2px;
++  text-align: center;
++  font-size: 12.5px;
++  color: var(--muted);
 +}
 +
 +@media (max-width: 350px) {
-+  .home-links {
-+    gap: 0 4px;
++  .chord-chips {
++    gap: 5px;
++  }
++
++  .chord-chip {
++    min-height: 36px;
 +    font-size: 14px;
 +  }
 +
-+  .home-links a,
-+  .home-links button.share-link {
-+    gap: 4px;
-+    padding: 0 1px;
++  .chord-svg {
++    max-width: 224px;
 +  }
- }
- 
- .privacy-content {
-diff -ruN -x node_modules -x dist -x .git update8/src/ui/share.ts update9/src/ui/share.ts
---- update8/src/ui/share.ts	1970-01-01 08:00:00.000000000 +0800
-+++ update9/src/ui/share.ts	2026-12-30 08:31:58.268986886 +0800
-@@ -0,0 +1,164 @@
++
++  .chord-verdict {
++    font-size: 17px;
++  }
++}
+--- a/tests/base-path.test.ts
++++ b/tests/base-path.test.ts
+@@ -27,6 +27,8 @@
+       ukulele: "ukulele/index.html",
+       guitalele: "guitalele/index.html",
+       guitar: "guitar/index.html",
++      guitarChords: "guitar/chords/index.html",
++      ukuleleChords: "ukulele/chords/index.html",
+       acousticguitar: "acousticguitar/index.html",
+       chromatic: "chromatic/index.html",
+       privacy: "privacy/index.html",
+--- /dev/null
++++ b/tests/chord-synth.ts
+@@ -0,0 +1,209 @@
++import { type ChordVoicing } from "../src/chords/catalog";
++
++/** Deterministic PRNG (mulberry32) for reproducible synthetic audio tests. */
++function mulberry32(seed: number): () => number {
++  let a = seed >>> 0;
++  return () => {
++    a = (a + 0x6d2b79f5) >>> 0;
++    let t = Math.imul(a ^ (a >>> 15), 1 | a);
++    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
++    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++  };
++}
++
 +/**
-+ * Share link at the bottom of every page.
-+ * Opens the device's share sheet, or copies the link when sharing isn't available.
++ * Synthesises a plucked string using Karplus-Strong with fractional-delay
++ * allpass/linear tuning so the fundamental matches freqHz within ~1 cent.
 + */
++export function synthPluckedString(
++  freqHz: number,
++  durationSec: number,
++  sampleRate: number,
++  seed = 1,
++  damping = 0.996,
++  gain = 0.25,
++): Float32Array {
++  const len = Math.floor(durationSec * sampleRate);
++  const out = new Float32Array(len);
++  const rand = mulberry32(seed);
++  const exactDelay = sampleRate / freqHz - 0.5;
++  const nInt = Math.max(2, Math.floor(exactDelay));
++  const frac = exactDelay - nInt;
++  const buf = new Float32Array(nInt + 1);
 +
-+export const SHARE_TITLE = "Ad-Free Guitar & Ukulele Tuner";
-+export const SHARE_TEXT = "Free tuner with zero ads and no sign-ups";
-+export const SHARE_CONFIRMATION_MS = 2000;
-+
-+const PRODUCTION_ORIGIN = "https://adfreetuner.com";
-+
-+export type ShareResult = "shared" | "cancelled" | "copied" | "manual";
-+
-+export interface ShareNavigator {
-+  share?: (data: ShareData) => Promise<void>;
-+  clipboard?: {
-+    writeText?: (text: string) => Promise<void>;
-+  };
-+}
-+
-+/** The current page's public address, even when opened on /dev/ or with a query string. */
-+export function canonicalShareUrl(doc: Document = document): string {
-+  const href = doc.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.getAttribute("href");
-+  // Every page declares its canonical production address.
-+  const url = new URL(href ?? "/", PRODUCTION_ORIGIN + "/");
-+  return PRODUCTION_ORIGIN + url.pathname;
-+}
-+
-+function isAbortError(error: unknown): boolean {
-+  return (
-+    typeof error === "object" &&
-+    error !== null &&
-+    "name" in error &&
-+    (error as { name: unknown }).name === "AbortError"
-+  );
-+}
-+
-+/** navigator.share is called before the first await, so the browser still sees the user's tap. */
-+export async function sharePage(
-+  url: string,
-+  nav: ShareNavigator = navigator,
-+): Promise<ShareResult> {
-+  try {
-+    if (typeof nav.share === "function") {
-+      await nav.share({ title: SHARE_TITLE, text: SHARE_TEXT, url });
-+      return "shared";
++  // Band-limited noise burst to excite realistic harmonics without harsh DC
++  let mean = 0;
++  for (let i = 0; i <= nInt; i++) {
++    buf[i] = rand() * 2 - 1;
++    mean += buf[i]!;
++  }
++  mean /= nInt + 1;
++  for (let i = 0; i <= nInt; i++) {
++    buf[i] = buf[i]! - mean;
++  }
++  // Blend a realistic pluck shape (fundamental + natural harmonic rolloff)
++  for (let pass = 0; pass < 3; pass++) {
++    const prev = Float32Array.from(buf);
++    for (let i = 0; i <= nInt; i++) {
++      const a = prev[(i - 1 + buf.length) % buf.length]!;
++      const b = prev[i]!;
++      const c = prev[(i + 1) % buf.length]!;
++      buf[i] = 0.25 * a + 0.5 * b + 0.25 * c;
 +    }
-+  } catch (error) {
-+    if (isAbortError(error)) {
-+      return "cancelled";
-+    }
-+    // Sharing failed for another reason: try copying the link instead.
++  }
++  for (let i = 0; i <= nInt; i++) {
++    buf[i] = buf[i]! * 0.55 + 0.45 * Math.sin((2 * Math.PI * i) / buf.length);
 +  }
 +
-+  try {
-+    const clipboard = nav.clipboard;
-+    if (!clipboard || typeof clipboard.writeText !== "function") {
-+      return "manual";
++  let ptr = 0;
++  const bufLen = buf.length;
++  for (let i = 0; i < len; i++) {
++    const i0 = ptr;
++    const i1 = (ptr + 1) % bufLen;
++    const i2 = (ptr + 2) % bufLen;
++    const s0 = buf[i0]!;
++    const s1 = buf[i1]!;
++    const s2 = buf[i2]!;
++    // Linear fractional delay + Karplus-Strong 2-point averaging filter
++    const delayed0 = s0 * (1 - frac) + s1 * frac;
++    const delayed1 = s1 * (1 - frac) + s2 * frac;
++    const filtered = 0.5 * (delayed0 + delayed1) * damping;
++    out[i] = delayed0 * gain;
++    buf[ptr] = filtered;
++    ptr = i1;
++  }
++  return out;
++}
++
++export interface SynthChordOptions {
++  sampleRate?: number;
++  durationSec?: number;
++  /** 1-indexed string numbers to omit (simulate muted/missing strings). */
++  omitStrings?: number[];
++  /** Detune all strings by this many cents. */
++  detuneCents?: number;
++  /** Room noise RMS level. */
++  noiseLevel?: number;
++  /** Strum stagger between strings in seconds. */
++  strumStaggerSec?: number;
++}
++
++export function synthChordWaveform(
++  chord: ChordVoicing,
++  opts: SynthChordOptions = {},
++): Float32Array {
++  const sampleRate = opts.sampleRate ?? 48000;
++  const durationSec = opts.durationSec ?? 0.9;
++  const omit = new Set(opts.omitStrings ?? []);
++  const detuneRatio = 2 ** ((opts.detuneCents ?? 0) / 1200);
++  const noiseLevel = opts.noiseLevel ?? 0.0015;
++  const stagger = opts.strumStaggerSec ?? 0.015;
++
++  const totalSamples = Math.floor(durationSec * sampleRate);
++  const mix = new Float32Array(totalSamples);
++  const rand = mulberry32(4242);
++
++  for (let i = 0; i < totalSamples; i++) {
++    mix[i] = (rand() * 2 - 1) * noiseLevel;
++  }
++
++  let playedIdx = 0;
++  for (const s of chord.strings) {
++    if (s.frequencyHz === null || omit.has(s.stringNumber)) continue;
++    const freq = s.frequencyHz * detuneRatio;
++    const startSample = Math.floor(playedIdx * stagger * sampleRate);
++    const remSec = Math.max(0.1, durationSec - playedIdx * stagger);
++    // Slightly gentler damping on higher strings to match acoustic physics
++    const damping = freq < 160 ? 0.9975 : 0.9955;
++    const pluck = synthPluckedString(
++      freq,
++      remSec,
++      sampleRate,
++      100 + s.stringNumber * 31 + Math.round(freq),
++      damping,
++      0.24,
++    );
++    for (let i = 0; i < pluck.length && startSample + i < totalSamples; i++) {
++      mix[startSample + i] = mix[startSample + i]! + pluck[i]!;
 +    }
-+    await clipboard.writeText(url);
-+    return "copied";
-+  } catch {
-+    return "manual";
++    playedIdx++;
++  }
++
++  return mix;
++}
++
++/** In-place radix-2 Cooley-Tukey FFT. */
++function fftRadix2(re: Float32Array, im: Float32Array): void {
++  const n = re.length;
++  for (let i = 1, j = 0; i < n; i++) {
++    let bit = n >> 1;
++    for (; j & bit; bit >>= 1) j ^= bit;
++    j ^= bit;
++    if (i < j) {
++      const tr = re[i]!; re[i] = re[j]!; re[j] = tr;
++      const ti = im[i]!; im[i] = im[j]!; im[j] = ti;
++    }
++  }
++  for (let len = 2; len <= n; len <<= 1) {
++    const half = len >> 1;
++    const angle = (-2 * Math.PI) / len;
++    const wRe = Math.cos(angle);
++    const wIm = Math.sin(angle);
++    for (let i = 0; i < n; i += len) {
++      let uRe = 1;
++      let uIm = 0;
++      for (let j = 0; j < half; j++) {
++        const a = i + j;
++        const b = a + half;
++        const vRe = re[b]! * uRe - im[b]! * uIm;
++        const vIm = re[b]! * uIm + im[b]! * uRe;
++        re[b] = re[a]! - vRe;
++        im[b] = im[a]! - vIm;
++        re[a] = re[a]! + vRe;
++        im[a] = im[a]! + vIm;
++        const nextRe = uRe * wRe - uIm * wIm;
++        uIm = uRe * wIm + uIm * wRe;
++        uRe = nextRe;
++      }
++    }
 +  }
 +}
 +
-+export function setupShare(
-+  doc: Document = document,
-+  nav: ShareNavigator = navigator,
-+): void {
-+  const line = doc.querySelector<HTMLElement>(".home-links");
-+  const button = line?.querySelector<HTMLButtonElement>(".share-link");
-+  if (!line || !button) {
-+    return;
-+  }
++/**
++ * Computes an averaged Hann-windowed magnitude spectrum over a post-attack
++ * slice of a waveform, mirroring ChordListener's capture window.
++ */
++export function waveformToSpectrum(
++  samples: Float32Array,
++  sampleRate = 48000,
++  fftSize = 16384,
++  startSec = 0.16,
++  frames = 4,
++  hopSamples = 2048,
++): Float32Array {
++  const bins = fftSize >> 1;
++  const avg = new Float32Array(bins);
++  const re = new Float32Array(fftSize);
++  const im = new Float32Array(fftSize);
++  const start = Math.floor(startSec * sampleRate);
 +
-+  // Keep the live region on the page from the start so screen readers notice changes.
-+  const status = doc.createElement("span");
-+  status.className = "share-status";
-+  status.setAttribute("role", "status");
-+  status.setAttribute("aria-live", "polite");
-+  status.setAttribute("aria-atomic", "true");
-+  line.append(status);
-+
-+  let timer: ReturnType<typeof setTimeout> | undefined;
-+  let manual: HTMLDivElement | undefined;
-+  let busy = false;
-+
-+  const clearFeedback = (): void => {
-+    if (timer !== undefined) {
-+      clearTimeout(timer);
-+      timer = undefined;
++  let used = 0;
++  for (let f = 0; f < frames; f++) {
++    const offset = start + f * hopSamples;
++    if (offset + fftSize > samples.length) break;
++    im.fill(0);
++    for (let i = 0; i < fftSize; i++) {
++      const w = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (fftSize - 1)));
++      re[i] = samples[offset + i]! * w;
 +    }
-+    status.textContent = "";
-+    status.className = "share-status";
-+    manual?.remove();
-+    manual = undefined;
-+  };
++    fftRadix2(re, im);
++    for (let k = 0; k < bins; k++) {
++      avg[k] = avg[k]! + Math.hypot(re[k]!, im[k]!) / fftSize;
++    }
++    used++;
++  }
++  if (used > 0) {
++    for (let k = 0; k < bins; k++) avg[k] = avg[k]! / used;
++  }
++  return avg;
++}
+--- /dev/null
++++ b/tests/chords.test.ts
+@@ -0,0 +1,218 @@
++import { describe, expect, it } from "vitest";
++import { GUITAR_CHORDS, UKULELE_CHORDS, getChord } from "../src/chords/catalog";
++import { CHORD_THRESHOLDS, analyzeChordSpectrum } from "../src/chords/analyze";
++import { renderChordDiagramSvg } from "../src/chords/diagram";
++import { chordStorageKey, loadSavedChordId, saveChordId } from "../src/chords/storage";
++import { synthChordWaveform, waveformToSpectrum } from "./chord-synth";
++import guitarChordsHtml from "../guitar/chords/index.html?raw";
++import ukuleleChordsHtml from "../ukulele/chords/index.html?raw";
++import homeHtml from "../index.html?raw";
++import guitarHtml from "../guitar/index.html?raw";
++import ukuleleHtml from "../ukulele/index.html?raw";
++import sitemap from "../public/sitemap.xml?raw";
 +
-+  const showManual = (url: string): void => {
-+    const panel = doc.createElement("div");
-+    panel.className = "share-manual";
-+
-+    const label = doc.createElement("label");
-+    label.htmlFor = "share-manual-url";
-+    label.textContent = "Couldn't copy automatically. Copy this link:";
-+
-+    const input = doc.createElement("input");
-+    input.id = "share-manual-url";
-+    input.type = "text";
-+    input.readOnly = true;
-+    input.value = url;
-+
-+    const close = doc.createElement("button");
-+    close.type = "button";
-+    close.className = "share-manual-close";
-+    close.textContent = "Close";
-+
-+    const dismiss = (): void => {
-+      clearFeedback();
-+      button.focus();
++describe("chord catalog voicings and frequencies", () => {
++  it("defines the 8 beginner guitar chords with exact shapes and notes", () => {
++    const expected: Record<string, { shape: string; notes: string }> = {
++      C: { shape: "x32010", notes: "x C E G C E" },
++      G: { shape: "320003", notes: "G B D G B G" },
++      D: { shape: "xx0232", notes: "x x D A D F#" },
++      A: { shape: "x02220", notes: "x A E A C# E" },
++      E: { shape: "022100", notes: "E B E G# B E" },
++      Am: { shape: "x02210", notes: "x A E A C E" },
++      Em: { shape: "022000", notes: "E B E G B E" },
++      Dm: { shape: "xx0231", notes: "x x D A D F" },
 +    };
-+    close.addEventListener("click", dismiss);
-+    panel.addEventListener("keydown", (event) => {
-+      if (event.key === "Escape") {
-+        dismiss();
-+      }
-+    });
-+    input.addEventListener("click", () => input.select());
-+
-+    panel.append(label, input, close);
-+    // A <p> can't contain a <div>, so put the panel right after the line.
-+    line.after(panel);
-+    manual = panel;
-+    status.className = "share-status share-status-hidden";
-+    status.textContent = "Couldn't copy the link. Copy it from the text field.";
-+    input.focus({ preventScroll: true });
-+    input.select();
-+    panel.scrollIntoView({ block: "nearest" });
-+  };
-+
-+  button.addEventListener("click", async () => {
-+    if (busy) {
-+      return;
-+    }
-+    busy = true;
-+    clearFeedback();
-+    try {
-+      const url = canonicalShareUrl(doc);
-+      const result = await sharePage(url, nav);
-+      if (result === "copied") {
-+        status.textContent = "Link copied";
-+        timer = setTimeout(() => {
-+          status.textContent = "";
-+          timer = undefined;
-+        }, SHARE_CONFIRMATION_MS);
-+      } else if (result === "manual") {
-+        showManual(url);
-+      }
-+    } finally {
-+      busy = false;
++    expect(GUITAR_CHORDS.map((c) => c.id)).toEqual(Object.keys(expected));
++    for (const chord of GUITAR_CHORDS) {
++      expect(chord.shape).toBe(expected[chord.id]!.shape);
++      const notes = chord.strings.map((s) => s.noteName ?? "x").join(" ");
++      expect(notes, chord.id).toBe(expected[chord.id]!.notes);
 +    }
 +  });
-+}
-diff -ruN -x node_modules -x dist -x .git update8/tests/footer.test.ts update9/tests/footer.test.ts
---- update8/tests/footer.test.ts	2026-12-30 07:34:30.714916362 +0800
-+++ update9/tests/footer.test.ts	2026-12-30 08:30:11.844810927 +0800
-@@ -126,8 +126,9 @@
-       expect(html).not.toContain("home screen");
-       expect(html).not.toContain("footnote-list");
-       expect(html).toContain(
--        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a>',
-+        '<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">',
-       );
-+      expect(html).toContain("<span>Donate</span></a>");
-     }
-   });
- 
-@@ -269,11 +270,13 @@
- 
-   it("shows one shared line below the content on every page", () => {
-     for (const page of pages) {
--      const expected =
--        '<p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="' +
--        page.prefix +
--        'privacy/">Privacy</a></p>';
--      expect(page.html, page.name).toContain(expected + "\n    </div>");
-+      const line = page.html.match(/<p class="home-links">(.*?)<\/p>\n {4}<\/div>/)?.[1] ?? "";
-+      const text = line
-+        .replace(/<span class="home-links-sep" aria-hidden="true">·<\/span>/g, " · ")
-+        .replace(/<[^>]+>/g, "");
-+      expect(text, page.name).toBe("Share · Donate · Privacy");
-+      expect(line, page.name).toContain('<a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">');
-+      expect(line, page.name).toContain('<a href="' + page.prefix + 'privacy/">');
-       expect(page.html.match(/class="home-links"/g), page.name).toHaveLength(1);
-       expect(page.html.match(/https:\/\/ko-fi\.com\/csisl29/g), page.name).toHaveLength(1);
-       for (const footer of page.html.match(/<footer[\s\S]*?<\/footer>/g) ?? []) {
-@@ -291,12 +294,23 @@
-     expect(chromatic).toContain("<footer");
-   });
- 
--  it("styles both links as small grey underlined centred text", () => {
-+  it("styles the bottom links as noticeable emerald underlined centred text", () => {
-     const { readFileSync } = (globalThis as unknown as {
-       process: { getBuiltinModule(name: "fs"): { readFileSync(path: URL, encoding: "utf8"): string } };
-     }).process.getBuiltinModule("fs");
--    const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
--    expect(styles).toMatch(/\.home-links \{\s*margin: 2px 0 0;\s*color: var\(--muted\);\s*text-align: center;\s*font-size: 13px;\s*line-height: 1\.4;\s*\}/);
--    expect(styles).toMatch(/\.home-links a \{\s*color: var\(--muted\);\s*text-decoration: underline;/);
-+    const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
-+    const line = css.match(/\.home-links \{([^}]*)\}/)?.[1] ?? "";
-+    expect(line).toContain("justify-content: center;");
-+    expect(line).toContain("text-align: center;");
-+    expect(line).toContain("font-size: 15px;");
-+    expect(line).toContain("font-weight: 500;");
-+    expect(line).toContain("flex-wrap: wrap;");
-+    const links = css.match(/\.home-links a,\n\.home-links button\.share-link \{([^}]*)\}/)?.[1] ?? "";
-+    expect(links).toContain("color: var(--accent);");
-+    expect(links).toContain("border: 0;");
-+    expect(links).toContain("background: none;");
-+    expect(links).toContain("box-shadow: none;");
-+    expect(links).toContain("min-height: 44px;");
-+    expect(css).toMatch(/\.home-links a > span,\n\.home-links button\.share-link > span \{[^}]*text-decoration: underline;/);
-   });
++
++  it("defines the 8 beginner ukulele chords (standard re-entrant GCEA) with exact shapes and notes", () => {
++    const expected: Record<string, { shape: string; notes: string }> = {
++      C: { shape: "0003", notes: "G C E C" },
++      G: { shape: "0232", notes: "G D G B" },
++      Am: { shape: "2000", notes: "A C E A" },
++      F: { shape: "2010", notes: "A C F A" },
++      D: { shape: "2220", notes: "A D F# A" },
++      A: { shape: "2100", notes: "A C# E A" },
++      Em: { shape: "0432", notes: "G E G B" },
++      Dm: { shape: "2210", notes: "A D F A" },
++    };
++    expect(UKULELE_CHORDS.map((c) => c.id)).toEqual(Object.keys(expected));
++    for (const chord of UKULELE_CHORDS) {
++      expect(chord.shape).toBe(expected[chord.id]!.shape);
++      const notes = chord.strings.map((s) => s.noteName ?? "x").join(" ");
++      expect(notes, chord.id).toBe(expected[chord.id]!.notes);
++    }
++  });
++
++  it("computes exact equal-temperament frequencies at A4 = 440 Hz", () => {
++    const guitarA = getChord("guitar", "A")!;
++    // String 5 open = A2 = 110 Hz, String 3 fret 2 = A3 = 220 Hz
++    expect(guitarA.strings[1]!.frequencyHz).toBeCloseTo(110, 2);
++    expect(guitarA.strings[3]!.frequencyHz).toBeCloseTo(220, 2);
++    const ukeAm = getChord("ukulele", "Am")!;
++    // String 4 fret 2 = A4 = 440 Hz, String 1 open = A4 = 440 Hz
++    expect(ukeAm.strings[0]!.frequencyHz).toBeCloseTo(440, 2);
++    expect(ukeAm.strings[3]!.frequencyHz).toBeCloseTo(440, 2);
++  });
++});
++
++describe("chord spectrum analysis on Karplus-Strong synthetic audio", () => {
++  const SR = 48000;
++  const FFT = CHORD_THRESHOLDS.fftSize;
++
++  it("identifies all 8 full guitar chords as clean", () => {
++    for (const chord of GUITAR_CHORDS) {
++      const wav = synthChordWaveform(chord, { sampleRate: SR });
++      const mags = waveformToSpectrum(wav, SR, FFT);
++      const res = analyzeChordSpectrum(mags, SR, FFT, chord);
++      expect(res.verdict, "guitar " + chord.id).toBe("clean");
++      expect(res.ringingCount, chord.id).toBe(res.expectedCount);
++      expect(res.outOfTune, chord.id).toBe(false);
++      expect(res.wrongChord, chord.id).toBeNull();
++    }
++  });
++
++  it("identifies all 8 full ukulele chords as clean", () => {
++    for (const chord of UKULELE_CHORDS) {
++      const wav = synthChordWaveform(chord, { sampleRate: SR });
++      const mags = waveformToSpectrum(wav, SR, FFT);
++      const res = analyzeChordSpectrum(mags, SR, FFT, chord);
++      expect(res.verdict, "ukulele " + chord.id).toBe("clean");
++      expect(res.ringingCount, chord.id).toBe(res.expectedCount);
++      expect(res.outOfTune, chord.id).toBe(false);
++    }
++  });
++
++  it("flags a missing string on guitar C (2nd string C4 muted, even with C3 ringing)", () => {
++    const c = getChord("guitar", "C")!;
++    const wav = synthChordWaveform(c, { sampleRate: SR, omitStrings: [2] });
++    const mags = waveformToSpectrum(wav, SR, FFT);
++    const res = analyzeChordSpectrum(mags, SR, FFT, c);
++    expect(res.verdict).toBe("almost");
++    expect(res.ringingCount).toBe(4);
++    const s2 = res.strings.find((s) => s.spec.stringNumber === 2)!;
++    expect(s2.status).toBe("missing");
++    expect(res.tip).toContain("2nd string");
++  });
++
++  it("flags a missing open string on guitar G (3rd string G3 muted)", () => {
++    const g = getChord("guitar", "G")!;
++    const wav = synthChordWaveform(g, { sampleRate: SR, omitStrings: [3] });
++    const mags = waveformToSpectrum(wav, SR, FFT);
++    const res = analyzeChordSpectrum(mags, SR, FFT, g);
++    expect(res.verdict).toBe("almost");
++    const s3 = res.strings.find((s) => s.spec.stringNumber === 3)!;
++    expect(s3.status).toBe("missing");
++  });
++
++  it("flags a missing string on ukulele C (1st string C5 muted)", () => {
++    const c = getChord("ukulele", "C")!;
++    const wav = synthChordWaveform(c, { sampleRate: SR, omitStrings: [1] });
++    const mags = waveformToSpectrum(wav, SR, FFT);
++    const res = analyzeChordSpectrum(mags, SR, FFT, c);
++    expect(res.verdict).toBe("almost");
++    const s1 = res.strings.find((s) => s.spec.stringNumber === 1)!;
++    expect(s1.status).toBe("missing");
++  });
++
++  it("detects wrong chords via 12-bin chroma matching", () => {
++    const targetC = getChord("guitar", "C")!;
++    const playedG = getChord("guitar", "G")!;
++    const wav = synthChordWaveform(playedG, { sampleRate: SR });
++    const mags = waveformToSpectrum(wav, SR, FFT);
++    const res = analyzeChordSpectrum(mags, SR, FFT, targetC);
++    expect(res.verdict).toBe("wrong-chord");
++    expect(res.wrongChord?.chord.id).toBe("G");
++
++    const ukeTargetC = getChord("ukulele", "C")!;
++    const ukePlayedD = getChord("ukulele", "D")!;
++    const ukeWav = synthChordWaveform(ukePlayedD, { sampleRate: SR });
++    const ukeMags = waveformToSpectrum(ukeWav, SR, FFT);
++    const ukeRes = analyzeChordSpectrum(ukeMags, SR, FFT, ukeTargetC);
++    expect(ukeRes.verdict).toBe("wrong-chord");
++    expect(ukeRes.wrongChord?.chord.id).toBe("D");
++  });
++
++  it("detects out-of-tune strings when detuned by +38 cents", () => {
++    const d = getChord("guitar", "D")!;
++    const wav = synthChordWaveform(d, { sampleRate: SR, detuneCents: 38 });
++    const mags = waveformToSpectrum(wav, SR, FFT);
++    const res = analyzeChordSpectrum(mags, SR, FFT, d);
++    expect(res.outOfTune).toBe(true);
++    expect(res.medianAbsCents).not.toBeNull();
++    expect(res.medianAbsCents!).toBeGreaterThan(25);
++  });
++
++  it("returns unclear on silence / room noise only", () => {
++    const c = getChord("guitar", "C")!;
++    const mags = new Float32Array(FFT / 2).fill(1e-6);
++    const res = analyzeChordSpectrum(mags, SR, FFT, c);
++    expect(res.verdict).toBe("unclear");
++    expect(res.ringingCount).toBe(0);
++  });
++});
++
++describe("chord storage and SVG diagram", () => {
++  it("persists and validates last chosen chord per instrument", () => {
++    const map = new Map<string, string>();
++    const mem = {
++      getItem: (k: string) => map.get(k) ?? null,
++      setItem: (k: string, v: string) => { map.set(k, v); },
++    };
++    expect(loadSavedChordId("guitar", mem)).toBeNull();
++    saveChordId("guitar", "Em", mem);
++    saveChordId("ukulele", "F", mem);
++    expect(loadSavedChordId("guitar", mem)).toBe("Em");
++    expect(loadSavedChordId("ukulele", mem)).toBe("F");
++    map.set(chordStorageKey("guitar"), "NotAChord");
++    expect(loadSavedChordId("guitar", mem)).toBeNull();
++  });
++
++  it("handles disabled localStorage gracefully", () => {
++    const broken = {
++      getItem: () => { throw new Error("SecurityError"); },
++      setItem: () => { throw new Error("QuotaExceededError"); },
++    };
++    expect(loadSavedChordId("guitar", broken)).toBeNull();
++    expect(() => saveChordId("guitar", "C", broken)).not.toThrow();
++  });
++
++  it("renders chord diagram SVG with X, O, dots, finger numbers, and states", () => {
++    const c = getChord("guitar", "C")!;
++    const svg = renderChordDiagramSvg(c, ["muted", "ringing", "ringing", "ringing", "missing", "ringing"]);
++    expect(svg).toContain("chord-marker-x");
++    expect(svg).toContain("chord-marker-o");
++    expect(svg).toContain("state-ringing");
++    expect(svg).toContain("state-missing");
++    expect(svg).toContain(">C<");
++  });
++});
++
++describe("chord pages, navigation, SEO and sitemap", () => {
++  it("links to Chord Checker from homepage, guitar tuner, and ukulele tuner", () => {
++    expect(homeHtml).toContain('<a class="instrument-card" href="./guitar/chords/">');
++    expect(homeHtml).toContain("Chord Checker");
++    expect(guitarHtml).toContain('href="./chords/"');
++    expect(ukuleleHtml).toContain('href="./chords/"');
++  });
++
++  it("includes matching FAQPage JSON-LD, canonical URLs, switch, and bottom links on both chord pages", () => {
++    for (const [name, html, canonical] of [
++      ["guitar", guitarChordsHtml, "https://adfreetuner.com/guitar/chords/"],
++      ["ukulele", ukuleleChordsHtml, "https://adfreetuner.com/ukulele/chords/"],
++    ] as const) {
++      expect(html, name).toContain('rel="canonical" href="' + canonical + '"');
++      expect(html, name).toContain('class="home-links"');
++      expect(html, name).toContain('class="hs-style"');
++      expect(html, name).toContain('"@type": "FAQPage"');
++      expect(sitemap).toContain("<loc>" + canonical + "</loc>");
++      expect(sitemap).toContain("<lastmod>2026-12-31</lastmod>");
++    }
++  });
++});
+--- a/tests/display-privacy.test.ts
++++ b/tests/display-privacy.test.ts
+@@ -65,14 +65,28 @@
  });
-diff -ruN -x node_modules -x dist -x .git update8/tests/install-footer-headstock.test.ts update9/tests/install-footer-headstock.test.ts
---- update8/tests/install-footer-headstock.test.ts	2026-12-30 07:34:30.714916362 +0800
-+++ update9/tests/install-footer-headstock.test.ts	2026-12-30 08:29:23.980716980 +0800
-@@ -68,7 +68,7 @@
-     ]) {
-       expect(guitar).toContain("<h3>" + question + "</h3>");
+ 
+ describe("dial and resonance display switch", () => {
+-  it("puts the switch on every tuner page", () => {
+-    for (const html of instrumentPages) {
+-      expect(html).toContain('id="display-toggle"');
+-      expect(html).toContain('data-display="dial"');
+-      expect(html).toContain('data-display="resonance"');
++  it("shows only the dial, with no switch, on the four instrument pages", () => {
++    for (const html of [guitar, ukulele, baritone, guitalele]) {
++      expect(html).not.toContain("display-toggle");
++      expect(html).not.toContain("display-btn");
++      expect(html).not.toContain("data-display");
++      expect(html).not.toMatch(/resonance/i);
++      expect(html).toContain('<script type="module" src="/src/main.ts"></script>');
++      expect(html).toContain('id="gauge"');
      }
--    expect(guitar).toContain(">Donate</a> · ");
-+    expect(guitar).toContain("<span>Donate</span></a>");
    });
  
-   it("publishes matching FAQ structured data", () => {
-diff -ruN -x node_modules -x dist -x .git update8/tests/share.test.ts update9/tests/share.test.ts
---- update8/tests/share.test.ts	1970-01-01 08:00:00.000000000 +0800
-+++ update9/tests/share.test.ts	2026-12-30 08:29:43.356756321 +0800
-@@ -0,0 +1,238 @@
++  it("keeps the dial and resonance switch on the chromatic page", () => {
++    expect(chromatic).toContain('id="display-toggle"');
++    expect(chromatic).toContain('data-display="dial"');
++    expect(chromatic).toContain('data-display="resonance"');
++    expect(chromatic).toContain('<script type="module" src="/src/chromatic.ts"></script>');
++  });
++
++  it("limits the saved resonance choice to the Chromatic tuner in the privacy wording", () => {
++    expect(privacy).toContain("the Dial or Resonance display on the Chromatic tuner");
++  });
++
+   it("defaults to the dial and remembers only known modes", () => {
+     expect(DISPLAY_MODE_STORAGE_KEY).toBe("adfreetuner-display-mode");
+     expect(parseDisplayMode(null)).toBe("dial");
+--- a/tests/footer.test.ts
++++ b/tests/footer.test.ts
+@@ -34,12 +34,13 @@
+       "./baritoneukulele/",
+       "./guitalele/",
+       "./chromatic/",
++      "./guitar/chords/",
+     ].map((href) => home.indexOf(`href="${href}"`));
+     for (const index of order) {
+       expect(index).toBeGreaterThan(-1);
+     }
+     expect([...order].sort((a, b) => a - b)).toEqual(order);
+-    expect(home.match(/class="instrument-card"/g)?.length).toBe(5);
++    expect(home.match(/class="instrument-card"/g)?.length).toBe(6);
+ 
+     expect(home).toContain(">Guitar</span>");
+     expect(home).toContain("Standard · E A D G B E");
+@@ -146,7 +147,7 @@
+   });
+ 
+   it("only links to pages that still exist", () => {
+-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/"]);
++    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/", "../guitar/chords/", "../ukulele/chords/"]);
+     for (const html of instrumentPages) {
+       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
+         expect(kept.has(match[1]!)).toBe(true);
+@@ -164,8 +165,8 @@
+   );
+ 
+   it("gives every homepage card its own icon", () => {
+-    expect(cardIcons).toHaveLength(5);
+-    expect(new Set(cardIcons).size).toBe(5);
++    expect(cardIcons).toHaveLength(6);
++    expect(new Set(cardIcons).size).toBe(6);
+   });
+ 
+   it("uses the olive branch and tuner dial logo in the homepage header", () => {
+--- a/tests/guitar-url.test.ts
++++ b/tests/guitar-url.test.ts
+@@ -47,7 +47,8 @@
+   it("builds the full guitar tuner at /guitar/", () => {
+     const guitar = files.get("guitar/index.html") ?? "";
+     expect(guitar).toContain('data-instrument="acoustic-guitar"');
+-    expect(guitar).toContain('id="display-toggle"');
++    expect(guitar).not.toContain('id="display-toggle"');
++    expect(guitar).toContain('id="gauge"');
+     expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
+     expect(guitar).toContain('property="og:url" content="https://adfreetuner.com/guitar/"');
+     expect(guitar).toContain('"url": "https://adfreetuner.com/guitar/"');
+--- /dev/null
++++ b/tests/instrument-display.test.ts
+@@ -0,0 +1,230 @@
 +import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import home from "../index.html?raw";
-+import guitar from "../guitar/index.html?raw";
-+import ukulele from "../ukulele/index.html?raw";
-+import baritone from "../baritoneukulele/index.html?raw";
-+import guitalele from "../guitalele/index.html?raw";
-+import chromatic from "../chromatic/index.html?raw";
-+import privacy from "../privacy/index.html?raw";
-+import mainSource from "../src/main.ts?raw";
-+import chromaticSource from "../src/chromatic.ts?raw";
-+import homeSource from "../src/home.ts?raw";
-+import privacySource from "../src/privacy.ts?raw";
-+import {
-+  canonicalShareUrl,
-+  setupShare,
-+  sharePage,
-+  type ShareNavigator,
-+} from "../src/ui/share";
 +
-+const pages = [
-+  { name: "home", html: home, path: "", source: homeSource },
-+  { name: "guitar", html: guitar, path: "guitar/", source: mainSource },
-+  { name: "ukulele", html: ukulele, path: "ukulele/", source: mainSource },
-+  { name: "baritone ukulele", html: baritone, path: "baritoneukulele/", source: mainSource },
-+  { name: "guitalele", html: guitalele, path: "guitalele/", source: mainSource },
-+  { name: "chromatic", html: chromatic, path: "chromatic/", source: chromaticSource },
-+  { name: "privacy", html: privacy, path: "privacy/", source: privacySource },
-+];
++const state = vi.hoisted(() => ({
++  drawGauge: vi.fn(),
++  spectrumCreated: vi.fn(),
++  spectrumActive: vi.fn(),
++  spectrumRedraw: vi.fn(),
++}));
 +
-+/** A minimal page for testing the share button; the project tests run without a browser. */
++vi.mock("../src/style.css", () => ({}));
++vi.mock("../src/audio/engine", () => ({
++  TunerEngine: class {
++    isRunning = false;
++    async start() { this.isRunning = true; }
++    stop() { this.isRunning = false; }
++    setInstrument() {}
++    setA4() {}
++    setLockedIndex() {}
++    getSpectrumTap() { return null; }
++    get micProcessingState() { return { processingEnabled: false }; }
++    get activeDeviceId() { return undefined; }
++  },
++}));
++vi.mock("../src/ui/gauge", () => ({ drawGauge: state.drawGauge }));
++vi.mock("../src/ui/spectrum", () => {
++  return {
++    SpectrumView: class {
++      constructor() { state.spectrumCreated(); }
++      setActive(active: boolean) { state.spectrumActive(active); }
++      redraw() { state.spectrumRedraw(); }
++    },
++  };
++});
++vi.mock("../src/ui/headstock", () => ({
++  renderHeadstock() {},
++  setupGuitarHeadstockSwitch() {},
++  updateHeadstock() {},
++}));
++vi.mock("../src/ui/windows-tip", () => ({
++  createWindowsTip: () => ({
++    started() {},
++    stopped() {},
++    reading() {},
++  }),
++}));
++vi.mock("../src/pwa", () => ({ registerAppWorker() {} }));
++vi.mock("../src/ui/share", () => ({ setupShare() {} }));
++
++type Listener = (event?: unknown) => void;
++
 +class FakeElement {
-+  className = "";
++  hidden = false;
 +  textContent = "";
-+  id = "";
-+  type = "";
-+  htmlFor = "";
 +  value = "";
-+  readOnly = false;
++  dataset: Record<string, string> = {};
++  attributes: Record<string, string> = {};
++  listeners = new Map<string, Listener[]>();
 +  children: FakeElement[] = [];
-+  siblings: FakeElement[] = [];
-+  attributes = new Map<string, string>();
-+  listeners = new Map<string, (event: { key?: string }) => unknown>();
-+  focus = vi.fn();
-+  select = vi.fn();
-+  scrollIntoView = vi.fn();
-+  removed = false;
++  classList = { add() {}, remove() {}, toggle() {} };
 +
-+  constructor(readonly tag: string) {}
-+  setAttribute(name: string, value: string): void {
-+    this.attributes.set(name, value);
++  addEventListener(name: string, listener: Listener): void {
++    this.listeners.set(name, [...(this.listeners.get(name) ?? []), listener]);
 +  }
-+  append(...elements: FakeElement[]): void {
-+    this.children.push(...elements);
++  dispatch(name: string, event?: unknown): void {
++    for (const listener of this.listeners.get(name) ?? []) listener(event);
 +  }
-+  after(element: FakeElement): void {
-+    this.siblings.push(element);
++  setAttribute(name: string, value: string): void { this.attributes[name] = value; }
++  querySelectorAll(): FakeElement[] { return this.children; }
++  replaceChildren(...children: FakeElement[]): void { this.children = children; }
++}
++
++const KEY = "adfreetuner-display-mode";
++let stored: Map<string, string>;
++let elements: Map<string, FakeElement>;
++let documentElement: FakeElement;
++let win: FakeElement;
++let stringButton: FakeElement;
++let frames: (() => void)[];
++
++function element(selector: string): FakeElement {
++  let found = elements.get(selector);
++  if (!found) {
++    found = new FakeElement();
++    elements.set(selector, found);
 +  }
-+  remove(): void {
-+    this.removed = true;
-+  }
-+  addEventListener(name: string, listener: (event: { key?: string }) => unknown): void {
-+    this.listeners.set(name, listener);
++  return found;
++}
++
++function setup(instrument: string): void {
++  for (const [name, value] of Object.entries({
++    document: Object.assign(new FakeElement(), {
++      body: { dataset: { instrument } },
++      documentElement,
++      querySelector: (selector: string) =>
++        selector === "#display-toggle" && instrument !== "chromatic" ? null : element(selector),
++      querySelectorAll: (selector: string) => selector === ".string-btn" ? [stringButton] : [],
++    }),
++    window: win,
++    navigator: {},
++    localStorage: {
++      getItem: (key: string) => stored.get(key) ?? null,
++      setItem: (key: string, value: string) => { stored.set(key, value); },
++      removeItem: (key: string) => { stored.delete(key); },
++    },
++    requestAnimationFrame: (callback: () => void) => frames.push(callback),
++  })) {
++    vi.stubGlobal(name, value);
 +  }
 +}
 +
-+function fakePage(html: string, path = "") {
-+  const line = new FakeElement("p");
-+  const button = new FakeElement("button");
-+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-+  const hasLine = html.includes('<p class="home-links">');
-+  const hasButton = html.includes('<button type="button" class="share-link">');
-+  const lineWithQuery = Object.assign(line, {
-+    querySelector: (selector: string) =>
-+      selector === ".share-link" && hasButton ? button : null,
-+  });
-+  const doc = {
-+    location: {
-+      href: "https://adfreetuner.com/dev/" + path + "?utm_source=test#top",
-+      pathname: "/dev/" + path,
-+      search: "?utm_source=test",
-+      hash: "#top",
-+    },
-+    querySelector: (selector: string) => {
-+      if (selector === 'link[rel="canonical"]') {
-+        return canonical ? { getAttribute: () => canonical } : null;
-+      }
-+      if (selector === ".home-links" && hasLine) {
-+        return lineWithQuery;
-+      }
-+      return null;
-+    },
-+    createElement: (tag: string) => new FakeElement(tag),
-+  } as unknown as Document;
-+
-+  const flush = async (): Promise<void> => {
-+    for (let i = 0; i < 10; i++) {
-+      await Promise.resolve();
-+    }
-+  };
-+  return {
-+    doc,
-+    line,
-+    button,
-+    status: () => line.children[0]!,
-+    click: async () => {
-+      await button.listeners.get("click")!({});
-+      await flush();
-+    },
-+  };
++async function flush(): Promise<void> {
++  for (let i = 0; i < 10; i++) await Promise.resolve();
++  for (const frame of frames.splice(0)) frame();
 +}
 +
 +beforeEach(() => {
-+  vi.useFakeTimers();
++  vi.resetModules();
++  vi.clearAllMocks();
++  stored = new Map([[KEY, "resonance"]]);
++  elements = new Map();
++  documentElement = new FakeElement();
++  win = new FakeElement();
++  stringButton = new FakeElement();
++  stringButton.dataset.index = "0";
++  frames = [];
 +});
++
 +afterEach(() => {
-+  vi.useRealTimers();
++  vi.unstubAllGlobals();
++  vi.restoreAllMocks();
 +});
 +
-+describe("sharing a page", () => {
-+  it("adds Share, Donate and Privacy in that order on all seven pages", () => {
-+    expect(pages).toHaveLength(7);
-+    for (const page of pages) {
-+      const lines = [...page.html.matchAll(/<p class="home-links">([\s\S]*?)<\/p>/g)];
-+      expect(lines, page.name).toHaveLength(1);
-+      const line = lines[0]![1]!;
-+      const labels = [...line.matchAll(/<span>(Share|Donate|Privacy)<\/span>/g)].map((m) => m[1]);
-+      expect(labels, page.name).toEqual(["Share", "Donate", "Privacy"]);
-+      expect(line.match(/<span class="home-links-sep" aria-hidden="true">·<\/span>/g), page.name).toHaveLength(2);
-+      expect(line, page.name).toMatch(/^<button type="button" class="share-link">/);
-+      expect(line.match(/<svg [^>]*aria-hidden="true"/g), page.name).toHaveLength(3);
-+      expect(page.html.slice(0, lines[0]!.index).lastIndexOf("</footer>"), page.name).toBe(
-+        page.html.lastIndexOf("</footer>"),
-+      );
-+      expect(page.source, page.name).toContain('import { setupShare } from "./ui/share";');
-+      expect(page.source, page.name).toMatch(/^setupShare\(\);$/m);
++describe("display preference on tuner pages", () => {
++  it.each(["acoustic-guitar", "ukulele", "baritone-ukulele", "guitalele"])(
++    "draws only the dial on %s when resonance was saved",
++    async (instrument) => {
++      setup(instrument);
++      await import("../src/main");
++      expect(state.drawGauge).toHaveBeenCalled();
++      const initial = state.drawGauge.mock.calls.length;
++
++      stringButton.dispatch("click");
++      await flush();
++      win.dispatch("storage", { key: KEY, newValue: "resonance" });
++      win.dispatch("resize");
++      await flush();
++
++      expect(element("#error").textContent).toBe("");
++      expect(state.drawGauge.mock.calls.length).toBeGreaterThan(initial);
++      expect(state.spectrumCreated).not.toHaveBeenCalled();
++      expect(state.spectrumRedraw).not.toHaveBeenCalled();
++      expect(documentElement.dataset.display).toBeUndefined();
++      expect(stored.get(KEY)).toBe("resonance");
++
++      element("#stop-btn").dispatch("click");
++      await flush();
++      expect(state.spectrumCreated).not.toHaveBeenCalled();
++    },
++  );
++
++  it("keeps the saved resonance view on the chromatic tuner and lets the user switch", async () => {
++    setup("chromatic");
++    const dial = new FakeElement();
++    const resonance = new FakeElement();
++    dial.dataset.display = "dial";
++    resonance.dataset.display = "resonance";
++    element("#display-toggle").children = [dial, resonance];
++
++    await import("../src/chromatic");
++    expect(state.spectrumCreated).toHaveBeenCalledTimes(1);
++    expect(documentElement.dataset.display).toBe("resonance");
++    expect(resonance.attributes["aria-pressed"]).toBe("true");
++    expect(state.spectrumRedraw).toHaveBeenCalled();
++    expect(state.drawGauge).not.toHaveBeenCalled();
++
++    element("#start-btn").dispatch("click");
++    await flush();
++    expect(element("#error").textContent).toBe("");
++    expect(state.spectrumActive).toHaveBeenLastCalledWith(true);
++
++    dial.dispatch("click");
++    expect(documentElement.dataset.display).toBe("dial");
++    expect(stored.get(KEY)).toBe("dial");
++    expect(state.drawGauge).toHaveBeenCalled();
++
++    resonance.dispatch("click");
++    expect(documentElement.dataset.display).toBe("resonance");
++    expect(stored.get(KEY)).toBe("resonance");
++  });
++});
++
++describe("instrument page code and copy", () => {
++  const source = import.meta.glob("../src/**/*.{ts,css}", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
++  const pages = import.meta.glob(
++    ["../guitar/index.html", "../ukulele/index.html", "../baritoneukulele/index.html", "../guitalele/index.html"],
++    { query: "?raw", import: "default", eager: true },
++  ) as Record<string, string>;
++
++  it("does not load the spectrum or display-switch code through instrument pages", () => {
++    const seen = new Set<string>();
++    const resolvePath = (from: string, spec: string): string => {
++      const parts = from.split("/").slice(0, -1);
++      for (const part of spec.split("/")) {
++        if (part === "..") parts.pop();
++        else if (part !== ".") parts.push(part);
++      }
++      const joined = parts.join("/");
++      return joined.endsWith(".css") || joined.endsWith(".ts") ? joined : joined + ".ts";
++    };
++    const visit = (file: string): void => {
++      if (seen.has(file) || source[file] === undefined) return;
++      seen.add(file);
++      for (const match of source[file]!.matchAll(/(?:import|export)\s+(?!type\b)(?:[^;"']*?from\s*)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
++        const spec = match[1] ?? match[2] ?? "";
++        if (spec.startsWith(".")) visit(resolvePath(file, spec));
++      }
++    };
++    visit("../src/main.ts");
++    expect(seen.has("../src/ui/gauge.ts")).toBe(true);
++    expect(seen.has("../src/ui/spectrum.ts")).toBe(false);
++    expect(seen.has("../src/ui/display-mode.ts")).toBe(false);
++  });
++
++  it("does not mention the resonance view in instrument page content or FAQs", () => {
++    expect(Object.keys(pages)).toHaveLength(4);
++    for (const html of Object.values(pages)) {
++      expect(html).not.toMatch(/resonance/i);
 +    }
 +  });
-+
-+  it.each(pages)("shares the canonical production URL of $name", async (page) => {
-+    const fake = fakePage(page.html, page.path);
-+    const share = vi.fn(async (_data: ShareData) => {});
-+    const writeText = vi.fn(async (_text: string) => {});
-+    setupShare(fake.doc, { share, clipboard: { writeText } });
-+    await fake.click();
-+
-+    expect(share).toHaveBeenCalledTimes(1);
-+    expect(share).toHaveBeenCalledWith({
-+      title: "Ad-Free Guitar & Ukulele Tuner",
-+      text: "Free tuner with zero ads and no sign-ups",
-+      url: "https://adfreetuner.com/" + page.path,
-+    });
-+    expect(writeText).not.toHaveBeenCalled();
-+    expect(fake.status().textContent).toBe("");
-+  });
-+
-+  it("removes query strings and fragments from the shared address", () => {
-+    const html = '<link rel="canonical" href="https://adfreetuner.com/guitar/?utm_source=x#top" />';
-+    expect(canonicalShareUrl(fakePage(html, "guitar/").doc)).toBe("https://adfreetuner.com/guitar/");
-+  });
-+
-+  it.each(pages)("copies the $name link and clears the confirmation after two seconds", async (page) => {
-+    const fake = fakePage(page.html, page.path);
-+    const writeText = vi.fn(async (_text: string) => {});
-+    setupShare(fake.doc, { clipboard: { writeText } });
-+    expect(fake.status().attributes.get("aria-live")).toBe("polite");
-+
-+    await fake.click();
-+    expect(writeText).toHaveBeenCalledWith("https://adfreetuner.com/" + page.path);
-+    expect(fake.status().textContent).toBe("Link copied");
-+
-+    vi.advanceTimersByTime(1999);
-+    expect(fake.status().textContent).toBe("Link copied");
-+    vi.advanceTimersByTime(1);
-+    expect(fake.status().textContent).toBe("");
-+  });
-+
-+  it("does nothing when the user cancels the share sheet", async () => {
-+    const fake = fakePage(guitar, "guitar/");
-+    const share = vi.fn(async () => {
-+      throw new DOMException("Share cancelled", "AbortError");
-+    });
-+    const writeText = vi.fn(async () => {});
-+    setupShare(fake.doc, { share, clipboard: { writeText } });
-+
-+    await fake.click();
-+    expect(share).toHaveBeenCalledTimes(1);
-+    expect(writeText).not.toHaveBeenCalled();
-+    expect(fake.status().textContent).toBe("");
-+    expect(fake.line.siblings).toHaveLength(0);
-+
-+    // The button still works after cancelling.
-+    await fake.click();
-+    expect(share).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("shows a selected text field when the clipboard fails or is missing", async () => {
-+    const variants: ShareNavigator[] = [
++});
+--- a/tests/seo.test.ts
++++ b/tests/seo.test.ts
+@@ -51,7 +51,7 @@
+     }
+     expect(sitemap).not.toContain("/dev/");
+     expect(sitemap).toContain("<loc>https://adfreetuner.com/privacy/</loc>");
+-    expect(sitemap.match(/<loc>/g)?.length).toBe(7);
++    expect(sitemap.match(/<loc>/g)?.length).toBe(9);
+     expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(6);
+     expect(sitemap).toMatch(/<loc>https:\/\/adfreetuner\.com\/guitar\/<\/loc>\s*<lastmod>2026-12-30<\/lastmod>/);
+     expect(sitemap).not.toContain("acousticguitar");
+--- a/tests/specialty.test.ts
++++ b/tests/specialty.test.ts
+@@ -90,6 +90,6 @@
+     expect(styles).toMatch(/\.home \.instrument-grid \.instrument-card \{[^}]*height: 100%/);
+     expect(styles).not.toContain("essentials");
+     expect(home).not.toContain("essentials");
+-    expect(home.match(/class="instrument-card"/g)?.length).toBe(5);
++    expect(home.match(/class="instrument-card"/g)?.length).toBe(6);
+   });
+ });
+--- /dev/null
++++ b/ukulele/chords/index.html
+@@ -0,0 +1,136 @@
++<!DOCTYPE html>
++<html lang="en">
++  <head>
++    <meta charset="UTF-8" />
++    <meta
++      name="viewport"
++      content="width=device-width, initial-scale=1, viewport-fit=cover"
++    />
++    <meta name="theme-color" content="#f4f6f5" />
++    <meta name="color-scheme" content="light" />
++    <meta name="mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
++    <meta name="apple-mobile-web-app-title" content="Ad-Free Tuner" />
++    <meta name="description" content="Free ukulele chord checker with zero ads and no sign-ups. Pick a beginner chord in standard GCEA tuning, strum once, and see which strings are ringing." />
++    <meta property="og:title" content="Ukulele Chord Checker – Free, No Ads | Ad-Free Tuner" />
++    <meta property="og:description" content="Free ukulele chord checker with zero ads and no sign-ups. Pick a beginner chord in standard GCEA tuning, strum once, and see which strings are ringing." />
++    <meta property="og:type" content="website" />
++    <meta property="og:url" content="https://adfreetuner.com/ukulele/chords/" />
++    <meta property="og:image" content="https://adfreetuner.com/og-image.png" />
++    <meta property="og:image:width" content="1200" />
++    <meta property="og:image:height" content="630" />
++    <meta property="og:image:alt" content="Ukulele Chord Checker – Free, No Ads | Ad-Free Tuner" />
++    <meta name="twitter:card" content="summary_large_image" />
++    <meta name="twitter:title" content="Ukulele Chord Checker – Free, No Ads | Ad-Free Tuner" />
++    <meta name="twitter:description" content="Free ukulele chord checker with zero ads and no sign-ups. Pick a beginner chord in standard GCEA tuning, strum once, and see which strings are ringing." />
++    <meta name="twitter:image" content="https://adfreetuner.com/og-image.png" />
++    <script type="application/ld+json">
 +      {
-+        clipboard: {
-+          writeText: async () => {
-+            throw new Error("Permission denied");
++        "@context": "https://schema.org",
++        "@type": "FAQPage",
++        "mainEntity": [
++          {
++            "@type": "Question",
++            "name": "How does the ukulele chord checker work?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "Pick a chord, tap Start, and strum once. Your browser listens through the microphone on your device and checks whether each string's note is ringing clearly."
++            }
 +          },
-+        },
-+      },
-+      {},
-+    ];
-+    for (const nav of variants) {
-+      const fake = fakePage(ukulele, "ukulele/");
-+      setupShare(fake.doc, nav);
-+      await fake.click();
++          {
++            "@type": "Question",
++            "name": "What tuning does it expect?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "It is built for standard re-entrant ukulele tuning (high G, C, E, A)."
++            }
++          },
++          {
++            "@type": "Question",
++            "name": "Is any audio uploaded or recorded?",
++            "acceptedAnswer": {
++              "@type": "Answer",
++              "text": "No. All audio analysis happens locally in your browser and nothing is recorded or sent anywhere."
++            }
++          }
++        ]
++      }
++    </script>
++    <link rel="canonical" href="https://adfreetuner.com/ukulele/chords/" />
++    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
++    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
++    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
++    <title>Ukulele Chord Checker – Free, No Ads | Ad-Free Tuner</title>
++  </head>
++  <body data-chord-instrument="ukulele">
++    <div id="app" class="chords-app">
++      <header class="top">
++        <a class="back-link" href="../../">← All instruments</a>
++        <h1 class="brand brand-lockup">
++          <span class="brand-mark" aria-hidden="true">
++            <svg viewBox="6 17.5 52 33.5" fill="none">
++              <path d="M9 46a23 23 0 0 1 46 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
++              <path d="M32 46c-1-8-4-15-9-21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
++              <g fill="currentColor">
++                <ellipse cx="27.5" cy="36" rx="2.5" ry="5.4" transform="rotate(-62 27.5 36)"/>
++                <ellipse cx="31.5" cy="38.5" rx="2.5" ry="5.4" transform="rotate(30 31.5 38.5)"/>
++                <ellipse cx="24.5" cy="30" rx="2.5" ry="5.4" transform="rotate(-62 24.5 30)"/>
++                <ellipse cx="29" cy="31.5" rx="2.5" ry="5.4" transform="rotate(30 29 31.5)"/>
++              </g>
++              <ellipse cx="21.8" cy="23.6" rx="3.1" ry="4.1" transform="rotate(-25 21.8 23.6)" fill="#d9c27a"/>
++              <circle cx="32" cy="46" r="3.4" fill="currentColor"/>
++              <path d="M13.5 37.5l2.4 1.6M22 27.5l1.4 2.6M42 27.5l-1.4 2.6M50.5 37.5l-2.4 1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
++            </svg>
++          </span>
++          Ukulele <span class="brand-tuner">Chords</span></h1>
++        <p class="instrument-aliases">Standard tuning · G C E A</p>
++        <div class="head-meta">
++          <p class="tagline">Zero Ads · No Sign-Ups · Check Your Chords</p>
++          <nav class="hs-style" aria-label="Chord instrument">
++            <a class="hs-style-btn" href="../../guitar/chords/">Guitar</a>
++            <a class="hs-style-btn" href="./" aria-current="page">Ukulele</a>
++          </nav>
++        </div>
++      </header>
 +
-+      const panel = fake.line.siblings[0]!;
-+      const input = panel.children.find((child) => child.tag === "input")!;
-+      expect(input.value).toBe("https://adfreetuner.com/ukulele/");
-+      expect(input.readOnly).toBe(true);
-+      expect(input.focus).toHaveBeenCalled();
-+      expect(input.select).toHaveBeenCalled();
-+      expect(fake.status().textContent).not.toBe("Link copied");
++      <div id="chord-chips" class="chord-chips" role="group" aria-label="Choose a chord"></div>
 +
-+      vi.advanceTimersByTime(5000);
-+      expect(panel.removed).toBe(false);
-+      panel.listeners.get("keydown")!({ key: "Escape" });
-+      expect(panel.removed).toBe(true);
-+      expect(fake.button.focus).toHaveBeenCalled();
-+    }
-+  });
++      <section class="chord-stage" aria-label="Chord diagram and feedback">
++        <div id="chord-diagram" class="chord-diagram"></div>
 +
-+  it("falls back to copying if the share sheet fails for another reason", async () => {
-+    const writeText = vi.fn(async () => {});
-+    const share = vi.fn(async () => {
-+      throw new DOMException("Not allowed", "NotAllowedError");
-+    });
-+    await expect(
-+      sharePage("https://adfreetuner.com/", { share, clipboard: { writeText } }),
-+    ).resolves.toBe("copied");
-+    expect(writeText).toHaveBeenCalledWith("https://adfreetuner.com/");
-+  });
-+});
-diff -ruN -x node_modules -x dist -x .git update8/ukulele/index.html update9/ukulele/index.html
---- update8/ukulele/index.html	2026-12-30 07:34:30.714916362 +0800
-+++ update9/ukulele/index.html	2026-12-30 08:29:02.644671401 +0800
-@@ -175,7 +175,7 @@
-         <h3>Can I use this tuner for a baritone ukulele?</h3>
-         <p>A baritone ukulele is tuned lower, to D3, G3, B3, E4, so use the baritone ukulele tuner for that instrument.</p>
-       </section>
--      <p class="home-links"><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer">Donate</a> · <a href="../privacy/">Privacy</a></p>
-+      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
-     </div>
-     <script type="module" src="/src/main.ts"></script>
-   </body>
++        <div id="chord-result" class="chord-result" data-state="idle" aria-live="polite">
++          <p id="chord-verdict" class="chord-verdict"></p>
++          <p id="chord-tip" class="chord-tip"></p>
++          <p id="chord-tune-hint" class="chord-tune-hint" hidden>
++            Your strings sound out of tune. <a href="../">Tune first →</a>
++          </p>
++        </div>
++      </section>
++
++      <button id="listen-btn" class="start-btn chord-listen-btn" type="button" aria-pressed="false">Start</button>
++      <p class="chord-guide-note">Works best in a quiet room, one strum at a time.</p>
++
++      <label id="mic-picker" class="mic-picker" hidden>
++        <span>Mic</span>
++        <select id="mic-select" aria-label="Microphone"></select>
++      </label>
++      <p id="error" class="error" hidden></p>
++
++      <footer class="footer footer-guide">
++        <section class="footer-section footer-faq" aria-labelledby="chord-faq-heading">
++          <h2 id="chord-faq-heading">Ukulele chord checker questions</h2>
++          <h3>How does the ukulele chord checker work?</h3>
++          <p>Pick a chord, tap Start, and strum once. Your browser listens through the microphone on your device and checks whether each string's note is ringing clearly.</p>
++          <h3>What tuning does it expect?</h3>
++          <p>It is built for standard re-entrant ukulele tuning (high G, C, E, A).</p>
++          <h3>Is any audio uploaded or recorded?</h3>
++          <p>No. All audio analysis happens locally in your browser and nothing is recorded or sent anywhere.</p>
++        </section>
++      </footer>
++
++      <p class="home-links"><button type="button" class="share-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><span class="home-links-sep" aria-hidden="true">·</span><a href="https://ko-fi.com/csisl29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Donate</span></a><span class="home-links-sep" aria-hidden="true">·</span><a href="../../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a></p>
++    </div>
++    <script type="module" src="/src/chords-page.ts"></script>
++  </body>
++</html>
+--- a/ukulele/index.html
++++ b/ukulele/index.html
+@@ -133,14 +133,6 @@
+       </div>
+ 
+       <div class="note-block" id="note-block" aria-live="polite">
+-        <div class="display-toggle" id="display-toggle" role="group" aria-label="Tuner display">
+-        <button class="display-btn" type="button" data-display="dial" aria-pressed="true" aria-label="Dial display" title="Dial">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>
+-        </button>
+-        <button class="display-btn" type="button" data-display="resonance" aria-pressed="false" aria-label="Resonance display" title="Resonance">
+-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2.5 0 3-1.5 4-5.5S8.5 6 10 6s2 4 3 7 1.5 4 3 4 2-2.5 2.5-4.5S20 9 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+-        </button>
+-      </div>
+         <div class="note-row">
+           <span id="note-name" class="note-name idle">—</span>
+         </div>
+@@ -159,6 +151,7 @@
+         <select id="mic-select" aria-label="Microphone"></select>
+       </label>
+       <p id="error" class="error" hidden></p>
++      <p class="chords-nudge"><a href="./chords/">Check your chords →</a></p>
+ 
+       <section class="tuning-guide" aria-labelledby="ukulele-guide-heading">
+         <h2 id="ukulele-guide-heading">How to tune a ukulele</h2>
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -130,6 +130,8 @@
+         ukulele: "ukulele/index.html",
+         guitalele: "guitalele/index.html",
+         guitar: "guitar/index.html",
++        guitarChords: "guitar/chords/index.html",
++        ukuleleChords: "ukulele/chords/index.html",
+         acousticguitar: "acousticguitar/index.html",
+         chromatic: "chromatic/index.html",
+         privacy: "privacy/index.html",
