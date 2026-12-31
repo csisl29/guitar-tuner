@@ -3075,3 +3075,212 @@ a.hs-style-btn {
     font-size: 17px;
   }
 }
+
+/* ---------- Chord Checker Update 11: 4-instrument switch, More chords, barre, unsure state ---------- */
+
+#app.chords-app > .top:has(> .head-meta) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#app.chords-app > .top .head-meta > .chord-inst-switch {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.chords-app > .top .chord-inst-switch .hs-style-btn {
+  padding: 5px 4px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chord-chip-subtitled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 3px;
+  line-height: 1.1;
+}
+
+.chord-chip-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chord-chip-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.chord-chip[aria-pressed="true"] .chord-chip-sub {
+  color: var(--accent-strong);
+}
+
+.chord-more-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chord-more-btn {
+  align-self: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.chord-more-btn.has-custom,
+.chord-more-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: #e6f4ec;
+}
+
+.chord-more-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chord-more-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(16, 40, 30, 0.04);
+}
+
+.chord-more-panel[hidden] {
+  display: none;
+}
+
+.chord-more-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px;
+}
+
+.chord-picker-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chord-picker-field select {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chord-shape-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chord-shape-btn {
+  flex: 1 1 auto;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8faf9;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.chord-shape-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #e6f4ec;
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.chord-fret-label {
+  fill: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.chord-barre {
+  fill: var(--accent);
+  opacity: 0.24;
+}
+
+.chord-barre-dot {
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+
+/* Neutral "unsure" string & verdict states (never blame the beginner on a weak read) */
+.chord-string.state-unsure {
+  stroke: #64748b;
+}
+
+.chord-marker-o.state-unsure {
+  stroke: #64748b;
+  fill: #e2e8f0;
+}
+
+.chord-dot.state-unsure {
+  fill: #64748b;
+}
+
+.chord-note.state-unsure {
+  fill: #475569;
+}
+
+.chord-result[data-state="unsure"] {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.chord-result[data-state="unsure"] .chord-verdict {
+  color: #334155;
+}
+
+@media (max-width: 350px) {
+  .chords-app > .top .chord-inst-switch .hs-style-btn {
+    font-size: 11.5px;
+    padding: 4px 2px;
+  }
+
+  .chord-chip-sub {
+    font-size: 9.5px;
+  }
+}

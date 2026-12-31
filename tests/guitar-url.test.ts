@@ -108,6 +108,7 @@ describe("sitemap and offline cache after the guitar move", () => {
     const keys = [
       "guitar-tuner-v2:https://adfreetuner.com/",
       "guitar-tuner-v3:https://adfreetuner.com/",
+      "guitar-tuner-v4:https://adfreetuner.com/",
       "guitar-tuner-v2:https://adfreetuner.com/dev/",
       "unrelated-cache",
     ];
@@ -122,7 +123,7 @@ describe("sitemap and offline cache after the guitar move", () => {
     for (const key of keys) {
       store.set(key, new Map([[oldUrl, "old guitar"], [otherUrl, "ukulele"]]));
     }
-    store.set("guitar-tuner-v3:https://adfreetuner.com/", new Map());
+    store.set("guitar-tuner-v4:https://adfreetuner.com/", new Map());
     const caches = {
       keys: async () => keys,
       open: async (key: string) => {
@@ -143,7 +144,7 @@ describe("sitemap and offline cache after the guitar move", () => {
     let pending: Promise<unknown> = Promise.resolve();
     handlers.get("activate")?.({ waitUntil: (promise: Promise<unknown>) => { pending = promise; } });
     await pending;
-    expect(deleted).toEqual(["guitar-tuner-v2:https://adfreetuner.com/"]);
-    expect([...store.get("guitar-tuner-v3:https://adfreetuner.com/")!.entries()]).toEqual([[otherUrl, "ukulele"]]);
+    expect(deleted).toEqual(["guitar-tuner-v2:https://adfreetuner.com/", "guitar-tuner-v3:https://adfreetuner.com/"]);
+    expect([...store.get("guitar-tuner-v4:https://adfreetuner.com/")!.entries()]).toEqual([[otherUrl, "ukulele"]]);
   });
 });

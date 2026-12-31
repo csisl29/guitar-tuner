@@ -147,7 +147,7 @@ describe("instrument pages", () => {
   });
 
   it("only links to pages that still exist", () => {
-    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/", "../guitar/chords/", "../ukulele/chords/"]);
+    const kept = new Set(["../", "../ukulele/", "../guitalele/", "../baritoneukulele/", "../guitar/", "../chromatic/", "../privacy/", "../guitar/chords/", "../ukulele/chords/", "../baritoneukulele/chords/", "../guitalele/chords/"]);
     for (const html of instrumentPages) {
       for (const match of html.matchAll(/href="(\.\.\/[^"]*)"/g)) {
         expect(kept.has(match[1]!)).toBe(true);

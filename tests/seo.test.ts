@@ -51,7 +51,7 @@ describe("SEO files and share metadata", () => {
     }
     expect(sitemap).not.toContain("/dev/");
     expect(sitemap).toContain("<loc>https://adfreetuner.com/privacy/</loc>");
-    expect(sitemap.match(/<loc>/g)?.length).toBe(9);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(11);
     expect(sitemap.match(/<lastmod>2026-12-29<\/lastmod>/g)?.length).toBe(6);
     expect(sitemap).toMatch(/<loc>https:\/\/adfreetuner\.com\/guitar\/<\/loc>\s*<lastmod>2026-12-30<\/lastmod>/);
     expect(sitemap).not.toContain("acousticguitar");

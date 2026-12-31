@@ -132,6 +132,8 @@ export function createConfig(base: string): UserConfig {
         guitar: "guitar/index.html",
         guitarChords: "guitar/chords/index.html",
         ukuleleChords: "ukulele/chords/index.html",
+        baritoneukuleleChords: "baritoneukulele/chords/index.html",
+        guitaleleChords: "guitalele/chords/index.html",
         acousticguitar: "acousticguitar/index.html",
         chromatic: "chromatic/index.html",
         privacy: "privacy/index.html",

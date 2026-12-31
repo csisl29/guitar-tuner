@@ -4,8 +4,8 @@ import {
   type StringNoteSpec,
 } from "./catalog";
 
-export type StringVerdict = "ringing" | "missing" | "muted";
-export type OverallVerdict = "clean" | "almost" | "wrong-chord" | "unclear";
+export type StringVerdict = "ringing" | "unsure" | "missing" | "muted";
+export type OverallVerdict = "clean" | "almost" | "unsure" | "wrong-chord" | "unclear";
 
 export interface StringResult {
   spec: StringNoteSpec;
@@ -38,21 +38,57 @@ export interface ChordAnalysis {
   chroma: readonly number[];
 }
 
+/**
+ * Per-chord strum history used to confirm missing strings across consecutive
+ * strums so a single weak strum never turns a string orange.
+ */
+export interface StrumHistory {
+  chordId: string | null;
+  /** 1-indexed string numbers that were clearly ringing on the previous strum. */
+  prevHeard: Set<number>;
+  /** Consecutive confident-absence counts per 1-indexed string number. */
+  consecutiveAbsent: Map<number, number>;
+}
+
+export function createStrumHistory(): StrumHistory {
+  return {
+    chordId: null,
+    prevHeard: new Set<number>(),
+    consecutiveAbsent: new Map<number, number>(),
+  };
+}
+
+export function resetStrumHistory(history: StrumHistory, chordId: string | null = null): void {
+  history.chordId = chordId;
+  history.prevHeard.clear();
+  history.consecutiveAbsent.clear();
+}
+
 /** Tunable thresholds for chord spectrum analysis. */
 export const CHORD_THRESHOLDS = {
   fftSize: 16384,
   /** Peak search half-width in cents around each expected frequency. */
   peakSearchCents: 70,
-  /** Minimum SNR above local noise floor for a note to count as ringing. */
-  minNoteSnr: 6.0,
-  /** Minimum level relative to the strongest detected note in the chord. */
-  minRelativeLevel: 0.04,
-  /** Low-frequency cutoff (Hz) below which phone mics weaken fundamentals. */
-  lowNoteCutoffHz: 155,
-  /** Minimum fundamental SNR on low strings before 2nd-harmonic assist applies. */
-  lowFundMinSnr: 2.6,
+  /** Default minimum SNR above local noise floor (mid register). */
+  minNoteSnr: 4.6,
+  /** Register-specific SNR and relative-level thresholds. */
+  lowCutoffHz: 165,
+  highCutoffHz: 420,
+  lowMinSnr: 4.0,
+  lowUnsureSnr: 2.1,
+  lowMinRel: 0.016,
+  midMinSnr: 4.6,
+  midUnsureSnr: 2.4,
+  midMinRel: 0.022,
+  highMinSnr: 4.0,
+  highUnsureSnr: 2.1,
+  highMinRel: 0.018,
+  /** Minimum fundamental SNR on low strings before harmonic assist applies. */
+  lowFundMinSnr: 2.1,
+  /** Minimum fundamental SNR on low strings when an octave-up string is also in the chord. */
+  lowSharedOctaveFundMinSnr: 2.5,
   /** Conservative harmonic amplitude bleed fractions from a lower sounding string. */
-  harmonicBleed: { 2: 0.26, 3: 0.15, 4: 0.10 } as Record<number, number>,
+  harmonicBleed: { 2: 0.20, 3: 0.12, 4: 0.07 } as Record<number, number>,
   /** Cents tolerance for considering an upper note to overlap a lower harmonic. */
   harmonicMatchCents: 45,
   /** Cents deviation threshold above which a detected note is flagged out of tune. */
@@ -60,18 +96,82 @@ export const CHORD_THRESHOLDS = {
   /** Minimum detected notes needed to call the instrument out of tune. */
   outOfTuneMinNotes: 2,
   /** Minimum chroma cosine similarity to suggest a wrong chord. */
-  wrongChordMinScore: 0.78,
+  wrongChordMinScore: 0.80,
   /** Minimum cosine margin over the target chord to suggest a wrong chord. */
-  wrongChordMinMargin: 0.14,
+  wrongChordMinMargin: 0.16,
   /** Minimum overall peak magnitude to accept a spectrum as a real strum. */
   minSpectrumPeak: 1e-4,
 } as const;
+
+interface RegisterLimits {
+  minSnr: number;
+  unsureSnr: number;
+  minRel: number;
+}
+
+function registerLimits(freqHz: number): RegisterLimits {
+  if (freqHz < CHORD_THRESHOLDS.lowCutoffHz) {
+    return {
+      minSnr: CHORD_THRESHOLDS.lowMinSnr,
+      unsureSnr: CHORD_THRESHOLDS.lowUnsureSnr,
+      minRel: CHORD_THRESHOLDS.lowMinRel,
+    };
+  }
+  if (freqHz > CHORD_THRESHOLDS.highCutoffHz) {
+    return {
+      minSnr: CHORD_THRESHOLDS.highMinSnr,
+      unsureSnr: CHORD_THRESHOLDS.highUnsureSnr,
+      minRel: CHORD_THRESHOLDS.highMinRel,
+    };
+  }
+  return {
+    minSnr: CHORD_THRESHOLDS.midMinSnr,
+    unsureSnr: CHORD_THRESHOLDS.midUnsureSnr,
+    minRel: CHORD_THRESHOLDS.midMinRel,
+  };
+}
 
 export function dbToLinearMagnitudes(db: Float32Array): Float32Array {
   const out = new Float32Array(db.length);
   for (let i = 0; i < db.length; i++) {
     const v = db[i] ?? -Infinity;
     out[i] = Number.isFinite(v) && v > -135 ? 10 ** (v / 20) : 0;
+  }
+  return out;
+}
+
+/**
+ * Combines multiple FFT magnitude frames captured across a strum window
+ * (e.g. 80–700 ms) using top-2 peak-hold per bin. This preserves both
+ * fast-decaying high strings (early frames) and slow-blooming low strings
+ * (late frames) while rejecting isolated single-frame pick clicks.
+ */
+export function combinePeakHoldFrames(frames: readonly Float32Array[]): Float32Array {
+  if (frames.length === 0) return new Float32Array(0);
+  if (frames.length === 1) return frames[0]!;
+  const len = frames[0]!.length;
+  const top1 = new Float32Array(len);
+  const top2 = new Float32Array(len);
+
+  for (const frame of frames) {
+    for (let i = 0; i < len; i++) {
+      const v = frame[i] ?? 0;
+      const t1 = top1[i]!;
+      if (v >= t1) {
+        top2[i] = t1;
+        top1[i] = v;
+      } else if (v > top2[i]!) {
+        top2[i] = v;
+      }
+    }
+  }
+
+  if (frames.length === 2) {
+    return top1;
+  }
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    out[i] = 0.5 * (top1[i]! + top2[i]!);
   }
   return out;
 }
@@ -183,7 +283,7 @@ export function computeChroma(
     if (!isLocalMax) continue;
     const noise = localNoiseFloor(mags, hz, sampleRate, fftSize);
     const snr = peak.mag / noise;
-    if (snr >= 6.0) {
+    if (snr >= 5.0) {
       const pc = ((midi % 12) + 12) % 12;
       const weight = midi <= 74 ? 1.0 : 0.45;
       const contrib = Math.max(0, peak.mag - noise) * weight;
@@ -230,6 +330,21 @@ function chordTemplate(chord: ChordVoicing): number[] {
   return vec;
 }
 
+/**
+ * Returns true if two chords are near-identical (same root and at least 2
+ * shared pitch classes, such as C vs C7 vs Cmaj7 vs Csus2/Csus4, or A vs Am),
+ * where wrong-chord suggestions would be unreliable and confusing.
+ */
+export function areNearIdenticalChords(a: ChordVoicing, b: ChordVoicing): boolean {
+  if (a.rootPc !== b.rootPc) return false;
+  const setA = new Set(a.pitchClasses);
+  let shared = 0;
+  for (const pc of b.pitchClasses) {
+    if (setA.has(pc)) shared++;
+  }
+  return shared >= 2;
+}
+
 function ordinal(n: number): string {
   if (n === 1) return "1st";
   if (n === 2) return "2nd";
@@ -256,6 +371,14 @@ function buildTip(
     }
     return "Every note in " + target.name + " is ringing cleanly.";
   }
+  if (verdict === "unsure") {
+    const unsure = results.filter((r) => r.status === "unsure");
+    if (unsure.length === 1 && unsure[0]!.spec.noteName) {
+      const s = unsure[0]!.spec;
+      return "Didn't quite catch the " + ordinal(s.stringNumber) + " string (" + s.noteName + "). Strum again.";
+    }
+    return "Some strings were quiet. Strum again firmly and let them ring.";
+  }
 
   const missing = results.filter((r) => r.status === "missing");
   const focus = missing.find((r) => (r.spec.fret ?? 0) > 0) ?? missing[0];
@@ -273,6 +396,10 @@ function buildTip(
 
 /**
  * Analyses a linear magnitude spectrum against a target chord voicing.
+ * When a StrumHistory is supplied, missing strings are only marked orange
+ * ("missing") after two consecutive strums agree they are confidently absent,
+ * and a string heard on the previous strum stays neutral ("unsure") on a
+ * single weak strum.
  */
 export function analyzeChordSpectrum(
   mags: Float32Array,
@@ -280,6 +407,7 @@ export function analyzeChordSpectrum(
   fftSize: number,
   target: ChordVoicing,
   catalog: readonly ChordVoicing[] = CHORDS_BY_INSTRUMENT[target.instrument],
+  history?: StrumHistory,
 ): ChordAnalysis {
   const activeSpecs = target.strings.filter(
     (s): s is StringNoteSpec & { midi: number; frequencyHz: number; noteName: string } =>
@@ -311,19 +439,15 @@ export function analyzeChordSpectrum(
   }
 
   const detectedLower: Array<{ freqHz: number; mag: number }> = [];
-  const evalByMidi = new Map<
-    number,
-    { ringing: boolean; snr: number; effectiveMag: number; cents: number | null }
-  >();
-
-  let maxEffectiveMag = 0;
   const prelim = new Map<
     number,
-    { effectiveMag: number; snr: number; cents: number; rawSnr: number; lowAssisted: boolean }
+    { effectiveMag: number; snr: number; cents: number; rawSnr: number; lowAssisted: boolean; limits: RegisterLimits }
   >();
+  let maxEffectiveMag = 0;
 
   for (const item of sortedUnique) {
     const raw = rawByMidi.get(item.midi)!;
+    const limits = registerLimits(item.freqHz);
     let bleed = 0;
     for (const lower of detectedLower) {
       for (const h of [2, 3, 4]) {
@@ -340,19 +464,34 @@ export function analyzeChordSpectrum(
     let snr = residualMag / raw.noise;
     let lowAssisted = false;
 
-    if (
-      item.freqHz < CHORD_THRESHOLDS.lowNoteCutoffHz &&
-      snr < CHORD_THRESHOLDS.minNoteSnr &&
-      raw.rawSnr >= CHORD_THRESHOLDS.lowFundMinSnr &&
-      !expectedMidiSet.has(item.midi + 12)
-    ) {
-      const h2 = findPeakAround(mags, item.freqHz * 2, sampleRate, fftSize);
-      const h2Noise = localNoiseFloor(mags, item.freqHz * 2, sampleRate, fftSize);
-      const h2Snr = h2.mag / h2Noise;
-      if (h2Snr >= CHORD_THRESHOLDS.minNoteSnr) {
-        snr = Math.max(snr, h2Snr * 0.85);
-        effectiveMag = Math.max(effectiveMag, h2.mag * 0.6);
-        lowAssisted = true;
+    if (item.freqHz < CHORD_THRESHOLDS.lowCutoffHz && snr < limits.minSnr) {
+      const sharesOctave = expectedMidiSet.has(item.midi + 12);
+      const minFund = sharesOctave
+        ? CHORD_THRESHOLDS.lowSharedOctaveFundMinSnr
+        : CHORD_THRESHOLDS.lowFundMinSnr;
+
+      if (raw.rawSnr >= minFund) {
+        const h2 = findPeakAround(mags, item.freqHz * 2, sampleRate, fftSize);
+        const h2Noise = localNoiseFloor(mags, item.freqHz * 2, sampleRate, fftSize);
+        const h2Snr = h2.mag / h2Noise;
+
+        const h3 = findPeakAround(mags, item.freqHz * 3, sampleRate, fftSize);
+        const h3Noise = localNoiseFloor(mags, item.freqHz * 3, sampleRate, fftSize);
+        const h3Snr = h3.mag / h3Noise;
+
+        const bestHarmSnr = Math.max(h2Snr, h3Snr);
+        const bestHarmMag = h2Snr >= h3Snr ? h2.mag : h3.mag;
+
+        if (!sharesOctave && bestHarmSnr >= limits.minSnr) {
+          snr = Math.max(snr, bestHarmSnr * 0.85);
+          effectiveMag = Math.max(effectiveMag, bestHarmMag * 0.55);
+          lowAssisted = true;
+        } else if (sharesOctave && bestHarmSnr >= 5.5) {
+          // Fundamental is clearly above noise and upper harmonics confirm the string.
+          snr = Math.max(snr, Math.min(raw.rawSnr * 1.9, 6.0));
+          effectiveMag = Math.max(effectiveMag, bestHarmMag * 0.35);
+          lowAssisted = true;
+        }
       }
     }
 
@@ -362,6 +501,7 @@ export function analyzeChordSpectrum(
       cents: raw.peak.cents,
       rawSnr: raw.rawSnr,
       lowAssisted,
+      limits,
     });
 
     if (effectiveMag > maxEffectiveMag) {
@@ -370,48 +510,113 @@ export function analyzeChordSpectrum(
 
     if (
       strongestRawMag >= CHORD_THRESHOLDS.minSpectrumPeak &&
-      snr >= CHORD_THRESHOLDS.minNoteSnr
+      snr >= limits.minSnr
     ) {
       detectedLower.push({ freqHz: raw.peak.freqHz, mag: raw.peak.mag });
     }
   }
 
+  const evalByMidi = new Map<
+    number,
+    {
+      rawStatus: "ringing" | "unsure" | "missing";
+      confidentAbsent: boolean;
+      snr: number;
+      effectiveMag: number;
+      cents: number | null;
+    }
+  >();
+
   for (const item of sortedUnique) {
     const p = prelim.get(item.midi)!;
     const rel = maxEffectiveMag > 0 ? p.effectiveMag / maxEffectiveMag : 0;
+    const hasSignal = strongestRawMag >= CHORD_THRESHOLDS.minSpectrumPeak;
     const ringing =
-      strongestRawMag >= CHORD_THRESHOLDS.minSpectrumPeak &&
-      p.snr >= CHORD_THRESHOLDS.minNoteSnr &&
-      (rel >= CHORD_THRESHOLDS.minRelativeLevel || p.lowAssisted);
+      hasSignal &&
+      p.snr >= p.limits.minSnr &&
+      (rel >= p.limits.minRel || p.lowAssisted);
+    const borderline =
+      !ringing &&
+      hasSignal &&
+      (p.snr >= p.limits.unsureSnr || (p.snr >= p.limits.minSnr && rel >= p.limits.minRel * 0.4));
+    const rawStatus: "ringing" | "unsure" | "missing" = ringing
+      ? "ringing"
+      : borderline
+        ? "unsure"
+        : "missing";
+
     evalByMidi.set(item.midi, {
-      ringing,
+      rawStatus,
+      confidentAbsent: !ringing && !borderline,
       snr: p.snr,
       effectiveMag: p.effectiveMag,
       cents: ringing ? p.cents : null,
     });
   }
 
+  const rawRingingCount = activeSpecs.filter(
+    (s) => evalByMidi.get(s.midi)!.rawStatus === "ringing",
+  ).length;
+  const expectedCount = activeSpecs.length;
+  const isUnclearStrum =
+    rawRingingCount === 0 || (rawRingingCount === 1 && expectedCount >= 4);
+
+  if (history && history.chordId !== target.id) {
+    resetStrumHistory(history, target.id);
+  }
+
+  const nextHeard = new Set<number>();
   const strings: StringResult[] = target.strings.map((spec) => {
     if (spec.midi === null) {
       return { spec, status: "muted", snr: 0, relativeLevel: 0, cents: null };
     }
     const ev = evalByMidi.get(spec.midi)!;
     const rel = maxEffectiveMag > 0 ? ev.effectiveMag / maxEffectiveMag : 0;
+    let status: StringVerdict = ev.rawStatus;
+
+    if (history && !isUnclearStrum) {
+      const num = spec.stringNumber;
+      if (ev.rawStatus === "ringing") {
+        status = "ringing";
+        history.consecutiveAbsent.set(num, 0);
+        nextHeard.add(num);
+      } else if (history.prevHeard.has(num)) {
+        // Never flip a previously heard string straight to orange on one weak strum.
+        status = "unsure";
+        history.consecutiveAbsent.set(num, ev.confidentAbsent ? 1 : 0);
+      } else if (ev.confidentAbsent) {
+        const count = (history.consecutiveAbsent.get(num) ?? 0) + 1;
+        history.consecutiveAbsent.set(num, count);
+        status = count >= 2 ? "missing" : "unsure";
+      } else {
+        status = "unsure";
+        history.consecutiveAbsent.set(
+          num,
+          Math.min(1, history.consecutiveAbsent.get(num) ?? 0),
+        );
+      }
+    }
+
     return {
       spec,
-      status: ev.ringing ? "ringing" : "missing",
+      status,
       snr: ev.snr,
       relativeLevel: rel,
       cents: ev.cents,
     };
   });
 
-  const expectedCount = activeSpecs.length;
+  if (history && !isUnclearStrum) {
+    history.prevHeard = nextHeard;
+  }
+
   const ringingCount = strings.filter((s) => s.status === "ringing").length;
+  const missingCount = strings.filter((s) => s.status === "missing").length;
+  const unsureStrings = strings.filter((s) => s.status === "unsure");
 
   const detectedAbsCents: number[] = [];
   for (const ev of evalByMidi.values()) {
-    if (ev.ringing && ev.cents !== null) {
+    if (ev.rawStatus === "ringing" && ev.cents !== null) {
       detectedAbsCents.push(Math.abs(ev.cents));
     }
   }
@@ -430,6 +635,7 @@ export function analyzeChordSpectrum(
   let bestOther: { chord: ChordVoicing; score: number } | null = null;
   for (const candidate of catalog) {
     if (candidate.id === target.id) continue;
+    if (areNearIdenticalChords(target, candidate)) continue;
     const score = cosineSimilarity(chroma, chordTemplate(candidate));
     if (!bestOther || score > bestOther.score) {
       bestOther = { chord: candidate, score };
@@ -458,12 +664,19 @@ export function analyzeChordSpectrum(
   } else if (ringingCount === expectedCount) {
     verdict = "clean";
     headline = "Clean " + target.name + " ✓";
-  } else if (ringingCount === 0 || (ringingCount === 1 && expectedCount >= 4)) {
+  } else if (isUnclearStrum) {
     verdict = "unclear";
     headline = "Try again – " + ringingCount + " of " + expectedCount + " notes heard";
-  } else {
+  } else if (missingCount > 0) {
     verdict = "almost";
     headline = "Almost – " + ringingCount + " of " + expectedCount + " notes ringing";
+  } else {
+    verdict = "unsure";
+    if (unsureStrings.length === 1) {
+      headline = "Didn't quite catch the " + ordinal(unsureStrings[0]!.spec.stringNumber) + " string";
+    } else {
+      headline = "Strum again – " + ringingCount + " of " + expectedCount + " notes heard";
+    }
   }
 
   const tip = buildTip(verdict, target, strings, outOfTune, wrongChord);
@@ -481,4 +694,20 @@ export function analyzeChordSpectrum(
     wrongChord,
     chroma,
   };
+}
+
+/**
+ * Convenience wrapper for analysing a sequence of post-onset FFT frames
+ * (e.g. 80–700 ms) using top-2 peak-hold accumulation.
+ */
+export function analyzeChordFrames(
+  frames: readonly Float32Array[],
+  sampleRate: number,
+  fftSize: number,
+  target: ChordVoicing,
+  catalog: readonly ChordVoicing[] = CHORDS_BY_INSTRUMENT[target.instrument],
+  history?: StrumHistory,
+): ChordAnalysis {
+  const combined = combinePeakHoldFrames(frames);
+  return analyzeChordSpectrum(combined, sampleRate, fftSize, target, catalog, history);
 }
