@@ -84,6 +84,33 @@ describe.each(["/", "/dev/"])("guitar URL build at %s", (base) => {
     }
   });
 
+  it("builds standalone redirects from all four old chord pages to their tuners", () => {
+    for (const instrument of ["guitar", "ukulele", "baritoneukulele", "guitalele"]) {
+      const redirect = files.get(instrument + "/chords/index.html") ?? "";
+      expect(redirect, instrument).toContain('<link rel="canonical" href="https://adfreetuner.com/' + instrument + '/" />');
+      expect(redirect).toContain('<meta name="robots" content="noindex" />');
+      expect(redirect).toContain('<meta http-equiv="refresh" content="0; url=' + base + instrument + '/" />');
+      expect(redirect).not.toContain("cloudflareinsights");
+      expect(redirect).not.toMatch(/<script[^>]+src=/i);
+      expect(redirect).not.toContain('id="chord-chips"');
+      expect(redirect.match(/<script\b/g)).toHaveLength(1);
+      expect(sitemap).not.toContain("<loc>https://adfreetuner.com/" + instrument + "/chords/</loc>");
+
+      const script = redirect.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
+      const replaced: string[] = [];
+      const location = { search: "?x=1&z=two", hash: "#y", replace: (url: string) => replaced.push(url) };
+      new Function("location", script)(location);
+      expect(replaced).toEqual([base + instrument + "/?x=1&z=two#y"]);
+
+      const tuner = files.get(instrument + "/index.html") ?? "";
+      expect(tuner, instrument).not.toContain("Check your chords");
+      expect(tuner).not.toContain('href="./chords/"');
+    }
+    const home = files.get("index.html") ?? "";
+    expect(home).not.toContain("Chord Checker");
+    expect(home).not.toContain("/chords/");
+  });
+
   it("has no remaining built links to the old address", () => {
     for (const [path, content] of files) {
       expect(content.toLowerCase(), path).not.toContain("acousticguitar");
@@ -109,6 +136,8 @@ describe("sitemap and offline cache after the guitar move", () => {
       "guitar-tuner-v2:https://adfreetuner.com/",
       "guitar-tuner-v3:https://adfreetuner.com/",
       "guitar-tuner-v4:https://adfreetuner.com/",
+      "guitar-tuner-v5:https://adfreetuner.com/",
+      "guitar-tuner-v6:https://adfreetuner.com/",
       "guitar-tuner-v2:https://adfreetuner.com/dev/",
       "unrelated-cache",
     ];
@@ -123,7 +152,7 @@ describe("sitemap and offline cache after the guitar move", () => {
     for (const key of keys) {
       store.set(key, new Map([[oldUrl, "old guitar"], [otherUrl, "ukulele"]]));
     }
-    store.set("guitar-tuner-v4:https://adfreetuner.com/", new Map());
+    store.set("guitar-tuner-v6:https://adfreetuner.com/", new Map());
     const caches = {
       keys: async () => keys,
       open: async (key: string) => {
@@ -144,7 +173,7 @@ describe("sitemap and offline cache after the guitar move", () => {
     let pending: Promise<unknown> = Promise.resolve();
     handlers.get("activate")?.({ waitUntil: (promise: Promise<unknown>) => { pending = promise; } });
     await pending;
-    expect(deleted).toEqual(["guitar-tuner-v2:https://adfreetuner.com/", "guitar-tuner-v3:https://adfreetuner.com/"]);
-    expect([...store.get("guitar-tuner-v4:https://adfreetuner.com/")!.entries()]).toEqual([[otherUrl, "ukulele"]]);
+    expect(deleted).toEqual(["guitar-tuner-v2:https://adfreetuner.com/", "guitar-tuner-v3:https://adfreetuner.com/", "guitar-tuner-v4:https://adfreetuner.com/", "guitar-tuner-v5:https://adfreetuner.com/"]);
+    expect([...store.get("guitar-tuner-v6:https://adfreetuner.com/")!.entries()]).toEqual([[otherUrl, "ukulele"]]);
   });
 });

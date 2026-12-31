@@ -100,7 +100,8 @@ function cloudflareAnalyticsPlugin(base: string): Plugin {
     name: "cloudflare-web-analytics",
     transformIndexHtml(html, context) {
       const filename = context.filename.replace(/\\/g, "/");
-      if (!shouldIncludeCloudflareAnalytics(base) || filename.endsWith("/acousticguitar/index.html")) {
+      if (!shouldIncludeCloudflareAnalytics(base) || filename.endsWith("/acousticguitar/index.html") ||
+        /\/(?:guitar|ukulele|baritoneukulele|guitalele)\/chords\/index\.html$/.test(filename)) {
         return html;
       }
       return html.replace("</body>", `    ${CLOUDFLARE_ANALYTICS_SNIPPET}\n  </body>`);
