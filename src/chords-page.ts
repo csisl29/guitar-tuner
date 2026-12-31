@@ -4,6 +4,7 @@ import { ScreenWakeLock } from "./audio/wakelock";
 import { INSTRUMENTS } from "./instruments";
 import { registerAppWorker } from "./pwa";
 import { setupShare } from "./ui/share";
+import { createWindowsTip } from "./ui/windows-tip";
 import {
   CHORDS_BY_INSTRUMENT,
   CHORD_ROOTS,
@@ -59,6 +60,22 @@ const listenBtn = required<HTMLButtonElement>("#listen-btn");
 const micPicker = required<HTMLLabelElement>("#mic-picker");
 const micSelect = required<HTMLSelectElement>("#mic-select");
 const errorEl = required<HTMLElement>("#error");
+// Windows / Mac microphone tips. On chord pages one analysed strum with notes heard counts as "locked".
+const platformTip = createWindowsTip(errorEl, undefined, { mode: "chords" });
+let tipTimer = 0;
+
+function startTipTimer(): void {
+  stopTipTimer();
+  // The chord listener has no continuous readings, so re-check the 4.5 s "nothing heard" timer.
+  tipTimer = window.setInterval(() => platformTip.reading(true, false), 500);
+}
+
+function stopTipTimer(): void {
+  if (tipTimer) {
+    window.clearInterval(tipTimer);
+    tipTimer = 0;
+  }
+}
 
 const wakeLock = new ScreenWakeLock();
 const defaultChord = beginnerChords[0]!;
@@ -83,6 +100,7 @@ const listener = new ChordListener({
   onResult: (analysis) => {
     lastAnalysis = analysis;
     renderAnalysis(analysis);
+    platformTip.reading(true, analysis.ringingCount > 0);
   },
 });
 
@@ -288,6 +306,8 @@ async function startListening(deviceId?: string): Promise<void> {
     lastAnalysis = null;
     renderIdleDiagram();
     listener.start();
+    platformTip.started(engine.micProcessingState.processingEnabled);
+    startTipTimer();
     listenBtn.textContent = "Stop";
     listenBtn.classList.add("listening");
     listenBtn.setAttribute("aria-pressed", "true");
@@ -301,6 +321,8 @@ async function startListening(deviceId?: string): Promise<void> {
 }
 
 async function stopListening(): Promise<void> {
+  stopTipTimer();
+  platformTip.stopped();
   listener.stop();
   await engine.stop();
   void wakeLock.release();

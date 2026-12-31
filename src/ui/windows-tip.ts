@@ -1,8 +1,10 @@
 /**
- * Contextual tip for Windows desktop browsers, where operating-system
- * "Audio Enhancements" (driver noise suppression, voice clarity) can mute a
- * ringing note or pull the level down. No web page can switch those off, so the
- * tip explains the manual fix only when it looks like it is needed.
+ * Contextual tips for desktop browsers whose operating-system microphone
+ * processing can mute a ringing note or pull the level down:
+ * - Windows: "Audio Enhancements" (driver noise suppression, voice clarity).
+ * - Mac: the Control Center "Mic Mode" set to Voice Isolation.
+ * No web page can switch those off, so the tip explains the manual fix only
+ * when it looks like it is needed.
  */
 
 /** Show the "no note heard" tip after this long listening without a locked note. */
@@ -37,6 +39,36 @@ export function isWindowsDesktop(nav: NavigatorHints): boolean {
   return !/android|iphone|ipad|ipod/i.test(ua);
 }
 
+/** True for macOS desktop browsers, not iPhone, iPod or iPad (including iPadOS desktop mode). */
+export function isMacDesktop(nav: NavigatorHints): boolean {
+  const ua = nav.userAgent ?? "";
+  if (/iphone|ipad|ipod|android|windows/i.test(ua)) {
+    return false;
+  }
+  // iPadOS 13+ asks for desktop sites and reports itself as a Mac, but has a touch screen.
+  if ((nav.maxTouchPoints ?? 0) > 1) {
+    return false;
+  }
+  const hinted = nav.userAgentData?.platform;
+  if (hinted) {
+    return /^mac/i.test(hinted) && nav.userAgentData?.mobile !== true;
+  }
+  return /macintosh|mac os x/i.test(ua) || /^mac/i.test(nav.platform ?? "");
+}
+
+export type TipPlatform = "windows" | "mac" | null;
+
+/** Which desktop tip applies to this browser, if any. */
+export function tipPlatformFor(nav: NavigatorHints): TipPlatform {
+  if (isWindowsDesktop(nav)) {
+    return "windows";
+  }
+  if (isMacDesktop(nav)) {
+    return "mac";
+  }
+  return null;
+}
+
 export type WindowsTipReason = "processing" | "no-note";
 
 export interface WindowsTipInput {
@@ -46,11 +78,23 @@ export interface WindowsTipInput {
   now: number;
 }
 
+export interface TipTrackerOptions {
+  /** Consecutive locked readings that count as a steady lock (default 6). */
+  steadyLockReadings?: number;
+  /**
+   * Whether "the browser is still filtering the microphone" shows the tip
+   * straight away. Windows only; the Mac tip waits for the no-note trigger.
+   */
+  showProcessingTip?: boolean;
+}
+
 /**
  * Pure decision logic for the tip. Feed it every tuner reading while listening.
  */
 export class WindowsTipTracker {
   private readonly enabled: boolean;
+  private readonly steadyLockReadings: number;
+  private readonly showProcessingTip: boolean;
   private listening = false;
   private startedAt = 0;
   private processingEnabled = false;
@@ -58,8 +102,10 @@ export class WindowsTipTracker {
   private consecutiveLocks = 0;
   private steadyLock = false;
 
-  constructor(enabled: boolean) {
+  constructor(enabled: boolean, options: TipTrackerOptions = {}) {
     this.enabled = enabled;
+    this.steadyLockReadings = options.steadyLockReadings ?? STEADY_LOCK_READINGS;
+    this.showProcessingTip = options.showProcessingTip ?? true;
   }
 
   get isEnabled(): boolean {
@@ -86,7 +132,7 @@ export class WindowsTipTracker {
   observe(input: WindowsTipInput): WindowsTipReason | null {
     if (input.locked) {
       this.consecutiveLocks += 1;
-      if (this.consecutiveLocks >= STEADY_LOCK_READINGS) {
+      if (this.consecutiveLocks >= this.steadyLockReadings) {
         this.steadyLock = true;
       }
     } else {
@@ -96,7 +142,7 @@ export class WindowsTipTracker {
     if (!this.enabled || !this.listening || !input.listening || this.dismissed || this.steadyLock) {
       return null;
     }
-    if (this.processingEnabled) {
+    if (this.showProcessingTip && this.processingEnabled) {
       return "processing";
     }
     if (input.now - this.startedAt >= WINDOWS_TIP_DELAY_MS) {
@@ -106,11 +152,19 @@ export class WindowsTipTracker {
   }
 }
 
-const TIP_TEXT: Record<WindowsTipReason, string> = {
-  processing:
-    "Your browser is still filtering the microphone, so notes may not register well. On Windows, turn off Audio Enhancements in Sound settings, or play closer to the mic.",
-  "no-note":
-    "Not picking up notes well? On Windows, turn off Audio Enhancements in Sound settings, or play closer to the mic.",
+const TIP_TEXT: Record<"windows" | "mac", Record<WindowsTipReason, string>> = {
+  windows: {
+    processing:
+      "Your browser is still filtering the microphone, so notes may not register well. On Windows, turn off Audio Enhancements in Sound settings, or play closer to the mic.",
+    "no-note":
+      "Not picking up notes well? On Windows, turn off Audio Enhancements in Sound settings, or play closer to the mic.",
+  },
+  mac: {
+    processing:
+      "Not picking up notes? On a Mac, open Control Center, click Mic Mode and choose Standard, or play closer to the mic.",
+    "no-note":
+      "Not picking up notes? On a Mac, open Control Center, click Mic Mode and choose Standard, or play closer to the mic.",
+  },
 };
 
 export interface WindowsTipView {
@@ -122,18 +176,32 @@ export interface WindowsTipView {
   stopped(): void;
 }
 
+export interface PlatformTipOptions {
+  /**
+   * "tuner": a locked note is reported many times a second, so 6 in a row count as steady.
+   * "chords": each analysed strum is reported once, so one strum with notes heard counts as steady.
+   */
+  mode?: "tuner" | "chords";
+}
+
 /** Creates the inline tip under the error line and wires it to a tracker. */
 export function createWindowsTip(
   anchor: HTMLElement,
   nav: NavigatorHints = navigator as NavigatorHints,
+  options: PlatformTipOptions = {},
 ): WindowsTipView {
-  const tracker = new WindowsTipTracker(isWindowsDesktop(nav));
-  if (!tracker.isEnabled) {
+  const platform = tipPlatformFor(nav);
+  const tracker = new WindowsTipTracker(platform !== null, {
+    steadyLockReadings: options.mode === "chords" ? 1 : STEADY_LOCK_READINGS,
+    showProcessingTip: platform === "windows",
+  });
+  if (!tracker.isEnabled || platform === null) {
     return { started() {}, reading() {}, stopped() {} };
   }
 
   const tip = document.createElement("aside");
   tip.className = "windows-tip";
+  tip.dataset.platform = platform;
   tip.setAttribute("role", "status");
   tip.hidden = true;
 
@@ -159,7 +227,7 @@ export function createWindowsTip(
       return;
     }
     if (reason !== shownReason) {
-      text.textContent = TIP_TEXT[reason];
+      text.textContent = TIP_TEXT[platform][reason];
       shownReason = reason;
     }
     tip.hidden = false;

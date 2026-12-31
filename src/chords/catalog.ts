@@ -1,8 +1,26 @@
 import { DEFAULT_A4, midiToFrequency } from "../pitch/notes";
+import { EXTRA_VOICINGS } from "./extra-voicings";
 
 export type ChordInstrument = "guitar" | "ukulele" | "baritone" | "guitalele";
 
-export type ChordTypeId = "major" | "m" | "7" | "m7" | "maj7" | "sus2" | "sus4";
+export type ChordTypeId =
+  | "major"
+  | "m"
+  | "7"
+  | "m7"
+  | "maj7"
+  | "sus2"
+  | "sus4"
+  | "5"
+  | "6"
+  | "m6"
+  | "9"
+  | "add9"
+  | "dim"
+  | "dim7"
+  | "aug"
+  | "7sus4"
+  | "m7b5";
 
 export interface ChordRootInfo {
   pc: number;
@@ -49,7 +67,31 @@ export const CHORD_TYPES: readonly ChordTypeInfo[] = [
   { id: "maj7", label: "maj7", suffix: "maj7", intervals: [0, 4, 7, 11] },
   { id: "sus2", label: "sus2", suffix: "sus2", intervals: [0, 2, 7] },
   { id: "sus4", label: "sus4", suffix: "sus4", intervals: [0, 5, 7] },
+  { id: "5", label: "5 (power)", suffix: "5", intervals: [0, 7] },
+  { id: "6", label: "6", suffix: "6", intervals: [0, 4, 7, 9] },
+  { id: "m6", label: "m6", suffix: "m6", intervals: [0, 3, 7, 9] },
+  { id: "9", label: "9", suffix: "9", intervals: [0, 4, 7, 10, 2] },
+  { id: "add9", label: "add9", suffix: "add9", intervals: [0, 2, 4, 7] },
+  { id: "dim", label: "dim", suffix: "dim", intervals: [0, 3, 6] },
+  { id: "dim7", label: "dim7", suffix: "dim7", intervals: [0, 3, 6, 9] },
+  { id: "aug", label: "aug", suffix: "aug", intervals: [0, 4, 8] },
+  { id: "7sus4", label: "7sus4", suffix: "7sus4", intervals: [0, 5, 7, 10] },
+  { id: "m7b5", label: "m7♭5", suffix: "m7♭5", intervals: [0, 3, 6, 10] },
 ];
+
+/**
+ * Documented voicing rules (checked by tests/chord-library.test.ts):
+ * - Every voicing sounds only chord tones and includes the root.
+ * - Every voicing includes the chord's 3rd, except power chords (5), sus2, sus4
+ *   and 7sus4, which have no 3rd.
+ * - 9 chords on ukulele and baritone ukulele (4 strings, 5 chord tones) may omit
+ *   the 5th. On guitar and guitalele, 9 chords include all five tones.
+ * - Power chords (5) use 2 or 3 strings (root, 5th, optional octave) on guitar
+ *   and guitalele, with the other strings muted; on ukulele and baritone they
+ *   use 2 to 4 strings.
+ * - Fretted notes span at most 4 frets, or 5 frets when the lowest fretted note
+ *   is at fret 7 or higher. No two voicings of the same chord share a shape.
+ */
 
 const SHARP_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] as const;
 const FLAT_NAMES = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"] as const;
@@ -67,7 +109,7 @@ function preferFlatsForChord(rootPc: number, type: ChordTypeId): boolean {
   const root = getRootInfo(rootPc);
   if (root.preferFlats) return true;
   // Minor and dominant chords on C, G, D naturally spell their b3 / b7 with flats.
-  if ((type === "m" || type === "m7") && (rootPc === 0 || rootPc === 7 || rootPc === 2)) {
+  if ((type === "m" || type === "m7" || type === "m6" || type === "m7b5") && (rootPc === 0 || rootPc === 7 || rootPc === 2)) {
     return true;
   }
   if (type === "7" && (rootPc === 0 || rootPc === 7)) {
@@ -380,7 +422,7 @@ interface MovableTemplate {
   barreSpan: readonly [number, number] | null;
 }
 
-const SIX_STRING_E_MOVABLE: Record<Exclude<ChordTypeId, "sus2">, Omit<MovableTemplate, "baseRootPc">> = {
+const SIX_STRING_E_MOVABLE: Partial<Record<ChordTypeId, Omit<MovableTemplate, "baseRootPc">>> = {
   major: { shapeKey: "e-barre", shapeName: "E-shape", offsets: [0, 2, 2, 1, 0, 0], fingers: [1, 3, 4, 2, 1, 1], barreSpan: [0, 5] },
   m:     { shapeKey: "e-barre", shapeName: "E-shape", offsets: [0, 2, 2, 0, 0, 0], fingers: [1, 3, 4, 1, 1, 1], barreSpan: [0, 5] },
   "7":   { shapeKey: "e-barre", shapeName: "E-shape", offsets: [0, 2, 0, 1, 0, 0], fingers: [1, 3, 1, 2, 1, 1], barreSpan: [0, 5] },
@@ -389,7 +431,7 @@ const SIX_STRING_E_MOVABLE: Record<Exclude<ChordTypeId, "sus2">, Omit<MovableTem
   sus4:  { shapeKey: "e-barre", shapeName: "E-shape", offsets: [0, 2, 2, 2, 0, 0], fingers: [1, 2, 3, 4, 1, 1], barreSpan: [0, 5] },
 };
 
-const SIX_STRING_A_MOVABLE: Record<ChordTypeId, Omit<MovableTemplate, "baseRootPc">> = {
+const SIX_STRING_A_MOVABLE: Partial<Record<ChordTypeId, Omit<MovableTemplate, "baseRootPc">>> = {
   major: { shapeKey: "a-barre", shapeName: "A-shape", offsets: [null, 0, 2, 2, 2, 0], fingers: [null, 1, 2, 3, 4, 1], barreSpan: [1, 5] },
   m:     { shapeKey: "a-barre", shapeName: "A-shape", offsets: [null, 0, 2, 2, 1, 0], fingers: [null, 1, 3, 4, 2, 1], barreSpan: [1, 5] },
   "7":   { shapeKey: "a-barre", shapeName: "A-shape", offsets: [null, 0, 2, 0, 2, 0], fingers: [null, 1, 3, 1, 4, 1], barreSpan: [1, 5] },
@@ -400,7 +442,7 @@ const SIX_STRING_A_MOVABLE: Record<ChordTypeId, Omit<MovableTemplate, "baseRootP
 };
 
 // 4-string movable templates (shared geometry between ukulele A/G shapes and baritone E/D shapes!)
-const FOUR_STRING_PRIMARY_MOVABLE: Record<Exclude<ChordTypeId, "sus2">, Omit<MovableTemplate, "baseRootPc" | "shapeKey" | "shapeName">> = {
+const FOUR_STRING_PRIMARY_MOVABLE: Partial<Record<ChordTypeId, Omit<MovableTemplate, "baseRootPc" | "shapeKey" | "shapeName">>> = {
   major: { offsets: [2, 1, 0, 0], fingers: [3, 2, 1, 1], barreSpan: [2, 3] },
   m:     { offsets: [2, 0, 0, 0], fingers: [3, 1, 1, 1], barreSpan: [1, 3] },
   "7":   { offsets: [0, 1, 0, 0], fingers: [1, 2, 1, 1], barreSpan: [0, 3] },
@@ -409,7 +451,7 @@ const FOUR_STRING_PRIMARY_MOVABLE: Record<Exclude<ChordTypeId, "sus2">, Omit<Mov
   sus4:  { offsets: [2, 2, 0, 0], fingers: [3, 4, 1, 1], barreSpan: [2, 3] },
 };
 
-const FOUR_STRING_SECONDARY_MOVABLE: Record<ChordTypeId, Omit<MovableTemplate, "baseRootPc" | "shapeKey" | "shapeName">> = {
+const FOUR_STRING_SECONDARY_MOVABLE: Partial<Record<ChordTypeId, Omit<MovableTemplate, "baseRootPc" | "shapeKey" | "shapeName">>> = {
   major: { offsets: [0, 2, 3, 2], fingers: [1, 2, 4, 3], barreSpan: null },
   m:     { offsets: [0, 2, 3, 1], fingers: [1, 3, 4, 2], barreSpan: null },
   "7":   { offsets: [0, 2, 1, 2], fingers: [1, 3, 2, 4], barreSpan: null },
@@ -538,6 +580,8 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
     for (const typeInfo of CHORD_TYPES) {
       const t = typeInfo.id;
       const candidates: (ChordVoicing | null)[] = [];
+      // New chord types (update 12) come entirely from the extra voicing list.
+      if (!LEGACY_TYPES.has(t)) continue;
 
       if (instrument === "guitar" || instrument === "guitalele") {
         const eBase = instrument === "guitar" ? 4 : 9;
@@ -545,14 +589,14 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
         if (t !== "sus2") {
           candidates.push(
             buildMovableFor(instrument, openMidi, root.pc, t, {
-              ...SIX_STRING_E_MOVABLE[t],
+              ...SIX_STRING_E_MOVABLE[t]!,
               baseRootPc: eBase,
             }),
           );
         }
         candidates.push(
           buildMovableFor(instrument, openMidi, root.pc, t, {
-            ...SIX_STRING_A_MOVABLE[t],
+            ...SIX_STRING_A_MOVABLE[t]!,
             baseRootPc: aBase,
           }),
         );
@@ -560,7 +604,7 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
         if (t !== "sus2") {
           candidates.push(
             buildMovableFor(instrument, openMidi, root.pc, t, {
-              ...FOUR_STRING_PRIMARY_MOVABLE[t],
+              ...FOUR_STRING_PRIMARY_MOVABLE[t]!,
               shapeKey: "a-barre",
               shapeName: "A-shape",
               baseRootPc: 9,
@@ -569,7 +613,7 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
         }
         candidates.push(
           buildMovableFor(instrument, openMidi, root.pc, t, {
-            ...FOUR_STRING_SECONDARY_MOVABLE[t],
+            ...FOUR_STRING_SECONDARY_MOVABLE[t]!,
             shapeKey: "g-barre",
             shapeName: "G-shape",
             baseRootPc: 7,
@@ -580,7 +624,7 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
         if (t !== "sus2") {
           candidates.push(
             buildMovableFor(instrument, openMidi, root.pc, t, {
-              ...FOUR_STRING_PRIMARY_MOVABLE[t],
+              ...FOUR_STRING_PRIMARY_MOVABLE[t]!,
               shapeKey: "e-barre",
               shapeName: "E-shape",
               baseRootPc: 4,
@@ -589,7 +633,7 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
         }
         candidates.push(
           buildMovableFor(instrument, openMidi, root.pc, t, {
-            ...FOUR_STRING_SECONDARY_MOVABLE[t],
+            ...FOUR_STRING_SECONDARY_MOVABLE[t]!,
             shapeKey: "d-barre",
             shapeName: "D-shape",
             baseRootPc: 2,
@@ -608,6 +652,92 @@ function buildInstrumentCatalog(instrument: ChordInstrument): {
   }
 
   return { beginner, all };
+}
+
+
+const LEGACY_TYPES: ReadonlySet<ChordTypeId> = new Set<ChordTypeId>(["major", "m", "7", "m7", "maj7", "sus2", "sus4"]);
+
+// ---------- Extra voicings (update 12) ----------
+
+function fingersFor(frets: readonly (number | null)[]): {
+  fingers: (number | null)[];
+  barre?: { fret: number; fromIndex: number; toIndex: number };
+} {
+  const idx = frets.map((f, k) => (f === null ? -1 : k)).filter((k) => k >= 0);
+  const fretted = frets.filter((f): f is number => f !== null && f > 0);
+  const fingers: (number | null)[] = frets.map(() => null);
+  if (fretted.length === 0) {
+    return { fingers };
+  }
+  const minF = Math.min(...fretted);
+  const atMin = idx.filter((k) => frets[k] === minF);
+  let barre: { fret: number; fromIndex: number; toIndex: number } | undefined;
+  if (atMin.length >= 2) {
+    const a = atMin[0]!;
+    const b = atMin[atMin.length - 1]!;
+    let ok = true;
+    for (let k = a; k <= b; k++) {
+      const f = frets[k];
+      if (f !== null && f !== undefined && f < minF) ok = false;
+    }
+    if (ok) barre = { fret: minF, fromIndex: a, toIndex: b };
+  }
+  const levels = [...new Set(fretted.filter((f) => !(barre && f === minF)))].sort((x, y) => x - y);
+  let next = barre ? 2 : 1;
+  const fingerByFret = new Map<number, number>();
+  for (const f of levels) {
+    fingerByFret.set(f, Math.min(4, next));
+    next++;
+  }
+  for (const k of idx) {
+    const f = frets[k]!;
+    if (f === 0) continue;
+    if (barre && f === minF && k >= barre.fromIndex && k <= barre.toIndex) {
+      fingers[k] = 1;
+    } else {
+      fingers[k] = fingerByFret.get(f) ?? null;
+    }
+  }
+  return barre ? { fingers, barre } : { fingers };
+}
+
+function addExtraVoicings(instrument: ChordInstrument, all: ChordVoicing[]): ChordVoicing[] {
+  const openMidi = OPEN_MIDI_BY_INSTRUMENT[instrument];
+  const out = [...all];
+  const seen = new Set(all.map((v) => v.rootPc + ":" + v.type + ":" + v.shape));
+  const ids = new Set(all.map((v) => v.id));
+  for (const extra of EXTRA_VOICINGS) {
+    if (extra.instrument !== instrument) continue;
+    const root = getRootInfo(extra.rootPc);
+    const shape = extra.frets.map((f) => (f === null ? "x" : f >= 10 ? "(" + f + ")" : String(f))).join("");
+    const key = extra.rootPc + ":" + extra.type + ":" + shape;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let id = root.key + ":" + extra.type + ":x" + extra.frets.map((f) => (f === null ? "x" : String(f))).join("-");
+    while (ids.has(id)) id += "b";
+    ids.add(id);
+    const fg = fingersFor(extra.frets);
+    const isOpen = extra.shapeLabel.startsWith("Open");
+    let shapeLabel = extra.shapeLabel;
+    let subtitle: string | undefined = isOpen ? undefined : extra.shapeLabel;
+    if (instrument === "guitalele" && isOpen) {
+      shapeLabel = extra.shapeLabel.replace(/^Open/, "Open position");
+      subtitle = shapeLabel;
+    }
+    out.push(
+      buildVoicing(instrument, openMidi, {
+        id,
+        rootPc: extra.rootPc,
+        type: extra.type,
+        shapeLabel,
+        subtitle,
+        frets: extra.frets,
+        fingers: fg.fingers,
+        barre: fg.barre ? { ...fg.barre, finger: 1 } : undefined,
+      }),
+    );
+  }
+  return out;
 }
 
 const guitarBuilt = buildInstrumentCatalog("guitar");
@@ -630,10 +760,10 @@ export const CHORDS_BY_INSTRUMENT: Record<ChordInstrument, readonly ChordVoicing
 
 /** Full curated catalog (open + movable barre voicings) per instrument. */
 export const ALL_CHORDS_BY_INSTRUMENT: Record<ChordInstrument, readonly ChordVoicing[]> = {
-  guitar: guitarBuilt.all,
-  ukulele: ukuleleBuilt.all,
-  baritone: baritoneBuilt.all,
-  guitalele: guitaleleBuilt.all,
+  guitar: addExtraVoicings("guitar", [...guitarBuilt.all]),
+  ukulele: addExtraVoicings("ukulele", [...ukuleleBuilt.all]),
+  baritone: addExtraVoicings("baritone", [...baritoneBuilt.all]),
+  guitalele: addExtraVoicings("guitalele", [...guitaleleBuilt.all]),
 };
 
 export function getChord(instrument: ChordInstrument, id: string): ChordVoicing | undefined {

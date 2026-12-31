@@ -331,18 +331,53 @@ function chordTemplate(chord: ChordVoicing): number[] {
 }
 
 /**
- * Returns true if two chords are near-identical (same root and at least 2
- * shared pitch classes, such as C vs C7 vs Cmaj7 vs Csus2/Csus4, or A vs Am),
- * where wrong-chord suggestions would be unreliable and confusing.
+ * Returns true if two chords are near-identical, where wrong-chord suggestions
+ * would be unreliable and confusing:
+ * - same root and at least 2 shared pitch classes (C vs C7 vs Cmaj7 vs
+ *   Csus2/Csus4, A vs Am, Cadd9 vs Csus2, C5 vs C or Cm), or
+ * - exactly the same pitch classes with different roots (C6 vs Am7, the
+ *   symmetric dim7 chords Cdim7 = E♭dim7 = G♭dim7 = Adim7, and the symmetric
+ *   augmented chords Caug = Eaug = A♭aug).
  */
 export function areNearIdenticalChords(a: ChordVoicing, b: ChordVoicing): boolean {
-  if (a.rootPc !== b.rootPc) return false;
   const setA = new Set(a.pitchClasses);
+  const setB = new Set(b.pitchClasses);
+  if (setA.size === setB.size && [...setA].every((pc) => setB.has(pc))) {
+    return true;
+  }
+  if (a.rootPc !== b.rootPc) return false;
   let shared = 0;
-  for (const pc of b.pitchClasses) {
+  for (const pc of setB) {
     if (setA.has(pc)) shared++;
   }
   return shared >= 2;
+}
+
+/**
+ * Pitch classes clearly present in a normalised chroma vector. computeChroma
+ * zeroes bins under 18% of the strongest, so anything left is a heard note.
+ */
+export function heardPitchClasses(chroma: readonly number[]): Set<number> {
+  const heard = new Set<number>();
+  chroma.forEach((v, pc) => {
+    if (v > 0.2) heard.add(pc);
+  });
+  return heard;
+}
+
+/**
+ * True when the heard notes fit the target chord: at least two different chord
+ * tones are heard and nothing outside the chord is heard. In that case the
+ * checker never suggests a wrong chord, even if one string was missed.
+ */
+export function heardNotesFitChord(chroma: readonly number[], target: ChordVoicing): boolean {
+  const heard = heardPitchClasses(chroma);
+  if (heard.size < 2) return false;
+  const tones = new Set(target.pitchClasses);
+  for (const pc of heard) {
+    if (!tones.has(pc)) return false;
+  }
+  return true;
 }
 
 function ordinal(n: number): string {
@@ -646,6 +681,7 @@ export function analyzeChordSpectrum(
   if (
     bestOther &&
     ringingCount < expectedCount &&
+    !heardNotesFitChord(chroma, target) &&
     bestOther.score >= CHORD_THRESHOLDS.wrongChordMinScore &&
     bestOther.score - targetScore >= CHORD_THRESHOLDS.wrongChordMinMargin
   ) {

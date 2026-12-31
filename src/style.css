@@ -742,6 +742,51 @@ button {
   padding: 4px 8px;
 }
 
+/* Desktop microphone tips (Windows Audio Enhancements, Mac Mic Mode) */
+.windows-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.windows-tip[hidden] {
+  display: none;
+}
+
+.windows-tip-text {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.windows-tip-dismiss {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.windows-tip-dismiss:hover,
+.windows-tip-dismiss:focus-visible {
+  color: var(--text);
+}
+
 .error {
   margin: 0;
   color: var(--danger);

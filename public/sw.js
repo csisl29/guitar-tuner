@@ -1,5 +1,5 @@
 function cacheName() {
-  return `guitar-tuner-v4:${self.registration.scope}`;
+  return `guitar-tuner-v5:${self.registration.scope}`;
 }
 
 function isLegacyGuitar(requestUrl) {

@@ -189,12 +189,22 @@ describe("chord catalog voicings and frequencies", () => {
         const expectedPcs = getTypeInfo(v.type)
           .intervals.map((iv) => (v.rootPc + iv) % 12)
           .sort((a, b) => a - b);
-        expect(v.pitchClasses, `${inst}:${v.id} (${v.shape})`).toEqual(expectedPcs);
+        const label = `${inst}:${v.id} (${v.shape})`;
+        if (v.type === "9" && (inst === "ukulele" || inst === "baritone")) {
+          // 4 strings, 5 chord tones: the 5th may be omitted (see catalog voicing rules).
+          const fifth = (v.rootPc + 7) % 12;
+          for (const pc of v.pitchClasses) expect(expectedPcs, label).toContain(pc);
+          for (const pc of expectedPcs) if (pc !== fifth) expect(v.pitchClasses, label).toContain(pc);
+        } else {
+          expect(v.pitchClasses, label).toEqual(expectedPcs);
+        }
         const fretted = v.strings
           .map((s) => s.fret)
           .filter((f): f is number => f !== null && f > 0);
         if (fretted.length > 0) {
-          expect(Math.max(...fretted) - Math.min(...fretted), v.id).toBeLessThanOrEqual(4);
+          const span = Math.max(...fretted) - Math.min(...fretted);
+          // Span up to 5 is allowed only high up the neck (fret 7+), where frets are closer.
+          expect(span, v.id).toBeLessThanOrEqual(Math.min(...fretted) >= 7 ? 5 : 4);
         }
       }
     }
@@ -467,6 +477,6 @@ describe("chord pages, navigation, SEO, sitemap, and SW cache", () => {
       expect(html, name).toContain('"@type": "FAQPage"');
       expect(sitemap).toContain("<loc>" + canonical + "</loc>");
     }
-    expect(swJs).toContain("guitar-tuner-v4:");
+    expect(swJs).toContain("guitar-tuner-v5:");
   });
 });
