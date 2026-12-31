@@ -90,6 +90,6 @@ describe("homepage title and equal-height cards", () => {
     expect(styles).toMatch(/\.home \.instrument-grid \.instrument-card \{[^}]*height: 100%/);
     expect(styles).not.toContain("essentials");
     expect(home).not.toContain("essentials");
-    expect(home.match(/class="instrument-card"/g)?.length).toBe(5);
+    expect(home.match(/class="instrument-card"/g)?.length).toBe(6);
   });
 });

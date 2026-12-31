@@ -47,7 +47,8 @@ describe.each(["/", "/dev/"])("guitar URL build at %s", (base) => {
   it("builds the full guitar tuner at /guitar/", () => {
     const guitar = files.get("guitar/index.html") ?? "";
     expect(guitar).toContain('data-instrument="acoustic-guitar"');
-    expect(guitar).toContain('id="display-toggle"');
+    expect(guitar).not.toContain('id="display-toggle"');
+    expect(guitar).toContain('id="gauge"');
     expect(guitar).toContain('rel="canonical" href="https://adfreetuner.com/guitar/"');
     expect(guitar).toContain('property="og:url" content="https://adfreetuner.com/guitar/"');
     expect(guitar).toContain('"url": "https://adfreetuner.com/guitar/"');

@@ -27,6 +27,8 @@ describe("Vite base path", () => {
       ukulele: "ukulele/index.html",
       guitalele: "guitalele/index.html",
       guitar: "guitar/index.html",
+      guitarChords: "guitar/chords/index.html",
+      ukuleleChords: "ukulele/chords/index.html",
       acousticguitar: "acousticguitar/index.html",
       chromatic: "chromatic/index.html",
       privacy: "privacy/index.html",

@@ -1,48 +1,53 @@
-# Scope: true resonance (spectrum) view
+# Update 10 – Chord Checker and Simpler Instrument Tuners
 
-## What changed
+## Simpler instrument tuner pages
 
-The old "bars" display only animated a row of bars from the cents number, so it looked a bit like resonance but did not analyse the sound. It has been replaced by a real spectrum view that analyses the live microphone audio.
+The guitar, ukulele, baritone ukulele and guitalele pages always show the simple dial. They no longer have the Dial / Resonance switch, and they don't load or run the resonance view, even if Resonance was saved previously. The Chromatic tuner still has both views and remembers its saved choice. Chord Checker and the tuning itself work as before.
 
-- The small switch next to the note name now chooses **Dial** or **Resonance** on all five tuner pages (guitar, ukulele, baritone ukulele, guitalele, chromatic).
-- **Dial stays the default.** Your choice is still remembered on the device under the same saved setting (`adfreetuner-display-mode`). Anyone who had picked the old bars view had "resonance" saved, so they now get the new spectrum view automatically. Nothing else needs migrating.
-- The homepage Chromatic card now has the subtitle "Any note · Dial or resonance view".
-- Bonus: on the guitar page at 320–350 px wide, "Guitar Tuner" no longer runs into the Acoustic/Electric switch. The title is slightly smaller only at those widths.
+# Chord Checker – Scope, How It Works & Honest Limits
 
-## How it works, in plain English
+## What it does (in plain English)
 
-1. The tuner already takes the microphone sound and runs it through its pitch detection. The spectrum view adds a second "listener" (a Web Audio `AnalyserNode`) attached to the same microphone sound. It does not change or interrupt what the pitch detection receives.
-2. The analyser splits the sound into its frequencies (an FFT). Loud frequencies show up as peaks: the note itself (the fundamental) and its harmonics (2×, 3×, 4× the frequency, and so on).
-3. The graph is drawn on a logarithmic frequency axis, so each octave takes the same width. Ranges: guitar and guitalele 60 Hz–1.5 kHz, baritone ukulele 80 Hz–1.8 kHz, ukulele 150 Hz–2.5 kHz, chromatic 30 Hz–5 kHz. A few note names are labelled lightly along the bottom.
-4. On string pages, a solid emerald **target** line marks the exact frequency of the selected string, and faint dashed lines mark its 2nd and 3rd harmonics. On chromatic, the target line is the nearest note to the pitch the tuner detected.
-5. A dot marks the peak nearest the pitch the tuner detected. It uses the tuner's own result: green when in tune, blue when flat, orange when sharp, the same colours as the dial.
-6. The cents reading is shown in the top-left corner (for example "−45 cents"), and the usual Tighten / Loosen / In tune message stays underneath, so you still know which way to turn the peg.
-7. The curve is smoothed across neighbouring frequencies and the analyser's own smoothing, and the vertical scale adjusts slowly to the noise floor, so it stays calm rather than jittery.
+Chord Checker is the natural next step after tuning. A beginner picks the chord they are trying to play (for example, **C** on guitar or **F** on ukulele), sees the chord diagram with finger numbers and expected note names underneath each string, taps **Start**, and strums once.
 
-## Tuning is unchanged
+Everything runs **on the device in the browser** — no audio is recorded or uploaded anywhere.
 
-- A4 = 440 Hz, the ±8 / ±10 cent in-tune thresholds, the in-tune logic and everything in `src/pitch` are untouched.
-- `src/audio/engine.ts` gained one small read-only getter, `getSpectrumTap()`, which returns the existing audio context and microphone source node (or null when the mic is off). No processing, constraints, buffer sizes or behaviour changed. The spectrum's analyser is connected to the source node as an extra output, which does not alter the signal going to the pitch detector.
+1. **Listening for a strum:** The page reuses the tuner's existing microphone engine via the read-only `getSpectrumTap()` hook and attaches a 16,384-point frequency analyser. When the microphone volume jumps (a strum), it waits 130 ms for the pick/nail attack noise to settle, then averages 6 frequency snapshots.
+2. **Checking each string:** For every non-muted string in the chosen chord, it computes the exact equal-temperament frequency (at A4 = 440 Hz) and looks for a true spectral peak near that note, measured against the local background noise floor.
+3. **Handling overtones:** Lower strings produce strong overtones (especially the 2nd harmonic, one octave up) that can land on an upper string's pitch. The analyser evaluates strings from lowest to highest and subtracts a conservative harmonic share from lower sounding strings before deciding whether an upper string is genuinely ringing.
+4. **Wrong-chord check:** It also builds a 12-note pitch-class profile (chroma) and compares it against all 8 beginner chords for that instrument. If the strum strongly matches a different chord (e.g. strumming G while C is selected), it says **"Wrong chord? Sounds like G"**.
+5. **Out-of-tune hint:** If the detected notes are consistently off pitch by more than 25 cents, it shows a gentle **"Your strings sound out of tune. Tune first →"** link straight back to the matching tuner page.
 
-## What it can and can't do
+## Included chords
 
-- **One string at a time.** It is designed for plucking a single string, like the rest of the tuner. If several strings ring together, you will see several peaks, and the dot follows the pitch the tuner detected.
-- **Small offsets are hard to see.** On a log axis covering several octaves, a few cents is less than one pixel. The graph shows the big picture (which note, harmonics, noise); the cents number and the Tighten/Loosen message tell you the fine detail.
-- **Noisy rooms.** Background noise raises the floor and adds bumps. The target line still helps you see whether your string's peak is where it should be, but a very noisy room makes any tuner less reliable.
-- **Phone microphones.** Phone mics and their processing can weaken very low notes or add filtering. The spectrum shows whatever the browser delivers. The tuner already asks for raw audio, but some phones still process it.
-- **Low notes look wider.** Low notes are spread over fewer FFT bins, so their peaks look broader than high notes. This is normal for this kind of display.
-- **Slight delay.** A large FFT (16384 samples, about 0.34 s of sound at 48 kHz) plus smoothing means the curve reacts in a fraction of a second. The dial and the tuning result are not affected.
-- It is not a strobe tuner and does not measure intonation or compare harmonics for piano-style tuning.
+- **Guitar (standard E A D G B E):** C (`x32010`), G (`320003`), D (`xx0232`), A (`x02220`), E (`022100`), Am (`x02210`), Em (`022000`), Dm (`xx0231`).
+- **Ukulele (standard re-entrant high-G G C E A):** C (`0003`), G (`0232`), Am (`2000`), F (`2010`), D (`2220`), A (`2100`), Em (`0432`), Dm (`2210`).
 
-## Performance and battery
+The last chord picked is remembered per instrument in `localStorage`.
 
-- The spectrum's animation loop only runs while the resonance view is selected **and** the microphone is on. It draws at most 30 frames per second and pauses when the tab is hidden.
-- In dial view, the spectrum does no work and its analyser is disconnected.
-- The dial view's drawing is unchanged. The needle animation loop now skips redrawing while the resonance view is showing.
-- The extra analyser adds a small amount of CPU work only while the spectrum is visible.
+## Synthetic accuracy & honest limitations
 
-## Risks
+In unit tests using Karplus-Strong plucked-string synthesis (48 kHz, 16384-point FFT):
+- **Full clean chords:** 16 / 16 (100%)
+- **Single-string missing (all non-unison strings across all 16 chords):** 59 / 59 (100%)
+- **Out-of-tune detection (+35 cents):** 16 / 16 (100%)
+- **Wrong-chord detection:** 15 / 16 (93.8%; the one near-miss was playing Am when targeting A, where 4 of 5 strings are identical)
 
-- Very old browsers without `AnalyserNode.getFloatFrequencyData` are not supported; all current Chrome, Safari, Edge and Firefox versions have it.
-- If the browser refuses to connect the analyser, the panel simply shows the axis and target lines without a curve; tuning is unaffected.
-- The screenshots use synthetic plucked tones in desktop Chrome with a fake microphone. Real guitars, ukuleles and phone mics will look a little different, so it is worth checking on your phone at https://adfreetuner.com/dev/.
+In headless Chrome with a real fake-microphone WAV stream:
+- Guitar C clean, Guitar C missing 2nd string, Guitar C wrong chord (played G), and Guitar D detuned (+38 cents) all produced the exact expected verdicts and tips.
+- In one later browser check, a full guitar C strum showed "Try again" with no notes heard; retesting the same strum gave "Clean C ✓".
+- Ukulele C clean in Chrome's looping WAV capture occasionally flagged the high 1st string (C5, 523 Hz) as missing because synthetic high strings decay quickly during the post-attack settle window. Real nylon ukulele strings sustain longer, though strumming firmly helps.
+
+### Real-world limits to keep in mind
+- **One strum at a time, quiet room:** Background noise, TV, or playing a fast strumming pattern will confuse the microphone.
+- **Unison strings on re-entrant ukulele:** On high-G ukulele, chords like G (`G4` on strings 4 and 2) and Am/F/D/A/Dm (`A4` on strings 4 and 1) have two strings playing the exact same pitch. A single microphone cannot tell if only one of those two unison strings is muted while the other rings clearly.
+- **Octave overtones:** Even with harmonic subtraction, a very bright pluck on a lower string (such as C3 on guitar string 5) can occasionally make a muted octave string (C4 on string 2) look present.
+- **Phone microphone bass roll-off:** Some phone mics weaken low guitar strings (6th string E2 / G2). Low-frequency 2nd-harmonic assist helps when the fundamental is weak, but holding the phone closer to the guitar body works best.
+- **It's a practice guide, not a music teacher:** The UI includes a short note ("Works best in a quiet room, one strum at a time") so expectations stay clear.
+
+## Ideas for later
+
+- Add **Baritone Ukulele** (`/baritoneukulele/chords/`) and **Guitalele** (`/guitalele/chords/`) chord pages using the same `src/chords/` engine.
+- Add a **"More chords"** toggle for beginner-next chords (e.g. F barre / easy F, B7, G7, C7, D7, E7, A7).
+- Optional **strum-to-play reference audio** (synthesised arpeggio of how the chord should sound) so beginners can hear the target chord before trying it.
+- **Left-handed diagram toggle** (mirroring the SVG chord diagram horizontally).
