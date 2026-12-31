@@ -6,7 +6,6 @@ import {
   tipPlatformFor,
 } from "../src/ui/windows-tip";
 import windowsTipSource from "../src/ui/windows-tip.ts?raw";
-import chordsPageSource from "../src/chords-page.ts?raw";
 import mainSource from "../src/main.ts?raw";
 import chromaticSource from "../src/chromatic.ts?raw";
 
@@ -74,26 +73,8 @@ describe("Mac tip timing", () => {
   });
 });
 
-describe("chord page tip behaviour", () => {
-  it("treats one analysed strum with notes heard as a steady lock", () => {
-    const tracker = new WindowsTipTracker(true, { steadyLockReadings: 1 });
-    tracker.start(0, false);
-    expect(tracker.observe({ listening: true, locked: false, now: 4600 })).toBe("no-note");
-    expect(tracker.observe({ listening: true, locked: true, now: 5000 })).toBeNull();
-    expect(tracker.observe({ listening: true, locked: false, now: 9000 })).toBeNull();
-  });
-
-  it("keeps the Windows processing tip on chord pages", () => {
-    const tracker = new WindowsTipTracker(true, { steadyLockReadings: 1 });
-    tracker.start(0, true);
-    expect(tracker.observe({ listening: true, locked: false, now: 10 })).toBe("processing");
-  });
-
-  it("is wired into the chord checker pages and keeps the tuner wiring", () => {
-    expect(chordsPageSource).toContain('createWindowsTip(errorEl, undefined, { mode: "chords" })');
-    expect(chordsPageSource).toContain("platformTip.started(engine.micProcessingState.processingEnabled)");
-    expect(chordsPageSource).toContain("platformTip.reading(true, analysis.ringingCount > 0)");
-    expect(chordsPageSource).toContain("platformTip.stopped()");
+describe("tuner page tip behaviour", () => {
+  it("is wired into the instrument tuner pages and the chromatic tuner", () => {
     for (const source of [mainSource, chromaticSource]) {
       expect(source).toContain("createWindowsTip(errorEl)");
     }

@@ -176,23 +176,14 @@ export interface WindowsTipView {
   stopped(): void;
 }
 
-export interface PlatformTipOptions {
-  /**
-   * "tuner": a locked note is reported many times a second, so 6 in a row count as steady.
-   * "chords": each analysed strum is reported once, so one strum with notes heard counts as steady.
-   */
-  mode?: "tuner" | "chords";
-}
-
 /** Creates the inline tip under the error line and wires it to a tracker. */
 export function createWindowsTip(
   anchor: HTMLElement,
   nav: NavigatorHints = navigator as NavigatorHints,
-  options: PlatformTipOptions = {},
 ): WindowsTipView {
   const platform = tipPlatformFor(nav);
   const tracker = new WindowsTipTracker(platform !== null, {
-    steadyLockReadings: options.mode === "chords" ? 1 : STEADY_LOCK_READINGS,
+    steadyLockReadings: STEADY_LOCK_READINGS,
     showProcessingTip: platform === "windows",
   });
   if (!tracker.isEnabled || platform === null) {

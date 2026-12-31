@@ -12,7 +12,6 @@ Open it in Chrome on an Android phone, choose an instrument, then play or sing a
 - One-tap flow on instrument pages: select a string to start listening, then Stop or wait for 60 seconds of silence
 - Chromatic tuning for any instrument, winds, brass, and voice
 - Simple dial display on the guitar, ukulele, baritone ukulele and guitalele pages; the Chromatic tuner also offers an optional resonance view
-- Chord Checker for beginner guitar and ukulele chords
 - Wide selected-string matching, even when a string is badly flat or sharp
 - Fast pluck lock and a short hold after the note decays
 - Screen wake lock while tuning
